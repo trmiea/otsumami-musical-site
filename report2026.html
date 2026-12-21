@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 Report | Otsumami Musical Official</title>
+    <link rel="icon" type="image/png" href="./res/input/logo.png">
+
+    <meta property="og:title" content="2026 Annual Report | Otsumami Musical Official">
+    <meta property="og:description" content="2026年のおつまみミュージカルYouTube振り返りレポート。年間25,500回超再生・468時間超の軌跡とTOPナンバー、ミニアワードをお届けします。">
+    <meta property="og:image" content="https://trmiea.github.io/otsumami-musical-site/res/input/logo.png">
+    <meta property="og:url" content="https://trmiea.github.io/otsumami-musical-site/report2026.html">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://www.youtube.com">
+    <link rel="preconnect" href="https://i.ytimg.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Noto+Sans+JP:wght@100;300;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        .hero-bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: -2;
+            overflow: hidden;
+            background: #050505;
+        }
+        .hero-bg-video::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(5,5,5,0.82) 0%, rgba(16,16,16,0.78) 50%, rgba(5,5,5,0.94) 100%);
+            z-index: 1;
+        }
+        .hero-bg-video iframe {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100vw;
+            height: 56.25vw;
+            min-height: 100vh;
+            min-width: 177.77vh;
+            transform: translate(-50%, -50%);
+            opacity: 0.35;
+        }
+
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #050505;
+            color: #f5f5f5;
+            line-height: 1.8;
+            overflow-x: hidden;
+            font-weight: 300;
+            letter-spacing: 0.05em;
+        }
+
+        ::selection { background: #c29a5b; color: #000; }
+        ::-moz-selection { background: #c29a5b; color: #000; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #141414; }
+        ::-webkit-scrollbar-thumb { background: #444; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #c29a5b; }
+
+        .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; box-sizing: border-box; }
+        h1, h2, h3 {
+            letter-spacing: 0.14em;
+            text-align: center;
+            text-transform: uppercase;
+            font-weight: 300;
+            background: linear-gradient(135deg, #f8f2e4 0%, #c29a5b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+        }
+        a { color: #c29a5b; text-decoration: none; transition: 0.3s; }
+        a:hover { opacity: 0.85; }
+
+        /* ==========================================
+           UNIFIED NAVIGATION (Desktop: Links, Mobile: Hamburger)
+        ========================================== */
+        nav.unified-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 90px;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(194, 154, 91, 0.25);
+            z-index: 9999;
+            box-sizing: border-box;
+        }
+        .unified-nav .nav-container {
+            max-width: 1200px;
+            height: 100%;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-sizing: border-box;
+        }
+        .unified-nav .logo {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            color: #c29a5b;
+            font-size: 1.35rem;
+            letter-spacing: 0.05em;
+            font-family: 'Cinzel', serif;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+        .unified-nav .logo:hover { opacity: 0.85; }
+        .unified-nav .logo img {
+            height: 52px;
+            margin-right: 14px;
+            filter: drop-shadow(0 0 6px rgba(194, 154, 91, 0.4));
+        }
+        .unified-nav .desktop-links {
+            display: flex !important;
+            align-items: center;
+            gap: 28px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .unified-nav .desktop-links li { margin: 0; padding: 0; list-style: none; }
+        .unified-nav .desktop-links li a {
+            color: #ccc;
+            font-size: 0.95rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-decoration: none;
+            transition: color 0.3s ease, border-bottom-color 0.3s ease;
+            padding-bottom: 4px;
+            border-bottom: 2px solid transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .unified-nav .desktop-links li a:hover {
+            color: #fff;
+            border-bottom-color: #c29a5b;
+            opacity: 1;
+        }
+        .unified-nav .desktop-links li a.is-current {
+            color: #c29a5b;
+            border-bottom-color: #c29a5b;
+            font-weight: 700;
+            text-shadow: 0 0 12px rgba(194, 154, 91, 0.4);
+        }
+        .unified-nav .hamburger-btn {
+            display: none !important;
+            flex-direction: column;
+            justify-content: space-around;
+            width: 28px;
+            height: 22px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 10001;
+        }
+        .unified-nav .hamburger-btn span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background-color: #c29a5b;
+            border-radius: 2px;
+            transition: all 0.3s ease-in-out;
+        }
+        .unified-nav .hamburger-btn.is-active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .unified-nav .hamburger-btn.is-active span:nth-child(2) { opacity: 0; transform: translateX(10px); }
+        .unified-nav .hamburger-btn.is-active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+        .unified-nav .mobile-dropdown {
+            display: none;
+            position: absolute;
+            top: 90px;
+            left: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.98);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(194, 154, 91, 0.3);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.9);
+            z-index: 10000;
+        }
+        .unified-nav .mobile-dropdown.is-open {
+            display: block;
+            animation: navFadeDown 0.25s ease-out forwards;
+        }
+        @keyframes navFadeDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .unified-nav .mobile-dropdown ul { list-style: none; margin: 0; padding: 10px 20px 20px; }
+        .unified-nav .mobile-dropdown li { border-bottom: 1px solid rgba(255, 255, 255, 0.08); list-style: none; margin: 0; }
+        .unified-nav .mobile-dropdown li:last-child { border-bottom: none; }
+        .unified-nav .mobile-dropdown li a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 8px;
+            color: #ccc;
+            text-decoration: none;
+            font-size: 1.05rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            transition: color 0.2s, padding-left 0.2s;
+        }
+        .unified-nav .mobile-dropdown li a:hover { color: #fff; padding-left: 14px; opacity: 1; }
+        .unified-nav .mobile-dropdown li a.is-current { color: #c29a5b; font-weight: 700; }
+
+        @media (max-width: 768px) {
+            nav.unified-nav { height: 70px; }
+            .unified-nav .nav-container { padding: 0 16px; }
+            .unified-nav .logo img { height: 42px; margin-right: 10px; }
+            .unified-nav .logo { font-size: 1.15rem; }
+            .unified-nav .desktop-links { display: none !important; }
+            .unified-nav .hamburger-btn { display: flex !important; }
+            .unified-nav .mobile-dropdown { top: 70px; }
+        }
+
+        /* ==========================================
+           PAGE HERO & MODE SWITCHER
+        ========================================== */
+        header.report-hero {
+            padding: 132px 0 36px;
+            text-align: center;
+        }
+        .eyebrow-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            color: #f3d778;
+            background: linear-gradient(135deg, rgba(194, 154, 91, 0.22), rgba(194, 154, 91, 0.06));
+            border: 1px solid rgba(194, 154, 91, 0.45);
+            padding: 7px 22px;
+            border-radius: 50px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        }
+        .hero-title {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            margin: 0 0 12px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            line-height: 1.25;
+        }
+        .hero-sub {
+            color: #ccc;
+            font-size: 0.98rem;
+            max-width: 680px;
+            margin: 0 auto 8px;
+        }
+        .hero-period {
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            color: #9e8a66;
+            letter-spacing: 0.12em;
+            margin-bottom: 28px;
+        }
+
+        /* Channel Switcher Bar (matching archive-jump-nav) */
+        .mode-bar {
+            display: inline-flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            padding: 10px 16px;
+            background: rgba(18, 18, 18, 0.75);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(194, 154, 91, 0.28);
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+        }
+        .mode-pill {
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 0.86rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            color: #e8d099;
+            background: rgba(194, 154, 91, 0.08);
+            border: 1px solid rgba(194, 154, 91, 0.35);
+            padding: 8px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .mode-pill:hover {
+            border-color: #e0bb43;
+            color: #fff;
+            transform: translateY(-1px);
+        }
+        .mode-pill.is-active {
+            background: linear-gradient(135deg, #e0bb43 0%, #c29a5b 60%, #9a7018 100%);
+            color: #0a0a0a;
+            border-color: #f3d778;
+            font-weight: 700;
+            box-shadow: 0 4px 16px rgba(194, 154, 91, 0.45);
+        }
+
+        /* ==========================================
+           KPI STATS GRID (matching main.html stat-item)
+        ========================================== */
+        .report-section { padding: 28px 0; }
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+        .kpi-card {
+            background: linear-gradient(180deg, rgba(34, 30, 24, 0.72) 0%, rgba(16, 15, 13, 0.85) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            padding: 28px 18px 24px;
+            border: 1px solid rgba(194, 154, 91, 0.25);
+            border-bottom: 3px solid #c29a5b;
+            border-radius: 16px 16px 8px 8px;
+            text-align: center;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .kpi-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(224, 187, 67, 0.6);
+        }
+        .kpi-label {
+            font-size: 0.76rem;
+            color: #bfb5a3;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        .kpi-value {
+            font-family: 'Cinzel', serif;
+            font-size: 2.15rem;
+            font-weight: 700;
+            color: #e6c677;
+            line-height: 1.2;
+            text-shadow: 0 0 18px rgba(194, 154, 91, 0.35);
+            font-variant-numeric: tabular-nums;
+        }
+        .kpi-unit {
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #c29a5b;
+            margin-left: 3px;
+        }
+        .kpi-sub {
+            font-size: 0.78rem;
+            color: #999;
+            margin-top: 8px;
+            line-height: 1.5;
+        }
+
+        /* ==========================================
+           GLASS PANEL CARDS (matching archive-card)
+        ========================================== */
+        .glass-card {
+            background: rgba(18, 18, 18, 0.72);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 38px 36px;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 4px solid #c29a5b;
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.6);
+            position: relative;
+            overflow: hidden;
+        }
+        .card-head {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 16px;
+            border-bottom: 1px solid rgba(194, 154, 91, 0.25);
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+        }
+        .card-head h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.65rem;
+            margin: 0;
+            text-align: left;
+            font-weight: 700;
+        }
+        .card-sub {
+            font-size: 0.85rem;
+            color: #aaa;
+            margin: 4px 0 0;
+        }
+
+        /* Segmented Toggle */
+        .seg-group {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            background: rgba(8, 8, 8, 0.75);
+            border: 1px solid rgba(194, 154, 91, 0.28);
+            border-radius: 50px;
+            padding: 4px;
+        }
+        .seg-btn {
+            background: transparent;
+            border: none;
+            color: #bbb;
+            font-size: 0.8rem;
+            font-family: 'Noto Sans JP', sans-serif;
+            padding: 6px 14px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .seg-btn:hover { color: #fff; }
+        .seg-btn.is-active {
+            background: linear-gradient(135deg, #e0bb43, #b58922);
+            color: #0a0a0a;
+            font-weight: 700;
+        }
+        .toggle-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 14px;
+            border-radius: 50px;
+            border: 1px solid rgba(194, 154, 91, 0.35);
+            background: rgba(12, 12, 12, 0.75);
+            color: #ddd;
+            font-size: 0.8rem;
+            cursor: pointer;
+            user-select: none;
+        }
+        .toggle-chip input { accent-color: #c29a5b; cursor: pointer; }
+
+        /* ==========================================
+           AWARDS GRID
+        ========================================== */
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+        .award-card {
+            background: linear-gradient(145deg, rgba(36, 30, 20, 0.78) 0%, rgba(16, 16, 16, 0.88) 100%);
+            border: 1px solid rgba(194, 154, 91, 0.35);
+            border-radius: 16px;
+            padding: 22px;
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .award-card:hover {
+            transform: translateY(-4px);
+            border-color: #e0bb43;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.65), 0 0 20px rgba(194, 154, 91, 0.18);
+        }
+        .award-thumb {
+            width: 112px;
+            height: 68px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 1px solid rgba(194, 154, 91, 0.4);
+            flex-shrink: 0;
+            background: #111;
+        }
+        .award-emblem {
+            width: 72px;
+            height: 72px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(224, 187, 67, 0.24), rgba(154, 112, 24, 0.1));
+            border: 1px solid rgba(194, 154, 91, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+        .award-body { min-width: 0; flex: 1; }
+        .award-tag {
+            font-family: 'Cinzel', serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            color: #e0bb43;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        .award-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.4;
+            margin-bottom: 4px;
+            display: block;
+        }
+        a.award-title:hover { color: #f3d778; opacity: 1; }
+        .award-meta {
+            font-size: 0.8rem;
+            color: #bbb;
+            line-height: 1.5;
+        }
+
+        /* ==========================================
+           MONTHLY CHART
+        ========================================== */
+        .chart-meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+            font-size: 0.82rem;
+        }
+        .chart-legend { display: flex; flex-wrap: wrap; gap: 18px; color: #ccc; }
+        .legend-dot {
+            display: inline-block;
+            width: 11px;
+            height: 11px;
+            border-radius: 3px;
+            margin-right: 6px;
+            vertical-align: middle;
+        }
+        .chart-readout {
+            color: #f3d778;
+            font-weight: 500;
+            background: rgba(194, 154, 91, 0.12);
+            border: 1px solid rgba(194, 154, 91, 0.32);
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-variant-numeric: tabular-nums;
+        }
+        .chart-scroll { width: 100%; overflow-x: auto; }
+        .bar-col { cursor: pointer; }
+        .bar-col rect.bar-fill { transition: opacity 0.18s ease; }
+        .bar-col:hover rect.bar-fill { opacity: 0.82; }
+
+        /* ==========================================
+           VIDEO RANKING LIST
+        ========================================== */
+        .ranking-list { display: flex; flex-direction: column; gap: 12px; }
+        .rank-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 16px;
+            border-radius: 14px;
+            background: rgba(10, 10, 10, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.25s ease;
+        }
+        .rank-row:hover {
+            border-color: rgba(194, 154, 91, 0.55);
+            background: rgba(28, 24, 18, 0.78);
+            transform: translateX(4px);
+        }
+        .rank-num {
+            font-family: 'Cinzel', serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: rgba(255, 255, 255, 0.06);
+            color: #c29a5b;
+            border: 1px solid rgba(194, 154, 91, 0.3);
+        }
+        .rank-num.is-top {
+            background: linear-gradient(135deg, #f3d778, #b58922);
+            color: #0a0a0a;
+            border-color: #f3d778;
+            box-shadow: 0 0 14px rgba(194, 154, 91, 0.45);
+        }
+        .rank-thumb {
+            width: 104px;
+            height: 58px;
+            border-radius: 8px;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: #111;
+        }
+        .rank-main { flex: 1; min-width: 0; }
+        .rank-title {
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: #fff;
+            display: block;
+            line-height: 1.4;
+            word-break: break-word;
+        }
+        a.rank-title:hover { color: #f3d778; opacity: 1; }
+        .rank-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 14px;
+            font-size: 0.78rem;
+            color: #aaa;
+            margin-top: 4px;
+        }
+        .new-pill {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #0a0a0a;
+            background: #e0bb43;
+            padding: 1px 7px;
+            border-radius: 50px;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+        .rank-bar-track {
+            width: 100%;
+            height: 5px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.08);
+            margin-top: 8px;
+            overflow: hidden;
+        }
+        .rank-bar-fill {
+            height: 100%;
+            border-radius: 99px;
+            background: linear-gradient(90deg, #9a7018, #e6c677);
+        }
+        .rank-bar-fill.is-members {
+            background: linear-gradient(90deg, #8a4f38, #e09a76);
+        }
+        .rank-right {
+            text-align: right;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .rank-metric {
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #f3d778;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+        .play-badge {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(194, 154, 91, 0.22), rgba(194, 154, 91, 0.06));
+            border: 1px solid rgba(194, 154, 91, 0.55);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #e8d099;
+            font-size: 0.75rem;
+            padding-left: 2px;
+            box-sizing: border-box;
+            transition: all 0.25s ease;
+            flex-shrink: 0;
+        }
+        .play-badge:hover {
+            background: linear-gradient(135deg, #f3d778, #c29a5b);
+            color: #000;
+            transform: scale(1.08);
+            opacity: 1;
+        }
+        .privacy-notice {
+            font-size: 0.82rem;
+            color: #d6c5a3;
+            background: rgba(194, 154, 91, 0.1);
+            border: 1px solid rgba(194, 154, 91, 0.3);
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 16px;
+        }
+
+        /* ==========================================
+           TRAFFIC & DEVICES 2-COLUMN
+        ========================================== */
+        .two-col {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+        .share-list { display: flex; flex-direction: column; gap: 14px; }
+        .share-row-head {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 0.84rem;
+            margin-bottom: 5px;
+        }
+        .share-name { color: #f0f0f0; font-weight: 500; }
+        .share-val { color: #bbb; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .share-track {
+            width: 100%;
+            height: 8px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.08);
+            overflow: hidden;
+        }
+        .share-fill { height: 100%; border-radius: 99px; }
+
+        .device-wrap {
+            display: flex;
+            align-items: center;
+            gap: 26px;
+        }
+        .device-legend { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+        .device-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            gap: 10px;
+        }
+
+        /* ==========================================
+           CTA CARD (Vol.9 Bridge)
+        ========================================== */
+        .cta-card {
+            background: linear-gradient(145deg, rgba(35, 28, 18, 0.82), rgba(14, 14, 14, 0.9));
+            border: 1px solid rgba(194, 154, 91, 0.4);
+            border-radius: 22px;
+            padding: 52px 32px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 4px;
+            background: linear-gradient(90deg, transparent, #e0bb43, transparent);
+        }
+        .cta-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 28px;
+        }
+        .btn-gold {
+            display: inline-block;
+            background: linear-gradient(135deg, #e0bb43 0%, #c29a5b 50%, #9a7018 100%);
+            color: #0a0a0a !important;
+            padding: 15px 38px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 0.1em;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65), 0 4px 18px rgba(194, 154, 91, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+            border: 1px solid rgba(255, 235, 170, 0.45);
+            transition: all 0.3s ease;
+        }
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(135deg, #f3d778 0%, #d4af37 50%, #b58922 100%);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.75), 0 6px 22px rgba(212, 175, 55, 0.55);
+            opacity: 1;
+        }
+        .btn-ghost {
+            display: inline-block;
+            background: rgba(194, 154, 91, 0.12);
+            color: #f3d778 !important;
+            padding: 15px 34px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 0.08em;
+            border: 1px solid rgba(194, 154, 91, 0.55);
+            transition: all 0.3s ease;
+        }
+        .btn-ghost:hover {
+            background: rgba(194, 154, 91, 0.25);
+            transform: translateY(-3px);
+            opacity: 1;
+        }
+
+        footer {
+            padding: 60px 0;
+            text-align: center;
+            font-size: 0.78rem;
+            color: #666;
+            background: rgba(0, 0, 0, 0.65);
+            margin-top: 64px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .fade-in { opacity: 0; transform: translateY(28px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        #back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(194, 154, 91, 0.85);
+            color: #000;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.4rem;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+        #back-to-top.show { opacity: 1; visibility: visible; }
+        #back-to-top:hover { background: #e0bb43; transform: translateY(-3px); }
+
+        @media (max-width: 900px) {
+            .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+            .awards-grid, .two-col { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            header.report-hero { padding: 105px 0 24px; }
+            .hero-title { font-size: 2rem; }
+            .mode-bar { border-radius: 18px; padding: 10px; gap: 8px; }
+            .mode-pill { padding: 7px 14px; font-size: 0.8rem; }
+            .glass-card { padding: 24px 18px; }
+            .kpi-value { font-size: 1.65rem; }
+            .award-card { flex-direction: column; align-items: flex-start; }
+            .award-thumb { width: 100%; height: 150px; }
+            .rank-row { flex-wrap: wrap; gap: 10px; padding: 12px; }
+            .rank-thumb { width: 84px; height: 48px; }
+            .rank-right { width: 100%; justify-content: flex-end; padding-top: 4px; border-top: 1px solid rgba(255,255,255,0.06); }
+            .device-wrap { flex-direction: column; }
+            .btn-gold, .btn-ghost { width: 100%; box-sizing: border-box; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fixed Background Video -->
+    <div class="hero-bg-video" id="hero-bg-container">
+        <iframe id="hero-bg-iframe" src="https://www.youtube.com/embed/j7GtXqrMwK0?autoplay=1&mute=1&controls=0&loop=1&playlist=j7GtXqrMwK0&playsinline=1&showinfo=0&rel=0&start=8" frameborder="0" allow="autoplay; fullscreen" style="pointer-events: none;"></iframe>
+    </div>
+
+    <!-- Unified Navigation Bar -->
+    <nav class="unified-nav">
+        <div class="nav-container">
+            <a href="main.html" class="logo">
+                <img src="res/input/logo.png" alt="Otsumami Logo">
+                <span>Otsumami Musical</span>
+            </a>
+
+            <ul class="desktop-links">
+                <li><a href="main.html">Home</a></li>
+                <li><a href="vol9.html">Next</a></li>
+                <li><a href="archive.html">Archive</a></li>
+                <li><a href="report2026.html" class="is-current">2026 Report</a></li>
+            </ul>
+
+            <button class="hamburger-btn" id="unified-hamburger-btn" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+        <div id="unified-mobile-dropdown" class="mobile-dropdown">
+            <ul>
+                <li><a href="main.html">Home</a></li>
+                <li><a href="vol9.html">Next</a></li>
+                <li><a href="archive.html">Archive</a></li>
+                <li><a href="report2026.html" class="is-current">2026 Report</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="report-hero fade-in">
+        <div class="container">
+            <div class="eyebrow-badge"><span>✦</span><span>YOUTUBE ANNUAL REVIEW</span><span>✦</span></div>
+            <h1 class="hero-title">2026 In Review</h1>
+            <p class="hero-sub">2026年のおつまみミュージカルの軌跡を、YouTubeアナリティクスで振り返る年間レポート。</p>
+            <div class="hero-period" id="report-period">PERIOD: 2026.01.01 — 2026.12.21</div>
+
+            <div class="mode-bar" role="tablist" aria-label="チャンネル切替">
+                <button class="mode-pill is-active" data-mode="all">✦ 2ch 合算（全体）</button>
+                <button class="mode-pill" data-mode="public">公式公開チャンネル</button>
+                <button class="mode-pill" data-mode="members">限定公開（メンバー内集計）</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- KPI Summary -->
+        <section class="report-section fade-in">
+            <div class="kpi-grid" id="kpi-grid"></div>
+        </section>
+
+        <!-- 2026 Otsumami Awards -->
+        <section class="report-section fade-in">
+            <div class="glass-card">
+                <div class="card-head">
+                    <div>
+                        <h2>2026 Otsumami Awards</h2>
+                        <p class="card-sub">再生回数だけでなく、新作・ミュージカル部門・視聴維持率の切り口で今年のハイライトを表彰</p>
+                    </div>
+                </div>
+                <div class="awards-grid" id="awards-grid"></div>
+            </div>
+        </section>
+
+        <!-- Monthly Momentum Chart -->
+        <section class="report-section fade-in">
+            <div class="glass-card">
+                <div class="card-head">
+                    <div>
+                        <h2>Monthly Momentum</h2>
+                        <p class="card-sub" id="monthly-desc">3月（Vol.7）と9〜10月（ハロウィン＆Vol.8）の2大ピークがくっきり！</p>
+                    </div>
+                    <div class="seg-group" role="group" aria-label="月別指標切替">
+                        <button class="seg-btn is-active" data-metric="views">再生回数</button>
+                        <button class="seg-btn" data-metric="hours">総再生時間 (h)</button>
+                    </div>
+                </div>
+
+                <div class="chart-meta-row">
+                    <div class="chart-legend" id="monthly-legend"></div>
+                    <div class="chart-readout" id="monthly-readout"></div>
+                </div>
+                <div class="chart-scroll" id="monthly-chart"></div>
+            </div>
+        </section>
+
+        <!-- Top Videos Ranking -->
+        <section class="report-section fade-in">
+            <div class="glass-card">
+                <div class="card-head">
+                    <div>
+                        <h2 id="ranking-heading">Top Performances 2026</h2>
+                        <p class="card-sub" id="ranking-sub">2026年に多く観られたおつまみナンバー TOP 10</p>
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+                        <div class="seg-group" role="group" aria-label="並び替え">
+                            <button class="seg-btn is-active" data-sort="views">再生回数</button>
+                            <button class="seg-btn" data-sort="hours">再生時間</button>
+                            <button class="seg-btn" data-sort="pct">視聴維持率</button>
+                        </div>
+                        <label class="toggle-chip">
+                            <input type="checkbox" id="only-2026-check">
+                            2026年公開のみ
+                        </label>
+                    </div>
+                </div>
+
+                <div id="members-privacy-note" class="privacy-notice" style="display:none;">
+                    🔒 プライバシー保護のため、限定公開チャンネルの個別動画URL・サムネイルは公式サイト上には掲載していません。各動画の視聴は公式Slackの再生リストからどうぞ！
+                </div>
+                <div class="ranking-list" id="ranking-list"></div>
+            </div>
+        </section>
+
+        <!-- Traffic Sources & Devices -->
+        <section class="report-section fade-in">
+            <div class="two-col">
+                <div class="glass-card">
+                    <div class="card-head">
+                        <div>
+                            <h2 style="font-size:1.35rem;">Traffic Sources</h2>
+                            <p class="card-sub" id="traffic-sub">どこから見つけてもらえたか</p>
+                        </div>
+                    </div>
+                    <div class="share-list" id="traffic-list"></div>
+                </div>
+
+                <div class="glass-card">
+                    <div class="card-head">
+                        <div>
+                            <h2 style="font-size:1.35rem;">Devices</h2>
+                            <p class="card-sub" id="device-sub">どんな画面で観られているか</p>
+                        </div>
+                    </div>
+                    <div class="device-wrap">
+                        <div id="device-donut" style="flex-shrink:0;"></div>
+                        <div class="device-legend" id="device-legend"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vol.9 Bridge CTA -->
+        <section class="report-section fade-in">
+            <div class="cta-card">
+                <div class="eyebrow-badge"><span>✦</span><span>NEXT STAGE</span><span>✦</span></div>
+                <h2 style="font-family:'Cinzel',serif; font-size:2rem; margin:4px 0 12px;">Toward Vol.9 — April 2027</h2>
+                <p style="color:#ccc; max-width:620px; margin:0 auto; font-size:0.95rem;">
+                    2026年もたくさんの歌とダンス、そして視聴をありがとうございました。<br>
+                    次の舞台「Otsumami Musical Vol.9」は 2027年4月24日(土) 開催予定。初参加・観覧も大歓迎です！
+                </p>
+                <div class="cta-actions">
+                    <a href="vol9.html" class="btn-gold">Vol.9 特設ページを見る ↗</a>
+                    <a href="https://www.youtube.com/@otsumami_musical" target="_blank" rel="noopener noreferrer" class="btn-ghost">▶︎ 公式YouTubeチャンネルへ</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026–2027 Otsumami Musical | University of Tsukuba ESSA Alumni Network</p>
+        <p style="color:#555; margin-top:6px; font-size:0.72rem;" id="report-updated"></p>
+    </footer>
+
+    <div id="back-to-top" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</div>
+
+    <script>
+        const state = {
+            data: null,
+            mode: 'all',      // 'all' | 'public' | 'members'
+            metric: 'views',  // 'views' | 'hours'
+            sort: 'views',    // 'views' | 'hours' | 'pct'
+            only2026: false
+        };
+
+        const fmtNum = (n) => Math.round(n).toLocaleString('ja-JP');
+        const fmtSec = (s) => `${Math.floor(s / 60)}:${String(Math.round(s) % 60).padStart(2, '0')}`;
+
+        function animateValue(el, target, isDecimal = false, suffix = '') {
+            if (!el) return;
+            const duration = 900;
+            const startTime = performance.now();
+            function tick(now) {
+                const progress = Math.min((now - startTime) / duration, 1);
+                const ease = 1 - Math.pow(1 - progress, 4);
+                const val = target * ease;
+                el.innerHTML = (isDecimal ? val.toFixed(1) : fmtNum(val)) + (suffix ? `<span class="kpi-unit">${suffix}</span>` : '');
+                if (progress < 1) requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+        }
+
+        function mergeByLabel(a, b, normalizeFn) {
+            const map = new Map();
+            [...a, ...b].forEach(item => {
+                const key = normalizeFn ? normalizeFn(item.label) : item.label;
+                const cur = map.get(key) || { label: key, views: 0, hours: 0 };
+                cur.views += item.views;
+                cur.hours = Math.round((cur.hours + item.hours) * 10) / 10;
+                map.set(key, cur);
+            });
+            return [...map.values()].sort((x, y) => y.views - x.views);
+        }
+
+        function renderKPIs() {
+            const d = state.data;
+            const pub = d.public.summary;
+            const mem = d.members.summary;
+            let cards = [];
+
+            if (state.mode === 'all') {
+                cards = [
+                    { label: 'TOTAL VIEWS', val: d.combined.views, dec: false, unit: '回', sub: `公開 ${fmtNum(pub.views)} / 限定 ${fmtNum(mem.views)}` },
+                    { label: 'WATCH TIME', val: d.combined.hours, dec: true, unit: '時間', sub: `約 ${d.combined.days_equivalent} 日間ぶっ通し視聴！` },
+                    { label: 'SUBSCRIBERS', val: d.public.channel.subscribers, dec: false, unit: '人', sub: `公式累計 ${fmtNum(d.public.channel.lifetime_views)} 回再生` },
+                    { label: 'LIKES & SHARES', val: d.combined.likes + d.combined.shares, dec: false, unit: '件', sub: `高評価 ${fmtNum(d.combined.likes)} / 共有 ${fmtNum(d.combined.shares)}` }
+                ];
+            } else if (state.mode === 'public') {
+                cards = [
+                    { label: 'PUBLIC VIEWS', val: pub.views, dec: false, unit: '回', sub: '年間2万回まであと一歩！' },
+                    { label: 'WATCH TIME', val: pub.hours, dec: true, unit: '時間', sub: `平均視聴 ${fmtSec(pub.avg_sec)} / 維持率 ${pub.avg_pct}%` },
+                    { label: 'SUBSCRIBERS', val: d.public.channel.subscribers, dec: false, unit: '人', sub: `公式累計 ${fmtNum(d.public.channel.lifetime_views)} 回再生` },
+                    { label: 'LIKES & SHARES', val: pub.likes + pub.shares, dec: false, unit: '件', sub: `高評価 ${fmtNum(pub.likes)} / 共有 ${fmtNum(pub.shares)}` }
+                ];
+            } else {
+                cards = [
+                    { label: 'MEMBERS VIEWS', val: mem.views, dec: false, unit: '回', sub: 'メンバー内での見返し再生数' },
+                    { label: 'WATCH TIME', val: mem.hours, dec: true, unit: '時間', sub: `平均視聴 ${fmtSec(mem.avg_sec)}（公開の約1.6倍！）` },
+                    { label: 'PLAYLIST SHARE', val: 79.2, dec: true, unit: '%', sub: '発表会ごとの通し再生が中心' },
+                    { label: 'PEAK MONTH', val: 1498, dec: false, unit: '回', sub: '10月（Vol.8直後）が年間最大！' }
+                ];
+            }
+
+            const grid = document.getElementById('kpi-grid');
+            grid.innerHTML = cards.map((c, idx) => `
+                <div class="kpi-card">
+                    <div class="kpi-label">${c.label}</div>
+                    <div class="kpi-value" id="kpi-val-${idx}">0</div>
+                    <div class="kpi-sub">${c.sub}</div>
+                </div>
+            `).join('');
+
+            cards.forEach((c, idx) => {
+                animateValue(document.getElementById(`kpi-val-${idx}`), c.val, c.dec, c.unit);
+            });
+        }
+
+        function renderAwards() {
+            const d = state.data;
+            const pubVideos = d.public.videos;
+            const topAll = pubVideos[0];
+            const topNew = pubVideos.find(v => v.published_at.startsWith('2026')) || pubVideos[1];
+            const topMusical = pubVideos.find(v => !v.title.includes('踊ってみた')) || pubVideos[3];
+            const topRetPub = d.public.top_retention[0];
+            const topRetMem1 = d.members.top_retention[0];
+            const topRetMemHot = d.members.top_retention.find(v => v.views >= 100) || d.members.top_retention[1];
+
+            document.getElementById('awards-grid').innerHTML = `
+                <div class="award-card">
+                    <img class="award-thumb" src="${topAll.thumb}" alt="${topAll.title}" loading="lazy">
+                    <div class="award-body">
+                        <div class="award-tag">👑 MOST PLAYED MVP</div>
+                        <a class="award-title" href="${topAll.url}" target="_blank" rel="noopener noreferrer">${topAll.title}</a>
+                        <div class="award-meta">公開 <strong>${fmtNum(topAll.views)}回</strong>・${topAll.hours}時間視聴。ハロウィン期を中心に年間首位！</div>
+                    </div>
+                </div>
+
+                <div class="award-card">
+                    <img class="award-thumb" src="${topNew.thumb}" alt="${topNew.title}" loading="lazy">
+                    <div class="award-body">
+                        <div class="award-tag">✨ 2026 NEW RELEASE #1</div>
+                        <a class="award-title" href="${topNew.url}" target="_blank" rel="noopener noreferrer">${topNew.title}</a>
+                        <div class="award-meta">公開 <strong>${fmtNum(topNew.views)}回</strong>・${topNew.hours}時間（${topNew.published_at}公開）。2026年新作No.1！</div>
+                    </div>
+                </div>
+
+                <div class="award-card">
+                    <img class="award-thumb" src="${topMusical.thumb}" alt="${topMusical.title}" loading="lazy">
+                    <div class="award-body">
+                        <div class="award-tag">🎭 MUSICAL NUMBER #1</div>
+                        <a class="award-title" href="${topMusical.url}" target="_blank" rel="noopener noreferrer">${topMusical.title}</a>
+                        <div class="award-meta">公開 <strong>${fmtNum(topMusical.views)}回</strong>（${topMusical.published_at}公開）。ミュージカル演目トップ！</div>
+                    </div>
+                </div>
+
+                <div class="award-card">
+                    <div class="award-emblem">💎</div>
+                    <div class="award-body">
+                        <div class="award-tag">💎 WATCHED TO THE END（視聴維持率賞）</div>
+                        <a class="award-title" href="${topRetPub.url}" target="_blank" rel="noopener noreferrer">${topRetPub.title}（${topRetPub.pct}%）</a>
+                        <div class="award-meta">
+                            限定部門では「${topRetMem1.title}」（${topRetMem1.pct}%・リピート続出！）や「${topRetMemHot.title}」（${topRetMemHot.pct}%・${topRetMemHot.views}回）が圧倒的！
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderMonthly() {
+            const d = state.data;
+            const mPub = d.public.monthly;
+            const mMem = d.members.monthly;
+            const metric = state.metric;
+            const unit = metric === 'views' ? '回' : 'h';
+
+            const items = mPub.map((p, i) => {
+                const m = mMem[i] || { views: 0, hours: 0 };
+                const pv = p[metric];
+                const mv = m[metric];
+                const total = state.mode === 'all' ? pv + mv : state.mode === 'public' ? pv : mv;
+                return {
+                    label: `${i + 1}月`,
+                    month: p.month,
+                    pub: pv,
+                    mem: mv,
+                    total: Math.round(total * 10) / 10
+                };
+            });
+
+            const descEl = document.getElementById('monthly-desc');
+            const legEl = document.getElementById('monthly-legend');
+            if (state.mode === 'all') {
+                descEl.textContent = '3月（Vol.7）と9〜10月（ハロウィン＆Vol.8）の2大ピークがくっきり！';
+                legEl.innerHTML = `
+                    <span><span class="legend-dot" style="background:#e0bb43;"></span>公式公開チャンネル</span>
+                    <span><span class="legend-dot" style="background:#d48662;"></span>限定公開（メンバー内）</span>
+                `;
+            } else if (state.mode === 'public') {
+                descEl.textContent = '9〜10月のハロウィン需要＆秋新作で月間3,500回超えを達成！';
+                legEl.innerHTML = `<span><span class="legend-dot" style="background:#e0bb43;"></span>公式公開チャンネル</span>`;
+            } else {
+                descEl.textContent = 'Vol.7（3月）とVol.8（10月）の発表会直後にメンバーの見返しが急上昇！';
+                legEl.innerHTML = `<span><span class="legend-dot" style="background:#d48662;"></span>限定公開（メンバー内）</span>`;
+            }
+
+            const maxVal = Math.max(...items.map(x => x.total), 1);
+            const niceMax = metric === 'views'
+                ? Math.ceil(maxVal / 500) * 500
+                : Math.ceil(maxVal / 20) * 20;
+
+            const W = 760, H = 270;
+            const padL = 54, padR = 16, padT = 36, padB = 34;
+            const plotW = W - padL - padR;
+            const plotH = H - padT - padB;
+            const step = plotW / items.length;
+            const barW = Math.min(34, step * 0.6);
+
+            const grid = [0, 0.25, 0.5, 0.75, 1].map(t => {
+                const y = padT + plotH * (1 - t);
+                const val = Math.round(niceMax * t);
+                return `
+                    <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(255,255,255,0.09)" stroke-dasharray="${t === 0 ? '' : '3,4'}" />
+                    <text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#888" font-size="12">${fmtNum(val)}</text>
+                `;
+            }).join('');
+
+            const bars = items.map((item, idx) => {
+                const cx = padL + step * idx + step / 2;
+                const x = cx - barW / 2;
+                const totH = (item.total / niceMax) * plotH;
+                const yTop = padT + plotH - totH;
+
+                let rects = '';
+                if (state.mode === 'all') {
+                    const pubH = (item.pub / niceMax) * plotH;
+                    const memH = (item.mem / niceMax) * plotH;
+                    const yPub = padT + plotH - pubH;
+                    const yMem = yPub - memH;
+                    rects = `
+                        <rect class="bar-fill" x="${x}" y="${yPub}" width="${barW}" height="${Math.max(pubH, 0)}" rx="2" fill="url(#goldGrad)" />
+                        <rect class="bar-fill" x="${x}" y="${yMem}" width="${barW}" height="${Math.max(memH, 0)}" rx="3" fill="url(#roseGrad)" />
+                    `;
+                } else {
+                    const fill = state.mode === 'public' ? 'url(#goldGrad)' : 'url(#roseGrad)';
+                    rects = `<rect class="bar-fill" x="${x}" y="${yTop}" width="${barW}" height="${Math.max(totH, 0)}" rx="4" fill="${fill}" />`;
+                }
+
+                let marker = '';
+                if (idx === 2) {
+                    marker = `<text x="${cx}" y="${Math.max(yTop - 10, 16)}" text-anchor="middle" fill="#f3d778" font-size="12" font-weight="700" font-family="Cinzel, serif">Vol.7</text>`;
+                } else if (idx === 9) {
+                    marker = `<text x="${cx}" y="${Math.max(yTop - 10, 16)}" text-anchor="middle" fill="#f3d778" font-size="12" font-weight="700" font-family="Cinzel, serif">Vol.8</text>`;
+                }
+
+                return `
+                    <g class="bar-col" data-idx="${idx}">
+                        <rect x="${padL + step * idx}" y="${padT}" width="${step}" height="${plotH}" fill="transparent" />
+                        ${rects}
+                        ${marker}
+                        <text x="${cx}" y="${H - 10}" text-anchor="middle" fill="#aaa" font-size="12">${item.label}</text>
+                    </g>
+                `;
+            }).join('');
+
+            document.getElementById('monthly-chart').innerHTML = `
+                <svg viewBox="0 0 ${W} ${H}" style="width:100%; min-width:560px; height:auto; display:block;" role="img" aria-label="2026年月別推移グラフ">
+                    <defs>
+                        <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#f3d778" />
+                            <stop offset="100%" stop-color="#a87c24" />
+                        </linearGradient>
+                        <linearGradient id="roseGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#e59e78" />
+                            <stop offset="100%" stop-color="#9e563a" />
+                        </linearGradient>
+                    </defs>
+                    ${grid}
+                    ${bars}
+                </svg>
+            `;
+
+            const readout = document.getElementById('monthly-readout');
+            const peak = items.reduce((a, b) => (b.total > a.total ? b : a), items[0]);
+            const showReadout = (item) => {
+                if (state.mode === 'all') {
+                    readout.textContent = `${item.month}：合計 ${metric === 'views' ? fmtNum(item.total) : item.total.toFixed(1)}${unit}（公開 ${metric === 'views' ? fmtNum(item.pub) : item.pub.toFixed(1)}${unit} / 限定 ${metric === 'views' ? fmtNum(item.mem) : item.mem.toFixed(1)}${unit}）`;
+                } else {
+                    readout.textContent = `${item.month}：${metric === 'views' ? fmtNum(item.total) : item.total.toFixed(1)}${unit}`;
+                }
+            };
+            showReadout(peak);
+
+            document.querySelectorAll('#monthly-chart .bar-col').forEach(el => {
+                const idx = Number(el.dataset.idx);
+                el.addEventListener('mouseenter', () => showReadout(items[idx]));
+                el.addEventListener('click', () => showReadout(items[idx]));
+            });
+        }
+
+        function renderRanking() {
+            const d = state.data;
+            const isMembers = state.mode === 'members';
+            document.getElementById('members-privacy-note').style.display = isMembers ? 'block' : 'none';
+
+            let list = [];
+            if (isMembers) {
+                list = state.sort === 'pct'
+                    ? [...d.members.top_retention]
+                    : [...d.members.highlights];
+            } else {
+                list = state.sort === 'pct'
+                    ? [...d.public.top_retention]
+                    : [...d.public.videos];
+            }
+
+            if (state.only2026) {
+                list = list.filter(v => v.published_at && v.published_at.startsWith('2026'));
+            }
+
+            const key = state.sort;
+            list.sort((a, b) => (b[key] || 0) - (a[key] || 0));
+            const top = list.slice(0, 10);
+            const maxVal = Math.max(...top.map(v => v[key] || 0), 1);
+
+            const sortLabels = { views: '再生回数順', hours: '総再生時間順', pct: '視聴維持率順' };
+            document.getElementById('ranking-heading').textContent = isMembers
+                ? 'Members Highlights 2026'
+                : 'Top Performances 2026';
+            document.getElementById('ranking-sub').textContent =
+                `${isMembers ? '限定公開チャンネル（メンバー内集計）' : '公式公開チャンネル'} TOP ${top.length}（${sortLabels[key]}${state.only2026 ? '・2026年新作' : ''}）`;
+
+            document.getElementById('ranking-list').innerHTML = top.map((v, i) => {
+                const val = v[key] || 0;
+                const pctW = Math.max(5, Math.min(100, (val / maxVal) * 100));
+                const metricStr = key === 'views'
+                    ? `${fmtNum(v.views)} 回`
+                    : key === 'hours'
+                    ? `${Number(v.hours).toFixed(1)} h`
+                    : `${Number(v.pct).toFixed(1)}%`;
+                const isNew = v.published_at && v.published_at.startsWith('2026');
+                const newBadge = isNew ? '<span class="new-pill">2026</span>' : '';
+
+                const thumbHtml = (!isMembers && v.thumb)
+                    ? `<a href="${v.url}" target="_blank" rel="noopener noreferrer" style="flex-shrink:0;"><img class="rank-thumb" src="${v.thumb}" alt="${v.title}" loading="lazy"></a>`
+                    : '';
+                const titleHtml = (!isMembers && v.url)
+                    ? `<a class="rank-title" href="${v.url}" target="_blank" rel="noopener noreferrer">${v.title}${newBadge}</a>`
+                    : `<span class="rank-title">${v.title}${newBadge}</span>`;
+                const playHtml = (!isMembers && v.url)
+                    ? `<a class="play-badge" href="${v.url}" target="_blank" rel="noopener noreferrer" title="YouTubeで観る">▶</a>`
+                    : '';
+
+                return `
+                    <div class="rank-row">
+                        <div class="rank-num ${i < 3 ? 'is-top' : ''}">${i + 1}</div>
+                        ${thumbHtml}
+                        <div class="rank-main">
+                            ${titleHtml}
+                            <div class="rank-meta">
+                                <span>公開 ${v.published_at || '-'}</span>
+                                <span>再生 ${fmtNum(v.views)}回</span>
+                                <span>視聴 ${Number(v.hours).toFixed(1)}h</span>
+                                <span>平均 ${fmtSec(v.avg_sec)}</span>
+                                ${v.pct != null ? `<span>維持率 ${Number(v.pct).toFixed(1)}%</span>` : ''}
+                            </div>
+                            <div class="rank-bar-track">
+                                <div class="rank-bar-fill ${isMembers ? 'is-members' : ''}" style="width:${pctW}%;"></div>
+                            </div>
+                        </div>
+                        <div class="rank-right">
+                            <div class="rank-metric">${metricStr}</div>
+                            ${playHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderTrafficAndDevices() {
+            const d = state.data;
+            const palette = ['#e6c677', '#d48662', '#b8944f', '#8e7346', '#6f6556', '#544e45'];
+
+            let traffic;
+            if (state.mode === 'all') {
+                traffic = mergeByLabel(d.public.traffic, d.members.traffic, l =>
+                    l.startsWith('直接アクセス') ? '直接アクセス・URL共有' : l
+                ).slice(0, 6);
+                document.getElementById('traffic-sub').textContent = '公開は「YouTube検索」、限定は「再生リスト」が圧倒的主力！';
+            } else if (state.mode === 'public') {
+                traffic = d.public.traffic.slice(0, 6);
+                document.getElementById('traffic-sub').textContent = 'YouTube検索が30.7%で1位！外部の視聴者にも作品名検索で届いています';
+            } else {
+                traffic = d.members.traffic.slice(0, 6);
+                document.getElementById('traffic-sub').textContent = '再生リスト経由が79.2%！発表会ごとに通して見返されています';
+            }
+
+            const tSum = traffic.reduce((s, x) => s + x.views, 0) || 1;
+            const tMax = Math.max(...traffic.map(x => x.views), 1);
+
+            document.getElementById('traffic-list').innerHTML = traffic.map((t, i) => {
+                const share = (t.views / tSum) * 100;
+                const w = (t.views / tMax) * 100;
+                return `
+                    <div>
+                        <div class="share-row-head">
+                            <span class="share-name">${t.label}</span>
+                            <span class="share-val">${fmtNum(t.views)}回 (${share.toFixed(1)}%)</span>
+                        </div>
+                        <div class="share-track">
+                            <div class="share-fill" style="width:${w}%; background:${palette[i % palette.length]};"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const devices = state.mode === 'all'
+                ? mergeByLabel(d.public.devices, d.members.devices)
+                : state.mode === 'public'
+                ? d.public.devices
+                : d.members.devices;
+
+            const dSum = devices.reduce((s, x) => s + x.views, 0) || 1;
+            const tv = devices.find(x => x.label === 'テレビ');
+            document.getElementById('device-sub').textContent = tv
+                ? `スマホが中心ですが、テレビ大画面でも ${fmtNum(tv.views)}回（${tv.hours.toFixed(1)}h）視聴！`
+                : 'スマホ視聴が中心です';
+
+            const r = 56, cx = 74, cy = 74, C = 2 * Math.PI * r;
+            let offset = 0;
+            const arcs = devices.map((dev, i) => {
+                const dash = (dev.views / dSum) * C;
+                const arc = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${palette[i % palette.length]}" stroke-width="20" stroke-dasharray="${dash} ${C - dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${cx} ${cy})" />`;
+                offset += dash;
+                return arc;
+            }).join('');
+
+            const topDev = devices[0];
+            const topPct = Math.round((topDev.views / dSum) * 100);
+            document.getElementById('device-donut').innerHTML = `
+                <svg width="148" height="148" viewBox="0 0 148 148" role="img" aria-label="視聴デバイス比率">
+                    ${arcs}
+                    <text x="${cx}" y="${cy - 2}" text-anchor="middle" fill="#f3d778" font-size="20" font-weight="700" font-family="Cinzel, serif">${topPct}%</text>
+                    <text x="${cx}" y="${cy + 16}" text-anchor="middle" fill="#aaa" font-size="12">${topDev.label}</text>
+                </svg>
+            `;
+
+            document.getElementById('device-legend').innerHTML = devices.map((dev, i) => {
+                const share = (dev.views / dSum) * 100;
+                return `
+                    <div class="device-item">
+                        <span><span class="legend-dot" style="background:${palette[i % palette.length]};"></span>${dev.label}</span>
+                        <span style="color:#bbb; font-variant-numeric:tabular-nums;">${fmtNum(dev.views)}回 (${share.toFixed(1)}%)</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderAll() {
+            renderKPIs();
+            renderMonthly();
+            renderRanking();
+            renderTrafficAndDevices();
+        }
+
+        // Bind UI controls
+        document.querySelectorAll('.mode-pill').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.mode-pill').forEach(b => b.classList.remove('is-active'));
+                btn.classList.add('is-active');
+                state.mode = btn.dataset.mode;
+                renderAll();
+            });
+        });
+
+        document.querySelectorAll('[data-metric]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('[data-metric]').forEach(b => b.classList.remove('is-active'));
+                btn.classList.add('is-active');
+                state.metric = btn.dataset.metric;
+                renderMonthly();
+            });
+        });
+
+        document.querySelectorAll('[data-sort]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('[data-sort]').forEach(b => b.classList.remove('is-active'));
+                btn.classList.add('is-active');
+                state.sort = btn.dataset.sort;
+                renderRanking();
+            });
+        });
+
+        document.getElementById('only-2026-check').addEventListener('change', (e) => {
+            state.only2026 = e.target.checked;
+            renderRanking();
+        });
+
+        // Load report JSON
+        fetch(`./res/input/youtube_report_2026.json?v=${Date.now()}`, { cache: 'no-store' })
+            .then(res => {
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                return res.json();
+            })
+            .then(data => {
+                state.data = data;
+                if (data.period) {
+                    const s = data.period.start_date.replaceAll('-', '.');
+                    const e = data.period.end_date.replaceAll('-', '.');
+                    document.getElementById('report-period').textContent = `PERIOD: ${s} — ${e}`;
+                }
+                if (data.generated_at) {
+                    document.getElementById('report-updated').textContent = `Last Updated: ${data.generated_at.replace('T', ' ')} (YouTube Analytics API)`;
+                }
+                renderAwards();
+                renderAll();
+            })
+            .catch(err => {
+                console.error('Report load failed:', err);
+                document.getElementById('kpi-grid').innerHTML =
+                    '<div class="glass-card" style="grid-column:1/-1; text-align:center;">レポートデータの読み込みに失敗しました。ローカルプレビューの場合は簡易HTTPサーバー経由で開いてください。</div>';
+            });
+
+        // Sync background video & GA from info.json
+        fetch(`./res/input/info.json?v=${Date.now()}`, { cache: 'no-store' })
+            .then(res => res.json())
+            .then(info => {
+                if (info.settings && info.settings.ga_id) {
+                    const gaScript = document.createElement('script');
+                    gaScript.async = true;
+                    gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${info.settings.ga_id}`;
+                    document.head.appendChild(gaScript);
+                    window.dataLayer = window.dataLayer || [];
+                    function gtag() { dataLayer.push(arguments); }
+                    gtag('js', new Date());
+                    gtag('config', info.settings.ga_id);
+                }
+                if (info.hero && info.hero.video_id) {
+                    const startParam = info.hero.start ? `&start=${info.hero.start}` : '';
+                    const expectedSrc = `https://www.youtube.com/embed/${info.hero.video_id}?autoplay=1&mute=1&controls=0&loop=1&playlist=${info.hero.video_id}&playsinline=1&showinfo=0&rel=0${startParam}`;
+                    const iframe = document.getElementById('hero-bg-iframe');
+                    if (iframe && iframe.getAttribute('src') !== expectedSrc) {
+                        iframe.setAttribute('src', expectedSrc);
+                    }
+                }
+            })
+            .catch(() => {});
+
+        // Scroll fade-in & back-to-top
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.05 });
+
+        document.querySelectorAll('.fade-in').forEach((el, idx) => {
+            if (idx < 2) setTimeout(() => el.classList.add('visible'), idx * 120);
+            else observer.observe(el);
+        });
+
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('back-to-top');
+            if (window.scrollY > 300) btn.classList.add('show');
+            else btn.classList.remove('show');
+        });
+
+        // Unified Navigation Toggle
+        (function() {
+            const btn = document.getElementById('unified-hamburger-btn');
+            const menu = document.getElementById('unified-mobile-dropdown');
+            if (!btn || !menu) return;
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                btn.classList.toggle('is-active');
+                menu.classList.toggle('is-open');
+            });
+            document.addEventListener('click', (e) => {
+                if (!menu.contains(e.target) && !btn.contains(e.target)) {
+                    btn.classList.remove('is-active');
+                    menu.classList.remove('is-open');
+                }
+            });
+            menu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    btn.classList.remove('is-active');
+                    menu.classList.remove('is-open');
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
