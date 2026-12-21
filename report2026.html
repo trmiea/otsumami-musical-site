@@ -1125,10 +1125,16 @@
             <h1 class="hero-title">2026 In Review</h1>
             <div class="hero-period" id="report-period">2026.01.01 — 2026.12.21</div>
 
-            <div class="mode-bar" role="tablist" aria-label="チャンネル切替">
-                <button class="mode-pill is-active" data-mode="all">All</button>
-                <button class="mode-pill" data-mode="public">Public</button>
-                <button class="mode-pill" data-mode="members">Members</button>
+            <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px;">
+                <div class="mode-bar" role="tablist" aria-label="チャンネル切替">
+                    <button class="mode-pill is-active" data-mode="all">All</button>
+                    <button class="mode-pill" data-mode="public">Public</button>
+                    <button class="mode-pill" data-mode="members">Members</button>
+                </div>
+                <div class="mode-bar" role="tablist" aria-label="対象作品期間">
+                    <button class="mode-pill is-active" data-scope="2026">2026年公開</button>
+                    <button class="mode-pill" data-scope="all">全期間</button>
+                </div>
             </div>
         </div>
     </header>
@@ -1189,10 +1195,10 @@
                             <button class="seg-btn" data-sort="hours">再生時間</button>
                             <button class="seg-btn" data-sort="pct">視聴維持率</button>
                         </div>
-                        <label class="toggle-chip">
-                            <input type="checkbox" id="only-2026-check">
-                            2026年公開のみ
-                        </label>
+                        <div class="seg-group" role="group" aria-label="対象作品期間">
+                            <button class="seg-btn is-active" data-scope="2026">2026年公開</button>
+                            <button class="seg-btn" data-scope="all">全期間</button>
+                        </div>
                     </div>
                 </div>
 
@@ -1273,9 +1279,9 @@
         const state = {
             data: null,
             mode: 'all',      // 'all' | 'public' | 'members'
+            scope: '2026',    // '2026' (default) | 'all'
             metric: 'views',  // 'views' | 'hours'
             sort: 'views',    // 'views' | 'hours' | 'pct'
-            only2026: false,
             relSort: 'date',  // 'date' | 'views'
             memberCat: 'all'  // 'all' | 'performance' | 'karaoke' | 'workshop'
         };
@@ -1356,26 +1362,56 @@
 
         function renderAwards() {
             const d = state.data;
-            const pubVideos = d.public.videos;
-            const topAll = pubVideos[0];
-            const topNew = pubVideos.find(v => v.published_at.startsWith('2026')) || pubVideos[1];
-            const topMusical = pubVideos.find(v => !v.title.includes('踊ってみた')) || pubVideos[3];
-            const topRetPub = d.public.top_retention[0];
-            const topRetMemHot = d.members.top_retention.find(v => v.views >= 100) || d.members.top_retention[0];
-            const hiddenGem = d.public.hidden_gem;
-            const usedIds = new Set([topAll.id, topNew.id, topMusical.id, topRetPub.id, hiddenGem?.id]);
-            const longestWatch = [...pubVideos]
+            const is2026 = state.scope === '2026';
+            const pool = is2026
+                ? [...(d.public.releases_2026 || [])].sort((a, b) => (b.views || 0) - (a.views || 0))
+                : [...(d.public.videos || [])];
+            if (!pool.length) return;
+
+            const usedIds = new Set();
+            const pick = (fn) => {
+                const found = pool.find(v => !usedIds.has(v.id) && fn(v));
+                if (found) usedIds.add(found.id);
+                return found;
+            };
+
+            const topAll = pick(() => true);
+            const topNew = !is2026 ? pick(v => v.published_at.startsWith('2026')) : null;
+            const topMusical = pick(v => !v.title.includes('踊ってみた'));
+
+            const retPool = is2026
+                ? [...pool].filter(v => v.pct != null && v.views >= 30).sort((a, b) => b.pct - a.pct)
+                : [...(d.public.top_retention || [])];
+            const topRetPub = retPool.find(v => !usedIds.has(v.id)) || retPool[0];
+            if (topRetPub) usedIds.add(topRetPub.id);
+
+            const memRetList = is2026 ? (d.members.top_retention_2026 || []) : (d.members.top_retention || []);
+            const topRetMemHot = memRetList.find(v => v.views >= 100) || memRetList[0];
+
+            const longestWatch = [...pool]
                 .sort((a, b) => (b.avg_sec || 0) - (a.avg_sec || 0))
-                .find(v => !usedIds.has(v.id)) || pubVideos[7];
+                .find(v => !usedIds.has(v.id));
+            if (longestWatch) usedIds.add(longestWatch.id);
+
+            const hiddenGem = [...pool]
+                .filter(v => !usedIds.has(v.id) && v.pct != null && v.views >= 30 && v.views < 350)
+                .sort((a, b) => b.pct - a.pct)[0];
+            if (hiddenGem) usedIds.add(hiddenGem.id);
+
+            const mostHours = is2026
+                ? [...pool].filter(v => !usedIds.has(v.id)).sort((a, b) => (b.hours || 0) - (a.hours || 0))[0]
+                : null;
+            if (mostHours) usedIds.add(mostHours.id);
 
             const awardItems = [
-                { tag: 'MOST PLAYED', video: topAll, meta: `${fmtNum(topAll.views)} views · ${topAll.hours}h` },
-                { tag: '2026 NEW RELEASE', video: topNew, meta: `${fmtNum(topNew.views)} views · ${topNew.hours}h · ${topNew.published_at}` },
-                { tag: 'MUSICAL NUMBER', video: topMusical, meta: `${fmtNum(topMusical.views)} views · ${topMusical.published_at}` },
-                { tag: 'TOP RETENTION', video: topRetPub, meta: `Public ${topRetPub.pct}% · Members「${topRetMemHot.title}」${topRetMemHot.pct}%` },
-                ...(hiddenGem ? [{ tag: 'HIDDEN GEM 2026', video: hiddenGem, meta: `維持率 ${hiddenGem.pct}% · ${fmtNum(hiddenGem.views)} views · ${hiddenGem.published_at}` }] : []),
-                { tag: 'LONGEST AVG WATCH', video: longestWatch, meta: `Avg ${fmtSec(longestWatch.avg_sec)} · ${fmtNum(longestWatch.views)} views · ${longestWatch.hours}h` }
-            ];
+                topAll && { tag: 'MOST PLAYED', video: topAll, meta: `${fmtNum(topAll.views)} views · ${topAll.hours}h` },
+                topNew && { tag: '2026 NEW RELEASE', video: topNew, meta: `${fmtNum(topNew.views)} views · ${topNew.hours}h · ${topNew.published_at}` },
+                topMusical && { tag: 'MUSICAL NUMBER', video: topMusical, meta: `${fmtNum(topMusical.views)} views · ${topMusical.published_at}` },
+                topRetPub && { tag: 'TOP RETENTION', video: topRetPub, meta: `Public ${topRetPub.pct}%${topRetMemHot ? ` · Members「${topRetMemHot.title}」${topRetMemHot.pct}%` : ''}` },
+                hiddenGem && { tag: is2026 ? 'HIDDEN GEM' : 'HIDDEN GEM 2026', video: hiddenGem, meta: `維持率 ${hiddenGem.pct}% · ${fmtNum(hiddenGem.views)} views · ${hiddenGem.published_at}` },
+                longestWatch && { tag: 'LONGEST AVG WATCH', video: longestWatch, meta: `Avg ${fmtSec(longestWatch.avg_sec)} · ${fmtNum(longestWatch.views)} views · ${longestWatch.hours}h` },
+                mostHours && { tag: 'MOST WATCH TIME', video: mostHours, meta: `${mostHours.hours}h · ${fmtNum(mostHours.views)} views · ${mostHours.published_at}` }
+            ].filter(Boolean).slice(0, 6);
 
             document.getElementById('awards-grid').innerHTML = awardItems.map(item => `
                 <a class="award-card" href="${item.video.url}" target="_blank" rel="noopener noreferrer">
@@ -1526,10 +1562,14 @@
                 section.style.display = 'none';
                 return;
             }
+            const is2026 = state.scope === '2026';
             section.style.display = 'block';
             document.getElementById('members-cat-grid').innerHTML = cats.map(c => {
                 const selected = state.mode === 'members' && state.memberCat === c.key;
-                const top3 = (c.videos || []).slice(0, 3).map((v, idx) => `
+                const views = is2026 ? (c.views_2026 ?? c.views) : c.views;
+                const hours = is2026 ? (c.hours_2026 ?? c.hours) : c.hours;
+                const vList = is2026 ? (c.videos_2026 || []) : (c.videos || []);
+                const top3 = vList.slice(0, 3).map((v, idx) => `
                     <div class="cat-top-item">
                         <span class="cat-top-title">${idx + 1}. ${v.title}</span>
                         <span class="cat-top-views">${fmtNum(v.views)}</span>
@@ -1542,8 +1582,8 @@
                             <div class="cat-ja">${c.label_ja}</div>
                         </div>
                         <div>
-                            <div class="cat-stat">${fmtNum(c.views)}<span class="kpi-unit">回</span></div>
-                            <div class="cat-sub">${c.hours.toFixed(1)}h · 2026: ${c.uploads_2026}本</div>
+                            <div class="cat-stat">${fmtNum(views)}<span class="kpi-unit">回</span></div>
+                            <div class="cat-sub">${Number(hours).toFixed(1)}h · ${is2026 ? `2026: ${c.uploads_2026}本` : `Total: ${c.total_videos}本`}</div>
                         </div>
                         <div class="cat-top-list">${top3}</div>
                     </div>
@@ -1555,7 +1595,7 @@
                     const key = card.dataset.pickCat;
                     state.mode = 'members';
                     state.memberCat = key;
-                    document.querySelectorAll('.mode-pill').forEach(b =>
+                    document.querySelectorAll('.mode-pill[data-mode]').forEach(b =>
                         b.classList.toggle('is-active', b.dataset.mode === 'members')
                     );
                     document.querySelectorAll('[data-mcat]').forEach(b =>
@@ -1570,6 +1610,7 @@
         function renderRanking() {
             const d = state.data;
             const isMembers = state.mode === 'members';
+            const is2026 = state.scope === '2026';
             document.getElementById('members-privacy-note').style.display = isMembers ? 'block' : 'none';
             document.getElementById('members-cat-filter').style.display = isMembers ? 'flex' : 'none';
 
@@ -1577,27 +1618,42 @@
             let heading = 'Top Performances';
             if (isMembers) {
                 if (state.memberCat === 'all') {
-                    list = state.sort === 'pct'
-                        ? [...d.members.top_retention]
-                        : [...d.members.highlights];
+                    if (is2026) {
+                        list = state.sort === 'pct'
+                            ? [...(d.members.top_retention_2026 || [])]
+                            : [...(d.members.highlights_2026 || [])];
+                    } else {
+                        list = state.sort === 'pct'
+                            ? [...d.members.top_retention]
+                            : [...d.members.highlights];
+                    }
                     heading = 'Members Highlights';
                 } else {
                     const cat = (d.members.categories || []).find(c => c.key === state.memberCat);
                     if (cat) {
-                        list = state.sort === 'pct'
-                            ? [...(cat.top_retention || [])]
-                            : [...(cat.videos || [])];
+                        if (is2026) {
+                            list = state.sort === 'pct'
+                                ? [...(cat.top_retention_2026 || [])]
+                                : [...(cat.videos_2026 || [])];
+                        } else {
+                            list = state.sort === 'pct'
+                                ? [...(cat.top_retention || [])]
+                                : [...(cat.videos || [])];
+                        }
                         heading = `Members · ${cat.label_en}`;
                     }
                 }
             } else {
-                list = state.sort === 'pct'
-                    ? [...d.public.top_retention]
-                    : [...d.public.videos];
-            }
-
-            if (state.only2026) {
-                list = list.filter(v => v.published_at && v.published_at.startsWith('2026'));
+                if (is2026) {
+                    const rel = [...(d.public.releases_2026 || [])];
+                    list = state.sort === 'pct'
+                        ? rel.filter(v => v.pct != null && v.views >= 15)
+                        : rel;
+                } else {
+                    list = state.sort === 'pct'
+                        ? [...d.public.top_retention]
+                        : [...d.public.videos];
+                }
             }
 
             const key = state.sort;
@@ -1751,6 +1807,7 @@
 
         function renderAll() {
             renderKPIs();
+            renderAwards();
             renderMonthly();
             renderMembersCategories();
             renderRanking();
@@ -1758,12 +1815,24 @@
         }
 
         // Bind UI controls
-        document.querySelectorAll('.mode-pill').forEach(btn => {
+        document.querySelectorAll('[data-mode]').forEach(btn => {
             btn.addEventListener('click', () => {
-                document.querySelectorAll('.mode-pill').forEach(b => b.classList.remove('is-active'));
+                document.querySelectorAll('[data-mode]').forEach(b => b.classList.remove('is-active'));
                 btn.classList.add('is-active');
                 state.mode = btn.dataset.mode;
                 renderAll();
+            });
+        });
+
+        document.querySelectorAll('[data-scope]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.scope = btn.dataset.scope;
+                document.querySelectorAll('[data-scope]').forEach(b =>
+                    b.classList.toggle('is-active', b.dataset.scope === state.scope)
+                );
+                renderAwards();
+                renderMembersCategories();
+                renderRanking();
             });
         });
 
@@ -1783,11 +1852,6 @@
                 state.sort = btn.dataset.sort;
                 renderRanking();
             });
-        });
-
-        document.getElementById('only-2026-check').addEventListener('change', (e) => {
-            state.only2026 = e.target.checked;
-            renderRanking();
         });
 
         document.querySelectorAll('[data-relsort]').forEach(btn => {
@@ -1825,7 +1889,6 @@
                 if (data.generated_at) {
                     document.getElementById('report-updated').textContent = `Last Updated: ${data.generated_at.replace('T', ' ')} (YouTube Analytics API)`;
                 }
-                renderAwards();
                 renderReleases();
                 renderAll();
             })
