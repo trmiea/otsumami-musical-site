@@ -371,6 +371,19 @@
             margin-top: 8px;
             line-height: 1.5;
         }
+        .yoy-badge {
+            display: inline-block;
+            font-family: 'Cinzel', serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: #f3d778;
+            background: rgba(194, 154, 91, 0.16);
+            border: 1px solid rgba(194, 154, 91, 0.42);
+            padding: 2px 10px;
+            border-radius: 50px;
+            margin-top: 8px;
+        }
 
         /* ==========================================
            GLASS PANEL CARDS (matching archive-card)
@@ -465,25 +478,57 @@
             background: linear-gradient(145deg, rgba(36, 30, 20, 0.78) 0%, rgba(16, 16, 16, 0.88) 100%);
             border: 1px solid rgba(194, 154, 91, 0.35);
             border-radius: 16px;
-            padding: 22px;
+            padding: 20px;
             display: flex;
             gap: 16px;
             align-items: center;
+            color: inherit;
+            text-decoration: none;
+            cursor: pointer;
             transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
         }
         .award-card:hover {
             transform: translateY(-4px);
             border-color: #e0bb43;
             box-shadow: 0 14px 30px rgba(0, 0, 0, 0.65), 0 0 20px rgba(194, 154, 91, 0.18);
+            opacity: 1;
+        }
+        .award-card:hover .award-title { color: #f3d778; }
+        .award-card:hover .thumb-play { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        .thumb-wrap {
+            position: relative;
+            flex-shrink: 0;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(194, 154, 91, 0.35);
+            background: #111;
+        }
+        .thumb-play {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(10, 10, 10, 0.78);
+            border: 1px solid #f3d778;
+            color: #f3d778;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            padding-left: 2px;
+            box-sizing: border-box;
+            opacity: 0;
+            transition: all 0.25s ease;
+            pointer-events: none;
         }
         .award-thumb {
             width: 112px;
             height: 68px;
-            border-radius: 10px;
+            display: block;
             object-fit: cover;
-            border: 1px solid rgba(194, 154, 91, 0.4);
-            flex-shrink: 0;
-            background: #111;
         }
         .award-emblem {
             width: 72px;
@@ -569,12 +614,91 @@
             border-radius: 14px;
             background: rgba(10, 10, 10, 0.65);
             border: 1px solid rgba(255, 255, 255, 0.08);
+            color: inherit;
+            text-decoration: none;
             transition: all 0.25s ease;
         }
+        a.rank-row { cursor: pointer; }
         .rank-row:hover {
             border-color: rgba(194, 154, 91, 0.55);
             background: rgba(28, 24, 18, 0.78);
             transform: translateX(4px);
+            opacity: 1;
+        }
+        a.rank-row:hover .rank-title { color: #f3d778; }
+        a.rank-row:hover .play-badge {
+            background: linear-gradient(135deg, #f3d778, #c29a5b);
+            color: #000;
+            transform: scale(1.08);
+        }
+        a.rank-row:hover .thumb-play { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+        /* ==========================================
+           2026 RELEASES GALLERY
+        ========================================== */
+        .releases-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+        .release-card {
+            display: flex;
+            flex-direction: column;
+            background: rgba(10, 10, 10, 0.68);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            overflow: hidden;
+            color: inherit;
+            text-decoration: none;
+            transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+        }
+        .release-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(194, 154, 91, 0.6);
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.6);
+            opacity: 1;
+        }
+        .release-thumb-box {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            background: #111;
+        }
+        .release-thumb-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+        .release-card:hover .release-thumb-box img { transform: scale(1.04); }
+        .release-card:hover .thumb-play { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        .release-body {
+            padding: 12px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+        }
+        .release-title {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #f5f5f5;
+            line-height: 1.45;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .release-card:hover .release-title { color: #f3d778; }
+        .release-meta {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.76rem;
+            color: #999;
+            font-variant-numeric: tabular-nums;
         }
         .rank-num {
             font-family: 'Cinzel', serif;
@@ -843,6 +967,7 @@
         @media (max-width: 900px) {
             .kpi-grid { grid-template-columns: repeat(2, 1fr); }
             .awards-grid, .two-col { grid-template-columns: 1fr; }
+            .releases-grid { grid-template-columns: repeat(2, 1fr); }
         }
         @media (max-width: 640px) {
             header.report-hero { padding: 105px 0 24px; }
@@ -852,10 +977,12 @@
             .glass-card { padding: 24px 18px; }
             .kpi-value { font-size: 1.65rem; }
             .award-card { flex-direction: column; align-items: flex-start; }
-            .award-thumb { width: 100%; height: 150px; }
+            .thumb-wrap { width: 100%; }
+            .award-thumb { width: 100%; height: 155px; }
             .rank-row { flex-wrap: wrap; gap: 10px; padding: 12px; }
             .rank-thumb { width: 84px; height: 48px; }
             .rank-right { width: 100%; justify-content: flex-end; padding-top: 4px; border-top: 1px solid rgba(255,255,255,0.06); }
+            .releases-grid { grid-template-columns: 1fr; }
             .device-wrap { flex-direction: column; }
             .btn-gold, .btn-ghost { width: 100%; box-sizing: border-box; text-align: center; }
         }
@@ -975,6 +1102,20 @@
             </div>
         </section>
 
+        <!-- 2026 Releases Gallery -->
+        <section class="report-section fade-in" id="releases-section">
+            <div class="glass-card">
+                <div class="card-head">
+                    <h2 id="releases-heading">2026 Releases</h2>
+                    <div class="seg-group" role="group" aria-label="2026作品並び替え">
+                        <button class="seg-btn is-active" data-relsort="date">公開日順</button>
+                        <button class="seg-btn" data-relsort="views">再生回数順</button>
+                    </div>
+                </div>
+                <div class="releases-grid" id="releases-grid"></div>
+            </div>
+        </section>
+
         <!-- Traffic Sources & Devices -->
         <section class="report-section fade-in">
             <div class="two-col">
@@ -1024,11 +1165,13 @@
             mode: 'all',      // 'all' | 'public' | 'members'
             metric: 'views',  // 'views' | 'hours'
             sort: 'views',    // 'views' | 'hours' | 'pct'
-            only2026: false
+            only2026: false,
+            relSort: 'date'   // 'date' | 'views'
         };
 
         const fmtNum = (n) => Math.round(n).toLocaleString('ja-JP');
         const fmtSec = (s) => `${Math.floor(s / 60)}:${String(Math.round(s) % 60).padStart(2, '0')}`;
+        const fmtYoy = (pct) => (pct == null ? '' : `${pct >= 0 ? '+' : ''}${pct.toFixed(0)}% vs 2025`);
 
         function animateValue(el, target, isDecimal = false, suffix = '') {
             if (!el) return;
@@ -1064,24 +1207,24 @@
 
             if (state.mode === 'all') {
                 cards = [
-                    { label: 'TOTAL VIEWS', val: d.combined.views, dec: false, unit: '回', sub: `Public ${fmtNum(pub.views)} / Members ${fmtNum(mem.views)}` },
-                    { label: 'WATCH TIME', val: d.combined.hours, dec: true, unit: 'h', sub: `Public ${pub.hours}h / Members ${mem.hours}h` },
-                    { label: 'SUBSCRIBERS', val: d.public.channel.subscribers, dec: false, unit: '', sub: `累計 ${fmtNum(d.public.channel.lifetime_views)} 回` },
-                    { label: 'LIKES & SHARES', val: d.combined.likes + d.combined.shares, dec: false, unit: '', sub: `Likes ${fmtNum(d.combined.likes)} / Shares ${fmtNum(d.combined.shares)}` }
+                    { label: 'TOTAL VIEWS', val: d.combined.views, dec: false, unit: '回', yoy: fmtYoy(d.combined.yoy?.views_pct), sub: `Public ${fmtNum(pub.views)} / Members ${fmtNum(mem.views)}` },
+                    { label: 'WATCH TIME', val: d.combined.hours, dec: true, unit: 'h', yoy: fmtYoy(d.combined.yoy?.hours_pct), sub: `Public ${pub.hours}h / Members ${mem.hours}h` },
+                    { label: '2026 RELEASES', val: d.combined.uploads?.count || 0, dec: false, unit: '本', yoy: fmtYoy(d.combined.uploads?.yoy_pct), sub: `Public ${d.public.uploads?.count || 0} / Members ${d.members.uploads?.count || 0}` },
+                    { label: 'SUBSCRIBERS', val: d.public.channel.subscribers, dec: false, unit: '', yoy: '', sub: `累計 ${fmtNum(d.public.channel.lifetime_views)} 回` }
                 ];
             } else if (state.mode === 'public') {
                 cards = [
-                    { label: 'PUBLIC VIEWS', val: pub.views, dec: false, unit: '回', sub: '' },
-                    { label: 'WATCH TIME', val: pub.hours, dec: true, unit: 'h', sub: `Avg ${fmtSec(pub.avg_sec)} · ${pub.avg_pct}%` },
-                    { label: 'SUBSCRIBERS', val: d.public.channel.subscribers, dec: false, unit: '', sub: `累計 ${fmtNum(d.public.channel.lifetime_views)} 回` },
-                    { label: 'LIKES & SHARES', val: pub.likes + pub.shares, dec: false, unit: '', sub: `Likes ${fmtNum(pub.likes)} / Shares ${fmtNum(pub.shares)}` }
+                    { label: 'PUBLIC VIEWS', val: pub.views, dec: false, unit: '回', yoy: fmtYoy(d.public.yoy?.views_pct), sub: '' },
+                    { label: 'WATCH TIME', val: pub.hours, dec: true, unit: 'h', yoy: fmtYoy(d.public.yoy?.hours_pct), sub: `Avg ${fmtSec(pub.avg_sec)} · ${pub.avg_pct}%` },
+                    { label: '2026 RELEASES', val: d.public.uploads?.count || 0, dec: false, unit: '本', yoy: fmtYoy(d.public.uploads?.yoy_pct), sub: `2025: ${d.public.uploads?.prev_year_count || 0} 本` },
+                    { label: 'SUBSCRIBERS', val: d.public.channel.subscribers, dec: false, unit: '', yoy: '', sub: `累計 ${fmtNum(d.public.channel.lifetime_views)} 回` }
                 ];
             } else {
                 cards = [
-                    { label: 'MEMBERS VIEWS', val: mem.views, dec: false, unit: '回', sub: '' },
-                    { label: 'WATCH TIME', val: mem.hours, dec: true, unit: 'h', sub: `Avg ${fmtSec(mem.avg_sec)} · ${mem.avg_pct}%` },
-                    { label: 'PLAYLIST SHARE', val: 79.2, dec: true, unit: '%', sub: '' },
-                    { label: 'PEAK MONTH', val: 1498, dec: false, unit: '回', sub: '2026.10' }
+                    { label: 'MEMBERS VIEWS', val: mem.views, dec: false, unit: '回', yoy: fmtYoy(d.members.yoy?.views_pct), sub: '' },
+                    { label: 'WATCH TIME', val: mem.hours, dec: true, unit: 'h', yoy: fmtYoy(d.members.yoy?.hours_pct), sub: `Avg ${fmtSec(mem.avg_sec)} · ${mem.avg_pct}%` },
+                    { label: '2026 RELEASES', val: d.members.uploads?.count || 0, dec: false, unit: '本', yoy: fmtYoy(d.members.uploads?.yoy_pct), sub: `2025: ${d.members.uploads?.prev_year_count || 0} 本` },
+                    { label: 'PLAYLIST SHARE', val: 79.2, dec: true, unit: '%', yoy: '', sub: 'Peak 2026.10' }
                 ];
             }
 
@@ -1090,6 +1233,7 @@
                 <div class="kpi-card">
                     <div class="kpi-label">${c.label}</div>
                     <div class="kpi-value" id="kpi-val-${idx}">0</div>
+                    ${c.yoy ? `<div><span class="yoy-badge">${c.yoy}</span></div>` : ''}
                     ${c.sub ? `<div class="kpi-sub">${c.sub}</div>` : ''}
                 </div>
             `).join('');
@@ -1107,44 +1251,34 @@
             const topMusical = pubVideos.find(v => !v.title.includes('踊ってみた')) || pubVideos[3];
             const topRetPub = d.public.top_retention[0];
             const topRetMemHot = d.members.top_retention.find(v => v.views >= 100) || d.members.top_retention[0];
+            const hiddenGem = d.public.hidden_gem;
+            const usedIds = new Set([topAll.id, topNew.id, topMusical.id, topRetPub.id, hiddenGem?.id]);
+            const longestWatch = [...pubVideos]
+                .sort((a, b) => (b.avg_sec || 0) - (a.avg_sec || 0))
+                .find(v => !usedIds.has(v.id)) || pubVideos[7];
 
-            document.getElementById('awards-grid').innerHTML = `
-                <div class="award-card">
-                    <img class="award-thumb" src="${topAll.thumb}" alt="${topAll.title}" loading="lazy">
-                    <div class="award-body">
-                        <div class="award-tag">MOST PLAYED</div>
-                        <a class="award-title" href="${topAll.url}" target="_blank" rel="noopener noreferrer">${topAll.title}</a>
-                        <div class="award-meta">${fmtNum(topAll.views)} views · ${topAll.hours}h</div>
-                    </div>
-                </div>
+            const awardItems = [
+                { tag: 'MOST PLAYED', video: topAll, meta: `${fmtNum(topAll.views)} views · ${topAll.hours}h` },
+                { tag: '2026 NEW RELEASE', video: topNew, meta: `${fmtNum(topNew.views)} views · ${topNew.hours}h · ${topNew.published_at}` },
+                { tag: 'MUSICAL NUMBER', video: topMusical, meta: `${fmtNum(topMusical.views)} views · ${topMusical.published_at}` },
+                { tag: 'TOP RETENTION', video: topRetPub, meta: `Public ${topRetPub.pct}% · Members「${topRetMemHot.title}」${topRetMemHot.pct}%` },
+                ...(hiddenGem ? [{ tag: 'HIDDEN GEM 2026', video: hiddenGem, meta: `維持率 ${hiddenGem.pct}% · ${fmtNum(hiddenGem.views)} views · ${hiddenGem.published_at}` }] : []),
+                { tag: 'LONGEST AVG WATCH', video: longestWatch, meta: `Avg ${fmtSec(longestWatch.avg_sec)} · ${fmtNum(longestWatch.views)} views · ${longestWatch.hours}h` }
+            ];
 
-                <div class="award-card">
-                    <img class="award-thumb" src="${topNew.thumb}" alt="${topNew.title}" loading="lazy">
-                    <div class="award-body">
-                        <div class="award-tag">2026 NEW RELEASE</div>
-                        <a class="award-title" href="${topNew.url}" target="_blank" rel="noopener noreferrer">${topNew.title}</a>
-                        <div class="award-meta">${fmtNum(topNew.views)} views · ${topNew.hours}h · ${topNew.published_at}</div>
+            document.getElementById('awards-grid').innerHTML = awardItems.map(item => `
+                <a class="award-card" href="${item.video.url}" target="_blank" rel="noopener noreferrer">
+                    <div class="thumb-wrap">
+                        <img class="award-thumb" src="${item.video.thumb}" alt="${item.video.title}" loading="lazy">
+                        <span class="thumb-play">▶</span>
                     </div>
-                </div>
-
-                <div class="award-card">
-                    <img class="award-thumb" src="${topMusical.thumb}" alt="${topMusical.title}" loading="lazy">
                     <div class="award-body">
-                        <div class="award-tag">MUSICAL NUMBER</div>
-                        <a class="award-title" href="${topMusical.url}" target="_blank" rel="noopener noreferrer">${topMusical.title}</a>
-                        <div class="award-meta">${fmtNum(topMusical.views)} views · ${topMusical.published_at}</div>
+                        <div class="award-tag">${item.tag}</div>
+                        <div class="award-title">${item.video.title}</div>
+                        <div class="award-meta">${item.meta}</div>
                     </div>
-                </div>
-
-                <div class="award-card">
-                    <img class="award-thumb" src="${topRetPub.thumb}" alt="${topRetPub.title}" loading="lazy">
-                    <div class="award-body">
-                        <div class="award-tag">TOP RETENTION</div>
-                        <a class="award-title" href="${topRetPub.url}" target="_blank" rel="noopener noreferrer">${topRetPub.title}</a>
-                        <div class="award-meta">Public ${topRetPub.pct}% · Members「${topRetMemHot.title}」${topRetMemHot.pct}%</div>
-                    </div>
-                </div>
-            `;
+                </a>
+            `).join('');
         }
 
         function renderMonthly() {
@@ -1313,41 +1447,64 @@
                     : `${Number(v.pct).toFixed(1)}%`;
                 const isNew = v.published_at && v.published_at.startsWith('2026');
                 const newBadge = isNew ? '<span class="new-pill">2026</span>' : '';
+                const clickable = !isMembers && Boolean(v.url);
 
-                const thumbHtml = (!isMembers && v.thumb)
-                    ? `<a href="${v.url}" target="_blank" rel="noopener noreferrer" style="flex-shrink:0;"><img class="rank-thumb" src="${v.thumb}" alt="${v.title}" loading="lazy"></a>`
+                const thumbHtml = (clickable && v.thumb)
+                    ? `<div class="thumb-wrap"><img class="rank-thumb" src="${v.thumb}" alt="${v.title}" loading="lazy"><span class="thumb-play">▶</span></div>`
                     : '';
-                const titleHtml = (!isMembers && v.url)
-                    ? `<a class="rank-title" href="${v.url}" target="_blank" rel="noopener noreferrer">${v.title}${newBadge}</a>`
-                    : `<span class="rank-title">${v.title}${newBadge}</span>`;
-                const playHtml = (!isMembers && v.url)
-                    ? `<a class="play-badge" href="${v.url}" target="_blank" rel="noopener noreferrer" title="YouTubeで観る">▶</a>`
-                    : '';
+                const playHtml = clickable ? `<span class="play-badge" aria-hidden="true">▶</span>` : '';
 
-                return `
-                    <div class="rank-row">
-                        <div class="rank-num ${i < 3 ? 'is-top' : ''}">${i + 1}</div>
-                        ${thumbHtml}
-                        <div class="rank-main">
-                            ${titleHtml}
-                            <div class="rank-meta">
-                                <span>公開 ${v.published_at || '-'}</span>
-                                <span>再生 ${fmtNum(v.views)}回</span>
-                                <span>視聴 ${Number(v.hours).toFixed(1)}h</span>
-                                <span>平均 ${fmtSec(v.avg_sec)}</span>
-                                ${v.pct != null ? `<span>維持率 ${Number(v.pct).toFixed(1)}%</span>` : ''}
-                            </div>
-                            <div class="rank-bar-track">
-                                <div class="rank-bar-fill ${isMembers ? 'is-members' : ''}" style="width:${pctW}%;"></div>
-                            </div>
+                const inner = `
+                    <div class="rank-num ${i < 3 ? 'is-top' : ''}">${i + 1}</div>
+                    ${thumbHtml}
+                    <div class="rank-main">
+                        <span class="rank-title">${v.title}${newBadge}</span>
+                        <div class="rank-meta">
+                            <span>${v.published_at || '-'}</span>
+                            <span>${fmtNum(v.views)} views</span>
+                            <span>${Number(v.hours).toFixed(1)}h</span>
+                            <span>Avg ${fmtSec(v.avg_sec)}</span>
+                            ${v.pct != null ? `<span>${Number(v.pct).toFixed(1)}%</span>` : ''}
                         </div>
-                        <div class="rank-right">
-                            <div class="rank-metric">${metricStr}</div>
-                            ${playHtml}
+                        <div class="rank-bar-track">
+                            <div class="rank-bar-fill ${isMembers ? 'is-members' : ''}" style="width:${pctW}%;"></div>
                         </div>
                     </div>
+                    <div class="rank-right">
+                        <div class="rank-metric">${metricStr}</div>
+                        ${playHtml}
+                    </div>
                 `;
+
+                return clickable
+                    ? `<a class="rank-row" href="${v.url}" target="_blank" rel="noopener noreferrer">${inner}</a>`
+                    : `<div class="rank-row">${inner}</div>`;
             }).join('');
+        }
+
+        function renderReleases() {
+            const list = [...(state.data.public.releases_2026 || [])];
+            if (state.relSort === 'views') {
+                list.sort((a, b) => (b.views || 0) - (a.views || 0));
+            } else {
+                list.sort((a, b) => String(b.published_at).localeCompare(String(a.published_at)));
+            }
+            document.getElementById('releases-heading').textContent = `2026 Releases (${list.length})`;
+            document.getElementById('releases-grid').innerHTML = list.map(v => `
+                <a class="release-card" href="${v.url}" target="_blank" rel="noopener noreferrer">
+                    <div class="release-thumb-box">
+                        <img src="${v.thumb}" alt="${v.title}" loading="lazy">
+                        <span class="thumb-play">▶</span>
+                    </div>
+                    <div class="release-body">
+                        <div class="release-title">${v.title}</div>
+                        <div class="release-meta">
+                            <span>${v.published_at}</span>
+                            <span>${fmtNum(v.views)} views</span>
+                        </div>
+                    </div>
+                </a>
+            `).join('');
         }
 
         function renderTrafficAndDevices() {
@@ -1462,6 +1619,15 @@
             renderRanking();
         });
 
+        document.querySelectorAll('[data-relsort]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('[data-relsort]').forEach(b => b.classList.remove('is-active'));
+                btn.classList.add('is-active');
+                state.relSort = btn.dataset.relsort;
+                renderReleases();
+            });
+        });
+
         // Load report JSON
         fetch(`./res/input/youtube_report_2026.json?v=${Date.now()}`, { cache: 'no-store' })
             .then(res => {
@@ -1479,6 +1645,7 @@
                     document.getElementById('report-updated').textContent = `Last Updated: ${data.generated_at.replace('T', ' ')} (YouTube Analytics API)`;
                 }
                 renderAwards();
+                renderReleases();
                 renderAll();
             })
             .catch(err => {
