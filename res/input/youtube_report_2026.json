@@ -977,6 +977,575 @@
       "prev_year_count": 112,
       "yoy_pct": 31.2
     },
+    "categories": [
+      {
+        "key": "performance",
+        "label_ja": "本番映像",
+        "label_en": "Performance",
+        "views": 2374,
+        "hours": 85.8,
+        "uploads_2026": 46,
+        "total_videos": 123,
+        "videos": [
+          {
+            "title": "おつまみ vol7 26/03",
+            "published_at": "2026-04-04",
+            "views": 129,
+            "hours": 2.8,
+            "avg_sec": 87,
+            "pct": 32.0
+          },
+          {
+            "title": "NEW KAWAII",
+            "published_at": "2025-08-31",
+            "views": 121,
+            "hours": 3.5,
+            "avg_sec": 106,
+            "pct": 38.0
+          },
+          {
+            "title": "盛れ！ミ・アモーレ",
+            "published_at": "2026-10-25",
+            "views": 114,
+            "hours": 5.8,
+            "avg_sec": 190,
+            "pct": 62.1
+          },
+          {
+            "title": "おつまみ vol6 25/08",
+            "published_at": "2025-09-06",
+            "views": 108,
+            "hours": 3.0,
+            "avg_sec": 99,
+            "pct": 28.7
+          },
+          {
+            "title": "Brotherhood of Men",
+            "published_at": "2026-03-29",
+            "views": 80,
+            "hours": 4.5,
+            "avg_sec": 201,
+            "pct": 41.9
+          },
+          {
+            "title": "おつまみ vol8 26/10",
+            "published_at": "2026-11-04",
+            "views": 79,
+            "hours": 2.5,
+            "avg_sec": 115,
+            "pct": 31.9
+          },
+          {
+            "title": "QUEEN's Sanctuary",
+            "published_at": "2026-10-25",
+            "views": 65,
+            "hours": 2.6,
+            "avg_sec": 155,
+            "pct": 54.6
+          },
+          {
+            "title": "Ex Waves",
+            "published_at": "2025-08-31",
+            "views": 62,
+            "hours": 3.2,
+            "avg_sec": 183,
+            "pct": 65.7
+          },
+          {
+            "title": "本番_vol8_サイドカメラ",
+            "published_at": "2026-10-26",
+            "views": 55,
+            "hours": 4.5,
+            "avg_sec": 296,
+            "pct": 4.7
+          },
+          {
+            "title": "Poison",
+            "published_at": "2026-03-29",
+            "views": 54,
+            "hours": 1.6,
+            "avg_sec": 107,
+            "pct": 38.1
+          },
+          {
+            "title": "The Greatest Show",
+            "published_at": "2026-10-25",
+            "views": 54,
+            "hours": 2.4,
+            "avg_sec": 163,
+            "pct": 46.6
+          },
+          {
+            "title": "ハーモニー・イン・カラー",
+            "published_at": "2026-10-25",
+            "views": 51,
+            "hours": 4.2,
+            "avg_sec": 303,
+            "pct": 34.8
+          }
+        ],
+        "top_retention": [
+          {
+            "title": "革命のDancing Night",
+            "published_at": "2026-03-29",
+            "views": 43,
+            "hours": 2.8,
+            "avg_sec": 232,
+            "pct": 98.0
+          },
+          {
+            "title": "One Short Day",
+            "published_at": "2025-08-31",
+            "views": 22,
+            "hours": 0.5,
+            "avg_sec": 86,
+            "pct": 92.4
+          },
+          {
+            "title": "女王は私",
+            "published_at": "2026-10-25",
+            "views": 14,
+            "hours": 0.8,
+            "avg_sec": 208,
+            "pct": 89.0
+          },
+          {
+            "title": "+Addition",
+            "published_at": "2026-10-25",
+            "views": 16,
+            "hours": 0.7,
+            "avg_sec": 162,
+            "pct": 69.3
+          },
+          {
+            "title": "Poison サイドカメラ",
+            "published_at": "2026-03-29",
+            "views": 17,
+            "hours": 0.4,
+            "avg_sec": 87,
+            "pct": 66.1
+          },
+          {
+            "title": "Ex Waves",
+            "published_at": "2025-08-31",
+            "views": 62,
+            "hours": 3.2,
+            "avg_sec": 183,
+            "pct": 65.7
+          },
+          {
+            "title": "ハクナマタタ",
+            "published_at": "2026-03-29",
+            "views": 20,
+            "hours": 1.1,
+            "avg_sec": 211,
+            "pct": 64.4
+          },
+          {
+            "title": "革命のDancing Night サイドカメラ",
+            "published_at": "2026-03-29",
+            "views": 18,
+            "hours": 0.5,
+            "avg_sec": 104,
+            "pct": 63.9
+          },
+          {
+            "title": "Six MegaSix サイドカメラ",
+            "published_at": "2026-03-29",
+            "views": 22,
+            "hours": 1.7,
+            "avg_sec": 275,
+            "pct": 63.7
+          },
+          {
+            "title": "僕にピアノが聴こえないなら",
+            "published_at": "2026-10-25",
+            "views": 15,
+            "hours": 1.0,
+            "avg_sec": 245,
+            "pct": 62.7
+          }
+        ]
+      },
+      {
+        "key": "karaoke",
+        "label_ja": "カラオケ映像",
+        "label_en": "Karaoke",
+        "views": 2140,
+        "hours": 58.8,
+        "uploads_2026": 70,
+        "total_videos": 197,
+        "videos": [
+          {
+            "title": "シンデレラ戦争",
+            "published_at": "2026-03-29",
+            "views": 122,
+            "hours": 5.8,
+            "avg_sec": 170,
+            "pct": 90.7
+          },
+          {
+            "title": "Around The World",
+            "published_at": "2026-03-29",
+            "views": 110,
+            "hours": 3.4,
+            "avg_sec": 110,
+            "pct": 78.0
+          },
+          {
+            "title": "New Kawaii",
+            "published_at": "2026-03-29",
+            "views": 77,
+            "hours": 3.1,
+            "avg_sec": 151,
+            "pct": 55.6
+          },
+          {
+            "title": "rose",
+            "published_at": "2026-10-25",
+            "views": 73,
+            "hours": 2.5,
+            "avg_sec": 128,
+            "pct": 78.6
+          },
+          {
+            "title": "ふたりのことば",
+            "published_at": "2026-10-25",
+            "views": 64,
+            "hours": 2.8,
+            "avg_sec": 199,
+            "pct": 67.8
+          },
+          {
+            "title": "Gift",
+            "published_at": "2025-08-31",
+            "views": 62,
+            "hours": 2.5,
+            "avg_sec": 147,
+            "pct": 70.1
+          },
+          {
+            "title": "Losin' Streak",
+            "published_at": "2026-03-29",
+            "views": 57,
+            "hours": 1.4,
+            "avg_sec": 89,
+            "pct": 85.0
+          },
+          {
+            "title": "Exwives",
+            "published_at": "2026-03-29",
+            "views": 42,
+            "hours": 2.2,
+            "avg_sec": 196,
+            "pct": 77.0
+          },
+          {
+            "title": "ミラクルショッピング",
+            "published_at": "2026-10-25",
+            "views": 41,
+            "hours": 1.2,
+            "avg_sec": 105,
+            "pct": 74.9
+          },
+          {
+            "title": "Lily's  Eyes",
+            "published_at": "2026-03-29",
+            "views": 41,
+            "hours": 1.4,
+            "avg_sec": 126,
+            "pct": 66.8
+          },
+          {
+            "title": "ぼよよん行進曲",
+            "published_at": "2026-10-25",
+            "views": 40,
+            "hours": 1.1,
+            "avg_sec": 111,
+            "pct": 83.9
+          },
+          {
+            "title": "とくベチュ、して",
+            "published_at": "2026-10-25",
+            "views": 37,
+            "hours": 0.8,
+            "avg_sec": 75,
+            "pct": 35.0
+          }
+        ],
+        "top_retention": [
+          {
+            "title": "シンデレラ戦争",
+            "published_at": "2026-03-29",
+            "views": 122,
+            "hours": 5.8,
+            "avg_sec": 170,
+            "pct": 90.7
+          },
+          {
+            "title": "Losin' Streak",
+            "published_at": "2026-03-29",
+            "views": 57,
+            "hours": 1.4,
+            "avg_sec": 89,
+            "pct": 85.0
+          },
+          {
+            "title": "ぼよよん行進曲",
+            "published_at": "2026-10-25",
+            "views": 40,
+            "hours": 1.1,
+            "avg_sec": 111,
+            "pct": 83.9
+          },
+          {
+            "title": "start of something new",
+            "published_at": "2026-10-25",
+            "views": 21,
+            "hours": 0.9,
+            "avg_sec": 158,
+            "pct": 81.5
+          },
+          {
+            "title": "rose",
+            "published_at": "2026-10-25",
+            "views": 73,
+            "hours": 2.5,
+            "avg_sec": 128,
+            "pct": 78.6
+          },
+          {
+            "title": "Around The World",
+            "published_at": "2026-03-29",
+            "views": 110,
+            "hours": 3.4,
+            "avg_sec": 110,
+            "pct": 78.0
+          },
+          {
+            "title": "Exwives",
+            "published_at": "2026-03-29",
+            "views": 42,
+            "hours": 2.2,
+            "avg_sec": 196,
+            "pct": 77.0
+          },
+          {
+            "title": "ミラクルショッピング",
+            "published_at": "2026-10-25",
+            "views": 41,
+            "hours": 1.2,
+            "avg_sec": 105,
+            "pct": 74.9
+          },
+          {
+            "title": "Juicy",
+            "published_at": "2026-10-25",
+            "views": 12,
+            "hours": 0.3,
+            "avg_sec": 106,
+            "pct": 70.3
+          },
+          {
+            "title": "Gift",
+            "published_at": "2025-08-31",
+            "views": 62,
+            "hours": 2.5,
+            "avg_sec": 147,
+            "pct": 70.1
+          }
+        ]
+      },
+      {
+        "key": "workshop",
+        "label_ja": "ワークショップ",
+        "label_en": "Workshop",
+        "views": 326,
+        "hours": 10.7,
+        "uploads_2026": 14,
+        "total_videos": 52,
+        "videos": [
+          {
+            "title": "ダンスWS[エチオピアダンス vol2]",
+            "published_at": "2026-01-24",
+            "views": 39,
+            "hours": 0.6,
+            "avg_sec": 52,
+            "pct": 2.0
+          },
+          {
+            "title": "歌WS[アカペラ体験してみよう会] 発表3",
+            "published_at": "2026-02-14",
+            "views": 39,
+            "hours": 0.5,
+            "avg_sec": 46,
+            "pct": 124.8
+          },
+          {
+            "title": "【撮影WS】ジンバルでダンスを撮ってみよう！",
+            "published_at": "2026-10-04",
+            "views": 39,
+            "hours": 0.9,
+            "avg_sec": 88,
+            "pct": 38.0
+          },
+          {
+            "title": "ダンスWS[テーマパークダンス]",
+            "published_at": "2026-12-05",
+            "views": 29,
+            "hours": 1.4,
+            "avg_sec": 180,
+            "pct": 5.6
+          },
+          {
+            "title": "歌WS[アカペラ体験してみよう会] 発表2",
+            "published_at": "2026-02-14",
+            "views": 26,
+            "hours": 0.2,
+            "avg_sec": 23,
+            "pct": 57.7
+          },
+          {
+            "title": "歌WS[感情レッスン]",
+            "published_at": "2026-01-11",
+            "views": 24,
+            "hours": 0.8,
+            "avg_sec": 128,
+            "pct": 5.9
+          },
+          {
+            "title": "歌WS[アカペラ体験してみよう会] 発表1",
+            "published_at": "2026-02-14",
+            "views": 21,
+            "hours": 0.1,
+            "avg_sec": 26,
+            "pct": 65.6
+          },
+          {
+            "title": "【Vol1】発声練習",
+            "published_at": "2024-11-30",
+            "views": 17,
+            "hours": 1.5,
+            "avg_sec": 370,
+            "pct": 28.6
+          },
+          {
+            "title": "体力WS[キックボクシング]",
+            "published_at": "2026-12-14",
+            "views": 15,
+            "hours": 0.5,
+            "avg_sec": 125,
+            "pct": 5.5
+          },
+          {
+            "title": "【歌WS】相対音感流!楽譜の読み方•音の取り方講座",
+            "published_at": "2026-05-17",
+            "views": 13,
+            "hours": 2.1,
+            "avg_sec": 586,
+            "pct": 28.4
+          },
+          {
+            "title": "ダンスWS[エチオピアダンス vol1]",
+            "published_at": "2025-01-12",
+            "views": 12,
+            "hours": 0.4,
+            "avg_sec": 131,
+            "pct": 7.9
+          },
+          {
+            "title": "【歌WS】ベルカント唱法で大きな声を出してみよう",
+            "published_at": "2026-08-22",
+            "views": 12,
+            "hours": 0.7,
+            "avg_sec": 196,
+            "pct": 9.1
+          }
+        ],
+        "top_retention": [
+          {
+            "title": "歌WS[アカペラ体験してみよう会] 発表3",
+            "published_at": "2026-02-14",
+            "views": 39,
+            "hours": 0.5,
+            "avg_sec": 46,
+            "pct": 124.8
+          },
+          {
+            "title": "歌WS[アカペラ体験してみよう会] 発表1",
+            "published_at": "2026-02-14",
+            "views": 21,
+            "hours": 0.1,
+            "avg_sec": 26,
+            "pct": 65.6
+          },
+          {
+            "title": "歌WS[アカペラ体験してみよう会] 発表2",
+            "published_at": "2026-02-14",
+            "views": 26,
+            "hours": 0.2,
+            "avg_sec": 23,
+            "pct": 57.7
+          },
+          {
+            "title": "【撮影WS】ジンバルでダンスを撮ってみよう！",
+            "published_at": "2026-10-04",
+            "views": 39,
+            "hours": 0.9,
+            "avg_sec": 88,
+            "pct": 38.0
+          },
+          {
+            "title": "【Vol1】発声練習",
+            "published_at": "2024-11-30",
+            "views": 17,
+            "hours": 1.5,
+            "avg_sec": 370,
+            "pct": 28.6
+          },
+          {
+            "title": "【歌WS】相対音感流!楽譜の読み方•音の取り方講座",
+            "published_at": "2026-05-17",
+            "views": 13,
+            "hours": 2.1,
+            "avg_sec": 586,
+            "pct": 28.4
+          },
+          {
+            "title": "【歌WS】ベルカント唱法で大きな声を出してみよう",
+            "published_at": "2026-08-22",
+            "views": 12,
+            "hours": 0.7,
+            "avg_sec": 196,
+            "pct": 9.1
+          },
+          {
+            "title": "ダンスWS[エチオピアダンス vol1]",
+            "published_at": "2025-01-12",
+            "views": 12,
+            "hours": 0.4,
+            "avg_sec": 131,
+            "pct": 7.9
+          },
+          {
+            "title": "歌WS[感情レッスン]",
+            "published_at": "2026-01-11",
+            "views": 24,
+            "hours": 0.8,
+            "avg_sec": 128,
+            "pct": 5.9
+          },
+          {
+            "title": "ダンスWS[テーマパークダンス]",
+            "published_at": "2026-12-05",
+            "views": 29,
+            "hours": 1.4,
+            "avg_sec": 180,
+            "pct": 5.6
+          }
+        ]
+      }
+    ],
     "monthly": [
       {
         "month": "2026-01",

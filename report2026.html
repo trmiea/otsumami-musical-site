@@ -634,6 +634,96 @@
         a.rank-row:hover .thumb-play { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 
         /* ==========================================
+           MEMBERS CATEGORIES (Performance / Karaoke / Workshop)
+        ========================================== */
+        .cat-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+        .cat-card {
+            background: linear-gradient(155deg, rgba(34, 26, 20, 0.78) 0%, rgba(14, 14, 14, 0.88) 100%);
+            border: 1px solid rgba(194, 154, 91, 0.3);
+            border-radius: 16px;
+            padding: 22px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            cursor: pointer;
+            transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+        }
+        .cat-card:hover,
+        .cat-card.is-selected {
+            transform: translateY(-3px);
+            border-color: #e0bb43;
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.6), 0 0 18px rgba(194, 154, 91, 0.16);
+        }
+        .cat-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 8px;
+        }
+        .cat-en {
+            font-family: 'Cinzel', serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            color: #d48662;
+            text-transform: uppercase;
+        }
+        .cat-ja {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #fff;
+            margin-top: 2px;
+        }
+        .cat-stat {
+            font-family: 'Cinzel', serif;
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: #f3d778;
+            line-height: 1.15;
+            font-variant-numeric: tabular-nums;
+        }
+        .cat-sub {
+            font-size: 0.78rem;
+            color: #aaa;
+            margin-top: 4px;
+            font-variant-numeric: tabular-nums;
+        }
+        .cat-top-list {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+        .cat-top-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 0.8rem;
+            color: #ccc;
+        }
+        .cat-top-title {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .cat-top-views {
+            color: #e6c677;
+            font-variant-numeric: tabular-nums;
+            flex-shrink: 0;
+        }
+        .cat-filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        /* ==========================================
            2026 RELEASES GALLERY
         ========================================== */
         .releases-grid {
@@ -968,6 +1058,7 @@
             .kpi-grid { grid-template-columns: repeat(2, 1fr); }
             .awards-grid, .two-col { grid-template-columns: 1fr; }
             .releases-grid { grid-template-columns: repeat(2, 1fr); }
+            .cat-grid { grid-template-columns: 1fr; }
         }
         @media (max-width: 640px) {
             header.report-hero { padding: 105px 0 24px; }
@@ -1077,8 +1168,18 @@
             </div>
         </section>
 
+        <!-- Members Category Breakdown (Performance / Karaoke / Workshop) -->
+        <section class="report-section fade-in" id="members-cat-section">
+            <div class="glass-card">
+                <div class="card-head">
+                    <h2>Members Breakdown</h2>
+                </div>
+                <div class="cat-grid" id="members-cat-grid"></div>
+            </div>
+        </section>
+
         <!-- Top Videos Ranking -->
-        <section class="report-section fade-in">
+        <section class="report-section fade-in" id="ranking-section">
             <div class="glass-card">
                 <div class="card-head">
                     <h2 id="ranking-heading">Top Performances</h2>
@@ -1092,6 +1193,15 @@
                             <input type="checkbox" id="only-2026-check">
                             2026年公開のみ
                         </label>
+                    </div>
+                </div>
+
+                <div id="members-cat-filter" class="cat-filter-row" style="display:none;">
+                    <div class="seg-group" role="group" aria-label="限定公開カテゴリ">
+                        <button class="seg-btn is-active" data-mcat="all">すべて</button>
+                        <button class="seg-btn" data-mcat="performance">本番映像</button>
+                        <button class="seg-btn" data-mcat="karaoke">カラオケ映像</button>
+                        <button class="seg-btn" data-mcat="workshop">ワークショップ</button>
                     </div>
                 </div>
 
@@ -1166,7 +1276,8 @@
             metric: 'views',  // 'views' | 'hours'
             sort: 'views',    // 'views' | 'hours' | 'pct'
             only2026: false,
-            relSort: 'date'   // 'date' | 'views'
+            relSort: 'date',  // 'date' | 'views'
+            memberCat: 'all'  // 'all' | 'performance' | 'karaoke' | 'workshop'
         };
 
         const fmtNum = (n) => Math.round(n).toLocaleString('ja-JP');
@@ -1408,16 +1519,77 @@
             });
         }
 
+        function renderMembersCategories() {
+            const section = document.getElementById('members-cat-section');
+            const cats = state.data.members.categories || [];
+            if (!cats.length || state.mode === 'public') {
+                section.style.display = 'none';
+                return;
+            }
+            section.style.display = 'block';
+            document.getElementById('members-cat-grid').innerHTML = cats.map(c => {
+                const selected = state.mode === 'members' && state.memberCat === c.key;
+                const top3 = (c.videos || []).slice(0, 3).map((v, idx) => `
+                    <div class="cat-top-item">
+                        <span class="cat-top-title">${idx + 1}. ${v.title}</span>
+                        <span class="cat-top-views">${fmtNum(v.views)}</span>
+                    </div>
+                `).join('');
+                return `
+                    <div class="cat-card ${selected ? 'is-selected' : ''}" data-pick-cat="${c.key}">
+                        <div>
+                            <div class="cat-en">${c.label_en}</div>
+                            <div class="cat-ja">${c.label_ja}</div>
+                        </div>
+                        <div>
+                            <div class="cat-stat">${fmtNum(c.views)}<span class="kpi-unit">回</span></div>
+                            <div class="cat-sub">${c.hours.toFixed(1)}h · 2026: ${c.uploads_2026}本</div>
+                        </div>
+                        <div class="cat-top-list">${top3}</div>
+                    </div>
+                `;
+            }).join('');
+
+            document.querySelectorAll('[data-pick-cat]').forEach(card => {
+                card.addEventListener('click', () => {
+                    const key = card.dataset.pickCat;
+                    state.mode = 'members';
+                    state.memberCat = key;
+                    document.querySelectorAll('.mode-pill').forEach(b =>
+                        b.classList.toggle('is-active', b.dataset.mode === 'members')
+                    );
+                    document.querySelectorAll('[data-mcat]').forEach(b =>
+                        b.classList.toggle('is-active', b.dataset.mcat === key)
+                    );
+                    renderAll();
+                    document.getElementById('ranking-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            });
+        }
+
         function renderRanking() {
             const d = state.data;
             const isMembers = state.mode === 'members';
             document.getElementById('members-privacy-note').style.display = isMembers ? 'block' : 'none';
+            document.getElementById('members-cat-filter').style.display = isMembers ? 'flex' : 'none';
 
             let list = [];
+            let heading = 'Top Performances';
             if (isMembers) {
-                list = state.sort === 'pct'
-                    ? [...d.members.top_retention]
-                    : [...d.members.highlights];
+                if (state.memberCat === 'all') {
+                    list = state.sort === 'pct'
+                        ? [...d.members.top_retention]
+                        : [...d.members.highlights];
+                    heading = 'Members Highlights';
+                } else {
+                    const cat = (d.members.categories || []).find(c => c.key === state.memberCat);
+                    if (cat) {
+                        list = state.sort === 'pct'
+                            ? [...(cat.top_retention || [])]
+                            : [...(cat.videos || [])];
+                        heading = `Members · ${cat.label_en}`;
+                    }
+                }
             } else {
                 list = state.sort === 'pct'
                     ? [...d.public.top_retention]
@@ -1433,9 +1605,7 @@
             const top = list.slice(0, 10);
             const maxVal = Math.max(...top.map(v => v[key] || 0), 1);
 
-            document.getElementById('ranking-heading').textContent = isMembers
-                ? 'Members Highlights'
-                : 'Top Performances';
+            document.getElementById('ranking-heading').textContent = heading;
 
             document.getElementById('ranking-list').innerHTML = top.map((v, i) => {
                 const val = v[key] || 0;
@@ -1582,6 +1752,7 @@
         function renderAll() {
             renderKPIs();
             renderMonthly();
+            renderMembersCategories();
             renderRanking();
             renderTrafficAndDevices();
         }
@@ -1625,6 +1796,16 @@
                 btn.classList.add('is-active');
                 state.relSort = btn.dataset.relsort;
                 renderReleases();
+            });
+        });
+
+        document.querySelectorAll('[data-mcat]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('[data-mcat]').forEach(b => b.classList.remove('is-active'));
+                btn.classList.add('is-active');
+                state.memberCat = btn.dataset.mcat;
+                renderMembersCategories();
+                renderRanking();
             });
         });
 
