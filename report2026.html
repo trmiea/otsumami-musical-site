@@ -1403,13 +1403,11 @@
     <!-- Hero -->
     <header class="report-hero fade-in">
         <div class="container">
-            <div class="eyebrow-badge"><span>✦</span><span>ANNUAL REVIEW</span><span>✦</span></div>
-            <h1 class="hero-title" id="hero-title">2026 In Review</h1>
-            <div class="hero-period" id="report-period">2026.01.01 — 2026.12.22</div>
+            <h1 class="hero-title" id="hero-title" style="margin-bottom: 22px;">2026 Annual Review</h1>
 
             <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px;">
                 <div class="mode-bar" role="tablist" aria-label="チャンネル切替">
-                    <button class="mode-pill is-active" data-mode="all">合算</button>
+                    <button class="mode-pill is-active" data-mode="all">Total</button>
                     <button class="mode-pill" data-mode="public">公開</button>
                     <button class="mode-pill" data-mode="members">限定</button>
                 </div>
@@ -1460,7 +1458,7 @@
         <section class="report-section fade-in" id="members-cat-section">
             <div class="glass-card">
                 <div class="card-head">
-                    <h2>限定 内訳</h2>
+                    <h2>Summary</h2>
                 </div>
                 <div class="cat-grid" id="members-cat-grid"></div>
             </div>
@@ -1627,14 +1625,8 @@
         }
 
         function renderHeader() {
-            const d = curScope();
             const is2026 = state.scope === '2026';
-            document.getElementById('hero-title').textContent = is2026 ? '2026 In Review' : 'All-Time Review';
-            if (d.period) {
-                const s = d.period.start_date.replaceAll('-', '.');
-                const e = d.period.end_date.replaceAll('-', '.');
-                document.getElementById('report-period').textContent = `${s} — ${e}`;
-            }
+            document.getElementById('hero-title').textContent = is2026 ? '2026 Annual Review' : 'All-Time Review';
             syncBgMedley(state.scope);
         }
 
@@ -2226,11 +2218,6 @@
             })
             .then(data => {
                 state.data = data;
-                if (data.period) {
-                    const s = data.period.start_date.replaceAll('-', '.');
-                    const e = data.period.end_date.replaceAll('-', '.');
-                    document.getElementById('report-period').textContent = `${s} — ${e}`;
-                }
                 if (data.generated_at) {
                     document.getElementById('report-updated').textContent = `Last Updated: ${data.generated_at.replace('T', ' ')} (YouTube Analytics API)`;
                 }
