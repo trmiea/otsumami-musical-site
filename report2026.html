@@ -605,35 +605,144 @@
         .bar-col:hover rect.bar-fill { opacity: 0.82; }
 
         /* ==========================================
-           VIDEO RANKING LIST
+           VIDEO RANKING (Horizontal Rail / Expandable List)
         ========================================== */
-        .ranking-list { display: flex; flex-direction: column; gap: 12px; }
-        .rank-row {
+        .ranking-rail {
             display: flex;
-            align-items: center;
-            gap: 16px;
-            padding: 14px 16px;
-            border-radius: 14px;
-            background: rgba(10, 10, 10, 0.65);
+            gap: 14px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding-bottom: 10px;
+            -webkit-overflow-scrolling: touch;
+        }
+        .ranking-rail .rank-card {
+            flex: 0 0 265px;
+            scroll-snap-align: start;
+        }
+        .ranking-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+        .rank-card {
+            display: flex;
+            flex-direction: column;
+            background: rgba(10, 10, 10, 0.7);
             border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            overflow: hidden;
             color: inherit;
             text-decoration: none;
-            transition: all 0.25s ease;
+            min-width: 0;
+            box-sizing: border-box;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
         }
-        a.rank-row { cursor: pointer; }
-        .rank-row:hover {
-            border-color: rgba(194, 154, 91, 0.55);
-            background: rgba(28, 24, 18, 0.78);
-            transform: translateX(4px);
+        a.rank-card { cursor: pointer; }
+        .rank-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(194, 154, 91, 0.65);
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.6);
             opacity: 1;
         }
-        a.rank-row:hover .rank-title { color: #f3d778; }
-        a.rank-row:hover .play-badge {
-            background: linear-gradient(135deg, #f3d778, #c29a5b);
-            color: #000;
-            transform: scale(1.08);
+        a.rank-card:hover .rank-title { color: #f3d778; }
+        a.rank-card:hover .thumb-play { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        a.rank-card:hover .rank-card-thumb img { transform: scale(1.04); }
+        .rank-card-thumb {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            background: #111;
         }
-        a.rank-row:hover .thumb-play { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        .rank-card-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+        .rank-pos-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            min-width: 28px;
+            height: 28px;
+            padding: 0 7px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(10, 10, 10, 0.82);
+            color: #e6c677;
+            border: 1px solid rgba(194, 154, 91, 0.55);
+            box-sizing: border-box;
+        }
+        .rank-pos-badge.is-top {
+            background: linear-gradient(135deg, #f3d778, #b58922);
+            color: #0a0a0a;
+            border-color: #f3d778;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+        }
+        .rank-card-body {
+            padding: 12px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+            min-width: 0;
+        }
+        .rank-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 8px;
+        }
+        .rank-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            word-break: break-word;
+        }
+        .rank-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 10px;
+            font-size: 0.75rem;
+            color: #999;
+            font-variant-numeric: tabular-nums;
+        }
+        .rank-bar-track {
+            width: 100%;
+            height: 4px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.08);
+            margin-top: auto;
+            overflow: hidden;
+        }
+        .rank-bar-fill {
+            height: 100%;
+            border-radius: 99px;
+            background: linear-gradient(90deg, #9a7018, #e6c677);
+        }
+        .rank-bar-fill.is-members {
+            background: linear-gradient(90deg, #8a4f38, #e09a76);
+        }
+        .rank-metric {
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #f3d778;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
 
         /* ==========================================
            MEMBERS CATEGORIES (Performance / Karaoke / Workshop)
@@ -1214,6 +1323,8 @@
             .rank-right { width: 100%; justify-content: flex-end; padding-top: 4px; border-top: 1px solid rgba(255,255,255,0.06); }
             .releases-grid { grid-template-columns: 1fr; }
             .releases-rail .release-card { flex: 0 0 210px; }
+            .ranking-grid { grid-template-columns: 1fr; }
+            .ranking-rail .rank-card { flex: 0 0 232px; }
             .details-toggle { padding: 16px 18px; }
             .details-toggle-sub { display: block; margin-left: 0; margin-top: 2px; }
             .device-wrap { flex-direction: column; }
@@ -1341,6 +1452,7 @@
                             <button class="seg-btn is-active" data-scope="2026">2026</button>
                             <button class="seg-btn" data-scope="all">全期間</button>
                         </div>
+                        <button class="expand-btn" id="ranking-expand-btn" style="padding:6px 14px;">一覧で見る</button>
                     </div>
                 </div>
 
@@ -1353,10 +1465,7 @@
                     </div>
                 </div>
 
-                <div class="ranking-list" id="ranking-list"></div>
-                <div class="expand-btn-wrap" id="ranking-expand-wrap" style="display:none;">
-                    <button class="expand-btn" id="ranking-expand-btn">TOP 10 を見る</button>
-                </div>
+                <div class="ranking-rail" id="ranking-list"></div>
             </div>
         </section>
 
@@ -1829,25 +1938,17 @@
 
             const key = state.sort;
             list.sort((a, b) => (b[key] || 0) - (a[key] || 0));
-            const top10 = list.slice(0, 10);
-            const visibleCount = state.rankExpanded ? top10.length : Math.min(5, top10.length);
-            const top = top10.slice(0, visibleCount);
-            const maxVal = Math.max(...top10.map(v => v[key] || 0), 1);
+            const top = list.slice(0, 10);
+            const maxVal = Math.max(...top.map(v => v[key] || 0), 1);
 
-            const expWrap = document.getElementById('ranking-expand-wrap');
+            const listEl = document.getElementById('ranking-list');
+            listEl.className = state.rankExpanded ? 'ranking-grid' : 'ranking-rail';
             const expBtn = document.getElementById('ranking-expand-btn');
-            if (top10.length > 5) {
-                expWrap.style.display = 'block';
-                expBtn.textContent = state.rankExpanded
-                    ? 'TOP 5 に戻す'
-                    : `TOP ${top10.length} を見る`;
-            } else {
-                expWrap.style.display = 'none';
-            }
+            expBtn.textContent = state.rankExpanded ? '横スクロールに戻す' : '一覧で見る';
 
             document.getElementById('ranking-heading').textContent = heading;
 
-            document.getElementById('ranking-list').innerHTML = top.map((v, i) => {
+            listEl.innerHTML = top.map((v, i) => {
                 const val = v[key] || 0;
                 const pctW = Math.max(5, Math.min(100, (val / maxVal) * 100));
                 const metricStr = key === 'views'
@@ -1855,40 +1956,34 @@
                     : key === 'hours'
                     ? `${Number(v.hours).toFixed(1)} h`
                     : `${Number(v.pct).toFixed(1)}%`;
-                const isNew = v.published_at && v.published_at.startsWith('2026');
-                const newBadge = isNew ? '<span class="new-pill">2026</span>' : '';
                 const clickable = Boolean(v.url);
 
-                const thumbHtml = (clickable && v.thumb)
-                    ? `<div class="thumb-wrap"><img class="rank-thumb" src="${v.thumb}" alt="${v.title}" loading="lazy"><span class="thumb-play">▶</span></div>`
-                    : '';
-                const playHtml = clickable ? `<span class="play-badge" aria-hidden="true">▶</span>` : '';
-
                 const inner = `
-                    <div class="rank-num ${i < 3 ? 'is-top' : ''}">${i + 1}</div>
-                    ${thumbHtml}
-                    <div class="rank-main">
-                        <span class="rank-title">${v.title}${newBadge}</span>
+                    <div class="rank-card-thumb">
+                        ${v.thumb ? `<img src="${v.thumb}" alt="${v.title}" loading="lazy">` : ''}
+                        <span class="rank-pos-badge ${i < 3 ? 'is-top' : ''}">${i + 1}</span>
+                        ${clickable ? '<span class="thumb-play">▶</span>' : ''}
+                    </div>
+                    <div class="rank-card-body">
+                        <div class="rank-card-top">
+                            <span class="rank-metric">${metricStr}</span>
+                            <span style="font-size:0.74rem; color:#888;">${v.published_at || ''}</span>
+                        </div>
+                        <div class="rank-title">${v.title}</div>
                         <div class="rank-meta">
-                            <span>${v.published_at || '-'}</span>
                             <span>${fmtNum(v.views)} views</span>
                             <span>${Number(v.hours).toFixed(1)}h</span>
-                            <span>Avg ${fmtSec(v.avg_sec)}</span>
                             ${v.pct != null ? `<span>${Number(v.pct).toFixed(1)}%</span>` : ''}
                         </div>
                         <div class="rank-bar-track">
                             <div class="rank-bar-fill ${isMembers ? 'is-members' : ''}" style="width:${pctW}%;"></div>
                         </div>
                     </div>
-                    <div class="rank-right">
-                        <div class="rank-metric">${metricStr}</div>
-                        ${playHtml}
-                    </div>
                 `;
 
                 return clickable
-                    ? `<a class="rank-row" href="${v.url}" target="_blank" rel="noopener noreferrer">${inner}</a>`
-                    : `<div class="rank-row">${inner}</div>`;
+                    ? `<a class="rank-card" href="${v.url}" target="_blank" rel="noopener noreferrer">${inner}</a>`
+                    : `<div class="rank-card">${inner}</div>`;
             }).join('');
         }
 
