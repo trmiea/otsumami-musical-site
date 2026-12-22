@@ -237,7 +237,7 @@
            PAGE HERO & MODE SWITCHER
         ========================================== */
         header.report-hero {
-            padding: 132px 0 36px;
+            padding: 124px 0 22px;
             text-align: center;
         }
         .eyebrow-badge {
@@ -275,7 +275,7 @@
             font-size: 0.85rem;
             color: #9e8a66;
             letter-spacing: 0.12em;
-            margin-bottom: 28px;
+            margin-bottom: 20px;
         }
 
         /* Channel Switcher Bar (matching archive-jump-nav) */
@@ -283,24 +283,24 @@
             display: inline-flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 10px;
-            padding: 10px 16px;
-            background: rgba(18, 18, 18, 0.75);
+            gap: 8px;
+            padding: 6px 10px;
+            background: rgba(18, 18, 18, 0.72);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             border: 1px solid rgba(194, 154, 91, 0.28);
             border-radius: 50px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
         }
         .mode-pill {
             font-family: 'Noto Sans JP', sans-serif;
-            font-size: 0.86rem;
+            font-size: 0.84rem;
             font-weight: 500;
             letter-spacing: 0.06em;
             color: #e8d099;
             background: rgba(194, 154, 91, 0.08);
             border: 1px solid rgba(194, 154, 91, 0.35);
-            padding: 8px 20px;
+            padding: 7px 18px;
             border-radius: 50px;
             cursor: pointer;
             transition: all 0.25s ease;
@@ -321,21 +321,24 @@
         /* ==========================================
            KPI STATS GRID (matching main.html stat-item)
         ========================================== */
-        .report-section { padding: 18px 0; }
+        .report-section { padding: 14px 0; }
         .kpi-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 18px;
+            gap: 16px;
         }
         .kpi-card {
             background: linear-gradient(180deg, rgba(24, 20, 16, 0.44) 0%, rgba(12, 11, 10, 0.52) 100%);
             backdrop-filter: blur(5px);
             -webkit-backdrop-filter: blur(5px);
-            padding: 28px 18px 24px;
+            padding: 24px 16px 20px;
             border: 1px solid rgba(194, 154, 91, 0.32);
             border-bottom: 3px solid #c29a5b;
             border-radius: 16px 16px 8px 8px;
             text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
             box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
             text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
             transition: transform 0.3s ease, border-color 0.3s ease;
@@ -394,7 +397,7 @@
             background: rgba(12, 12, 12, 0.38);
             backdrop-filter: blur(5px);
             -webkit-backdrop-filter: blur(5px);
-            padding: 38px 36px;
+            padding: 32px 30px;
             border-radius: 18px;
             border: 1px solid rgba(255, 255, 255, 0.14);
             border-top: 4px solid #c29a5b;
@@ -409,11 +412,11 @@
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
-            align-items: flex-end;
-            gap: 16px;
+            align-items: center;
+            gap: 12px;
             border-bottom: 1px solid rgba(194, 154, 91, 0.25);
-            padding-bottom: 16px;
-            margin-bottom: 24px;
+            padding-bottom: 14px;
+            margin-bottom: 20px;
         }
         .card-head h2 {
             font-family: 'Cinzel', serif;
@@ -1271,12 +1274,12 @@
         }
 
         footer {
-            padding: 60px 0;
+            padding: 48px 0;
             text-align: center;
             font-size: 0.78rem;
             color: #666;
             background: rgba(0, 0, 0, 0.65);
-            margin-top: 64px;
+            margin-top: 48px;
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
         }
