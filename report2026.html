@@ -670,6 +670,33 @@
             align-items: baseline;
             gap: 8px;
         }
+        .cat-head-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            color: inherit;
+            text-decoration: none;
+        }
+        .cat-head-link:hover { opacity: 1; }
+        .cat-head-link:hover .cat-ja { color: #f3d778; }
+        .cat-pl-pill {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #e8d099;
+            background: rgba(194, 154, 91, 0.14);
+            border: 1px solid rgba(194, 154, 91, 0.4);
+            padding: 3px 10px;
+            border-radius: 50px;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+        .cat-head-link:hover .cat-pl-pill {
+            background: linear-gradient(135deg, #e0bb43, #b58922);
+            color: #0a0a0a;
+            border-color: #f3d778;
+        }
         .cat-en {
             font-family: 'Cinzel', serif;
             font-size: 0.75rem;
@@ -1623,10 +1650,19 @@
                 ).join('');
                 return `
                     <div class="cat-card ${selected ? 'is-selected' : ''}" data-pick-cat="${c.key}">
-                        <div>
-                            <div class="cat-en">${c.label_en}</div>
-                            <div class="cat-ja">${c.label_ja}</div>
-                        </div>
+                        ${c.playlist_url
+                            ? `<a class="cat-head-link" href="${c.playlist_url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">
+                                   <div>
+                                       <div class="cat-en">${c.label_en}</div>
+                                       <div class="cat-ja">${c.label_ja}</div>
+                                   </div>
+                                   <span class="cat-pl-pill">再生リスト ↗</span>
+                               </a>`
+                            : `<div>
+                                   <div class="cat-en">${c.label_en}</div>
+                                   <div class="cat-ja">${c.label_ja}</div>
+                               </div>`
+                        }
                         <div>
                             <div class="cat-stat">${fmtNum(c.views)}<span class="kpi-unit">回</span></div>
                             <div class="cat-sub">${Number(c.hours).toFixed(1)}h · ${is2026 ? `2026: ${c.video_count}本` : `Total: ${c.video_count}本`}</div>
