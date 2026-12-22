@@ -577,17 +577,20 @@
         let currentBgVideoId = 'j7GtXqrMwK0';
         let pendingBgVideoId = null;
 
-        function setBgPoster(videoId) {
+        function setBgPoster(videoId, visible = true) {
             const poster = document.getElementById('hero-bg-poster');
             if (poster) {
-                poster.style.backgroundImage = `url('https://i.ytimg.com/vi/${videoId}/hqdefault.jpg')`;
+                if (videoId) {
+                    poster.style.backgroundImage = `url('https://i.ytimg.com/vi/${videoId}/hqdefault.jpg')`;
+                }
+                poster.style.opacity = visible ? '0.55' : '0';
             }
         }
 
         function switchBgVideo(videoId) {
             if (!videoId || videoId === currentBgVideoId) return;
             currentBgVideoId = videoId;
-            setBgPoster(videoId);
+            setBgPoster(videoId, true);
             if (bgPlayer && bgPlayerReady && typeof bgPlayer.loadVideoById === 'function') {
                 const startSeconds = videoId === 'j7GtXqrMwK0' ? 8 : 0;
                 bgPlayer.loadVideoById({ videoId, startSeconds });
@@ -623,7 +626,9 @@
                         }
                     },
                     onStateChange: function(e) {
-                        if (e.data === YT.PlayerState.ENDED) {
+                        if (e.data === YT.PlayerState.PLAYING) {
+                            setBgPoster(null, false);
+                        } else if (e.data === YT.PlayerState.ENDED) {
                             e.target.playVideo();
                         }
                     }
