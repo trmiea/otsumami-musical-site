@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T08:15:38",
+  "generated_at": "2026-12-22T21:47:11",
   "video_views": {
     "-jhP0d9y_5E": 35304,
     "rg9VkXy7YD4": 23704,
@@ -294,7 +294,7 @@
         "channel": {
           "title": "Otsumami Musical",
           "subscribers": 7230,
-          "lifetime_views": 111554,
+          "lifetime_views": 111583,
           "video_count": 65
         },
         "summary": {
@@ -1151,7 +1151,7 @@
         "traffic": [
           {
             "label": "YouTube検索",
-            "views": 6146,
+            "views": 6145,
             "hours": 68.3
           },
           {
@@ -1193,7 +1193,7 @@
           },
           {
             "label": "PC",
-            "views": 2157,
+            "views": 2156,
             "hours": 26.7
           },
           {
@@ -1232,8 +1232,8 @@
             "label_ja": "本番映像",
             "label_en": "Performance",
             "playlist_url": "https://www.youtube.com/playlist?list=PLSGdTZX1FuTS7vPiMjDSLXq-Ol39-H3-B",
-            "views": 1246,
-            "hours": 54.4,
+            "views": 1488,
+            "hours": 60.8,
             "video_count": 46,
             "videos": [
               {
@@ -1382,6 +1382,39 @@
                 "pct": 98.0
               },
               {
+                "id": "ox8ZXGL4WmY",
+                "title": "女王は私",
+                "url": "https://www.youtube.com/watch?v=ox8ZXGL4WmY",
+                "thumb": "https://i.ytimg.com/vi/ox8ZXGL4WmY/mqdefault.jpg",
+                "published_at": "2026-10-25",
+                "views": 14,
+                "hours": 0.8,
+                "avg_sec": 208,
+                "pct": 89.0
+              },
+              {
+                "id": "SkwFIAj41OQ",
+                "title": "+Addition",
+                "url": "https://www.youtube.com/watch?v=SkwFIAj41OQ",
+                "thumb": "https://i.ytimg.com/vi/SkwFIAj41OQ/mqdefault.jpg",
+                "published_at": "2026-10-25",
+                "views": 16,
+                "hours": 0.7,
+                "avg_sec": 162,
+                "pct": 69.3
+              },
+              {
+                "id": "SQqESV2-B1M",
+                "title": "Poison サイドカメラ",
+                "url": "https://www.youtube.com/watch?v=SQqESV2-B1M",
+                "thumb": "https://i.ytimg.com/vi/SQqESV2-B1M/mqdefault.jpg",
+                "published_at": "2026-03-29",
+                "views": 17,
+                "hours": 0.4,
+                "avg_sec": 87,
+                "pct": 66.1
+              },
+              {
                 "id": "dUzduMQl0Wo",
                 "title": "ハクナマタタ",
                 "url": "https://www.youtube.com/watch?v=dUzduMQl0Wo",
@@ -1393,6 +1426,17 @@
                 "pct": 64.4
               },
               {
+                "id": "OLpWPC9mKWU",
+                "title": "革命のDancing Night サイドカメラ",
+                "url": "https://www.youtube.com/watch?v=OLpWPC9mKWU",
+                "thumb": "https://i.ytimg.com/vi/OLpWPC9mKWU/mqdefault.jpg",
+                "published_at": "2026-03-29",
+                "views": 18,
+                "hours": 0.5,
+                "avg_sec": 104,
+                "pct": 63.9
+              },
+              {
                 "id": "-BUj_s02Ihk",
                 "title": "Six MegaSix サイドカメラ",
                 "url": "https://www.youtube.com/watch?v=-BUj_s02Ihk",
@@ -1402,6 +1446,17 @@
                 "hours": 1.7,
                 "avg_sec": 275,
                 "pct": 63.7
+              },
+              {
+                "id": "A1XRwC19rYs",
+                "title": "僕にピアノが聴こえないなら",
+                "url": "https://www.youtube.com/watch?v=A1XRwC19rYs",
+                "thumb": "https://i.ytimg.com/vi/A1XRwC19rYs/mqdefault.jpg",
+                "published_at": "2026-10-25",
+                "views": 15,
+                "hours": 1.0,
+                "avg_sec": 245,
+                "pct": 62.7
               },
               {
                 "id": "79GNyawkYaM",
@@ -1424,61 +1479,6 @@
                 "hours": 1.1,
                 "avg_sec": 142,
                 "pct": 60.4
-              },
-              {
-                "id": "hgtHRAeGDV4",
-                "title": "QUEEN's Sanctuary",
-                "url": "https://www.youtube.com/watch?v=hgtHRAeGDV4",
-                "thumb": "https://i.ytimg.com/vi/hgtHRAeGDV4/mqdefault.jpg",
-                "published_at": "2026-10-25",
-                "views": 65,
-                "hours": 2.6,
-                "avg_sec": 155,
-                "pct": 54.6
-              },
-              {
-                "id": "NAOCKViEhMI",
-                "title": "Brotherhood of Men 広角",
-                "url": "https://www.youtube.com/watch?v=NAOCKViEhMI",
-                "thumb": "https://i.ytimg.com/vi/NAOCKViEhMI/mqdefault.jpg",
-                "published_at": "2026-03-29",
-                "views": 29,
-                "hours": 1.3,
-                "avg_sec": 164,
-                "pct": 54.6
-              },
-              {
-                "id": "zCYa0nasu88",
-                "title": "閉演挨拶_vol7",
-                "url": "https://www.youtube.com/watch?v=zCYa0nasu88",
-                "thumb": "https://i.ytimg.com/vi/zCYa0nasu88/mqdefault.jpg",
-                "published_at": "2026-03-29",
-                "views": 22,
-                "hours": 0.5,
-                "avg_sec": 77,
-                "pct": 54.0
-              },
-              {
-                "id": "hxrVdfC86P0",
-                "title": "ラストリゾート",
-                "url": "https://www.youtube.com/watch?v=hxrVdfC86P0",
-                "thumb": "https://i.ytimg.com/vi/hxrVdfC86P0/mqdefault.jpg",
-                "published_at": "2026-03-29",
-                "views": 49,
-                "hours": 1.3,
-                "avg_sec": 98,
-                "pct": 53.5
-              },
-              {
-                "id": "dcbj-O3wByc",
-                "title": "Blue Jeans",
-                "url": "https://www.youtube.com/watch?v=dcbj-O3wByc",
-                "thumb": "https://i.ytimg.com/vi/dcbj-O3wByc/mqdefault.jpg",
-                "published_at": "2026-10-25",
-                "views": 26,
-                "hours": 1.0,
-                "avg_sec": 142,
-                "pct": 49.1
               }
             ]
           },
@@ -1487,8 +1487,8 @@
             "label_ja": "カラオケ映像",
             "label_en": "Karaoke",
             "playlist_url": "https://www.youtube.com/playlist?list=PLSGdTZX1FuTTVn8Nkie1BFObl2XbWcX_n",
-            "views": 1337,
-            "hours": 41.4,
+            "views": 1766,
+            "hours": 49.7,
             "video_count": 70,
             "videos": [
               {
@@ -1714,6 +1714,17 @@
                 "pct": 74.9
               },
               {
+                "id": "6m9jbjrWZ0o",
+                "title": "Juicy",
+                "url": "https://www.youtube.com/watch?v=6m9jbjrWZ0o",
+                "thumb": "https://i.ytimg.com/vi/6m9jbjrWZ0o/mqdefault.jpg",
+                "published_at": "2026-10-25",
+                "views": 12,
+                "hours": 0.3,
+                "avg_sec": 106,
+                "pct": 70.3
+              },
+              {
                 "id": "1p0MlTO-nv0",
                 "title": "ふたりのことば",
                 "url": "https://www.youtube.com/watch?v=1p0MlTO-nv0",
@@ -1723,17 +1734,6 @@
                 "hours": 2.8,
                 "avg_sec": 199,
                 "pct": 67.8
-              },
-              {
-                "id": "jR_mzYFQ-1g",
-                "title": "Lily's  Eyes",
-                "url": "https://www.youtube.com/watch?v=jR_mzYFQ-1g",
-                "thumb": "https://i.ytimg.com/vi/jR_mzYFQ-1g/mqdefault.jpg",
-                "published_at": "2026-03-29",
-                "views": 41,
-                "hours": 1.4,
-                "avg_sec": 126,
-                "pct": 66.8
               }
             ]
           },
@@ -1742,8 +1742,8 @@
             "label_ja": "ワークショップ",
             "label_en": "Workshop",
             "playlist_url": "https://www.youtube.com/playlist?list=PLSGdTZX1FuTRXJSzlLwimwAeX9tPemU3E",
-            "views": 217,
-            "hours": 4.6,
+            "views": 290,
+            "hours": 8.7,
             "video_count": 14,
             "videos": [
               {
@@ -1822,6 +1822,61 @@
                 "hours": 0.1,
                 "avg_sec": 26,
                 "pct": 65.6
+              },
+              {
+                "id": "wFeE3LQTA5o",
+                "title": "体力WS[キックボクシング]",
+                "url": "https://www.youtube.com/watch?v=wFeE3LQTA5o",
+                "thumb": "https://i.ytimg.com/vi/wFeE3LQTA5o/mqdefault.jpg",
+                "published_at": "2026-12-14",
+                "views": 15,
+                "hours": 0.5,
+                "avg_sec": 125,
+                "pct": 5.5
+              },
+              {
+                "id": "LwOaF0Y7R6Y",
+                "title": "【歌WS】相対音感流!楽譜の読み方•音の取り方講座",
+                "url": "https://www.youtube.com/watch?v=LwOaF0Y7R6Y",
+                "thumb": "https://i.ytimg.com/vi/LwOaF0Y7R6Y/mqdefault.jpg",
+                "published_at": "2026-05-17",
+                "views": 13,
+                "hours": 2.1,
+                "avg_sec": 586,
+                "pct": 28.4
+              },
+              {
+                "id": "vrJWLzO63Zs",
+                "title": "【歌WS】ベルカント唱法で大きな声を出してみよう",
+                "url": "https://www.youtube.com/watch?v=vrJWLzO63Zs",
+                "thumb": "https://i.ytimg.com/vi/vrJWLzO63Zs/mqdefault.jpg",
+                "published_at": "2026-08-22",
+                "views": 12,
+                "hours": 0.7,
+                "avg_sec": 196,
+                "pct": 9.1
+              },
+              {
+                "id": "Lg8z8ujPfzI",
+                "title": "【歌WS】声の可能性は無限大-歌い方の引き出しを増やそう講座-",
+                "url": "https://www.youtube.com/watch?v=Lg8z8ujPfzI",
+                "thumb": "https://i.ytimg.com/vi/Lg8z8ujPfzI/mqdefault.jpg",
+                "published_at": "2026-07-19",
+                "views": 10,
+                "hours": 0.1,
+                "avg_sec": 20,
+                "pct": 0.8
+              },
+              {
+                "id": "Z4NVonneSig",
+                "title": "歌WS[アカペラ体験してみよう会]",
+                "url": "https://www.youtube.com/watch?v=Z4NVonneSig",
+                "thumb": "https://i.ytimg.com/vi/Z4NVonneSig/mqdefault.jpg",
+                "published_at": "2026-02-15",
+                "views": 10,
+                "hours": 0.1,
+                "avg_sec": 21,
+                "pct": 0.7
               }
             ],
             "top_retention": [
@@ -1870,6 +1925,28 @@
                 "pct": 38.0
               },
               {
+                "id": "LwOaF0Y7R6Y",
+                "title": "【歌WS】相対音感流!楽譜の読み方•音の取り方講座",
+                "url": "https://www.youtube.com/watch?v=LwOaF0Y7R6Y",
+                "thumb": "https://i.ytimg.com/vi/LwOaF0Y7R6Y/mqdefault.jpg",
+                "published_at": "2026-05-17",
+                "views": 13,
+                "hours": 2.1,
+                "avg_sec": 586,
+                "pct": 28.4
+              },
+              {
+                "id": "vrJWLzO63Zs",
+                "title": "【歌WS】ベルカント唱法で大きな声を出してみよう",
+                "url": "https://www.youtube.com/watch?v=vrJWLzO63Zs",
+                "thumb": "https://i.ytimg.com/vi/vrJWLzO63Zs/mqdefault.jpg",
+                "published_at": "2026-08-22",
+                "views": 12,
+                "hours": 0.7,
+                "avg_sec": 196,
+                "pct": 9.1
+              },
+              {
                 "id": "H6NCJqH6DBw",
                 "title": "歌WS[感情レッスン]",
                 "url": "https://www.youtube.com/watch?v=H6NCJqH6DBw",
@@ -1890,6 +1967,17 @@
                 "hours": 1.4,
                 "avg_sec": 180,
                 "pct": 5.6
+              },
+              {
+                "id": "wFeE3LQTA5o",
+                "title": "体力WS[キックボクシング]",
+                "url": "https://www.youtube.com/watch?v=wFeE3LQTA5o",
+                "thumb": "https://i.ytimg.com/vi/wFeE3LQTA5o/mqdefault.jpg",
+                "published_at": "2026-12-14",
+                "views": 15,
+                "hours": 0.5,
+                "avg_sec": 125,
+                "pct": 5.5
               },
               {
                 "id": "2EkHC2X7RwA",
@@ -2336,7 +2424,7 @@
         "channel": {
           "title": "Otsumami Musical",
           "subscribers": 7230,
-          "lifetime_views": 111554,
+          "lifetime_views": 111583,
           "video_count": 65
         },
         "summary": {
@@ -2852,7 +2940,7 @@
           },
           {
             "label": "YouTube検索",
-            "views": 9465,
+            "views": 9464,
             "hours": 115.3
           },
           {
@@ -2884,7 +2972,7 @@
           },
           {
             "label": "PC",
-            "views": 4317,
+            "views": 4316,
             "hours": 56.2
           },
           {

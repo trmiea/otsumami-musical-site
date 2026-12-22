@@ -414,17 +414,6 @@
         .song-info { display: flex; flex-direction: column; min-width: 0; }
         .song-title { font-weight: 700; display: block; color: #fff; transition: 0.3s; font-size: 1rem; letter-spacing: 0.05em; }
         .song-work { font-size: 0.8rem; color: #999; }
-        .song-views-badge {
-            font-family: 'Cinzel', serif;
-            font-size: 0.74rem;
-            color: #d6b672;
-            background: rgba(194, 154, 91, 0.12);
-            border: 1px solid rgba(194, 154, 91, 0.32);
-            padding: 2px 9px;
-            border-radius: 50px;
-            white-space: nowrap;
-            font-variant-numeric: tabular-nums;
-        }
         .play-badge {
             width: 34px;
             height: 34px;
@@ -573,14 +562,9 @@
             })
             .catch(err => console.error(err));
 
-        Promise.all([
-            fetch(`./res/input/archive.json?v=${Date.now()}`, { cache: 'no-store' }).then(res => res.json()),
-            fetch(`./res/input/youtube_report_2026.json?v=${Date.now()}`, { cache: 'no-store' })
-                .then(res => res.ok ? res.json() : null)
-                .catch(() => null)
-        ])
-            .then(([data, reportData]) => {
-                const videoViews = (reportData && reportData.video_views) ? reportData.video_views : {};
+        fetch(`./res/input/archive.json?v=${Date.now()}`, { cache: 'no-store' })
+            .then(res => res.json())
+            .then(data => {
                 // Quick Jump Bar
                 const jumpNav = document.getElementById('archive-jump-nav');
                 if (jumpNav) {
@@ -622,8 +606,6 @@
                                 <ul class="song-list">
                                     ${otherSongs.map((song, idx) => {
                                         const trackNum = String(idx + 1).padStart(2, '0');
-                                        const ytId = getYouTubeId(song.youtube_url);
-                                        const views = ytId && videoViews[ytId] ? videoViews[ytId] : null;
                                         return `
                                         <li class="song-item">
                                             ${song.youtube_url ? `<a href="${song.youtube_url}" target="_blank" rel="noopener noreferrer" class="song-item-content">` : `<div class="song-item-content">`}
@@ -635,7 +617,6 @@
                                                     </div>
                                                 </div>
                                                 <div class="song-right">
-                                                    ${views ? `<span class="song-views-badge">${views.toLocaleString('ja-JP')} views</span>` : ''}
                                                     ${song.youtube_url ? '<span class="play-badge" title="動画を見る">▶</span>' : ''}
                                                 </div>
                                             ${song.youtube_url ? `</a>` : `</div>`}
