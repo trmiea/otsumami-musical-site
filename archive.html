@@ -34,8 +34,19 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, rgba(20,20,20,0.7) 50%, rgba(10,10,10,0.9) 100%);
-            z-index: 1;
+            background: linear-gradient(to bottom, rgba(5,5,5,0.48) 0%, rgba(10,10,10,0.32) 50%, rgba(5,5,5,0.58) 100%);
+            z-index: 2;
+        }
+        .hero-bg-poster {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0.55;
+            filter: blur(2px) brightness(0.85);
+            transform: scale(1.04);
+            transition: opacity 0.3s ease;
+            z-index: 0;
         }
         .hero-bg-video iframe {
             position: absolute;
@@ -46,8 +57,10 @@
             min-height: 100vh;
             min-width: 177.77vh;
             transform: translate(-50%, -50%);
-            opacity: 0.4;
-            transition: opacity 0.7s ease;
+            opacity: 0.68;
+            transition: opacity 0.4s ease;
+            z-index: 1;
+            pointer-events: none;
         }
 
         html { scroll-behavior: smooth; }
@@ -392,7 +405,7 @@
         }
         
         .archive-grid { display: flex; flex-direction: column; gap: 60px; margin-top: 20px; }
-        .archive-card { scroll-margin-top: 110px; background: rgba(20, 20, 20, 0.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); padding: 50px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.08); border-top: 4px solid #c29a5b; transition: all 0.4s ease; position: relative; overflow: hidden; }
+        .archive-card { scroll-margin-top: 110px; background: rgba(14, 14, 14, 0.52); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 50px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.12); border-top: 4px solid #c29a5b; transition: all 0.4s ease; position: relative; overflow: hidden; }
         .archive-card::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at top right, rgba(194,154,91,0.05), transparent 50%); opacity: 0; transition: 0.4s; pointer-events: none; }
         .archive-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.6); border-color: #d4af37; }
         .archive-card:hover::before { opacity: 1; }
@@ -469,7 +482,8 @@
 </head>
 <body>
     <div class="hero-bg-video" id="hero-bg-container">
-        <iframe id="hero-bg-iframe" src="https://www.youtube.com/embed/j7GtXqrMwK0?autoplay=1&mute=1&controls=0&loop=1&playlist=j7GtXqrMwK0&playsinline=1&showinfo=0&rel=0&start=8" frameborder="0" allow="autoplay; fullscreen" style="pointer-events: none;"></iframe>
+        <div class="hero-bg-poster" id="hero-bg-poster" style="background-image:url('https://i.ytimg.com/vi/j7GtXqrMwK0/hqdefault.jpg');"></div>
+        <div id="hero-bg-player"></div>
     </div>
     <!-- Unified Navigation Bar -->
     <nav class="unified-nav">
@@ -540,7 +554,7 @@
             return match ? match[1] : null;
         }
 
-        // Fetch info for background video & GA
+        // Fetch info for GA
         fetch(`./res/input/info.json?v=${Date.now()}`, { cache: 'no-store' })
             .then(res => res.json())
             .then(data => {
@@ -554,14 +568,73 @@
                     gtag('js', new Date());
                     gtag('config', data.settings.ga_id);
                 }
-                const startParam = data.hero.start ? `&start=${data.hero.start}` : '';
-                const expectedSrc = `https://www.youtube.com/embed/${data.hero.video_id}?autoplay=1&mute=1&controls=0&loop=1&playlist=${data.hero.video_id}&playsinline=1&showinfo=0&rel=0${startParam}`;
-                const existingIframe = document.getElementById('hero-bg-iframe');
-                if (!existingIframe || existingIframe.getAttribute('src') !== expectedSrc) {
-                    document.getElementById('hero-bg-container').innerHTML = `<iframe id="hero-bg-iframe" src="${expectedSrc}" frameborder="0" allow="autoplay; fullscreen" style="pointer-events: none;"></iframe>`;
-                }
             })
             .catch(err => console.error(err));
+
+        // Fast background video player via YouTube IFrame API (no iframe recreate)
+        let bgPlayer = null;
+        let bgPlayerReady = false;
+        let currentBgVideoId = 'j7GtXqrMwK0';
+        let pendingBgVideoId = null;
+
+        function setBgPoster(videoId) {
+            const poster = document.getElementById('hero-bg-poster');
+            if (poster) {
+                poster.style.backgroundImage = `url('https://i.ytimg.com/vi/${videoId}/hqdefault.jpg')`;
+            }
+        }
+
+        function switchBgVideo(videoId) {
+            if (!videoId || videoId === currentBgVideoId) return;
+            currentBgVideoId = videoId;
+            setBgPoster(videoId);
+            if (bgPlayer && bgPlayerReady && typeof bgPlayer.loadVideoById === 'function') {
+                const startSeconds = videoId === 'j7GtXqrMwK0' ? 8 : 0;
+                bgPlayer.loadVideoById({ videoId, startSeconds });
+                bgPlayer.mute();
+            } else {
+                pendingBgVideoId = videoId;
+            }
+        }
+
+        window.onYouTubeIframeAPIReady = function() {
+            bgPlayer = new YT.Player('hero-bg-player', {
+                videoId: currentBgVideoId,
+                playerVars: {
+                    autoplay: 1,
+                    mute: 1,
+                    controls: 0,
+                    loop: 1,
+                    playlist: currentBgVideoId,
+                    playsinline: 1,
+                    rel: 0,
+                    modestbranding: 1,
+                    start: 8
+                },
+                events: {
+                    onReady: function(e) {
+                        bgPlayerReady = true;
+                        e.target.mute();
+                        e.target.playVideo();
+                        if (pendingBgVideoId && pendingBgVideoId !== currentBgVideoId) {
+                            const nextId = pendingBgVideoId;
+                            pendingBgVideoId = null;
+                            e.target.loadVideoById({ videoId: nextId, startSeconds: nextId === 'j7GtXqrMwK0' ? 8 : 0 });
+                        }
+                    },
+                    onStateChange: function(e) {
+                        if (e.data === YT.PlayerState.ENDED) {
+                            e.target.playVideo();
+                        }
+                    }
+                }
+            });
+        };
+        (function() {
+            const tag = document.createElement('script');
+            tag.src = 'https://www.youtube.com/iframe_api';
+            document.head.appendChild(tag);
+        })();
 
         fetch(`./res/input/archive.json?v=${Date.now()}`, { cache: 'no-store' })
             .then(res => res.json())
@@ -652,45 +725,16 @@
                     }
                 });
                 
-                // Background video sync with currently viewed Vol digest
-                let currentBgVideoId = 'j7GtXqrMwK0';
+                // Fast scroll-synced background switch (120ms debounce + instant poster)
                 let bgSwitchTimer = null;
-                function switchBgVideo(videoId) {
-                    if (!videoId || videoId === currentBgVideoId) return;
-                    currentBgVideoId = videoId;
-                    const containerEl = document.getElementById('hero-bg-container');
-                    const oldIframe = document.getElementById('hero-bg-iframe');
-                    if (oldIframe) oldIframe.style.opacity = '0';
-                    setTimeout(() => {
-                        const startParam = videoId === 'j7GtXqrMwK0' ? '&start=8' : '';
-                        const src = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&controls=0&loop=1&playlist=${videoId}&playsinline=1&showinfo=0&rel=0${startParam}`;
-                        const nextIframe = document.createElement('iframe');
-                        nextIframe.id = 'hero-bg-iframe';
-                        nextIframe.src = src;
-                        nextIframe.frameBorder = '0';
-                        nextIframe.allow = 'autoplay; fullscreen';
-                        nextIframe.style.pointerEvents = 'none';
-                        nextIframe.style.opacity = '0';
-                        let revealed = false;
-                        const reveal = () => {
-                            if (revealed) return;
-                            revealed = true;
-                            requestAnimationFrame(() => { nextIframe.style.opacity = '0.4'; });
-                        };
-                        nextIframe.addEventListener('load', reveal);
-                        setTimeout(reveal, 900);
-                        containerEl.innerHTML = '';
-                        containerEl.appendChild(nextIframe);
-                    }, 260);
-                }
-
                 const bgObserver = new IntersectionObserver((entries) => {
                     entries.forEach(entry => {
                         if (entry.isIntersecting) {
                             const vid = entry.target.dataset.digestId;
                             if (vid && vid !== currentBgVideoId) {
+                                setBgPoster(vid);
                                 clearTimeout(bgSwitchTimer);
-                                bgSwitchTimer = setTimeout(() => switchBgVideo(vid), 350);
+                                bgSwitchTimer = setTimeout(() => switchBgVideo(vid), 120);
                             }
                         }
                     });
