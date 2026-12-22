@@ -362,6 +362,38 @@
             filter: drop-shadow(0 10px 20px rgba(0,0,0,0.8));
         }
 
+        .hero-quick-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 28px;
+        }
+        .hero-quick-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 22px;
+            border-radius: 50px;
+            background: rgba(12, 12, 12, 0.48);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(194, 154, 91, 0.5);
+            color: #f3d778 !important;
+            font-size: 0.86rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+            transition: all 0.25s ease;
+        }
+        .hero-quick-pill:hover {
+            background: linear-gradient(135deg, #e0bb43, #b58922);
+            color: #0a0a0a !important;
+            border-color: #f3d778;
+            transform: translateY(-2px);
+            opacity: 1;
+        }
+
         @media (max-width: 600px) {
             .hero-title {
                 font-size: 3.5rem;
@@ -740,6 +772,10 @@
     <header id="top">
         <div class="container hero-content">
             <div class="hero-title fade-in" id="hero-title">--</div>
+            <div class="hero-quick-links fade-in">
+                <a href="vol9.html" class="hero-quick-pill" id="hero-vol9-pill">✦ Vol.9: 2027.04.24 →</a>
+                <a href="report2026.html" class="hero-quick-pill">✦ 2026 Annual Review →</a>
+            </div>
         </div>
         <div class="scroll-indicator fade-in">Scroll Down</div>
     </header>
@@ -858,8 +894,12 @@
             const diffDays = Math.round((targetDate - today) / (1000 * 60 * 60 * 24));
             if (diffDays > 0) {
                 wrap.innerHTML = `<div class="countdown-badge"><span>✦</span><span>SHOWTIME IN ${diffDays} DAYS</span><span>✦</span></div>`;
+                const heroPill = document.getElementById('hero-vol9-pill');
+                if (heroPill) heroPill.textContent = `✦ Vol.9: 2027.04.24（あと${diffDays}日） →`;
             } else if (diffDays === 0) {
                 wrap.innerHTML = `<div class="countdown-badge"><span>✦</span><span>TODAY IS SHOWTIME!</span><span>✦</span></div>`;
+                const heroPill = document.getElementById('hero-vol9-pill');
+                if (heroPill) heroPill.textContent = `✦ Vol.9: TODAY IS SHOWTIME →`;
             }
         }
 

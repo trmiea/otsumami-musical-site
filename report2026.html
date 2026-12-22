@@ -2274,6 +2274,7 @@
             renderMembersCategories();
             renderRanking();
             renderTrafficAndDevices();
+            setupShareActions();
         }
 
         // Bind UI controls
@@ -2361,14 +2362,47 @@
             el._t = setTimeout(() => el.classList.remove('show'), 2600);
         }
 
+        function getCurrentShareContext() {
+            const d = curScope();
+            const is2026 = state.scope === '2026';
+            const modeLabel = state.mode === 'all' ? 'Total' : state.mode === 'public' ? 'Public' : 'Private';
+            const scopeTitle = is2026 ? '2026 ANNUAL REVIEW' : 'ALL-TIME REVIEW';
+
+            let views, hours, vids, yoyViews, top3, topHeading;
+            if (state.mode === 'public') {
+                views = d.public.summary.views;
+                hours = d.public.summary.hours;
+                vids = d.public.uploads?.count || 0;
+                yoyViews = d.public.yoy?.views_pct;
+                top3 = (d.public.videos || []).slice(0, 3);
+                topHeading = is2026 ? 'TOP 2026 PUBLIC' : 'TOP ALL-TIME PUBLIC';
+            } else if (state.mode === 'members') {
+                views = d.members.summary.views;
+                hours = d.members.summary.hours;
+                vids = d.members.uploads?.count || 0;
+                yoyViews = d.members.yoy?.views_pct;
+                const cat = state.memberCat !== 'all'
+                    ? (d.members.categories || []).find(c => c.key === state.memberCat)
+                    : null;
+                top3 = (cat ? cat.videos : d.members.highlights || []).slice(0, 3);
+                topHeading = cat ? `TOP PRIVATE · ${cat.label_en.toUpperCase()}` : (is2026 ? 'TOP 2026 PRIVATE' : 'TOP ALL-TIME PRIVATE');
+            } else {
+                views = d.combined.views;
+                hours = d.combined.hours;
+                vids = d.combined.uploads?.count || 0;
+                yoyViews = d.combined.yoy?.views_pct;
+                top3 = (d.public.videos || []).slice(0, 3);
+                topHeading = is2026 ? 'TOP 2026 PERFORMANCES' : 'TOP ALL-TIME PERFORMANCES';
+            }
+            return { d, is2026, modeLabel, scopeTitle, views, hours, vids, yoyViews, top3, topHeading };
+        }
+
         function setupShareActions() {
-            const d26 = state.data?.scopes?.['2026'];
-            if (!d26) return;
+            if (!state.data) return;
+            const ctx = getCurrentShareContext();
             const shareUrl = 'https://trmiea.github.io/otsumami-musical-site/report2026.html';
-            const views = fmtNum(d26.combined.views);
-            const hours = d26.combined.hours;
-            const vids = d26.combined.uploads?.count || 0;
-            const shareText = `Otsumami Musical 2026 Annual Review\n再生回数 ${views}回 / 総再生時間 ${hours}h / 公開 ${vids}本\n#おつまみミュージカル`;
+            const periodLabel = ctx.is2026 ? '2026 Annual Review' : 'All-Time Review';
+            const shareText = `Otsumami Musical ${periodLabel}（${ctx.modeLabel}）\n再生回数 ${fmtNum(ctx.views)}回 / 総再生時間 ${ctx.hours}h / ${ctx.vids}本\n#おつまみミュージカル`;
 
             const xBtn = document.getElementById('btn-share-x');
             if (xBtn) {
@@ -2390,11 +2424,11 @@
 
             const storyBtn = document.getElementById('btn-story-card');
             if (storyBtn) {
-                storyBtn.onclick = () => generateStoryImage(d26);
+                storyBtn.onclick = () => generateStoryImage(getCurrentShareContext());
             }
         }
 
-        async function generateStoryImage(d26) {
+        async function generateStoryImage(sc) {
             const W = 1080, H = 1920;
             const canvas = document.createElement('canvas');
             canvas.width = W; canvas.height = H;
@@ -2438,11 +2472,11 @@
             // Title
             ctx.textAlign = 'center';
             ctx.fillStyle = '#f3d778';
-            ctx.font = '700 64px Cinzel, serif';
-            ctx.fillText('2026 ANNUAL REVIEW', W / 2, 470);
+            ctx.font = '700 62px Cinzel, serif';
+            ctx.fillText(sc.scopeTitle, W / 2, 470);
             ctx.fillStyle = '#bfb5a3';
             ctx.font = '400 28px Cinzel, serif';
-            ctx.fillText('OTSUMAMI MUSICAL', W / 2, 522);
+            ctx.fillText(`OTSUMAMI MUSICAL  ·  ${sc.modeLabel.toUpperCase()}`, W / 2, 522);
 
             // Divider
             ctx.strokeStyle = 'rgba(194, 154, 91, 0.5)';
@@ -2450,10 +2484,23 @@
             ctx.beginPath(); ctx.moveTo(240, 568); ctx.lineTo(W - 240, 568); ctx.stroke();
 
             // 3 Big KPI Blocks
+            const d = sc.d;
             const kpis = [
-                { label: 'TOTAL VIEWS', val: `${fmtNum(d26.combined.views)}`, sub: d26.combined.yoy?.views_pct != null ? `+${Math.round(d26.combined.yoy.views_pct)}% vs 2025` : '' },
-                { label: 'WATCH TIME', val: `${d26.combined.hours} h`, sub: `Public ${d26.public.summary.hours}h / Private ${d26.members.summary.hours}h` },
-                { label: '2026 RELEASES', val: `${d26.combined.uploads?.count || 0} VIDEOS`, sub: `Public ${d26.public.uploads?.count || 0} / Private ${d26.members.uploads?.count || 0}` }
+                {
+                    label: `${sc.modeLabel.toUpperCase()} VIEWS`,
+                    val: `${fmtNum(sc.views)}`,
+                    sub: sc.yoyViews != null ? `+${Math.round(sc.yoyViews)}% vs 2025` : (state.mode === 'all' ? `Public ${fmtNum(d.public.summary.views)} / Private ${fmtNum(d.members.summary.views)}` : '')
+                },
+                {
+                    label: 'WATCH TIME',
+                    val: `${sc.hours} h`,
+                    sub: state.mode === 'all' ? `Public ${d.public.summary.hours}h / Private ${d.members.summary.hours}h` : ''
+                },
+                {
+                    label: sc.is2026 ? '2026 RELEASES' : 'TOTAL VIDEOS',
+                    val: `${sc.vids} VIDEOS`,
+                    sub: state.mode === 'all' ? `Public ${d.public.uploads?.count || 0} / Private ${d.members.uploads?.count || 0}` : ''
+                }
             ];
             kpis.forEach((k, i) => {
                 const y = 660 + i * 210;
@@ -2469,7 +2516,7 @@
                 ctx.fillText(k.label, W / 2, y - 10);
                 ctx.fillStyle = '#f8f2e4';
                 ctx.font = '700 68px Cinzel, serif';
-                ctx.fillText(k.val, W / 2, y + 64);
+                ctx.fillText(k.val, W / 2, y + (k.sub ? 60 : 72));
                 if (k.sub) {
                     ctx.fillStyle = '#d6b672';
                     ctx.font = '500 24px "Noto Sans JP", sans-serif';
@@ -2477,14 +2524,13 @@
                 }
             });
 
-            // Top 3 Public 2026 Videos
+            // Top 3 Videos
             ctx.fillStyle = '#c29a5b';
             ctx.font = '700 28px Cinzel, serif';
-            ctx.fillText('TOP 2026 PERFORMANCES', W / 2, 1345);
+            ctx.fillText(sc.topHeading, W / 2, 1345);
 
-            const top3 = (d26.public.videos || []).slice(0, 3);
             ctx.textAlign = 'left';
-            top3.forEach((v, i) => {
+            (sc.top3 || []).forEach((v, i) => {
                 const y = 1418 + i * 86;
                 const cleanTitle = v.title.length > 26 ? v.title.slice(0, 25) + '…' : v.title;
                 ctx.fillStyle = '#f3d778';
@@ -2506,24 +2552,25 @@
             ctx.font = '400 24px "Noto Sans JP", sans-serif';
             ctx.fillText('#おつまみミュージカル  ·  Next Stage: Vol.9 (2027.04.24)', W / 2, 1785);
 
+            const fileName = `otsumami-${state.scope}-${state.mode}.png`;
             canvas.toBlob(async (blob) => {
                 if (!blob) return;
-                const file = new File([blob], 'otsumami-2026-review.png', { type: 'image/png' });
+                const file = new File([blob], fileName, { type: 'image/png' });
                 if (navigator.canShare && navigator.canShare({ files: [file] })) {
                     try {
-                        await navigator.share({ files: [file], title: 'Otsumami Musical 2026 Review' });
+                        await navigator.share({ files: [file], title: `Otsumami Musical ${sc.scopeTitle}` });
                         return;
                     } catch {}
                 }
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
                 a.href = url;
-                a.download = 'otsumami-2026-review.png';
+                a.download = fileName;
                 document.body.appendChild(a);
                 a.click();
                 a.remove();
                 setTimeout(() => URL.revokeObjectURL(url), 1000);
-                showToast('ストーリー用画像を保存しました！');
+                showToast(`ストーリー画像を保存しました（${sc.modeLabel}）`);
             }, 'image/png');
         }
 
