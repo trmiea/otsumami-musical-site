@@ -632,7 +632,7 @@
         }
         .ranking-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(3, 1fr);
             gap: 14px;
         }
         .rank-card {
@@ -753,6 +753,56 @@
             color: #f3d778;
             font-variant-numeric: tabular-nums;
             white-space: nowrap;
+        }
+        .expand-btn {
+            background: rgba(194, 154, 91, 0.1);
+            border: 1px solid rgba(194, 154, 91, 0.42);
+            color: #e8d099;
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            padding: 9px 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.22s ease;
+        }
+        .expand-btn:hover {
+            background: linear-gradient(135deg, #e0bb43, #b58922);
+            color: #0a0a0a;
+            border-color: #f3d778;
+            font-weight: 700;
+        }
+        .pick-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            z-index: 3;
+            background: rgba(10, 10, 10, 0.78);
+            border: 1px solid rgba(194, 154, 91, 0.55);
+            color: #e8d099;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .pick-btn:hover { border-color: #f3d778; transform: scale(1.08); }
+        .pick-btn.is-picked {
+            background: linear-gradient(135deg, #f3d778, #b58922);
+            color: #0a0a0a;
+            border-color: #fff;
+        }
+        .my-picks-status {
+            margin: 8px auto 0;
+            font-size: 0.82rem;
+            color: #d6b672;
+            max-width: 560px;
+            line-height: 1.6;
         }
 
         /* ==========================================
@@ -889,50 +939,6 @@
             flex-wrap: wrap;
             gap: 8px;
             margin-bottom: 16px;
-        }
-
-        /* ==========================================
-           2026 RELEASES GALLERY (Horizontal Rail / Expandable Grid)
-        ========================================== */
-        .releases-rail {
-            display: flex;
-            gap: 14px;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            padding-bottom: 10px;
-            -webkit-overflow-scrolling: touch;
-        }
-        .releases-rail .release-card {
-            flex: 0 0 245px;
-            scroll-snap-align: start;
-        }
-        .releases-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-        }
-        .expand-btn-wrap {
-            text-align: center;
-            margin-top: 16px;
-        }
-        .expand-btn {
-            background: rgba(194, 154, 91, 0.1);
-            border: 1px solid rgba(194, 154, 91, 0.42);
-            color: #e8d099;
-            font-family: 'Noto Sans JP', sans-serif;
-            font-size: 0.82rem;
-            font-weight: 500;
-            letter-spacing: 0.08em;
-            padding: 9px 24px;
-            border-radius: 50px;
-            cursor: pointer;
-            transition: all 0.22s ease;
-        }
-        .expand-btn:hover {
-            background: linear-gradient(135deg, #e0bb43, #b58922);
-            color: #0a0a0a;
-            border-color: #f3d778;
-            font-weight: 700;
         }
 
         /* ==========================================
@@ -1467,7 +1473,7 @@
         @media (max-width: 900px) {
             .kpi-grid { grid-template-columns: repeat(2, 1fr); }
             .awards-grid, .two-col { grid-template-columns: 1fr; }
-            .releases-grid { grid-template-columns: repeat(2, 1fr); }
+            .ranking-grid { grid-template-columns: repeat(2, 1fr); }
             .cat-grid { grid-template-columns: 1fr; }
         }
         @media (max-width: 640px) {
@@ -1498,8 +1504,6 @@
             .rank-row { flex-wrap: wrap; gap: 10px; padding: 12px; }
             .rank-thumb { width: 84px; height: 48px; }
             .rank-right { width: 100%; justify-content: flex-end; padding-top: 4px; border-top: 1px solid rgba(255,255,255,0.06); }
-            .releases-grid { grid-template-columns: 1fr; }
-            .releases-rail .release-card { flex: 0 0 210px; }
             .ranking-grid { grid-template-columns: 1fr; }
             .ranking-rail .rank-card { flex: 0 0 232px; }
             .details-toggle { padding: 16px 18px; }
@@ -1612,7 +1616,7 @@
             </div>
         </section>
 
-        <!-- Top Videos Ranking -->
+        <!-- Top Videos Ranking (Unified with 2026 Releases) -->
         <section class="report-section fade-in" id="ranking-section">
             <div class="glass-card">
                 <div class="card-head">
@@ -1622,6 +1626,7 @@
                             <button class="seg-btn is-active" data-sort="views">再生回数</button>
                             <button class="seg-btn" data-sort="hours">再生時間</button>
                             <button class="seg-btn" data-sort="pct">視聴維持率</button>
+                            <button class="seg-btn" data-sort="date">公開日</button>
                         </div>
                         <div class="seg-group" role="group" aria-label="集計期間">
                             <button class="seg-btn is-active" data-scope="2026">2026</button>
@@ -1641,23 +1646,6 @@
                 </div>
 
                 <div class="ranking-rail" id="ranking-list"></div>
-            </div>
-        </section>
-
-        <!-- 2026 Releases Gallery -->
-        <section class="report-section fade-in" id="releases-section">
-            <div class="glass-card">
-                <div class="card-head">
-                    <h2 id="releases-heading">2026 Releases</h2>
-                    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
-                        <div class="seg-group" role="group" aria-label="2026作品並び替え">
-                            <button class="seg-btn is-active" data-relsort="date">公開日順</button>
-                            <button class="seg-btn" data-relsort="views">再生回数順</button>
-                        </div>
-                        <button class="expand-btn" id="releases-expand-btn" style="padding:6px 14px;">一覧で見る</button>
-                    </div>
-                </div>
-                <div class="releases-rail" id="releases-grid"></div>
             </div>
         </section>
 
@@ -1779,7 +1767,6 @@
             }
             saveMyPicks();
             renderRanking();
-            renderReleases();
             setupShareActions();
         }
 
@@ -2178,31 +2165,36 @@
             }
 
             const key = state.sort;
-            list.sort((a, b) => (b[key] || 0) - (a[key] || 0));
-            const top = list.slice(0, 10);
-            const maxVal = Math.max(...top.map(v => v[key] || 0), 1);
+            if (key === 'date') {
+                list.sort((a, b) => String(b.published_at || '').localeCompare(String(a.published_at || '')));
+            } else {
+                list.sort((a, b) => (b[key] || 0) - (a[key] || 0));
+            }
+            const top = (!isMembers && state.scope === '2026') ? list : list.slice(0, 15);
+            const barKey = key === 'date' ? 'views' : key;
+            const maxVal = Math.max(...top.map(v => v[barKey] || 0), 1);
 
             const listEl = document.getElementById('ranking-list');
             listEl.className = state.rankExpanded ? 'ranking-grid' : 'ranking-rail';
             const expBtn = document.getElementById('ranking-expand-btn');
             expBtn.textContent = state.rankExpanded ? '横スクロールに戻す' : '一覧で見る';
 
-            document.getElementById('ranking-heading').textContent = heading;
+            document.getElementById('ranking-heading').textContent = `${heading} (${top.length})`;
 
             listEl.innerHTML = top.map((v, i) => {
-                const val = v[key] || 0;
+                const val = v[barKey] || 0;
                 const pctW = Math.max(5, Math.min(100, (val / maxVal) * 100));
-                const metricStr = key === 'views'
-                    ? `${fmtNum(v.views)} 回`
-                    : key === 'hours'
+                const metricStr = key === 'hours'
                     ? `${Number(v.hours).toFixed(1)} h`
-                    : `${Number(v.pct).toFixed(1)}%`;
+                    : key === 'pct'
+                    ? `${v.pct != null ? Number(v.pct).toFixed(1) + '%' : '-'}`
+                    : `${fmtNum(v.views)} 回`;
                 const clickable = Boolean(v.url);
 
                 const inner = `
                     <div class="rank-card-thumb">
                         ${v.thumb ? `<img src="${v.thumb}" alt="${v.title}" loading="lazy">` : ''}
-                        <span class="rank-pos-badge ${i < 3 ? 'is-top' : ''}">${i + 1}</span>
+                        <span class="rank-pos-badge ${key !== 'date' && i < 3 ? 'is-top' : ''}">${i + 1}</span>
                         ${v.id ? `<button type="button" class="pick-btn ${state.myPicks.some(p => p.id === v.id) ? 'is-picked' : ''}" data-pick-id="${v.id}" data-pick-title="${v.title.replace(/"/g, '&quot;')}" data-pick-views="${v.views || 0}" data-pick-url="${v.url || ''}" data-pick-date="${v.published_at || ''}" data-pick-thumb="${v.thumb || ''}" title="自分の出演曲に追加">${state.myPicks.some(p => p.id === v.id) ? '★' : '☆'}</button>` : ''}
                         ${clickable ? '<span class="thumb-play">▶</span>' : ''}
                     </div>
@@ -2226,47 +2218,6 @@
                 return clickable
                     ? `<a class="rank-card" href="${v.url}" target="_blank" rel="noopener noreferrer">${inner}</a>`
                     : `<div class="rank-card">${inner}</div>`;
-            }).join('');
-        }
-
-        function renderReleases() {
-            const sec = document.getElementById('releases-section');
-            if (state.mode === 'members') {
-                sec.style.display = 'none';
-                return;
-            }
-            sec.style.display = 'block';
-            const d = state.data.scopes['2026'];
-            const list = [...(d.public.releases_2026 || [])];
-            if (state.relSort === 'views') {
-                list.sort((a, b) => (b.views || 0) - (a.views || 0));
-            } else {
-                list.sort((a, b) => String(b.published_at).localeCompare(String(a.published_at)));
-            }
-            document.getElementById('releases-heading').textContent = `2026 Releases (${list.length})`;
-            const grid = document.getElementById('releases-grid');
-            grid.className = state.relExpanded ? 'releases-grid' : 'releases-rail';
-            const relBtn = document.getElementById('releases-expand-btn');
-            relBtn.textContent = state.relExpanded ? '横スクロールに戻す' : '一覧で見る';
-
-            grid.innerHTML = list.map(v => {
-                const picked = state.myPicks.some(p => p.id === v.id);
-                return `
-                <a class="release-card" href="${v.url}" target="_blank" rel="noopener noreferrer">
-                    <div class="release-thumb-box">
-                        <img src="${v.thumb}" alt="${v.title}" loading="lazy">
-                        <button type="button" class="pick-btn ${picked ? 'is-picked' : ''}" data-pick-id="${v.id}" data-pick-title="${v.title.replace(/"/g, '&quot;')}" data-pick-views="${v.views || 0}" data-pick-url="${v.url || ''}" data-pick-date="${v.published_at || ''}" data-pick-thumb="${v.thumb || ''}" title="自分の出演曲に追加">${picked ? '★' : '☆'}</button>
-                        <span class="thumb-play">▶</span>
-                    </div>
-                    <div class="release-body">
-                        <div class="release-title">${v.title}</div>
-                        <div class="release-meta">
-                            <span>${v.published_at}</span>
-                            <span>${fmtNum(v.views)} views</span>
-                        </div>
-                    </div>
-                </a>
-                `;
             }).join('');
         }
 
@@ -2349,7 +2300,6 @@
             renderMonthly();
             renderMembersCategories();
             renderRanking();
-            renderReleases();
             renderTrafficAndDevices();
             setupShareActions();
         }
@@ -2392,15 +2342,6 @@
             });
         });
 
-        document.querySelectorAll('[data-relsort]').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('[data-relsort]').forEach(b => b.classList.remove('is-active'));
-                btn.classList.add('is-active');
-                state.relSort = btn.dataset.relsort;
-                renderReleases();
-            });
-        });
-
         document.querySelectorAll('[data-mcat]').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('[data-mcat]').forEach(b => b.classList.remove('is-active'));
@@ -2414,11 +2355,6 @@
         document.getElementById('ranking-expand-btn').addEventListener('click', () => {
             state.rankExpanded = !state.rankExpanded;
             renderRanking();
-        });
-
-        document.getElementById('releases-expand-btn').addEventListener('click', () => {
-            state.relExpanded = !state.relExpanded;
-            renderReleases();
         });
 
         document.getElementById('details-toggle').addEventListener('click', function() {
@@ -2509,7 +2445,7 @@
                 if (pickStatus) {
                     pickStatus.innerHTML = `${ctx.top3.map(v => `★ ${v.title}`).join('　')} <button type="button" id="btn-clear-picks" style="margin-left:8px; background:none; border:none; color:#aaa; text-decoration:underline; cursor:pointer; font-size:0.78rem;">クリア</button>`;
                     const clr = document.getElementById('btn-clear-picks');
-                    if (clr) clr.onclick = () => { state.myPicks = []; saveMyPicks(); renderRanking(); renderReleases(); setupShareActions(); };
+                    if (clr) clr.onclick = () => { state.myPicks = []; saveMyPicks(); renderRanking(); setupShareActions(); };
                 }
             } else {
                 if (shareHeading) shareHeading.textContent = 'My 2026 Stage';
@@ -2571,7 +2507,6 @@
                 if (data.generated_at) {
                     document.getElementById('report-updated').textContent = `Last Updated: ${data.generated_at.replace('T', ' ')} (YouTube Analytics API)`;
                 }
-                renderReleases();
                 renderAll();
                 setupShareActions();
             })
