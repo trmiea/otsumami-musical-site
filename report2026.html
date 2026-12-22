@@ -1479,7 +1479,7 @@
                             <button class="seg-btn is-active" data-relsort="date">公開日順</button>
                             <button class="seg-btn" data-relsort="views">再生回数順</button>
                         </div>
-                        <button class="expand-btn" id="releases-expand-btn" style="padding:6px 14px;">全24本を見る</button>
+                        <button class="expand-btn" id="releases-expand-btn" style="padding:6px 14px;">一覧で見る</button>
                     </div>
                 </div>
                 <div class="releases-rail" id="releases-grid"></div>
@@ -1999,7 +1999,7 @@
             const grid = document.getElementById('releases-grid');
             grid.className = state.relExpanded ? 'releases-grid' : 'releases-rail';
             const relBtn = document.getElementById('releases-expand-btn');
-            relBtn.textContent = state.relExpanded ? '横スクロールに戻す' : `全${list.length}本を見る`;
+            relBtn.textContent = state.relExpanded ? '横スクロールに戻す' : '一覧で見る';
 
             grid.innerHTML = list.map(v => `
                 <a class="release-card" href="${v.url}" target="_blank" rel="noopener noreferrer">
