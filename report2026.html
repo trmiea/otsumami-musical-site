@@ -329,7 +329,7 @@
         .report-section { padding: 14px 0; }
         .kpi-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(3, 1fr);
             gap: 16px;
         }
         .kpi-card {
@@ -1471,12 +1471,14 @@
         #back-to-top:hover { background: #e0bb43; transform: translateY(-3px); }
 
         @media (max-width: 900px) {
-            .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+            .kpi-grid { grid-template-columns: repeat(3, 1fr); }
             .awards-grid, .two-col { grid-template-columns: 1fr; }
             .ranking-grid { grid-template-columns: repeat(2, 1fr); }
             .cat-grid { grid-template-columns: 1fr; }
         }
         @media (max-width: 640px) {
+            .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+            .kpi-grid .kpi-card:last-child { grid-column: 1 / -1; }
             header.report-hero { padding: 105px 0 24px; }
             .hero-title { font-size: 2rem; }
             .mode-bar { border-radius: 18px; padding: 10px; gap: 8px; }
@@ -1592,10 +1594,6 @@
             <div class="glass-card">
                 <div class="card-head">
                     <h2 id="trend-heading">Monthly Trend</h2>
-                    <div class="seg-group" role="group" aria-label="推移指標切替">
-                        <button class="seg-btn is-active" data-metric="views">再生回数</button>
-                        <button class="seg-btn" data-metric="hours">再生時間 (h)</button>
-                    </div>
                 </div>
 
                 <div class="chart-meta-row">
@@ -1624,7 +1622,6 @@
                     <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
                         <div class="seg-group" role="group" aria-label="並び替え">
                             <button class="seg-btn is-active" data-sort="views">再生回数</button>
-                            <button class="seg-btn" data-sort="hours">再生時間</button>
                             <button class="seg-btn" data-sort="pct">視聴維持率</button>
                             <button class="seg-btn" data-sort="date">公開日</button>
                         </div>
@@ -1834,14 +1831,12 @@
             if (state.mode === 'all') {
                 cards = [
                     { label: 'TOTAL VIEWS', val: d.combined.views, dec: false, unit: '回', yoy: fmtYoy(d.combined.yoy?.views_pct), sub: `Public ${fmtNum(pub.views)} / Private ${fmtNum(mem.views)}` },
-                    { label: 'WATCH TIME', val: d.combined.hours, dec: true, unit: 'h', yoy: fmtYoy(d.combined.yoy?.hours_pct), sub: `Public ${pub.hours}h / Private ${mem.hours}h` },
                     { label: relLabel, val: d.combined.uploads?.count || 0, dec: false, unit: '本', yoy: fmtYoy(d.combined.uploads?.yoy_pct), sub: `Public ${d.public.uploads?.count || 0} / Private ${d.members.uploads?.count || 0}` },
                     { label: 'SUBSCRIBERS', val: d.public.channel.subscribers, dec: false, unit: '', yoy: '', sub: `Likes ${fmtNum(d.combined.likes)} / Shares ${fmtNum(d.combined.shares)}` }
                 ];
             } else if (state.mode === 'public') {
                 cards = [
                     { label: 'PUBLIC VIEWS', val: pub.views, dec: false, unit: '回', yoy: fmtYoy(d.public.yoy?.views_pct), sub: '' },
-                    { label: 'WATCH TIME', val: pub.hours, dec: true, unit: 'h', yoy: fmtYoy(d.public.yoy?.hours_pct), sub: `Avg ${fmtSec(pub.avg_sec)} · ${pub.avg_pct}%` },
                     { label: relLabel, val: d.public.uploads?.count || 0, dec: false, unit: '本', yoy: fmtYoy(d.public.uploads?.yoy_pct), sub: is2026 ? `2025: ${d.public.uploads?.prev_year_count || 0} 本` : '' },
                     { label: 'SUBSCRIBERS', val: d.public.channel.subscribers, dec: false, unit: '', yoy: '', sub: `Likes ${fmtNum(pub.likes)} / Shares ${fmtNum(pub.shares)}` }
                 ];
@@ -1853,7 +1848,6 @@
                 })();
                 cards = [
                     { label: 'PRIVATE VIEWS', val: mem.views, dec: false, unit: '回', yoy: fmtYoy(d.members.yoy?.views_pct), sub: '' },
-                    { label: 'WATCH TIME', val: mem.hours, dec: true, unit: 'h', yoy: fmtYoy(d.members.yoy?.hours_pct), sub: `Avg ${fmtSec(mem.avg_sec)} · ${mem.avg_pct}%` },
                     { label: relLabel, val: d.members.uploads?.count || 0, dec: false, unit: '本', yoy: fmtYoy(d.members.uploads?.yoy_pct), sub: is2026 ? `2025: ${d.members.uploads?.prev_year_count || 0} 本` : '' },
                     { label: 'PLAYLIST SHARE', val: plShare, dec: true, unit: '%', yoy: '', sub: `Likes ${fmtNum(mem.likes)} / Shares ${fmtNum(mem.shares)}` }
                 ];
@@ -1900,30 +1894,18 @@
             const memRetList = d.members.top_retention || [];
             const topRetMemHot = memRetList.find(v => v.views >= 100) || memRetList[0];
 
-            const longestWatch = [...pool]
-                .sort((a, b) => (b.avg_sec || 0) - (a.avg_sec || 0))
-                .find(v => !usedIds.has(v.id));
-            if (longestWatch) usedIds.add(longestWatch.id);
-
             const hiddenGem = [...pool]
                 .filter(v => !usedIds.has(v.id) && v.pct != null && v.views >= 30 && v.views < (is2026 ? 350 : 1000))
                 .sort((a, b) => b.pct - a.pct)[0];
             if (hiddenGem) usedIds.add(hiddenGem.id);
 
-            const mostHours = [...pool]
-                .filter(v => !usedIds.has(v.id))
-                .sort((a, b) => (b.hours || 0) - (a.hours || 0))[0];
-            if (mostHours) usedIds.add(mostHours.id);
-
             const awardItems = [
-                topAll && { tag: 'MOST PLAYED', video: topAll, meta: `${fmtNum(topAll.views)} views · ${topAll.hours}h` },
+                topAll && { tag: 'MOST PLAYED', video: topAll, meta: `${fmtNum(topAll.views)} views · ${topAll.published_at}` },
                 topMusical && { tag: 'MUSICAL NUMBER', video: topMusical, meta: `${fmtNum(topMusical.views)} views · ${topMusical.published_at}` },
-                topDance && { tag: 'DANCE NUMBER', video: topDance, meta: `${fmtNum(topDance.views)} views · ${topDance.hours}h` },
+                topDance && { tag: 'DANCE NUMBER', video: topDance, meta: `${fmtNum(topDance.views)} views · ${topDance.published_at}` },
                 topRetPub && { tag: 'TOP RETENTION', video: topRetPub, meta: `Public ${topRetPub.pct}%${topRetMemHot ? ` · Private「${topRetMemHot.title}」${topRetMemHot.pct}%` : ''}` },
-                hiddenGem && { tag: 'HIDDEN GEM', video: hiddenGem, meta: `維持率 ${hiddenGem.pct}% · ${fmtNum(hiddenGem.views)} views` },
-                longestWatch && { tag: 'LONGEST AVG WATCH', video: longestWatch, meta: `Avg ${fmtSec(longestWatch.avg_sec)} · ${fmtNum(longestWatch.views)} views` },
-                mostHours && { tag: 'MOST WATCH TIME', video: mostHours, meta: `${mostHours.hours}h · ${fmtNum(mostHours.views)} views` }
-            ].filter(Boolean).slice(0, 6);
+                hiddenGem && { tag: 'HIDDEN GEM', video: hiddenGem, meta: `維持率 ${hiddenGem.pct}% · ${fmtNum(hiddenGem.views)} views` }
+            ].filter(Boolean).slice(0, 4);
 
             document.getElementById('awards-grid').innerHTML = awardItems.map(item => `
                 <a class="award-card" href="${item.video.url}" target="_blank" rel="noopener noreferrer">
@@ -2112,7 +2094,7 @@
                         }
                         <div>
                             <div class="cat-stat">${fmtNum(c.views)}<span class="kpi-unit">回</span></div>
-                            <div class="cat-sub">${Number(c.hours).toFixed(1)}h · ${is2026 ? `2026: ${c.video_count}本` : `Total: ${c.video_count}本`}</div>
+                            <div class="cat-sub">${is2026 ? `2026: ${c.video_count}本` : `Total: ${c.video_count}本`}</div>
                         </div>
                         <div class="cat-top-list">${top3}</div>
                     </div>
@@ -2184,9 +2166,7 @@
             listEl.innerHTML = top.map((v, i) => {
                 const val = v[barKey] || 0;
                 const pctW = Math.max(5, Math.min(100, (val / maxVal) * 100));
-                const metricStr = key === 'hours'
-                    ? `${Number(v.hours).toFixed(1)} h`
-                    : key === 'pct'
+                const metricStr = key === 'pct'
                     ? `${v.pct != null ? Number(v.pct).toFixed(1) + '%' : '-'}`
                     : `${fmtNum(v.views)} 回`;
                 const clickable = Boolean(v.url);
@@ -2206,8 +2186,7 @@
                         <div class="rank-title">${v.title}</div>
                         <div class="rank-meta">
                             <span>${fmtNum(v.views)} views</span>
-                            <span>${Number(v.hours).toFixed(1)}h</span>
-                            ${v.pct != null ? `<span>${Number(v.pct).toFixed(1)}%</span>` : ''}
+                            ${v.pct != null ? `<span>維持率 ${Number(v.pct).toFixed(1)}%</span>` : ''}
                         </div>
                         <div class="rank-bar-track">
                             <div class="rank-bar-fill ${isMembers ? 'is-members' : ''}" style="width:${pctW}%;"></div>
