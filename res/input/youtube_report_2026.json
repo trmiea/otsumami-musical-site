@@ -1,1338 +1,1741 @@
 {
   "generated_at": "2026-12-22T08:15:38",
-  "period": {
-    "start_date": "2026-01-01",
-    "end_date": "2026-12-22"
-  },
-  "combined": {
-    "views": 25587,
-    "hours": 469.6,
-    "likes": 263,
-    "shares": 245,
-    "yoy": {
-      "prev_views": 12291,
-      "prev_hours": 292.1,
-      "views_pct": 108.2,
-      "hours_pct": 60.8
-    },
-    "uploads": {
-      "count": 171,
-      "prev_year_count": 132,
-      "yoy_pct": 29.5
-    }
-  },
-  "public": {
-    "channel": {
-      "title": "Otsumami Musical",
-      "custom_url": "@otsumami_musical",
-      "subscribers": 7230,
-      "lifetime_views": 111554,
-      "video_count": 65
-    },
-    "summary": {
-      "views": 20041,
-      "hours": 301.0,
-      "avg_sec": 71,
-      "avg_pct": 30.0,
-      "likes": 218,
-      "comments": 6,
-      "shares": 145
-    },
-    "yoy": {
-      "prev_views": 8960,
-      "prev_hours": 155.8,
-      "views_pct": 123.7,
-      "hours_pct": 93.2
-    },
-    "uploads": {
-      "count": 24,
-      "prev_year_count": 20,
-      "yoy_pct": 20.0
-    },
-    "monthly": [
-      {
-        "month": "2026-01",
-        "views": 903,
-        "hours": 18.4
-      },
-      {
-        "month": "2026-02",
-        "views": 1143,
-        "hours": 26.8
-      },
-      {
-        "month": "2026-03",
-        "views": 2028,
-        "hours": 33.7
-      },
-      {
-        "month": "2026-04",
-        "views": 1699,
-        "hours": 31.8
-      },
-      {
-        "month": "2026-05",
-        "views": 577,
-        "hours": 11.0
-      },
-      {
-        "month": "2026-06",
-        "views": 857,
-        "hours": 22.0
-      },
-      {
-        "month": "2026-07",
-        "views": 759,
-        "hours": 17.5
-      },
-      {
-        "month": "2026-08",
-        "views": 1647,
-        "hours": 30.6
-      },
-      {
-        "month": "2026-09",
-        "views": 3523,
-        "hours": 33.0
-      },
-      {
-        "month": "2026-10",
-        "views": 3685,
-        "hours": 33.2
-      },
-      {
-        "month": "2026-11",
-        "views": 1954,
-        "hours": 24.5
-      },
-      {
-        "month": "2026-12",
-        "views": 1266,
-        "hours": 15.7
-      }
-    ],
-    "videos": [
-      {
-        "id": "578yKbQ7n9c",
-        "title": "【踊ってみた】ザ・ヴィランズ・ハロウィーン“Into the Frenzy“ (エディット・バージョン)",
-        "url": "https://www.youtube.com/watch?v=578yKbQ7n9c",
-        "thumb": "https://i.ytimg.com/vi/578yKbQ7n9c/mqdefault.jpg",
-        "published_at": "2025-09-19",
-        "views": 4246,
-        "hours": 74.9,
-        "avg_sec": 78,
-        "pct": 38.9,
-        "likes": 29,
-        "shares": 15
-      },
-      {
-        "id": "hvHGsXIapX0",
-        "title": "【踊ってみた】FRUITS ZIPPER「NEW KAWAII」",
-        "url": "https://www.youtube.com/watch?v=hvHGsXIapX0",
-        "thumb": "https://i.ytimg.com/vi/hvHGsXIapX0/mqdefault.jpg",
-        "published_at": "2026-03-27",
-        "views": 2459,
-        "hours": 36.6,
-        "avg_sec": 55,
-        "pct": 19.8,
-        "likes": 15,
-        "shares": 13
-      },
-      {
-        "id": "hGdfQ39eSWs",
-        "title": "【踊ってみた】「革命のDancin' night」/timelesz project",
-        "url": "https://www.youtube.com/watch?v=hGdfQ39eSWs",
-        "thumb": "https://i.ytimg.com/vi/hGdfQ39eSWs/mqdefault.jpg",
-        "published_at": "2026-08-17",
-        "views": 1518,
-        "hours": 7.3,
-        "avg_sec": 43,
-        "pct": 26.2,
-        "likes": 7,
-        "shares": 6
-      },
-      {
-        "id": "O676AFD9YO8",
-        "title": "【Hazbin Hotel】POISON",
-        "url": "https://www.youtube.com/watch?v=O676AFD9YO8",
-        "thumb": "https://i.ytimg.com/vi/O676AFD9YO8/mqdefault.jpg",
-        "published_at": "2026-09-21",
-        "views": 716,
-        "hours": 3.8,
-        "avg_sec": 38,
-        "pct": 28.6,
-        "likes": 12,
-        "shares": 0
-      },
-      {
-        "id": "EI39BRxX2es",
-        "title": "【リトルマーメイド】マエムキニ",
-        "url": "https://www.youtube.com/watch?v=EI39BRxX2es",
-        "thumb": "https://i.ytimg.com/vi/EI39BRxX2es/mqdefault.jpg",
-        "published_at": "2025-03-04",
-        "views": 624,
-        "hours": 11.9,
-        "avg_sec": 76,
-        "pct": 34.5,
-        "likes": 5,
-        "shares": 6
-      },
-      {
-        "id": "-huHLJj0VSo",
-        "title": "【ハリー・ポッターと呪いの子】The Hogwarts Express 〜 Staircase Ballet",
-        "url": "https://www.youtube.com/watch?v=-huHLJj0VSo",
-        "thumb": "https://i.ytimg.com/vi/-huHLJj0VSo/mqdefault.jpg",
-        "published_at": "2026-10-09",
-        "views": 605,
-        "hours": 1.6,
-        "avg_sec": 33,
-        "pct": 13.2,
-        "likes": 2,
-        "shares": 1
-      },
-      {
-        "id": "aWh5Y4i34EY",
-        "title": "【デスノート THE MUSICAL】残酷な夢",
-        "url": "https://www.youtube.com/watch?v=aWh5Y4i34EY",
-        "thumb": "https://i.ytimg.com/vi/aWh5Y4i34EY/mqdefault.jpg",
-        "published_at": "2026-04-03",
-        "views": 545,
-        "hours": 11.6,
-        "avg_sec": 91,
-        "pct": 28.9,
-        "likes": 8,
-        "shares": 12
-      },
-      {
-        "id": "aoBcLdwzFOM",
-        "title": "【SIX】The MegaSIX",
-        "url": "https://www.youtube.com/watch?v=aoBcLdwzFOM",
-        "thumb": "https://i.ytimg.com/vi/aoBcLdwzFOM/mqdefault.jpg",
-        "published_at": "2026-06-07",
-        "views": 518,
-        "hours": 15.5,
-        "avg_sec": 120,
-        "pct": 28.6,
-        "likes": 7,
-        "shares": 13
-      },
-      {
-        "id": "7EzUs2Nk4lY",
-        "title": "【ライオン・キング】ハクナ・マタタ",
-        "url": "https://www.youtube.com/watch?v=7EzUs2Nk4lY",
-        "thumb": "https://i.ytimg.com/vi/7EzUs2Nk4lY/mqdefault.jpg",
-        "published_at": "2026-09-19",
-        "views": 482,
-        "hours": 2.7,
-        "avg_sec": 58,
-        "pct": 28.2,
-        "likes": 5,
-        "shares": 2
-      },
-      {
-        "id": "5CmSRJ2Rn_Q",
-        "title": "【How to Succeed】Brotherhood of Man",
-        "url": "https://www.youtube.com/watch?v=5CmSRJ2Rn_Q",
-        "thumb": "https://i.ytimg.com/vi/5CmSRJ2Rn_Q/mqdefault.jpg",
-        "published_at": "2026-08-21",
-        "views": 476,
-        "hours": 8.6,
-        "avg_sec": 98,
-        "pct": 31.8,
-        "likes": 8,
-        "shares": 9
-      },
-      {
-        "id": "6ee71ALogKA",
-        "title": "【モンスターズ•インク】君がいないと",
-        "url": "https://www.youtube.com/watch?v=6ee71ALogKA",
-        "thumb": "https://i.ytimg.com/vi/6ee71ALogKA/mqdefault.jpg",
-        "published_at": "2025-05-11",
-        "views": 438,
-        "hours": 6.0,
-        "avg_sec": 53,
-        "pct": 29.7,
-        "likes": 5,
-        "shares": 1
-      },
-      {
-        "id": "TP6i1ULjXRs",
-        "title": "【Hazbin Hotel】Loser, Baby",
-        "url": "https://www.youtube.com/watch?v=TP6i1ULjXRs",
-        "thumb": "https://i.ytimg.com/vi/TP6i1ULjXRs/mqdefault.jpg",
-        "published_at": "2025-03-16",
-        "views": 419,
-        "hours": 7.8,
-        "avg_sec": 69,
-        "pct": 38.2,
-        "likes": 9,
-        "shares": 0
-      },
-      {
-        "id": "PIi5MiQIJYQ",
-        "title": "【Kinky Boots】 Land of Lola",
-        "url": "https://www.youtube.com/watch?v=PIi5MiQIJYQ",
-        "thumb": "https://i.ytimg.com/vi/PIi5MiQIJYQ/mqdefault.jpg",
-        "published_at": "2025-09-03",
-        "views": 404,
-        "hours": 13.3,
-        "avg_sec": 132,
-        "pct": 60.4,
-        "likes": 5,
-        "shares": 5
-      },
-      {
-        "id": "N-naC8XScIY",
-        "title": "【The Phantom of the Opera】The Point Of No Return",
-        "url": "https://www.youtube.com/watch?v=N-naC8XScIY",
-        "thumb": "https://i.ytimg.com/vi/N-naC8XScIY/mqdefault.jpg",
-        "published_at": "2025-11-07",
-        "views": 344,
-        "hours": 4.3,
-        "avg_sec": 49,
-        "pct": 12.4,
-        "likes": 1,
-        "shares": 0
-      },
-      {
-        "id": "RYsPrXIdbrY",
-        "title": "【ロボット・イン・ザ・ガーデン】ラストリゾート",
-        "url": "https://www.youtube.com/watch?v=RYsPrXIdbrY",
-        "thumb": "https://i.ytimg.com/vi/RYsPrXIdbrY/mqdefault.jpg",
-        "published_at": "2026-09-02",
-        "views": 336,
-        "hours": 1.8,
-        "avg_sec": 52,
-        "pct": 42.4,
-        "likes": 4,
-        "shares": 2
-      },
-      {
-        "id": "JOXj6mypMtA",
-        "title": "【The Greatest Showman】From now on",
-        "url": "https://www.youtube.com/watch?v=JOXj6mypMtA",
-        "thumb": "https://i.ytimg.com/vi/JOXj6mypMtA/mqdefault.jpg",
-        "published_at": "2026-01-01",
-        "views": 315,
-        "hours": 7.2,
-        "avg_sec": 87,
-        "pct": 24.3,
-        "likes": 5,
-        "shares": 0
-      },
-      {
-        "id": "bmfzecWimz0",
-        "title": "【踊ってみた】[A]ddiction",
-        "url": "https://www.youtube.com/watch?v=bmfzecWimz0",
-        "thumb": "https://i.ytimg.com/vi/bmfzecWimz0/mqdefault.jpg",
-        "published_at": "2026-11-20",
-        "views": 294,
-        "hours": 3.0,
-        "avg_sec": 63,
-        "pct": 31.2,
-        "likes": 2,
-        "shares": 5
-      },
-      {
-        "id": "5rA_XnomG54",
-        "title": "【RENT】Take Me or Leave Me",
-        "url": "https://www.youtube.com/watch?v=5rA_XnomG54",
-        "thumb": "https://i.ytimg.com/vi/5rA_XnomG54/mqdefault.jpg",
-        "published_at": "2026-02-13",
-        "views": 277,
-        "hours": 6.4,
-        "avg_sec": 88,
-        "pct": 37.4,
-        "likes": 9,
-        "shares": 6
-      },
-      {
-        "id": "_30B3Slg9Pc",
-        "title": "【合唱】言葉にすれば",
-        "url": "https://www.youtube.com/watch?v=_30B3Slg9Pc",
-        "thumb": "https://i.ytimg.com/vi/_30B3Slg9Pc/mqdefault.jpg",
-        "published_at": "2026-08-20",
-        "views": 275,
-        "hours": 4.5,
-        "avg_sec": 73,
-        "pct": 23.6,
-        "likes": 6,
-        "shares": 5
-      },
-      {
-        "id": "CfIXhqKJ1us",
-        "title": "【Moana2】Get Lost(迷え!)",
-        "url": "https://www.youtube.com/watch?v=CfIXhqKJ1us",
-        "thumb": "https://i.ytimg.com/vi/CfIXhqKJ1us/mqdefault.jpg",
-        "published_at": "2026-06-17",
-        "views": 274,
-        "hours": 3.9,
-        "avg_sec": 66,
-        "pct": 34.0,
-        "likes": 7,
-        "shares": 6
-      },
-      {
-        "id": "kQaWaPFNQIc",
-        "title": "【Dear Evan Hansen】Sincerely Me",
-        "url": "https://www.youtube.com/watch?v=kQaWaPFNQIc",
-        "thumb": "https://i.ytimg.com/vi/kQaWaPFNQIc/mqdefault.jpg",
-        "published_at": "2026-10-02",
-        "views": 264,
-        "hours": 2.1,
-        "avg_sec": 64,
-        "pct": 27.8,
-        "likes": 6,
-        "shares": 3
-      },
-      {
-        "id": "E3wyLyCCahg",
-        "title": "【La La Land】Someone in the crowd",
-        "url": "https://www.youtube.com/watch?v=E3wyLyCCahg",
-        "thumb": "https://i.ytimg.com/vi/E3wyLyCCahg/mqdefault.jpg",
-        "published_at": "2026-01-23",
-        "views": 263,
-        "hours": 4.1,
-        "avg_sec": 58,
-        "pct": 21.9,
-        "likes": 7,
-        "shares": 3
-      },
-      {
-        "id": "S8XSFAbw2aE",
-        "title": "【踊ってみた】QUEEN'S Sanctuary/ ヒプノシスマイク",
-        "url": "https://www.youtube.com/watch?v=S8XSFAbw2aE",
-        "thumb": "https://i.ytimg.com/vi/S8XSFAbw2aE/mqdefault.jpg",
-        "published_at": "2026-11-13",
-        "views": 242,
-        "hours": 3.6,
-        "avg_sec": 76,
-        "pct": 32.1,
-        "likes": 1,
-        "shares": 1
-      },
-      {
-        "id": "f-9YAzttmA8",
-        "title": "【The Greatest Showman】Come Alive",
-        "url": "https://www.youtube.com/watch?v=f-9YAzttmA8",
-        "thumb": "https://i.ytimg.com/vi/f-9YAzttmA8/mqdefault.jpg",
-        "published_at": "2026-02-27",
-        "views": 235,
-        "hours": 5.4,
-        "avg_sec": 94,
-        "pct": 40.3,
-        "likes": 3,
-        "shares": 4
-      },
-      {
-        "id": "sKaj042maMA",
-        "title": "【Little Shop of Horrors】Suddenly Seymour",
-        "url": "https://www.youtube.com/watch?v=sKaj042maMA",
-        "thumb": "https://i.ytimg.com/vi/sKaj042maMA/mqdefault.jpg",
-        "published_at": "2026-01-30",
-        "views": 209,
-        "hours": 5.2,
-        "avg_sec": 99,
-        "pct": 43.8,
-        "likes": 5,
-        "shares": 2
-      }
-    ],
-    "top_retention": [
-      {
-        "id": "PIi5MiQIJYQ",
-        "title": "【Kinky Boots】 Land of Lola",
-        "url": "https://www.youtube.com/watch?v=PIi5MiQIJYQ",
-        "thumb": "https://i.ytimg.com/vi/PIi5MiQIJYQ/mqdefault.jpg",
-        "published_at": "2025-09-03",
-        "views": 404,
-        "hours": 13.3,
-        "avg_sec": 132,
-        "pct": 60.4,
-        "likes": 5,
-        "shares": 5
-      },
-      {
-        "id": "t6BrrgT_rtQ",
-        "title": "【Coco】Un Poco Loco",
-        "url": "https://www.youtube.com/watch?v=t6BrrgT_rtQ",
-        "thumb": "https://i.ytimg.com/vi/t6BrrgT_rtQ/mqdefault.jpg",
-        "published_at": "2025-08-03",
-        "views": 46,
-        "hours": 0.7,
-        "avg_sec": 65,
-        "pct": 55.0,
-        "likes": 1,
-        "shares": 0
-      },
-      {
-        "id": "OYV3YyQXkW0",
-        "title": "【The Princess and the Frog】When We're Human(もうすぐ人間だ)",
-        "url": "https://www.youtube.com/watch?v=OYV3YyQXkW0",
-        "thumb": "https://i.ytimg.com/vi/OYV3YyQXkW0/mqdefault.jpg",
-        "published_at": "2024-12-02",
-        "views": 102,
-        "hours": 2.2,
-        "avg_sec": 80,
-        "pct": 53.0,
-        "likes": 0,
-        "shares": 0
-      },
-      {
-        "id": "bRQ03AApLVU",
-        "title": "【Matilda】Revolting Children",
-        "url": "https://www.youtube.com/watch?v=bRQ03AApLVU",
-        "thumb": "https://i.ytimg.com/vi/bRQ03AApLVU/mqdefault.jpg",
-        "published_at": "2024-12-31",
-        "views": 71,
-        "hours": 1.2,
-        "avg_sec": 67,
-        "pct": 46.1,
-        "likes": 1,
-        "shares": 0
-      },
-      {
-        "id": "hmeJxbHC-7M",
-        "title": "【夢から醒めた夢】二人の世界",
-        "url": "https://www.youtube.com/watch?v=hmeJxbHC-7M",
-        "thumb": "https://i.ytimg.com/vi/hmeJxbHC-7M/mqdefault.jpg",
-        "published_at": "2025-08-08",
-        "views": 142,
-        "hours": 2.1,
-        "avg_sec": 66,
-        "pct": 45.9,
-        "likes": 3,
-        "shares": 1
-      },
-      {
-        "id": "3Gc7wYy3m5o",
-        "title": "【CHICAGO】Roxie",
-        "url": "https://www.youtube.com/watch?v=3Gc7wYy3m5o",
-        "thumb": "https://i.ytimg.com/vi/3Gc7wYy3m5o/mqdefault.jpg",
-        "published_at": "2024-11-29",
-        "views": 22,
-        "hours": 0.5,
-        "avg_sec": 91,
-        "pct": 45.8,
-        "likes": 0,
-        "shares": 0
-      },
-      {
-        "id": "sKaj042maMA",
-        "title": "【Little Shop of Horrors】Suddenly Seymour",
-        "url": "https://www.youtube.com/watch?v=sKaj042maMA",
-        "thumb": "https://i.ytimg.com/vi/sKaj042maMA/mqdefault.jpg",
-        "published_at": "2026-01-30",
-        "views": 209,
-        "hours": 5.2,
-        "avg_sec": 99,
-        "pct": 43.8,
-        "likes": 5,
-        "shares": 2
-      },
-      {
-        "id": "RYsPrXIdbrY",
-        "title": "【ロボット・イン・ザ・ガーデン】ラストリゾート",
-        "url": "https://www.youtube.com/watch?v=RYsPrXIdbrY",
-        "thumb": "https://i.ytimg.com/vi/RYsPrXIdbrY/mqdefault.jpg",
-        "published_at": "2026-09-02",
-        "views": 336,
-        "hours": 1.8,
-        "avg_sec": 52,
-        "pct": 42.4,
-        "likes": 4,
-        "shares": 2
-      },
-      {
-        "id": "7JiXEefhfBw",
-        "title": "【1789】世界を我が手に",
-        "url": "https://www.youtube.com/watch?v=7JiXEefhfBw",
-        "thumb": "https://i.ytimg.com/vi/7JiXEefhfBw/mqdefault.jpg",
-        "published_at": "2025-06-27",
-        "views": 136,
-        "hours": 2.5,
-        "avg_sec": 80,
-        "pct": 42.1,
-        "likes": 1,
-        "shares": 0
-      },
-      {
-        "id": "f-9YAzttmA8",
-        "title": "【The Greatest Showman】Come Alive",
-        "url": "https://www.youtube.com/watch?v=f-9YAzttmA8",
-        "thumb": "https://i.ytimg.com/vi/f-9YAzttmA8/mqdefault.jpg",
-        "published_at": "2026-02-27",
-        "views": 235,
-        "hours": 5.4,
-        "avg_sec": 94,
-        "pct": 40.3,
-        "likes": 3,
-        "shares": 4
-      }
-    ],
-    "releases_2026": [
-      {
-        "id": "F8lGKOemGhs",
-        "title": "【歌って踊ってみた】HANA「Blue Jeans」",
-        "url": "https://www.youtube.com/watch?v=F8lGKOemGhs",
-        "thumb": "https://i.ytimg.com/vi/F8lGKOemGhs/mqdefault.jpg",
-        "published_at": "2026-12-18",
-        "views": 169,
-        "hours": 1.8,
-        "avg_sec": 72,
-        "pct": 33.6,
-        "likes": 4,
-        "shares": 2
-      },
-      {
-        "id": "6cy_WMayL50",
-        "title": "【踊ってみた】エミリーと15の約束/ majiko",
-        "url": "https://www.youtube.com/watch?v=6cy_WMayL50",
-        "thumb": "https://i.ytimg.com/vi/6cy_WMayL50/mqdefault.jpg",
-        "published_at": "2026-12-04",
-        "views": 174,
-        "hours": 1.1,
-        "avg_sec": 61,
-        "pct": 20.8,
-        "likes": 3,
-        "shares": 1
-      },
-      {
-        "id": "bmfzecWimz0",
-        "title": "【踊ってみた】[A]ddiction",
-        "url": "https://www.youtube.com/watch?v=bmfzecWimz0",
-        "thumb": "https://i.ytimg.com/vi/bmfzecWimz0/mqdefault.jpg",
-        "published_at": "2026-11-20",
-        "views": 294,
-        "hours": 3.0,
-        "avg_sec": 63,
-        "pct": 31.2,
-        "likes": 2,
-        "shares": 5
-      },
-      {
-        "id": "S8XSFAbw2aE",
-        "title": "【踊ってみた】QUEEN'S Sanctuary/ ヒプノシスマイク",
-        "url": "https://www.youtube.com/watch?v=S8XSFAbw2aE",
-        "thumb": "https://i.ytimg.com/vi/S8XSFAbw2aE/mqdefault.jpg",
-        "published_at": "2026-11-13",
-        "views": 242,
-        "hours": 3.6,
-        "avg_sec": 76,
-        "pct": 32.1,
-        "likes": 1,
-        "shares": 1
-      },
-      {
-        "id": "-huHLJj0VSo",
-        "title": "【ハリー・ポッターと呪いの子】The Hogwarts Express 〜 Staircase Ballet",
-        "url": "https://www.youtube.com/watch?v=-huHLJj0VSo",
-        "thumb": "https://i.ytimg.com/vi/-huHLJj0VSo/mqdefault.jpg",
-        "published_at": "2026-10-09",
-        "views": 605,
-        "hours": 1.6,
-        "avg_sec": 33,
-        "pct": 13.2,
-        "likes": 2,
-        "shares": 1
-      },
-      {
-        "id": "kQaWaPFNQIc",
-        "title": "【Dear Evan Hansen】Sincerely Me",
-        "url": "https://www.youtube.com/watch?v=kQaWaPFNQIc",
-        "thumb": "https://i.ytimg.com/vi/kQaWaPFNQIc/mqdefault.jpg",
-        "published_at": "2026-10-02",
-        "views": 264,
-        "hours": 2.1,
-        "avg_sec": 64,
-        "pct": 27.8,
-        "likes": 6,
-        "shares": 3
-      },
-      {
-        "id": "O676AFD9YO8",
-        "title": "【Hazbin Hotel】POISON",
-        "url": "https://www.youtube.com/watch?v=O676AFD9YO8",
-        "thumb": "https://i.ytimg.com/vi/O676AFD9YO8/mqdefault.jpg",
-        "published_at": "2026-09-21",
-        "views": 716,
-        "hours": 3.8,
-        "avg_sec": 38,
-        "pct": 28.6,
-        "likes": 12,
-        "shares": 0
-      },
-      {
-        "id": "7EzUs2Nk4lY",
-        "title": "【ライオン・キング】ハクナ・マタタ",
-        "url": "https://www.youtube.com/watch?v=7EzUs2Nk4lY",
-        "thumb": "https://i.ytimg.com/vi/7EzUs2Nk4lY/mqdefault.jpg",
-        "published_at": "2026-09-19",
-        "views": 482,
-        "hours": 2.7,
-        "avg_sec": 58,
-        "pct": 28.2,
-        "likes": 5,
-        "shares": 2
-      },
-      {
-        "id": "nQsbQArs12A",
-        "title": "【Bitter days, Sweet nights】Bitter days, Sweet nights",
-        "url": "https://www.youtube.com/watch?v=nQsbQArs12A",
-        "thumb": "https://i.ytimg.com/vi/nQsbQArs12A/mqdefault.jpg",
-        "published_at": "2026-09-14",
-        "views": 143,
-        "hours": 1.2,
-        "avg_sec": 60,
-        "pct": 25.7,
-        "likes": 5,
-        "shares": 6
-      },
-      {
-        "id": "RYsPrXIdbrY",
-        "title": "【ロボット・イン・ザ・ガーデン】ラストリゾート",
-        "url": "https://www.youtube.com/watch?v=RYsPrXIdbrY",
-        "thumb": "https://i.ytimg.com/vi/RYsPrXIdbrY/mqdefault.jpg",
-        "published_at": "2026-09-02",
-        "views": 336,
-        "hours": 1.8,
-        "avg_sec": 52,
-        "pct": 42.4,
-        "likes": 4,
-        "shares": 2
-      },
-      {
-        "id": "5CmSRJ2Rn_Q",
-        "title": "【How to Succeed】Brotherhood of Man",
-        "url": "https://www.youtube.com/watch?v=5CmSRJ2Rn_Q",
-        "thumb": "https://i.ytimg.com/vi/5CmSRJ2Rn_Q/mqdefault.jpg",
-        "published_at": "2026-08-21",
-        "views": 476,
-        "hours": 8.6,
-        "avg_sec": 98,
-        "pct": 31.8,
-        "likes": 8,
-        "shares": 9
-      },
-      {
-        "id": "_30B3Slg9Pc",
-        "title": "【合唱】言葉にすれば",
-        "url": "https://www.youtube.com/watch?v=_30B3Slg9Pc",
-        "thumb": "https://i.ytimg.com/vi/_30B3Slg9Pc/mqdefault.jpg",
-        "published_at": "2026-08-20",
-        "views": 275,
-        "hours": 4.5,
-        "avg_sec": 73,
-        "pct": 23.6,
-        "likes": 6,
-        "shares": 5
-      },
-      {
-        "id": "hGdfQ39eSWs",
-        "title": "【踊ってみた】「革命のDancin' night」/timelesz project",
-        "url": "https://www.youtube.com/watch?v=hGdfQ39eSWs",
-        "thumb": "https://i.ytimg.com/vi/hGdfQ39eSWs/mqdefault.jpg",
-        "published_at": "2026-08-17",
-        "views": 1518,
-        "hours": 7.3,
-        "avg_sec": 43,
-        "pct": 26.2,
-        "likes": 7,
-        "shares": 6
-      },
-      {
-        "id": "CfIXhqKJ1us",
-        "title": "【Moana2】Get Lost(迷え!)",
-        "url": "https://www.youtube.com/watch?v=CfIXhqKJ1us",
-        "thumb": "https://i.ytimg.com/vi/CfIXhqKJ1us/mqdefault.jpg",
-        "published_at": "2026-06-17",
-        "views": 274,
-        "hours": 3.9,
-        "avg_sec": 66,
-        "pct": 34.0,
-        "likes": 7,
-        "shares": 6
-      },
-      {
-        "id": "aoBcLdwzFOM",
-        "title": "【SIX】The MegaSIX",
-        "url": "https://www.youtube.com/watch?v=aoBcLdwzFOM",
-        "thumb": "https://i.ytimg.com/vi/aoBcLdwzFOM/mqdefault.jpg",
-        "published_at": "2026-06-07",
-        "views": 518,
-        "hours": 15.5,
-        "avg_sec": 120,
-        "pct": 28.6,
-        "likes": 7,
-        "shares": 13
-      },
-      {
-        "id": "aWh5Y4i34EY",
-        "title": "【デスノート THE MUSICAL】残酷な夢",
-        "url": "https://www.youtube.com/watch?v=aWh5Y4i34EY",
-        "thumb": "https://i.ytimg.com/vi/aWh5Y4i34EY/mqdefault.jpg",
-        "published_at": "2026-04-03",
-        "views": 545,
-        "hours": 11.6,
-        "avg_sec": 91,
-        "pct": 28.9,
-        "likes": 8,
-        "shares": 12
-      },
-      {
-        "id": "hvHGsXIapX0",
-        "title": "【踊ってみた】FRUITS ZIPPER「NEW KAWAII」",
-        "url": "https://www.youtube.com/watch?v=hvHGsXIapX0",
-        "thumb": "https://i.ytimg.com/vi/hvHGsXIapX0/mqdefault.jpg",
-        "published_at": "2026-03-27",
-        "views": 2459,
-        "hours": 36.6,
-        "avg_sec": 55,
-        "pct": 19.8,
-        "likes": 15,
-        "shares": 13
-      },
-      {
-        "id": "f-9YAzttmA8",
-        "title": "【The Greatest Showman】Come Alive",
-        "url": "https://www.youtube.com/watch?v=f-9YAzttmA8",
-        "thumb": "https://i.ytimg.com/vi/f-9YAzttmA8/mqdefault.jpg",
-        "published_at": "2026-02-27",
-        "views": 235,
-        "hours": 5.4,
-        "avg_sec": 94,
-        "pct": 40.3,
-        "likes": 3,
-        "shares": 4
-      },
-      {
-        "id": "cby5iG1aogk",
-        "title": "【ロボット・イン・ザ・ガーデン】ロボット・イン・ザ・ガーデン (リプライズ)",
-        "url": "https://www.youtube.com/watch?v=cby5iG1aogk",
-        "thumb": "https://i.ytimg.com/vi/cby5iG1aogk/mqdefault.jpg",
-        "published_at": "2026-02-22",
-        "views": 200,
-        "hours": 2.4,
-        "avg_sec": 54,
-        "pct": 28.1,
-        "likes": 2,
-        "shares": 2
-      },
-      {
-        "id": "5rA_XnomG54",
-        "title": "【RENT】Take Me or Leave Me",
-        "url": "https://www.youtube.com/watch?v=5rA_XnomG54",
-        "thumb": "https://i.ytimg.com/vi/5rA_XnomG54/mqdefault.jpg",
-        "published_at": "2026-02-13",
-        "views": 277,
-        "hours": 6.4,
-        "avg_sec": 88,
-        "pct": 37.4,
-        "likes": 9,
-        "shares": 6
-      },
-      {
-        "id": "CijQpY5Ny7Y",
-        "title": "【The Pink Panther】The Pink Panther Theme",
-        "url": "https://www.youtube.com/watch?v=CijQpY5Ny7Y",
-        "thumb": "https://i.ytimg.com/vi/CijQpY5Ny7Y/mqdefault.jpg",
-        "published_at": "2026-02-06",
-        "views": 157,
-        "hours": 1.4,
-        "avg_sec": 37,
-        "pct": 26.8,
-        "likes": 3,
-        "shares": 3
-      },
-      {
-        "id": "sKaj042maMA",
-        "title": "【Little Shop of Horrors】Suddenly Seymour",
-        "url": "https://www.youtube.com/watch?v=sKaj042maMA",
-        "thumb": "https://i.ytimg.com/vi/sKaj042maMA/mqdefault.jpg",
-        "published_at": "2026-01-30",
-        "views": 209,
-        "hours": 5.2,
-        "avg_sec": 99,
-        "pct": 43.8,
-        "likes": 5,
-        "shares": 2
-      },
-      {
-        "id": "E3wyLyCCahg",
-        "title": "【La La Land】Someone in the crowd",
-        "url": "https://www.youtube.com/watch?v=E3wyLyCCahg",
-        "thumb": "https://i.ytimg.com/vi/E3wyLyCCahg/mqdefault.jpg",
-        "published_at": "2026-01-23",
-        "views": 263,
-        "hours": 4.1,
-        "avg_sec": 58,
-        "pct": 21.9,
-        "likes": 7,
-        "shares": 3
-      },
-      {
-        "id": "JOXj6mypMtA",
-        "title": "【The Greatest Showman】From now on",
-        "url": "https://www.youtube.com/watch?v=JOXj6mypMtA",
-        "thumb": "https://i.ytimg.com/vi/JOXj6mypMtA/mqdefault.jpg",
-        "published_at": "2026-01-01",
-        "views": 315,
-        "hours": 7.2,
-        "avg_sec": 87,
-        "pct": 24.3,
-        "likes": 5,
-        "shares": 0
-      }
-    ],
-    "hidden_gem": {
-      "id": "sKaj042maMA",
-      "title": "【Little Shop of Horrors】Suddenly Seymour",
-      "url": "https://www.youtube.com/watch?v=sKaj042maMA",
-      "thumb": "https://i.ytimg.com/vi/sKaj042maMA/mqdefault.jpg",
-      "published_at": "2026-01-30",
-      "views": 209,
-      "hours": 5.2,
-      "avg_sec": 99,
-      "pct": 43.8,
-      "likes": 5,
-      "shares": 2
-    },
-    "traffic": [
-      {
-        "label": "YouTube検索",
-        "views": 6146,
-        "hours": 68.3
-      },
-      {
-        "label": "登録チャンネル・通知",
-        "views": 6002,
-        "hours": 65.9
-      },
-      {
-        "label": "チャンネルページ",
-        "views": 1989,
-        "hours": 34.1
-      },
-      {
-        "label": "関連動画・おすすめ",
-        "views": 1858,
-        "hours": 38.9
-      },
-      {
-        "label": "外部リンク（Slack / SNS / LINE 等）",
-        "views": 1653,
-        "hours": 24.6
-      },
-      {
-        "label": "再生リスト",
-        "views": 1364,
-        "hours": 43.5
-      },
-      {
-        "label": "直接アクセス・URL共有・その他",
-        "views": 736,
-        "hours": 16.0
-      }
-    ],
-    "devices": [
-      {
-        "label": "スマホ",
-        "views": 14890,
-        "hours": 204.8
-      },
-      {
-        "label": "PC",
-        "views": 2157,
-        "hours": 26.7
-      },
-      {
-        "label": "テレビ",
-        "views": 1810,
-        "hours": 40.9
-      },
-      {
-        "label": "タブレット",
-        "views": 1177,
-        "hours": 28.4
-      }
-    ]
-  },
-  "members": {
-    "summary": {
-      "views": 5546,
-      "hours": 168.6,
-      "avg_sec": 112,
-      "avg_pct": 27.5,
-      "likes": 45,
-      "shares": 100
-    },
-    "yoy": {
-      "prev_views": 3331,
-      "prev_hours": 136.3,
-      "views_pct": 66.5,
-      "hours_pct": 23.7
-    },
-    "uploads": {
-      "count": 147,
-      "prev_year_count": 112,
-      "yoy_pct": 31.2
-    },
-    "categories": [
-      {
-        "key": "performance",
-        "label_ja": "本番映像",
-        "label_en": "Performance",
-        "views": 2374,
-        "hours": 85.8,
-        "views_2026": 1488,
-        "hours_2026": 60.8,
-        "uploads_2026": 46,
-        "total_videos": 123,
+  "scopes": {
+    "2026": {
+      "period": {
+        "start_date": "2026-01-01",
+        "end_date": "2026-12-22"
+      },
+      "trend_mode": "monthly",
+      "combined": {
+        "views": 25587,
+        "hours": 469.6,
+        "likes": 263,
+        "shares": 245,
+        "yoy": {
+          "views_pct": 108.2,
+          "hours_pct": 60.8
+        },
+        "uploads": {
+          "count": 171,
+          "prev_year_count": 132,
+          "yoy_pct": 29.5
+        }
+      },
+      "public": {
+        "channel": {
+          "title": "Otsumami Musical",
+          "subscribers": 7230,
+          "lifetime_views": 111554,
+          "video_count": 65
+        },
+        "summary": {
+          "views": 20041,
+          "hours": 301.0,
+          "avg_sec": 71,
+          "avg_pct": 30.0,
+          "likes": 218,
+          "shares": 145
+        },
+        "yoy": {
+          "views_pct": 123.7,
+          "hours_pct": 93.2
+        },
+        "uploads": {
+          "count": 24,
+          "prev_year_count": 20,
+          "yoy_pct": 20.0
+        },
+        "trend": [
+          {
+            "key": "2026-01",
+            "label": "1月",
+            "views": 903,
+            "hours": 18.4
+          },
+          {
+            "key": "2026-02",
+            "label": "2月",
+            "views": 1143,
+            "hours": 26.8
+          },
+          {
+            "key": "2026-03",
+            "label": "3月",
+            "views": 2028,
+            "hours": 33.7
+          },
+          {
+            "key": "2026-04",
+            "label": "4月",
+            "views": 1699,
+            "hours": 31.8
+          },
+          {
+            "key": "2026-05",
+            "label": "5月",
+            "views": 577,
+            "hours": 11.0
+          },
+          {
+            "key": "2026-06",
+            "label": "6月",
+            "views": 857,
+            "hours": 22.0
+          },
+          {
+            "key": "2026-07",
+            "label": "7月",
+            "views": 759,
+            "hours": 17.5
+          },
+          {
+            "key": "2026-08",
+            "label": "8月",
+            "views": 1647,
+            "hours": 30.6
+          },
+          {
+            "key": "2026-09",
+            "label": "9月",
+            "views": 3523,
+            "hours": 33.0
+          },
+          {
+            "key": "2026-10",
+            "label": "10月",
+            "views": 3685,
+            "hours": 33.2
+          },
+          {
+            "key": "2026-11",
+            "label": "11月",
+            "views": 1954,
+            "hours": 24.5
+          },
+          {
+            "key": "2026-12",
+            "label": "12月",
+            "views": 1266,
+            "hours": 15.7
+          }
+        ],
         "videos": [
           {
-            "title": "おつまみ vol7 26/03",
-            "published_at": "2026-04-04",
-            "views": 129,
-            "hours": 2.8,
-            "avg_sec": 87,
-            "pct": 32.0
+            "id": "hvHGsXIapX0",
+            "title": "【踊ってみた】FRUITS ZIPPER「NEW KAWAII」",
+            "url": "https://www.youtube.com/watch?v=hvHGsXIapX0",
+            "thumb": "https://i.ytimg.com/vi/hvHGsXIapX0/mqdefault.jpg",
+            "published_at": "2026-03-27",
+            "views": 2459,
+            "hours": 36.6,
+            "avg_sec": 55,
+            "pct": 19.8,
+            "likes": 15,
+            "shares": 13
           },
           {
-            "title": "NEW KAWAII",
-            "published_at": "2025-08-31",
-            "views": 121,
-            "hours": 3.5,
-            "avg_sec": 106,
-            "pct": 38.0
+            "id": "hGdfQ39eSWs",
+            "title": "【踊ってみた】「革命のDancin' night」/timelesz project",
+            "url": "https://www.youtube.com/watch?v=hGdfQ39eSWs",
+            "thumb": "https://i.ytimg.com/vi/hGdfQ39eSWs/mqdefault.jpg",
+            "published_at": "2026-08-17",
+            "views": 1518,
+            "hours": 7.3,
+            "avg_sec": 43,
+            "pct": 26.2,
+            "likes": 7,
+            "shares": 6
           },
           {
-            "title": "盛れ！ミ・アモーレ",
-            "published_at": "2026-10-25",
-            "views": 114,
-            "hours": 5.8,
-            "avg_sec": 190,
-            "pct": 62.1
+            "id": "O676AFD9YO8",
+            "title": "【Hazbin Hotel】POISON",
+            "url": "https://www.youtube.com/watch?v=O676AFD9YO8",
+            "thumb": "https://i.ytimg.com/vi/O676AFD9YO8/mqdefault.jpg",
+            "published_at": "2026-09-21",
+            "views": 716,
+            "hours": 3.8,
+            "avg_sec": 38,
+            "pct": 28.6,
+            "likes": 12,
+            "shares": 0
           },
           {
-            "title": "おつまみ vol6 25/08",
-            "published_at": "2025-09-06",
-            "views": 108,
-            "hours": 3.0,
-            "avg_sec": 99,
-            "pct": 28.7
-          },
-          {
-            "title": "Brotherhood of Men",
-            "published_at": "2026-03-29",
-            "views": 80,
-            "hours": 4.5,
-            "avg_sec": 201,
-            "pct": 41.9
-          },
-          {
-            "title": "おつまみ vol8 26/10",
-            "published_at": "2026-11-04",
-            "views": 79,
-            "hours": 2.5,
-            "avg_sec": 115,
-            "pct": 31.9
-          },
-          {
-            "title": "QUEEN's Sanctuary",
-            "published_at": "2026-10-25",
-            "views": 65,
-            "hours": 2.6,
-            "avg_sec": 155,
-            "pct": 54.6
-          },
-          {
-            "title": "Ex Waves",
-            "published_at": "2025-08-31",
-            "views": 62,
-            "hours": 3.2,
-            "avg_sec": 183,
-            "pct": 65.7
-          },
-          {
-            "title": "本番_vol8_サイドカメラ",
-            "published_at": "2026-10-26",
-            "views": 55,
-            "hours": 4.5,
-            "avg_sec": 296,
-            "pct": 4.7
-          },
-          {
-            "title": "Poison",
-            "published_at": "2026-03-29",
-            "views": 54,
+            "id": "-huHLJj0VSo",
+            "title": "【ハリー・ポッターと呪いの子】The Hogwarts Express 〜 Staircase Ballet",
+            "url": "https://www.youtube.com/watch?v=-huHLJj0VSo",
+            "thumb": "https://i.ytimg.com/vi/-huHLJj0VSo/mqdefault.jpg",
+            "published_at": "2026-10-09",
+            "views": 605,
             "hours": 1.6,
-            "avg_sec": 107,
-            "pct": 38.1
+            "avg_sec": 33,
+            "pct": 13.2,
+            "likes": 2,
+            "shares": 1
           },
           {
-            "title": "The Greatest Show",
-            "published_at": "2026-10-25",
-            "views": 54,
-            "hours": 2.4,
-            "avg_sec": 163,
-            "pct": 46.6
+            "id": "aWh5Y4i34EY",
+            "title": "【デスノート THE MUSICAL】残酷な夢",
+            "url": "https://www.youtube.com/watch?v=aWh5Y4i34EY",
+            "thumb": "https://i.ytimg.com/vi/aWh5Y4i34EY/mqdefault.jpg",
+            "published_at": "2026-04-03",
+            "views": 545,
+            "hours": 11.6,
+            "avg_sec": 91,
+            "pct": 28.9,
+            "likes": 8,
+            "shares": 12
           },
           {
-            "title": "ハーモニー・イン・カラー",
-            "published_at": "2026-10-25",
-            "views": 51,
-            "hours": 4.2,
-            "avg_sec": 303,
-            "pct": 34.8
-          }
-        ],
-        "top_retention": [
-          {
-            "title": "革命のDancing Night",
-            "published_at": "2026-03-29",
-            "views": 43,
-            "hours": 2.8,
-            "avg_sec": 232,
-            "pct": 98.0
+            "id": "aoBcLdwzFOM",
+            "title": "【SIX】The MegaSIX",
+            "url": "https://www.youtube.com/watch?v=aoBcLdwzFOM",
+            "thumb": "https://i.ytimg.com/vi/aoBcLdwzFOM/mqdefault.jpg",
+            "published_at": "2026-06-07",
+            "views": 518,
+            "hours": 15.5,
+            "avg_sec": 120,
+            "pct": 28.6,
+            "likes": 7,
+            "shares": 13
           },
           {
-            "title": "One Short Day",
-            "published_at": "2025-08-31",
-            "views": 22,
-            "hours": 0.5,
-            "avg_sec": 86,
-            "pct": 92.4
+            "id": "7EzUs2Nk4lY",
+            "title": "【ライオン・キング】ハクナ・マタタ",
+            "url": "https://www.youtube.com/watch?v=7EzUs2Nk4lY",
+            "thumb": "https://i.ytimg.com/vi/7EzUs2Nk4lY/mqdefault.jpg",
+            "published_at": "2026-09-19",
+            "views": 482,
+            "hours": 2.7,
+            "avg_sec": 58,
+            "pct": 28.2,
+            "likes": 5,
+            "shares": 2
           },
           {
-            "title": "女王は私",
-            "published_at": "2026-10-25",
-            "views": 14,
-            "hours": 0.8,
-            "avg_sec": 208,
-            "pct": 89.0
-          },
-          {
-            "title": "+Addition",
-            "published_at": "2026-10-25",
-            "views": 16,
-            "hours": 0.7,
-            "avg_sec": 162,
-            "pct": 69.3
-          },
-          {
-            "title": "Poison サイドカメラ",
-            "published_at": "2026-03-29",
-            "views": 17,
-            "hours": 0.4,
-            "avg_sec": 87,
-            "pct": 66.1
-          },
-          {
-            "title": "Ex Waves",
-            "published_at": "2025-08-31",
-            "views": 62,
-            "hours": 3.2,
-            "avg_sec": 183,
-            "pct": 65.7
-          },
-          {
-            "title": "ハクナマタタ",
-            "published_at": "2026-03-29",
-            "views": 20,
-            "hours": 1.1,
-            "avg_sec": 211,
-            "pct": 64.4
-          },
-          {
-            "title": "革命のDancing Night サイドカメラ",
-            "published_at": "2026-03-29",
-            "views": 18,
-            "hours": 0.5,
-            "avg_sec": 104,
-            "pct": 63.9
-          },
-          {
-            "title": "Six MegaSix サイドカメラ",
-            "published_at": "2026-03-29",
-            "views": 22,
-            "hours": 1.7,
-            "avg_sec": 275,
-            "pct": 63.7
-          },
-          {
-            "title": "僕にピアノが聴こえないなら",
-            "published_at": "2026-10-25",
-            "views": 15,
-            "hours": 1.0,
-            "avg_sec": 245,
-            "pct": 62.7
-          }
-        ],
-        "videos_2026": [
-          {
-            "title": "おつまみ vol7 26/03",
-            "published_at": "2026-04-04",
-            "views": 129,
-            "hours": 2.8,
-            "avg_sec": 87,
-            "pct": 32.0
-          },
-          {
-            "title": "盛れ！ミ・アモーレ",
-            "published_at": "2026-10-25",
-            "views": 114,
-            "hours": 5.8,
-            "avg_sec": 190,
-            "pct": 62.1
-          },
-          {
-            "title": "Brotherhood of Men",
-            "published_at": "2026-03-29",
-            "views": 80,
-            "hours": 4.5,
-            "avg_sec": 201,
-            "pct": 41.9
-          },
-          {
-            "title": "おつまみ vol8 26/10",
-            "published_at": "2026-11-04",
-            "views": 79,
-            "hours": 2.5,
-            "avg_sec": 115,
-            "pct": 31.9
-          },
-          {
-            "title": "QUEEN's Sanctuary",
-            "published_at": "2026-10-25",
-            "views": 65,
-            "hours": 2.6,
-            "avg_sec": 155,
-            "pct": 54.6
-          },
-          {
-            "title": "本番_vol8_サイドカメラ",
-            "published_at": "2026-10-26",
-            "views": 55,
-            "hours": 4.5,
-            "avg_sec": 296,
-            "pct": 4.7
-          },
-          {
-            "title": "Poison",
-            "published_at": "2026-03-29",
-            "views": 54,
-            "hours": 1.6,
-            "avg_sec": 107,
-            "pct": 38.1
-          },
-          {
-            "title": "The Greatest Show",
-            "published_at": "2026-10-25",
-            "views": 54,
-            "hours": 2.4,
-            "avg_sec": 163,
-            "pct": 46.6
-          },
-          {
-            "title": "ハーモニー・イン・カラー",
-            "published_at": "2026-10-25",
-            "views": 51,
-            "hours": 4.2,
-            "avg_sec": 303,
-            "pct": 34.8
-          },
-          {
-            "title": "ラストリゾート",
-            "published_at": "2026-03-29",
-            "views": 49,
-            "hours": 1.3,
+            "id": "5CmSRJ2Rn_Q",
+            "title": "【How to Succeed】Brotherhood of Man",
+            "url": "https://www.youtube.com/watch?v=5CmSRJ2Rn_Q",
+            "thumb": "https://i.ytimg.com/vi/5CmSRJ2Rn_Q/mqdefault.jpg",
+            "published_at": "2026-08-21",
+            "views": 476,
+            "hours": 8.6,
             "avg_sec": 98,
-            "pct": 53.5
+            "pct": 31.8,
+            "likes": 8,
+            "shares": 9
           },
           {
-            "title": "ハモカラ サイドカメラ",
-            "published_at": "2026-10-27",
-            "views": 45,
+            "id": "RYsPrXIdbrY",
+            "title": "【ロボット・イン・ザ・ガーデン】ラストリゾート",
+            "url": "https://www.youtube.com/watch?v=RYsPrXIdbrY",
+            "thumb": "https://i.ytimg.com/vi/RYsPrXIdbrY/mqdefault.jpg",
+            "published_at": "2026-09-02",
+            "views": 336,
             "hours": 1.8,
-            "avg_sec": 145,
-            "pct": 16.3
+            "avg_sec": 52,
+            "pct": 42.4,
+            "likes": 4,
+            "shares": 2
           },
           {
-            "title": "革命のDancing Night",
-            "published_at": "2026-03-29",
-            "views": 43,
-            "hours": 2.8,
-            "avg_sec": 232,
-            "pct": 98.0
+            "id": "JOXj6mypMtA",
+            "title": "【The Greatest Showman】From now on",
+            "url": "https://www.youtube.com/watch?v=JOXj6mypMtA",
+            "thumb": "https://i.ytimg.com/vi/JOXj6mypMtA/mqdefault.jpg",
+            "published_at": "2026-01-01",
+            "views": 315,
+            "hours": 7.2,
+            "avg_sec": 87,
+            "pct": 24.3,
+            "likes": 5,
+            "shares": 0
+          },
+          {
+            "id": "bmfzecWimz0",
+            "title": "【踊ってみた】[A]ddiction",
+            "url": "https://www.youtube.com/watch?v=bmfzecWimz0",
+            "thumb": "https://i.ytimg.com/vi/bmfzecWimz0/mqdefault.jpg",
+            "published_at": "2026-11-20",
+            "views": 294,
+            "hours": 3.0,
+            "avg_sec": 63,
+            "pct": 31.2,
+            "likes": 2,
+            "shares": 5
+          },
+          {
+            "id": "5rA_XnomG54",
+            "title": "【RENT】Take Me or Leave Me",
+            "url": "https://www.youtube.com/watch?v=5rA_XnomG54",
+            "thumb": "https://i.ytimg.com/vi/5rA_XnomG54/mqdefault.jpg",
+            "published_at": "2026-02-13",
+            "views": 277,
+            "hours": 6.4,
+            "avg_sec": 88,
+            "pct": 37.4,
+            "likes": 9,
+            "shares": 6
+          },
+          {
+            "id": "_30B3Slg9Pc",
+            "title": "【合唱】言葉にすれば",
+            "url": "https://www.youtube.com/watch?v=_30B3Slg9Pc",
+            "thumb": "https://i.ytimg.com/vi/_30B3Slg9Pc/mqdefault.jpg",
+            "published_at": "2026-08-20",
+            "views": 275,
+            "hours": 4.5,
+            "avg_sec": 73,
+            "pct": 23.6,
+            "likes": 6,
+            "shares": 5
+          },
+          {
+            "id": "CfIXhqKJ1us",
+            "title": "【Moana2】Get Lost(迷え!)",
+            "url": "https://www.youtube.com/watch?v=CfIXhqKJ1us",
+            "thumb": "https://i.ytimg.com/vi/CfIXhqKJ1us/mqdefault.jpg",
+            "published_at": "2026-06-17",
+            "views": 274,
+            "hours": 3.9,
+            "avg_sec": 66,
+            "pct": 34.0,
+            "likes": 7,
+            "shares": 6
+          },
+          {
+            "id": "kQaWaPFNQIc",
+            "title": "【Dear Evan Hansen】Sincerely Me",
+            "url": "https://www.youtube.com/watch?v=kQaWaPFNQIc",
+            "thumb": "https://i.ytimg.com/vi/kQaWaPFNQIc/mqdefault.jpg",
+            "published_at": "2026-10-02",
+            "views": 264,
+            "hours": 2.1,
+            "avg_sec": 64,
+            "pct": 27.8,
+            "likes": 6,
+            "shares": 3
+          },
+          {
+            "id": "E3wyLyCCahg",
+            "title": "【La La Land】Someone in the crowd",
+            "url": "https://www.youtube.com/watch?v=E3wyLyCCahg",
+            "thumb": "https://i.ytimg.com/vi/E3wyLyCCahg/mqdefault.jpg",
+            "published_at": "2026-01-23",
+            "views": 263,
+            "hours": 4.1,
+            "avg_sec": 58,
+            "pct": 21.9,
+            "likes": 7,
+            "shares": 3
+          },
+          {
+            "id": "S8XSFAbw2aE",
+            "title": "【踊ってみた】QUEEN'S Sanctuary/ ヒプノシスマイク",
+            "url": "https://www.youtube.com/watch?v=S8XSFAbw2aE",
+            "thumb": "https://i.ytimg.com/vi/S8XSFAbw2aE/mqdefault.jpg",
+            "published_at": "2026-11-13",
+            "views": 242,
+            "hours": 3.6,
+            "avg_sec": 76,
+            "pct": 32.1,
+            "likes": 1,
+            "shares": 1
+          },
+          {
+            "id": "f-9YAzttmA8",
+            "title": "【The Greatest Showman】Come Alive",
+            "url": "https://www.youtube.com/watch?v=f-9YAzttmA8",
+            "thumb": "https://i.ytimg.com/vi/f-9YAzttmA8/mqdefault.jpg",
+            "published_at": "2026-02-27",
+            "views": 235,
+            "hours": 5.4,
+            "avg_sec": 94,
+            "pct": 40.3,
+            "likes": 3,
+            "shares": 4
+          },
+          {
+            "id": "sKaj042maMA",
+            "title": "【Little Shop of Horrors】Suddenly Seymour",
+            "url": "https://www.youtube.com/watch?v=sKaj042maMA",
+            "thumb": "https://i.ytimg.com/vi/sKaj042maMA/mqdefault.jpg",
+            "published_at": "2026-01-30",
+            "views": 209,
+            "hours": 5.2,
+            "avg_sec": 99,
+            "pct": 43.8,
+            "likes": 5,
+            "shares": 2
+          },
+          {
+            "id": "cby5iG1aogk",
+            "title": "【ロボット・イン・ザ・ガーデン】ロボット・イン・ザ・ガーデン (リプライズ)",
+            "url": "https://www.youtube.com/watch?v=cby5iG1aogk",
+            "thumb": "https://i.ytimg.com/vi/cby5iG1aogk/mqdefault.jpg",
+            "published_at": "2026-02-22",
+            "views": 200,
+            "hours": 2.4,
+            "avg_sec": 54,
+            "pct": 28.1,
+            "likes": 2,
+            "shares": 2
+          },
+          {
+            "id": "6cy_WMayL50",
+            "title": "【踊ってみた】エミリーと15の約束/ majiko",
+            "url": "https://www.youtube.com/watch?v=6cy_WMayL50",
+            "thumb": "https://i.ytimg.com/vi/6cy_WMayL50/mqdefault.jpg",
+            "published_at": "2026-12-04",
+            "views": 174,
+            "hours": 1.1,
+            "avg_sec": 61,
+            "pct": 20.8,
+            "likes": 3,
+            "shares": 1
+          },
+          {
+            "id": "F8lGKOemGhs",
+            "title": "【歌って踊ってみた】HANA「Blue Jeans」",
+            "url": "https://www.youtube.com/watch?v=F8lGKOemGhs",
+            "thumb": "https://i.ytimg.com/vi/F8lGKOemGhs/mqdefault.jpg",
+            "published_at": "2026-12-18",
+            "views": 169,
+            "hours": 1.8,
+            "avg_sec": 72,
+            "pct": 33.6,
+            "likes": 4,
+            "shares": 2
+          },
+          {
+            "id": "CijQpY5Ny7Y",
+            "title": "【The Pink Panther】The Pink Panther Theme",
+            "url": "https://www.youtube.com/watch?v=CijQpY5Ny7Y",
+            "thumb": "https://i.ytimg.com/vi/CijQpY5Ny7Y/mqdefault.jpg",
+            "published_at": "2026-02-06",
+            "views": 157,
+            "hours": 1.4,
+            "avg_sec": 37,
+            "pct": 26.8,
+            "likes": 3,
+            "shares": 3
+          },
+          {
+            "id": "nQsbQArs12A",
+            "title": "【Bitter days, Sweet nights】Bitter days, Sweet nights",
+            "url": "https://www.youtube.com/watch?v=nQsbQArs12A",
+            "thumb": "https://i.ytimg.com/vi/nQsbQArs12A/mqdefault.jpg",
+            "published_at": "2026-09-14",
+            "views": 143,
+            "hours": 1.2,
+            "avg_sec": 60,
+            "pct": 25.7,
+            "likes": 5,
+            "shares": 6
           }
         ],
-        "top_retention_2026": [
+        "top_retention": [
           {
-            "title": "革命のDancing Night",
-            "published_at": "2026-03-29",
-            "views": 43,
-            "hours": 2.8,
-            "avg_sec": 232,
-            "pct": 98.0
+            "id": "sKaj042maMA",
+            "title": "【Little Shop of Horrors】Suddenly Seymour",
+            "url": "https://www.youtube.com/watch?v=sKaj042maMA",
+            "thumb": "https://i.ytimg.com/vi/sKaj042maMA/mqdefault.jpg",
+            "published_at": "2026-01-30",
+            "views": 209,
+            "hours": 5.2,
+            "avg_sec": 99,
+            "pct": 43.8,
+            "likes": 5,
+            "shares": 2
           },
           {
-            "title": "女王は私",
-            "published_at": "2026-10-25",
-            "views": 14,
-            "hours": 0.8,
-            "avg_sec": 208,
-            "pct": 89.0
+            "id": "RYsPrXIdbrY",
+            "title": "【ロボット・イン・ザ・ガーデン】ラストリゾート",
+            "url": "https://www.youtube.com/watch?v=RYsPrXIdbrY",
+            "thumb": "https://i.ytimg.com/vi/RYsPrXIdbrY/mqdefault.jpg",
+            "published_at": "2026-09-02",
+            "views": 336,
+            "hours": 1.8,
+            "avg_sec": 52,
+            "pct": 42.4,
+            "likes": 4,
+            "shares": 2
           },
           {
-            "title": "+Addition",
-            "published_at": "2026-10-25",
-            "views": 16,
-            "hours": 0.7,
-            "avg_sec": 162,
-            "pct": 69.3
+            "id": "f-9YAzttmA8",
+            "title": "【The Greatest Showman】Come Alive",
+            "url": "https://www.youtube.com/watch?v=f-9YAzttmA8",
+            "thumb": "https://i.ytimg.com/vi/f-9YAzttmA8/mqdefault.jpg",
+            "published_at": "2026-02-27",
+            "views": 235,
+            "hours": 5.4,
+            "avg_sec": 94,
+            "pct": 40.3,
+            "likes": 3,
+            "shares": 4
           },
           {
-            "title": "Poison サイドカメラ",
-            "published_at": "2026-03-29",
-            "views": 17,
-            "hours": 0.4,
-            "avg_sec": 87,
-            "pct": 66.1
+            "id": "5rA_XnomG54",
+            "title": "【RENT】Take Me or Leave Me",
+            "url": "https://www.youtube.com/watch?v=5rA_XnomG54",
+            "thumb": "https://i.ytimg.com/vi/5rA_XnomG54/mqdefault.jpg",
+            "published_at": "2026-02-13",
+            "views": 277,
+            "hours": 6.4,
+            "avg_sec": 88,
+            "pct": 37.4,
+            "likes": 9,
+            "shares": 6
           },
           {
-            "title": "ハクナマタタ",
-            "published_at": "2026-03-29",
-            "views": 20,
+            "id": "CfIXhqKJ1us",
+            "title": "【Moana2】Get Lost(迷え!)",
+            "url": "https://www.youtube.com/watch?v=CfIXhqKJ1us",
+            "thumb": "https://i.ytimg.com/vi/CfIXhqKJ1us/mqdefault.jpg",
+            "published_at": "2026-06-17",
+            "views": 274,
+            "hours": 3.9,
+            "avg_sec": 66,
+            "pct": 34.0,
+            "likes": 7,
+            "shares": 6
+          },
+          {
+            "id": "F8lGKOemGhs",
+            "title": "【歌って踊ってみた】HANA「Blue Jeans」",
+            "url": "https://www.youtube.com/watch?v=F8lGKOemGhs",
+            "thumb": "https://i.ytimg.com/vi/F8lGKOemGhs/mqdefault.jpg",
+            "published_at": "2026-12-18",
+            "views": 169,
+            "hours": 1.8,
+            "avg_sec": 72,
+            "pct": 33.6,
+            "likes": 4,
+            "shares": 2
+          },
+          {
+            "id": "S8XSFAbw2aE",
+            "title": "【踊ってみた】QUEEN'S Sanctuary/ ヒプノシスマイク",
+            "url": "https://www.youtube.com/watch?v=S8XSFAbw2aE",
+            "thumb": "https://i.ytimg.com/vi/S8XSFAbw2aE/mqdefault.jpg",
+            "published_at": "2026-11-13",
+            "views": 242,
+            "hours": 3.6,
+            "avg_sec": 76,
+            "pct": 32.1,
+            "likes": 1,
+            "shares": 1
+          },
+          {
+            "id": "5CmSRJ2Rn_Q",
+            "title": "【How to Succeed】Brotherhood of Man",
+            "url": "https://www.youtube.com/watch?v=5CmSRJ2Rn_Q",
+            "thumb": "https://i.ytimg.com/vi/5CmSRJ2Rn_Q/mqdefault.jpg",
+            "published_at": "2026-08-21",
+            "views": 476,
+            "hours": 8.6,
+            "avg_sec": 98,
+            "pct": 31.8,
+            "likes": 8,
+            "shares": 9
+          },
+          {
+            "id": "bmfzecWimz0",
+            "title": "【踊ってみた】[A]ddiction",
+            "url": "https://www.youtube.com/watch?v=bmfzecWimz0",
+            "thumb": "https://i.ytimg.com/vi/bmfzecWimz0/mqdefault.jpg",
+            "published_at": "2026-11-20",
+            "views": 294,
+            "hours": 3.0,
+            "avg_sec": 63,
+            "pct": 31.2,
+            "likes": 2,
+            "shares": 5
+          },
+          {
+            "id": "aWh5Y4i34EY",
+            "title": "【デスノート THE MUSICAL】残酷な夢",
+            "url": "https://www.youtube.com/watch?v=aWh5Y4i34EY",
+            "thumb": "https://i.ytimg.com/vi/aWh5Y4i34EY/mqdefault.jpg",
+            "published_at": "2026-04-03",
+            "views": 545,
+            "hours": 11.6,
+            "avg_sec": 91,
+            "pct": 28.9,
+            "likes": 8,
+            "shares": 12
+          }
+        ],
+        "releases_2026": [
+          {
+            "id": "F8lGKOemGhs",
+            "title": "【歌って踊ってみた】HANA「Blue Jeans」",
+            "url": "https://www.youtube.com/watch?v=F8lGKOemGhs",
+            "thumb": "https://i.ytimg.com/vi/F8lGKOemGhs/mqdefault.jpg",
+            "published_at": "2026-12-18",
+            "views": 169,
+            "hours": 1.8,
+            "avg_sec": 72,
+            "pct": 33.6,
+            "likes": 4,
+            "shares": 2
+          },
+          {
+            "id": "6cy_WMayL50",
+            "title": "【踊ってみた】エミリーと15の約束/ majiko",
+            "url": "https://www.youtube.com/watch?v=6cy_WMayL50",
+            "thumb": "https://i.ytimg.com/vi/6cy_WMayL50/mqdefault.jpg",
+            "published_at": "2026-12-04",
+            "views": 174,
             "hours": 1.1,
-            "avg_sec": 211,
-            "pct": 64.4
+            "avg_sec": 61,
+            "pct": 20.8,
+            "likes": 3,
+            "shares": 1
           },
           {
-            "title": "革命のDancing Night サイドカメラ",
+            "id": "bmfzecWimz0",
+            "title": "【踊ってみた】[A]ddiction",
+            "url": "https://www.youtube.com/watch?v=bmfzecWimz0",
+            "thumb": "https://i.ytimg.com/vi/bmfzecWimz0/mqdefault.jpg",
+            "published_at": "2026-11-20",
+            "views": 294,
+            "hours": 3.0,
+            "avg_sec": 63,
+            "pct": 31.2,
+            "likes": 2,
+            "shares": 5
+          },
+          {
+            "id": "S8XSFAbw2aE",
+            "title": "【踊ってみた】QUEEN'S Sanctuary/ ヒプノシスマイク",
+            "url": "https://www.youtube.com/watch?v=S8XSFAbw2aE",
+            "thumb": "https://i.ytimg.com/vi/S8XSFAbw2aE/mqdefault.jpg",
+            "published_at": "2026-11-13",
+            "views": 242,
+            "hours": 3.6,
+            "avg_sec": 76,
+            "pct": 32.1,
+            "likes": 1,
+            "shares": 1
+          },
+          {
+            "id": "-huHLJj0VSo",
+            "title": "【ハリー・ポッターと呪いの子】The Hogwarts Express 〜 Staircase Ballet",
+            "url": "https://www.youtube.com/watch?v=-huHLJj0VSo",
+            "thumb": "https://i.ytimg.com/vi/-huHLJj0VSo/mqdefault.jpg",
+            "published_at": "2026-10-09",
+            "views": 605,
+            "hours": 1.6,
+            "avg_sec": 33,
+            "pct": 13.2,
+            "likes": 2,
+            "shares": 1
+          },
+          {
+            "id": "kQaWaPFNQIc",
+            "title": "【Dear Evan Hansen】Sincerely Me",
+            "url": "https://www.youtube.com/watch?v=kQaWaPFNQIc",
+            "thumb": "https://i.ytimg.com/vi/kQaWaPFNQIc/mqdefault.jpg",
+            "published_at": "2026-10-02",
+            "views": 264,
+            "hours": 2.1,
+            "avg_sec": 64,
+            "pct": 27.8,
+            "likes": 6,
+            "shares": 3
+          },
+          {
+            "id": "O676AFD9YO8",
+            "title": "【Hazbin Hotel】POISON",
+            "url": "https://www.youtube.com/watch?v=O676AFD9YO8",
+            "thumb": "https://i.ytimg.com/vi/O676AFD9YO8/mqdefault.jpg",
+            "published_at": "2026-09-21",
+            "views": 716,
+            "hours": 3.8,
+            "avg_sec": 38,
+            "pct": 28.6,
+            "likes": 12,
+            "shares": 0
+          },
+          {
+            "id": "7EzUs2Nk4lY",
+            "title": "【ライオン・キング】ハクナ・マタタ",
+            "url": "https://www.youtube.com/watch?v=7EzUs2Nk4lY",
+            "thumb": "https://i.ytimg.com/vi/7EzUs2Nk4lY/mqdefault.jpg",
+            "published_at": "2026-09-19",
+            "views": 482,
+            "hours": 2.7,
+            "avg_sec": 58,
+            "pct": 28.2,
+            "likes": 5,
+            "shares": 2
+          },
+          {
+            "id": "nQsbQArs12A",
+            "title": "【Bitter days, Sweet nights】Bitter days, Sweet nights",
+            "url": "https://www.youtube.com/watch?v=nQsbQArs12A",
+            "thumb": "https://i.ytimg.com/vi/nQsbQArs12A/mqdefault.jpg",
+            "published_at": "2026-09-14",
+            "views": 143,
+            "hours": 1.2,
+            "avg_sec": 60,
+            "pct": 25.7,
+            "likes": 5,
+            "shares": 6
+          },
+          {
+            "id": "RYsPrXIdbrY",
+            "title": "【ロボット・イン・ザ・ガーデン】ラストリゾート",
+            "url": "https://www.youtube.com/watch?v=RYsPrXIdbrY",
+            "thumb": "https://i.ytimg.com/vi/RYsPrXIdbrY/mqdefault.jpg",
+            "published_at": "2026-09-02",
+            "views": 336,
+            "hours": 1.8,
+            "avg_sec": 52,
+            "pct": 42.4,
+            "likes": 4,
+            "shares": 2
+          },
+          {
+            "id": "5CmSRJ2Rn_Q",
+            "title": "【How to Succeed】Brotherhood of Man",
+            "url": "https://www.youtube.com/watch?v=5CmSRJ2Rn_Q",
+            "thumb": "https://i.ytimg.com/vi/5CmSRJ2Rn_Q/mqdefault.jpg",
+            "published_at": "2026-08-21",
+            "views": 476,
+            "hours": 8.6,
+            "avg_sec": 98,
+            "pct": 31.8,
+            "likes": 8,
+            "shares": 9
+          },
+          {
+            "id": "_30B3Slg9Pc",
+            "title": "【合唱】言葉にすれば",
+            "url": "https://www.youtube.com/watch?v=_30B3Slg9Pc",
+            "thumb": "https://i.ytimg.com/vi/_30B3Slg9Pc/mqdefault.jpg",
+            "published_at": "2026-08-20",
+            "views": 275,
+            "hours": 4.5,
+            "avg_sec": 73,
+            "pct": 23.6,
+            "likes": 6,
+            "shares": 5
+          },
+          {
+            "id": "hGdfQ39eSWs",
+            "title": "【踊ってみた】「革命のDancin' night」/timelesz project",
+            "url": "https://www.youtube.com/watch?v=hGdfQ39eSWs",
+            "thumb": "https://i.ytimg.com/vi/hGdfQ39eSWs/mqdefault.jpg",
+            "published_at": "2026-08-17",
+            "views": 1518,
+            "hours": 7.3,
+            "avg_sec": 43,
+            "pct": 26.2,
+            "likes": 7,
+            "shares": 6
+          },
+          {
+            "id": "CfIXhqKJ1us",
+            "title": "【Moana2】Get Lost(迷え!)",
+            "url": "https://www.youtube.com/watch?v=CfIXhqKJ1us",
+            "thumb": "https://i.ytimg.com/vi/CfIXhqKJ1us/mqdefault.jpg",
+            "published_at": "2026-06-17",
+            "views": 274,
+            "hours": 3.9,
+            "avg_sec": 66,
+            "pct": 34.0,
+            "likes": 7,
+            "shares": 6
+          },
+          {
+            "id": "aoBcLdwzFOM",
+            "title": "【SIX】The MegaSIX",
+            "url": "https://www.youtube.com/watch?v=aoBcLdwzFOM",
+            "thumb": "https://i.ytimg.com/vi/aoBcLdwzFOM/mqdefault.jpg",
+            "published_at": "2026-06-07",
+            "views": 518,
+            "hours": 15.5,
+            "avg_sec": 120,
+            "pct": 28.6,
+            "likes": 7,
+            "shares": 13
+          },
+          {
+            "id": "aWh5Y4i34EY",
+            "title": "【デスノート THE MUSICAL】残酷な夢",
+            "url": "https://www.youtube.com/watch?v=aWh5Y4i34EY",
+            "thumb": "https://i.ytimg.com/vi/aWh5Y4i34EY/mqdefault.jpg",
+            "published_at": "2026-04-03",
+            "views": 545,
+            "hours": 11.6,
+            "avg_sec": 91,
+            "pct": 28.9,
+            "likes": 8,
+            "shares": 12
+          },
+          {
+            "id": "hvHGsXIapX0",
+            "title": "【踊ってみた】FRUITS ZIPPER「NEW KAWAII」",
+            "url": "https://www.youtube.com/watch?v=hvHGsXIapX0",
+            "thumb": "https://i.ytimg.com/vi/hvHGsXIapX0/mqdefault.jpg",
+            "published_at": "2026-03-27",
+            "views": 2459,
+            "hours": 36.6,
+            "avg_sec": 55,
+            "pct": 19.8,
+            "likes": 15,
+            "shares": 13
+          },
+          {
+            "id": "f-9YAzttmA8",
+            "title": "【The Greatest Showman】Come Alive",
+            "url": "https://www.youtube.com/watch?v=f-9YAzttmA8",
+            "thumb": "https://i.ytimg.com/vi/f-9YAzttmA8/mqdefault.jpg",
+            "published_at": "2026-02-27",
+            "views": 235,
+            "hours": 5.4,
+            "avg_sec": 94,
+            "pct": 40.3,
+            "likes": 3,
+            "shares": 4
+          },
+          {
+            "id": "cby5iG1aogk",
+            "title": "【ロボット・イン・ザ・ガーデン】ロボット・イン・ザ・ガーデン (リプライズ)",
+            "url": "https://www.youtube.com/watch?v=cby5iG1aogk",
+            "thumb": "https://i.ytimg.com/vi/cby5iG1aogk/mqdefault.jpg",
+            "published_at": "2026-02-22",
+            "views": 200,
+            "hours": 2.4,
+            "avg_sec": 54,
+            "pct": 28.1,
+            "likes": 2,
+            "shares": 2
+          },
+          {
+            "id": "5rA_XnomG54",
+            "title": "【RENT】Take Me or Leave Me",
+            "url": "https://www.youtube.com/watch?v=5rA_XnomG54",
+            "thumb": "https://i.ytimg.com/vi/5rA_XnomG54/mqdefault.jpg",
+            "published_at": "2026-02-13",
+            "views": 277,
+            "hours": 6.4,
+            "avg_sec": 88,
+            "pct": 37.4,
+            "likes": 9,
+            "shares": 6
+          },
+          {
+            "id": "CijQpY5Ny7Y",
+            "title": "【The Pink Panther】The Pink Panther Theme",
+            "url": "https://www.youtube.com/watch?v=CijQpY5Ny7Y",
+            "thumb": "https://i.ytimg.com/vi/CijQpY5Ny7Y/mqdefault.jpg",
+            "published_at": "2026-02-06",
+            "views": 157,
+            "hours": 1.4,
+            "avg_sec": 37,
+            "pct": 26.8,
+            "likes": 3,
+            "shares": 3
+          },
+          {
+            "id": "sKaj042maMA",
+            "title": "【Little Shop of Horrors】Suddenly Seymour",
+            "url": "https://www.youtube.com/watch?v=sKaj042maMA",
+            "thumb": "https://i.ytimg.com/vi/sKaj042maMA/mqdefault.jpg",
+            "published_at": "2026-01-30",
+            "views": 209,
+            "hours": 5.2,
+            "avg_sec": 99,
+            "pct": 43.8,
+            "likes": 5,
+            "shares": 2
+          },
+          {
+            "id": "E3wyLyCCahg",
+            "title": "【La La Land】Someone in the crowd",
+            "url": "https://www.youtube.com/watch?v=E3wyLyCCahg",
+            "thumb": "https://i.ytimg.com/vi/E3wyLyCCahg/mqdefault.jpg",
+            "published_at": "2026-01-23",
+            "views": 263,
+            "hours": 4.1,
+            "avg_sec": 58,
+            "pct": 21.9,
+            "likes": 7,
+            "shares": 3
+          },
+          {
+            "id": "JOXj6mypMtA",
+            "title": "【The Greatest Showman】From now on",
+            "url": "https://www.youtube.com/watch?v=JOXj6mypMtA",
+            "thumb": "https://i.ytimg.com/vi/JOXj6mypMtA/mqdefault.jpg",
+            "published_at": "2026-01-01",
+            "views": 315,
+            "hours": 7.2,
+            "avg_sec": 87,
+            "pct": 24.3,
+            "likes": 5,
+            "shares": 0
+          }
+        ],
+        "traffic": [
+          {
+            "label": "YouTube検索",
+            "views": 6146,
+            "hours": 68.3
+          },
+          {
+            "label": "登録チャンネル・通知",
+            "views": 6002,
+            "hours": 65.9
+          },
+          {
+            "label": "チャンネルページ",
+            "views": 1989,
+            "hours": 34.1
+          },
+          {
+            "label": "関連動画・おすすめ",
+            "views": 1858,
+            "hours": 38.9
+          },
+          {
+            "label": "外部リンク（Slack / SNS / LINE 等）",
+            "views": 1653,
+            "hours": 24.6
+          },
+          {
+            "label": "再生リスト",
+            "views": 1364,
+            "hours": 43.5
+          },
+          {
+            "label": "直接アクセス・URL共有・その他",
+            "views": 736,
+            "hours": 16.0
+          }
+        ],
+        "devices": [
+          {
+            "label": "スマホ",
+            "views": 14890,
+            "hours": 204.8
+          },
+          {
+            "label": "PC",
+            "views": 2157,
+            "hours": 26.7
+          },
+          {
+            "label": "テレビ",
+            "views": 1810,
+            "hours": 40.9
+          },
+          {
+            "label": "タブレット",
+            "views": 1177,
+            "hours": 28.4
+          }
+        ]
+      },
+      "members": {
+        "summary": {
+          "views": 5546,
+          "hours": 168.6,
+          "avg_sec": 112,
+          "avg_pct": 27.5,
+          "likes": 45,
+          "shares": 100
+        },
+        "yoy": {
+          "views_pct": 66.5,
+          "hours_pct": 23.7
+        },
+        "uploads": {
+          "count": 147,
+          "prev_year_count": 112,
+          "yoy_pct": 31.2
+        },
+        "categories": [
+          {
+            "key": "performance",
+            "label_ja": "本番映像",
+            "label_en": "Performance",
+            "views": 1246,
+            "hours": 54.4,
+            "video_count": 46,
+            "videos": [
+              {
+                "id": "mUwFiDtsmpE",
+                "title": "おつまみ vol7 26/03",
+                "url": "https://www.youtube.com/watch?v=mUwFiDtsmpE",
+                "thumb": "https://i.ytimg.com/vi/mUwFiDtsmpE/mqdefault.jpg",
+                "published_at": "2026-04-04",
+                "views": 129,
+                "hours": 2.8,
+                "avg_sec": 87,
+                "pct": 32.0
+              },
+              {
+                "id": "79GNyawkYaM",
+                "title": "盛れ！ミ・アモーレ",
+                "url": "https://www.youtube.com/watch?v=79GNyawkYaM",
+                "thumb": "https://i.ytimg.com/vi/79GNyawkYaM/mqdefault.jpg",
+                "published_at": "2026-10-25",
+                "views": 114,
+                "hours": 5.8,
+                "avg_sec": 190,
+                "pct": 62.1
+              },
+              {
+                "id": "P_bZiASYd8k",
+                "title": "Brotherhood of Men",
+                "url": "https://www.youtube.com/watch?v=P_bZiASYd8k",
+                "thumb": "https://i.ytimg.com/vi/P_bZiASYd8k/mqdefault.jpg",
+                "published_at": "2026-03-29",
+                "views": 80,
+                "hours": 4.5,
+                "avg_sec": 201,
+                "pct": 41.9
+              },
+              {
+                "id": "j7GtXqrMwK0",
+                "title": "おつまみ vol8 26/10",
+                "url": "https://www.youtube.com/watch?v=j7GtXqrMwK0",
+                "thumb": "https://i.ytimg.com/vi/j7GtXqrMwK0/mqdefault.jpg",
+                "published_at": "2026-11-04",
+                "views": 79,
+                "hours": 2.5,
+                "avg_sec": 115,
+                "pct": 31.9
+              },
+              {
+                "id": "hgtHRAeGDV4",
+                "title": "QUEEN's Sanctuary",
+                "url": "https://www.youtube.com/watch?v=hgtHRAeGDV4",
+                "thumb": "https://i.ytimg.com/vi/hgtHRAeGDV4/mqdefault.jpg",
+                "published_at": "2026-10-25",
+                "views": 65,
+                "hours": 2.6,
+                "avg_sec": 155,
+                "pct": 54.6
+              },
+              {
+                "id": "WxcAg92ubOI",
+                "title": "本番_vol8_サイドカメラ",
+                "url": "https://www.youtube.com/watch?v=WxcAg92ubOI",
+                "thumb": "https://i.ytimg.com/vi/WxcAg92ubOI/mqdefault.jpg",
+                "published_at": "2026-10-26",
+                "views": 55,
+                "hours": 4.5,
+                "avg_sec": 296,
+                "pct": 4.7
+              },
+              {
+                "id": "B-WesaysGl4",
+                "title": "Poison",
+                "url": "https://www.youtube.com/watch?v=B-WesaysGl4",
+                "thumb": "https://i.ytimg.com/vi/B-WesaysGl4/mqdefault.jpg",
+                "published_at": "2026-03-29",
+                "views": 54,
+                "hours": 1.6,
+                "avg_sec": 107,
+                "pct": 38.1
+              },
+              {
+                "id": "q6XzeZHNwBw",
+                "title": "The Greatest Show",
+                "url": "https://www.youtube.com/watch?v=q6XzeZHNwBw",
+                "thumb": "https://i.ytimg.com/vi/q6XzeZHNwBw/mqdefault.jpg",
+                "published_at": "2026-10-25",
+                "views": 54,
+                "hours": 2.4,
+                "avg_sec": 163,
+                "pct": 46.6
+              },
+              {
+                "id": "umAM97ughQw",
+                "title": "ハーモニー・イン・カラー",
+                "url": "https://www.youtube.com/watch?v=umAM97ughQw",
+                "thumb": "https://i.ytimg.com/vi/umAM97ughQw/mqdefault.jpg",
+                "published_at": "2026-10-25",
+                "views": 51,
+                "hours": 4.2,
+                "avg_sec": 303,
+                "pct": 34.8
+              },
+              {
+                "id": "hxrVdfC86P0",
+                "title": "ラストリゾート",
+                "url": "https://www.youtube.com/watch?v=hxrVdfC86P0",
+                "thumb": "https://i.ytimg.com/vi/hxrVdfC86P0/mqdefault.jpg",
+                "published_at": "2026-03-29",
+                "views": 49,
+                "hours": 1.3,
+                "avg_sec": 98,
+                "pct": 53.5
+              },
+              {
+                "id": "RNJVkF1Ys9A",
+                "title": "ハモカラ サイドカメラ",
+                "url": "https://www.youtube.com/watch?v=RNJVkF1Ys9A",
+                "thumb": "https://i.ytimg.com/vi/RNJVkF1Ys9A/mqdefault.jpg",
+                "published_at": "2026-10-27",
+                "views": 45,
+                "hours": 1.8,
+                "avg_sec": 145,
+                "pct": 16.3
+              },
+              {
+                "id": "twoXRRXJtNI",
+                "title": "革命のDancing Night",
+                "url": "https://www.youtube.com/watch?v=twoXRRXJtNI",
+                "thumb": "https://i.ytimg.com/vi/twoXRRXJtNI/mqdefault.jpg",
+                "published_at": "2026-03-29",
+                "views": 43,
+                "hours": 2.8,
+                "avg_sec": 232,
+                "pct": 98.0
+              }
+            ],
+            "top_retention": [
+              {
+                "id": "twoXRRXJtNI",
+                "title": "革命のDancing Night",
+                "url": "https://www.youtube.com/watch?v=twoXRRXJtNI",
+                "thumb": "https://i.ytimg.com/vi/twoXRRXJtNI/mqdefault.jpg",
+                "published_at": "2026-03-29",
+                "views": 43,
+                "hours": 2.8,
+                "avg_sec": 232,
+                "pct": 98.0
+              },
+              {
+                "id": "dUzduMQl0Wo",
+                "title": "ハクナマタタ",
+                "url": "https://www.youtube.com/watch?v=dUzduMQl0Wo",
+                "thumb": "https://i.ytimg.com/vi/dUzduMQl0Wo/mqdefault.jpg",
+                "published_at": "2026-03-29",
+                "views": 20,
+                "hours": 1.1,
+                "avg_sec": 211,
+                "pct": 64.4
+              },
+              {
+                "id": "-BUj_s02Ihk",
+                "title": "Six MegaSix サイドカメラ",
+                "url": "https://www.youtube.com/watch?v=-BUj_s02Ihk",
+                "thumb": "https://i.ytimg.com/vi/-BUj_s02Ihk/mqdefault.jpg",
+                "published_at": "2026-03-29",
+                "views": 22,
+                "hours": 1.7,
+                "avg_sec": 275,
+                "pct": 63.7
+              },
+              {
+                "id": "79GNyawkYaM",
+                "title": "盛れ！ミ・アモーレ",
+                "url": "https://www.youtube.com/watch?v=79GNyawkYaM",
+                "thumb": "https://i.ytimg.com/vi/79GNyawkYaM/mqdefault.jpg",
+                "published_at": "2026-10-25",
+                "views": 114,
+                "hours": 5.8,
+                "avg_sec": 190,
+                "pct": 62.1
+              },
+              {
+                "id": "CH01E0XZBMw",
+                "title": "迷え!",
+                "url": "https://www.youtube.com/watch?v=CH01E0XZBMw",
+                "thumb": "https://i.ytimg.com/vi/CH01E0XZBMw/mqdefault.jpg",
+                "published_at": "2026-03-29",
+                "views": 29,
+                "hours": 1.1,
+                "avg_sec": 142,
+                "pct": 60.4
+              },
+              {
+                "id": "hgtHRAeGDV4",
+                "title": "QUEEN's Sanctuary",
+                "url": "https://www.youtube.com/watch?v=hgtHRAeGDV4",
+                "thumb": "https://i.ytimg.com/vi/hgtHRAeGDV4/mqdefault.jpg",
+                "published_at": "2026-10-25",
+                "views": 65,
+                "hours": 2.6,
+                "avg_sec": 155,
+                "pct": 54.6
+              },
+              {
+                "id": "NAOCKViEhMI",
+                "title": "Brotherhood of Men 広角",
+                "url": "https://www.youtube.com/watch?v=NAOCKViEhMI",
+                "thumb": "https://i.ytimg.com/vi/NAOCKViEhMI/mqdefault.jpg",
+                "published_at": "2026-03-29",
+                "views": 29,
+                "hours": 1.3,
+                "avg_sec": 164,
+                "pct": 54.6
+              },
+              {
+                "id": "zCYa0nasu88",
+                "title": "閉演挨拶_vol7",
+                "url": "https://www.youtube.com/watch?v=zCYa0nasu88",
+                "thumb": "https://i.ytimg.com/vi/zCYa0nasu88/mqdefault.jpg",
+                "published_at": "2026-03-29",
+                "views": 22,
+                "hours": 0.5,
+                "avg_sec": 77,
+                "pct": 54.0
+              },
+              {
+                "id": "hxrVdfC86P0",
+                "title": "ラストリゾート",
+                "url": "https://www.youtube.com/watch?v=hxrVdfC86P0",
+                "thumb": "https://i.ytimg.com/vi/hxrVdfC86P0/mqdefault.jpg",
+                "published_at": "2026-03-29",
+                "views": 49,
+                "hours": 1.3,
+                "avg_sec": 98,
+                "pct": 53.5
+              },
+              {
+                "id": "dcbj-O3wByc",
+                "title": "Blue Jeans",
+                "url": "https://www.youtube.com/watch?v=dcbj-O3wByc",
+                "thumb": "https://i.ytimg.com/vi/dcbj-O3wByc/mqdefault.jpg",
+                "published_at": "2026-10-25",
+                "views": 26,
+                "hours": 1.0,
+                "avg_sec": 142,
+                "pct": 49.1
+              }
+            ]
+          },
+          {
+            "key": "karaoke",
+            "label_ja": "カラオケ映像",
+            "label_en": "Karaoke",
+            "views": 1337,
+            "hours": 41.4,
+            "video_count": 70,
+            "videos": [
+              {
+                "id": "dGJBjawTIpA",
+                "title": "シンデレラ戦争",
+                "url": "https://www.youtube.com/watch?v=dGJBjawTIpA",
+                "thumb": "https://i.ytimg.com/vi/dGJBjawTIpA/mqdefault.jpg",
+                "published_at": "2026-03-29",
+                "views": 122,
+                "hours": 5.8,
+                "avg_sec": 170,
+                "pct": 90.7
+              },
+              {
+                "id": "jVcmeJlmtJk",
+                "title": "Around The World",
+                "url": "https://www.youtube.com/watch?v=jVcmeJlmtJk",
+                "thumb": "https://i.ytimg.com/vi/jVcmeJlmtJk/mqdefault.jpg",
+                "published_at": "2026-03-29",
+                "views": 110,
+                "hours": 3.4,
+                "avg_sec": 110,
+                "pct": 78.0
+              },
+              {
+                "id": "zqSa6CcWeHY",
+                "title": "New Kawaii",
+                "url": "https://www.youtube.com/watch?v=zqSa6CcWeHY",
+                "thumb": "https://i.ytimg.com/vi/zqSa6CcWeHY/mqdefault.jpg",
+                "published_at": "2026-03-29",
+                "views": 77,
+                "hours": 3.1,
+                "avg_sec": 151,
+                "pct": 55.6
+              },
+              {
+                "id": "gZdvuBPUYro",
+                "title": "rose",
+                "url": "https://www.youtube.com/watch?v=gZdvuBPUYro",
+                "thumb": "https://i.ytimg.com/vi/gZdvuBPUYro/mqdefault.jpg",
+                "published_at": "2026-10-25",
+                "views": 73,
+                "hours": 2.5,
+                "avg_sec": 128,
+                "pct": 78.6
+              },
+              {
+                "id": "1p0MlTO-nv0",
+                "title": "ふたりのことば",
+                "url": "https://www.youtube.com/watch?v=1p0MlTO-nv0",
+                "thumb": "https://i.ytimg.com/vi/1p0MlTO-nv0/mqdefault.jpg",
+                "published_at": "2026-10-25",
+                "views": 64,
+                "hours": 2.8,
+                "avg_sec": 199,
+                "pct": 67.8
+              },
+              {
+                "id": "0SsKibxozV4",
+                "title": "Losin' Streak",
+                "url": "https://www.youtube.com/watch?v=0SsKibxozV4",
+                "thumb": "https://i.ytimg.com/vi/0SsKibxozV4/mqdefault.jpg",
+                "published_at": "2026-03-29",
+                "views": 57,
+                "hours": 1.4,
+                "avg_sec": 89,
+                "pct": 85.0
+              },
+              {
+                "id": "AIQFjw30oAk",
+                "title": "Exwives",
+                "url": "https://www.youtube.com/watch?v=AIQFjw30oAk",
+                "thumb": "https://i.ytimg.com/vi/AIQFjw30oAk/mqdefault.jpg",
+                "published_at": "2026-03-29",
+                "views": 42,
+                "hours": 2.2,
+                "avg_sec": 196,
+                "pct": 77.0
+              },
+              {
+                "id": "TuIcMr6Z6vw",
+                "title": "ミラクルショッピング",
+                "url": "https://www.youtube.com/watch?v=TuIcMr6Z6vw",
+                "thumb": "https://i.ytimg.com/vi/TuIcMr6Z6vw/mqdefault.jpg",
+                "published_at": "2026-10-25",
+                "views": 41,
+                "hours": 1.2,
+                "avg_sec": 105,
+                "pct": 74.9
+              },
+              {
+                "id": "jR_mzYFQ-1g",
+                "title": "Lily's  Eyes",
+                "url": "https://www.youtube.com/watch?v=jR_mzYFQ-1g",
+                "thumb": "https://i.ytimg.com/vi/jR_mzYFQ-1g/mqdefault.jpg",
+                "published_at": "2026-03-29",
+                "views": 41,
+                "hours": 1.4,
+                "avg_sec": 126,
+                "pct": 66.8
+              },
+              {
+                "id": "DN5NRCLwrPI",
+                "title": "ぼよよん行進曲",
+                "url": "https://www.youtube.com/watch?v=DN5NRCLwrPI",
+                "thumb": "https://i.ytimg.com/vi/DN5NRCLwrPI/mqdefault.jpg",
+                "published_at": "2026-10-25",
+                "views": 40,
+                "hours": 1.1,
+                "avg_sec": 111,
+                "pct": 83.9
+              },
+              {
+                "id": "ZwFP4w9kw7Q",
+                "title": "とくベチュ、して",
+                "url": "https://www.youtube.com/watch?v=ZwFP4w9kw7Q",
+                "thumb": "https://i.ytimg.com/vi/ZwFP4w9kw7Q/mqdefault.jpg",
+                "published_at": "2026-10-25",
+                "views": 37,
+                "hours": 0.8,
+                "avg_sec": 75,
+                "pct": 35.0
+              },
+              {
+                "id": "FHKtKsMREdo",
+                "title": "Into the frenzy",
+                "url": "https://www.youtube.com/watch?v=FHKtKsMREdo",
+                "thumb": "https://i.ytimg.com/vi/FHKtKsMREdo/mqdefault.jpg",
+                "published_at": "2026-03-29",
+                "views": 33,
+                "hours": 0.6,
+                "avg_sec": 68,
+                "pct": 44.4
+              }
+            ],
+            "top_retention": [
+              {
+                "id": "dGJBjawTIpA",
+                "title": "シンデレラ戦争",
+                "url": "https://www.youtube.com/watch?v=dGJBjawTIpA",
+                "thumb": "https://i.ytimg.com/vi/dGJBjawTIpA/mqdefault.jpg",
+                "published_at": "2026-03-29",
+                "views": 122,
+                "hours": 5.8,
+                "avg_sec": 170,
+                "pct": 90.7
+              },
+              {
+                "id": "0SsKibxozV4",
+                "title": "Losin' Streak",
+                "url": "https://www.youtube.com/watch?v=0SsKibxozV4",
+                "thumb": "https://i.ytimg.com/vi/0SsKibxozV4/mqdefault.jpg",
+                "published_at": "2026-03-29",
+                "views": 57,
+                "hours": 1.4,
+                "avg_sec": 89,
+                "pct": 85.0
+              },
+              {
+                "id": "DN5NRCLwrPI",
+                "title": "ぼよよん行進曲",
+                "url": "https://www.youtube.com/watch?v=DN5NRCLwrPI",
+                "thumb": "https://i.ytimg.com/vi/DN5NRCLwrPI/mqdefault.jpg",
+                "published_at": "2026-10-25",
+                "views": 40,
+                "hours": 1.1,
+                "avg_sec": 111,
+                "pct": 83.9
+              },
+              {
+                "id": "b348GUEan00",
+                "title": "start of something new",
+                "url": "https://www.youtube.com/watch?v=b348GUEan00",
+                "thumb": "https://i.ytimg.com/vi/b348GUEan00/mqdefault.jpg",
+                "published_at": "2026-10-25",
+                "views": 21,
+                "hours": 0.9,
+                "avg_sec": 158,
+                "pct": 81.5
+              },
+              {
+                "id": "gZdvuBPUYro",
+                "title": "rose",
+                "url": "https://www.youtube.com/watch?v=gZdvuBPUYro",
+                "thumb": "https://i.ytimg.com/vi/gZdvuBPUYro/mqdefault.jpg",
+                "published_at": "2026-10-25",
+                "views": 73,
+                "hours": 2.5,
+                "avg_sec": 128,
+                "pct": 78.6
+              },
+              {
+                "id": "jVcmeJlmtJk",
+                "title": "Around The World",
+                "url": "https://www.youtube.com/watch?v=jVcmeJlmtJk",
+                "thumb": "https://i.ytimg.com/vi/jVcmeJlmtJk/mqdefault.jpg",
+                "published_at": "2026-03-29",
+                "views": 110,
+                "hours": 3.4,
+                "avg_sec": 110,
+                "pct": 78.0
+              },
+              {
+                "id": "AIQFjw30oAk",
+                "title": "Exwives",
+                "url": "https://www.youtube.com/watch?v=AIQFjw30oAk",
+                "thumb": "https://i.ytimg.com/vi/AIQFjw30oAk/mqdefault.jpg",
+                "published_at": "2026-03-29",
+                "views": 42,
+                "hours": 2.2,
+                "avg_sec": 196,
+                "pct": 77.0
+              },
+              {
+                "id": "TuIcMr6Z6vw",
+                "title": "ミラクルショッピング",
+                "url": "https://www.youtube.com/watch?v=TuIcMr6Z6vw",
+                "thumb": "https://i.ytimg.com/vi/TuIcMr6Z6vw/mqdefault.jpg",
+                "published_at": "2026-10-25",
+                "views": 41,
+                "hours": 1.2,
+                "avg_sec": 105,
+                "pct": 74.9
+              },
+              {
+                "id": "1p0MlTO-nv0",
+                "title": "ふたりのことば",
+                "url": "https://www.youtube.com/watch?v=1p0MlTO-nv0",
+                "thumb": "https://i.ytimg.com/vi/1p0MlTO-nv0/mqdefault.jpg",
+                "published_at": "2026-10-25",
+                "views": 64,
+                "hours": 2.8,
+                "avg_sec": 199,
+                "pct": 67.8
+              },
+              {
+                "id": "jR_mzYFQ-1g",
+                "title": "Lily's  Eyes",
+                "url": "https://www.youtube.com/watch?v=jR_mzYFQ-1g",
+                "thumb": "https://i.ytimg.com/vi/jR_mzYFQ-1g/mqdefault.jpg",
+                "published_at": "2026-03-29",
+                "views": 41,
+                "hours": 1.4,
+                "avg_sec": 126,
+                "pct": 66.8
+              }
+            ]
+          },
+          {
+            "key": "workshop",
+            "label_ja": "ワークショップ",
+            "label_en": "Workshop",
+            "views": 217,
+            "hours": 4.6,
+            "video_count": 14,
+            "videos": [
+              {
+                "id": "2EkHC2X7RwA",
+                "title": "ダンスWS[エチオピアダンス vol2]",
+                "url": "https://www.youtube.com/watch?v=2EkHC2X7RwA",
+                "thumb": "https://i.ytimg.com/vi/2EkHC2X7RwA/mqdefault.jpg",
+                "published_at": "2026-01-24",
+                "views": 39,
+                "hours": 0.6,
+                "avg_sec": 52,
+                "pct": 2.0
+              },
+              {
+                "id": "7i0YFok8u_8",
+                "title": "歌WS[アカペラ体験してみよう会] 発表3",
+                "url": "https://www.youtube.com/watch?v=7i0YFok8u_8",
+                "thumb": "https://i.ytimg.com/vi/7i0YFok8u_8/mqdefault.jpg",
+                "published_at": "2026-02-14",
+                "views": 39,
+                "hours": 0.5,
+                "avg_sec": 46,
+                "pct": 124.8
+              },
+              {
+                "id": "ECPtXdW2ufc",
+                "title": "【撮影WS】ジンバルでダンスを撮ってみよう！",
+                "url": "https://www.youtube.com/watch?v=ECPtXdW2ufc",
+                "thumb": "https://i.ytimg.com/vi/ECPtXdW2ufc/mqdefault.jpg",
+                "published_at": "2026-10-04",
+                "views": 39,
+                "hours": 0.9,
+                "avg_sec": 88,
+                "pct": 38.0
+              },
+              {
+                "id": "O3KM6b8O0xc",
+                "title": "ダンスWS[テーマパークダンス]",
+                "url": "https://www.youtube.com/watch?v=O3KM6b8O0xc",
+                "thumb": "https://i.ytimg.com/vi/O3KM6b8O0xc/mqdefault.jpg",
+                "published_at": "2026-12-05",
+                "views": 29,
+                "hours": 1.4,
+                "avg_sec": 180,
+                "pct": 5.6
+              },
+              {
+                "id": "tpJCJm-XZDo",
+                "title": "歌WS[アカペラ体験してみよう会] 発表2",
+                "url": "https://www.youtube.com/watch?v=tpJCJm-XZDo",
+                "thumb": "https://i.ytimg.com/vi/tpJCJm-XZDo/mqdefault.jpg",
+                "published_at": "2026-02-14",
+                "views": 26,
+                "hours": 0.2,
+                "avg_sec": 23,
+                "pct": 57.7
+              },
+              {
+                "id": "H6NCJqH6DBw",
+                "title": "歌WS[感情レッスン]",
+                "url": "https://www.youtube.com/watch?v=H6NCJqH6DBw",
+                "thumb": "https://i.ytimg.com/vi/H6NCJqH6DBw/mqdefault.jpg",
+                "published_at": "2026-01-11",
+                "views": 24,
+                "hours": 0.8,
+                "avg_sec": 128,
+                "pct": 5.9
+              },
+              {
+                "id": "KcCjCg7gb6Y",
+                "title": "歌WS[アカペラ体験してみよう会] 発表1",
+                "url": "https://www.youtube.com/watch?v=KcCjCg7gb6Y",
+                "thumb": "https://i.ytimg.com/vi/KcCjCg7gb6Y/mqdefault.jpg",
+                "published_at": "2026-02-14",
+                "views": 21,
+                "hours": 0.1,
+                "avg_sec": 26,
+                "pct": 65.6
+              }
+            ],
+            "top_retention": [
+              {
+                "id": "7i0YFok8u_8",
+                "title": "歌WS[アカペラ体験してみよう会] 発表3",
+                "url": "https://www.youtube.com/watch?v=7i0YFok8u_8",
+                "thumb": "https://i.ytimg.com/vi/7i0YFok8u_8/mqdefault.jpg",
+                "published_at": "2026-02-14",
+                "views": 39,
+                "hours": 0.5,
+                "avg_sec": 46,
+                "pct": 124.8
+              },
+              {
+                "id": "KcCjCg7gb6Y",
+                "title": "歌WS[アカペラ体験してみよう会] 発表1",
+                "url": "https://www.youtube.com/watch?v=KcCjCg7gb6Y",
+                "thumb": "https://i.ytimg.com/vi/KcCjCg7gb6Y/mqdefault.jpg",
+                "published_at": "2026-02-14",
+                "views": 21,
+                "hours": 0.1,
+                "avg_sec": 26,
+                "pct": 65.6
+              },
+              {
+                "id": "tpJCJm-XZDo",
+                "title": "歌WS[アカペラ体験してみよう会] 発表2",
+                "url": "https://www.youtube.com/watch?v=tpJCJm-XZDo",
+                "thumb": "https://i.ytimg.com/vi/tpJCJm-XZDo/mqdefault.jpg",
+                "published_at": "2026-02-14",
+                "views": 26,
+                "hours": 0.2,
+                "avg_sec": 23,
+                "pct": 57.7
+              },
+              {
+                "id": "ECPtXdW2ufc",
+                "title": "【撮影WS】ジンバルでダンスを撮ってみよう！",
+                "url": "https://www.youtube.com/watch?v=ECPtXdW2ufc",
+                "thumb": "https://i.ytimg.com/vi/ECPtXdW2ufc/mqdefault.jpg",
+                "published_at": "2026-10-04",
+                "views": 39,
+                "hours": 0.9,
+                "avg_sec": 88,
+                "pct": 38.0
+              },
+              {
+                "id": "H6NCJqH6DBw",
+                "title": "歌WS[感情レッスン]",
+                "url": "https://www.youtube.com/watch?v=H6NCJqH6DBw",
+                "thumb": "https://i.ytimg.com/vi/H6NCJqH6DBw/mqdefault.jpg",
+                "published_at": "2026-01-11",
+                "views": 24,
+                "hours": 0.8,
+                "avg_sec": 128,
+                "pct": 5.9
+              },
+              {
+                "id": "O3KM6b8O0xc",
+                "title": "ダンスWS[テーマパークダンス]",
+                "url": "https://www.youtube.com/watch?v=O3KM6b8O0xc",
+                "thumb": "https://i.ytimg.com/vi/O3KM6b8O0xc/mqdefault.jpg",
+                "published_at": "2026-12-05",
+                "views": 29,
+                "hours": 1.4,
+                "avg_sec": 180,
+                "pct": 5.6
+              },
+              {
+                "id": "2EkHC2X7RwA",
+                "title": "ダンスWS[エチオピアダンス vol2]",
+                "url": "https://www.youtube.com/watch?v=2EkHC2X7RwA",
+                "thumb": "https://i.ytimg.com/vi/2EkHC2X7RwA/mqdefault.jpg",
+                "published_at": "2026-01-24",
+                "views": 39,
+                "hours": 0.6,
+                "avg_sec": 52,
+                "pct": 2.0
+              }
+            ]
+          }
+        ],
+        "trend": [
+          {
+            "key": "2026-01",
+            "label": "1月",
+            "views": 290,
+            "hours": 8.9
+          },
+          {
+            "key": "2026-02",
+            "label": "2月",
+            "views": 386,
+            "hours": 9.9
+          },
+          {
+            "key": "2026-03",
+            "label": "3月",
+            "views": 939,
+            "hours": 34.9
+          },
+          {
+            "key": "2026-04",
+            "label": "4月",
+            "views": 654,
+            "hours": 16.8
+          },
+          {
+            "key": "2026-05",
+            "label": "5月",
+            "views": 300,
+            "hours": 9.0
+          },
+          {
+            "key": "2026-06",
+            "label": "6月",
+            "views": 133,
+            "hours": 3.3
+          },
+          {
+            "key": "2026-07",
+            "label": "7月",
+            "views": 67,
+            "hours": 1.9
+          },
+          {
+            "key": "2026-08",
+            "label": "8月",
+            "views": 270,
+            "hours": 3.0
+          },
+          {
+            "key": "2026-09",
+            "label": "9月",
+            "views": 271,
+            "hours": 6.5
+          },
+          {
+            "key": "2026-10",
+            "label": "10月",
+            "views": 1498,
+            "hours": 49.3
+          },
+          {
+            "key": "2026-11",
+            "label": "11月",
+            "views": 597,
+            "hours": 18.4
+          },
+          {
+            "key": "2026-12",
+            "label": "12月",
+            "views": 141,
+            "hours": 4.2
+          }
+        ],
+        "highlights": [
+          {
+            "id": "mUwFiDtsmpE",
+            "title": "おつまみ vol7 26/03",
+            "url": "https://www.youtube.com/watch?v=mUwFiDtsmpE",
+            "thumb": "https://i.ytimg.com/vi/mUwFiDtsmpE/mqdefault.jpg",
+            "published_at": "2026-04-04",
+            "views": 129,
+            "hours": 2.8,
+            "avg_sec": 87,
+            "pct": 32.0
+          },
+          {
+            "id": "dGJBjawTIpA",
+            "title": "シンデレラ戦争",
+            "url": "https://www.youtube.com/watch?v=dGJBjawTIpA",
+            "thumb": "https://i.ytimg.com/vi/dGJBjawTIpA/mqdefault.jpg",
             "published_at": "2026-03-29",
-            "views": 18,
-            "hours": 0.5,
-            "avg_sec": 104,
-            "pct": 63.9
+            "views": 122,
+            "hours": 5.8,
+            "avg_sec": 170,
+            "pct": 90.7
           },
           {
-            "title": "Six MegaSix サイドカメラ",
-            "published_at": "2026-03-29",
-            "views": 22,
-            "hours": 1.7,
-            "avg_sec": 275,
-            "pct": 63.7
-          },
-          {
-            "title": "僕にピアノが聴こえないなら",
-            "published_at": "2026-10-25",
-            "views": 15,
-            "hours": 1.0,
-            "avg_sec": 245,
-            "pct": 62.7
-          },
-          {
+            "id": "79GNyawkYaM",
             "title": "盛れ！ミ・アモーレ",
+            "url": "https://www.youtube.com/watch?v=79GNyawkYaM",
+            "thumb": "https://i.ytimg.com/vi/79GNyawkYaM/mqdefault.jpg",
             "published_at": "2026-10-25",
             "views": 114,
             "hours": 5.8,
@@ -1340,36 +1743,10 @@
             "pct": 62.1
           },
           {
-            "title": "迷え!",
-            "published_at": "2026-03-29",
-            "views": 29,
-            "hours": 1.1,
-            "avg_sec": 142,
-            "pct": 60.4
-          }
-        ]
-      },
-      {
-        "key": "karaoke",
-        "label_ja": "カラオケ映像",
-        "label_en": "Karaoke",
-        "views": 2140,
-        "hours": 58.8,
-        "views_2026": 1766,
-        "hours_2026": 49.3,
-        "uploads_2026": 70,
-        "total_videos": 197,
-        "videos": [
-          {
-            "title": "シンデレラ戦争",
-            "published_at": "2026-03-29",
-            "views": 122,
-            "hours": 5.8,
-            "avg_sec": 170,
-            "pct": 90.7
-          },
-          {
+            "id": "jVcmeJlmtJk",
             "title": "Around The World",
+            "url": "https://www.youtube.com/watch?v=jVcmeJlmtJk",
+            "thumb": "https://i.ytimg.com/vi/jVcmeJlmtJk/mqdefault.jpg",
             "published_at": "2026-03-29",
             "views": 110,
             "hours": 3.4,
@@ -1377,7 +1754,32 @@
             "pct": 78.0
           },
           {
+            "id": "P_bZiASYd8k",
+            "title": "Brotherhood of Men",
+            "url": "https://www.youtube.com/watch?v=P_bZiASYd8k",
+            "thumb": "https://i.ytimg.com/vi/P_bZiASYd8k/mqdefault.jpg",
+            "published_at": "2026-03-29",
+            "views": 80,
+            "hours": 4.5,
+            "avg_sec": 201,
+            "pct": 41.9
+          },
+          {
+            "id": "j7GtXqrMwK0",
+            "title": "おつまみ vol8 26/10",
+            "url": "https://www.youtube.com/watch?v=j7GtXqrMwK0",
+            "thumb": "https://i.ytimg.com/vi/j7GtXqrMwK0/mqdefault.jpg",
+            "published_at": "2026-11-04",
+            "views": 79,
+            "hours": 2.5,
+            "avg_sec": 115,
+            "pct": 31.9
+          },
+          {
+            "id": "zqSa6CcWeHY",
             "title": "New Kawaii",
+            "url": "https://www.youtube.com/watch?v=zqSa6CcWeHY",
+            "thumb": "https://i.ytimg.com/vi/zqSa6CcWeHY/mqdefault.jpg",
             "published_at": "2026-03-29",
             "views": 77,
             "hours": 3.1,
@@ -1385,7 +1787,21 @@
             "pct": 55.6
           },
           {
+            "id": "6UVjJP5q7O4",
+            "title": "【SIX】 Ex-Wives",
+            "url": "https://www.youtube.com/watch?v=6UVjJP5q7O4",
+            "thumb": "https://i.ytimg.com/vi/6UVjJP5q7O4/mqdefault.jpg",
+            "published_at": "2026-03-06",
+            "views": 73,
+            "hours": 2.3,
+            "avg_sec": 112,
+            "pct": 40.2
+          },
+          {
+            "id": "gZdvuBPUYro",
             "title": "rose",
+            "url": "https://www.youtube.com/watch?v=gZdvuBPUYro",
+            "thumb": "https://i.ytimg.com/vi/gZdvuBPUYro/mqdefault.jpg",
             "published_at": "2026-10-25",
             "views": 73,
             "hours": 2.5,
@@ -1393,7 +1809,21 @@
             "pct": 78.6
           },
           {
+            "id": "hgtHRAeGDV4",
+            "title": "QUEEN's Sanctuary",
+            "url": "https://www.youtube.com/watch?v=hgtHRAeGDV4",
+            "thumb": "https://i.ytimg.com/vi/hgtHRAeGDV4/mqdefault.jpg",
+            "published_at": "2026-10-25",
+            "views": 65,
+            "hours": 2.6,
+            "avg_sec": 155,
+            "pct": 54.6
+          },
+          {
+            "id": "1p0MlTO-nv0",
             "title": "ふたりのことば",
+            "url": "https://www.youtube.com/watch?v=1p0MlTO-nv0",
+            "thumb": "https://i.ytimg.com/vi/1p0MlTO-nv0/mqdefault.jpg",
             "published_at": "2026-10-25",
             "views": 64,
             "hours": 2.8,
@@ -1401,15 +1831,10 @@
             "pct": 67.8
           },
           {
-            "title": "Gift",
-            "published_at": "2025-08-31",
-            "views": 62,
-            "hours": 2.5,
-            "avg_sec": 147,
-            "pct": 70.1
-          },
-          {
+            "id": "0SsKibxozV4",
             "title": "Losin' Streak",
+            "url": "https://www.youtube.com/watch?v=0SsKibxozV4",
+            "thumb": "https://i.ytimg.com/vi/0SsKibxozV4/mqdefault.jpg",
             "published_at": "2026-03-29",
             "views": 57,
             "hours": 1.4,
@@ -1417,49 +1842,67 @@
             "pct": 85.0
           },
           {
-            "title": "Exwives",
+            "id": "WxcAg92ubOI",
+            "title": "本番_vol8_サイドカメラ",
+            "url": "https://www.youtube.com/watch?v=WxcAg92ubOI",
+            "thumb": "https://i.ytimg.com/vi/WxcAg92ubOI/mqdefault.jpg",
+            "published_at": "2026-10-26",
+            "views": 55,
+            "hours": 4.5,
+            "avg_sec": 296,
+            "pct": 4.7
+          },
+          {
+            "id": "B-WesaysGl4",
+            "title": "Poison",
+            "url": "https://www.youtube.com/watch?v=B-WesaysGl4",
+            "thumb": "https://i.ytimg.com/vi/B-WesaysGl4/mqdefault.jpg",
             "published_at": "2026-03-29",
-            "views": 42,
-            "hours": 2.2,
-            "avg_sec": 196,
-            "pct": 77.0
+            "views": 54,
+            "hours": 1.6,
+            "avg_sec": 107,
+            "pct": 38.1
           },
           {
-            "title": "ミラクルショッピング",
+            "id": "q6XzeZHNwBw",
+            "title": "The Greatest Show",
+            "url": "https://www.youtube.com/watch?v=q6XzeZHNwBw",
+            "thumb": "https://i.ytimg.com/vi/q6XzeZHNwBw/mqdefault.jpg",
             "published_at": "2026-10-25",
-            "views": 41,
-            "hours": 1.2,
-            "avg_sec": 105,
-            "pct": 74.9
-          },
-          {
-            "title": "Lily's  Eyes",
-            "published_at": "2026-03-29",
-            "views": 41,
-            "hours": 1.4,
-            "avg_sec": 126,
-            "pct": 66.8
-          },
-          {
-            "title": "ぼよよん行進曲",
-            "published_at": "2026-10-25",
-            "views": 40,
-            "hours": 1.1,
-            "avg_sec": 111,
-            "pct": 83.9
-          },
-          {
-            "title": "とくベチュ、して",
-            "published_at": "2026-10-25",
-            "views": 37,
-            "hours": 0.8,
-            "avg_sec": 75,
-            "pct": 35.0
+            "views": 54,
+            "hours": 2.4,
+            "avg_sec": 163,
+            "pct": 46.6
           }
         ],
         "top_retention": [
           {
+            "id": "7i0YFok8u_8",
+            "title": "歌WS[アカペラ体験してみよう会] 発表3",
+            "url": "https://www.youtube.com/watch?v=7i0YFok8u_8",
+            "thumb": "https://i.ytimg.com/vi/7i0YFok8u_8/mqdefault.jpg",
+            "published_at": "2026-02-14",
+            "views": 39,
+            "hours": 0.5,
+            "avg_sec": 46,
+            "pct": 124.8
+          },
+          {
+            "id": "twoXRRXJtNI",
+            "title": "革命のDancing Night",
+            "url": "https://www.youtube.com/watch?v=twoXRRXJtNI",
+            "thumb": "https://i.ytimg.com/vi/twoXRRXJtNI/mqdefault.jpg",
+            "published_at": "2026-03-29",
+            "views": 43,
+            "hours": 2.8,
+            "avg_sec": 232,
+            "pct": 98.0
+          },
+          {
+            "id": "dGJBjawTIpA",
             "title": "シンデレラ戦争",
+            "url": "https://www.youtube.com/watch?v=dGJBjawTIpA",
+            "thumb": "https://i.ytimg.com/vi/dGJBjawTIpA/mqdefault.jpg",
             "published_at": "2026-03-29",
             "views": 122,
             "hours": 5.8,
@@ -1467,7 +1910,10 @@
             "pct": 90.7
           },
           {
+            "id": "0SsKibxozV4",
             "title": "Losin' Streak",
+            "url": "https://www.youtube.com/watch?v=0SsKibxozV4",
+            "thumb": "https://i.ytimg.com/vi/0SsKibxozV4/mqdefault.jpg",
             "published_at": "2026-03-29",
             "views": 57,
             "hours": 1.4,
@@ -1475,7 +1921,10 @@
             "pct": 85.0
           },
           {
+            "id": "DN5NRCLwrPI",
             "title": "ぼよよん行進曲",
+            "url": "https://www.youtube.com/watch?v=DN5NRCLwrPI",
+            "thumb": "https://i.ytimg.com/vi/DN5NRCLwrPI/mqdefault.jpg",
             "published_at": "2026-10-25",
             "views": 40,
             "hours": 1.1,
@@ -1483,7 +1932,10 @@
             "pct": 83.9
           },
           {
+            "id": "b348GUEan00",
             "title": "start of something new",
+            "url": "https://www.youtube.com/watch?v=b348GUEan00",
+            "thumb": "https://i.ytimg.com/vi/b348GUEan00/mqdefault.jpg",
             "published_at": "2026-10-25",
             "views": 21,
             "hours": 0.9,
@@ -1491,7 +1943,10 @@
             "pct": 81.5
           },
           {
+            "id": "gZdvuBPUYro",
             "title": "rose",
+            "url": "https://www.youtube.com/watch?v=gZdvuBPUYro",
+            "thumb": "https://i.ytimg.com/vi/gZdvuBPUYro/mqdefault.jpg",
             "published_at": "2026-10-25",
             "views": 73,
             "hours": 2.5,
@@ -1499,7 +1954,10 @@
             "pct": 78.6
           },
           {
+            "id": "jVcmeJlmtJk",
             "title": "Around The World",
+            "url": "https://www.youtube.com/watch?v=jVcmeJlmtJk",
+            "thumb": "https://i.ytimg.com/vi/jVcmeJlmtJk/mqdefault.jpg",
             "published_at": "2026-03-29",
             "views": 110,
             "hours": 3.4,
@@ -1507,7 +1965,10 @@
             "pct": 78.0
           },
           {
+            "id": "AIQFjw30oAk",
             "title": "Exwives",
+            "url": "https://www.youtube.com/watch?v=AIQFjw30oAk",
+            "thumb": "https://i.ytimg.com/vi/AIQFjw30oAk/mqdefault.jpg",
             "published_at": "2026-03-29",
             "views": 42,
             "hours": 2.2,
@@ -1515,412 +1976,1636 @@
             "pct": 77.0
           },
           {
+            "id": "TuIcMr6Z6vw",
             "title": "ミラクルショッピング",
+            "url": "https://www.youtube.com/watch?v=TuIcMr6Z6vw",
+            "thumb": "https://i.ytimg.com/vi/TuIcMr6Z6vw/mqdefault.jpg",
             "published_at": "2026-10-25",
             "views": 41,
             "hours": 1.2,
             "avg_sec": 105,
             "pct": 74.9
-          },
-          {
-            "title": "Juicy",
-            "published_at": "2026-10-25",
-            "views": 12,
-            "hours": 0.3,
-            "avg_sec": 106,
-            "pct": 70.3
-          },
-          {
-            "title": "Gift",
-            "published_at": "2025-08-31",
-            "views": 62,
-            "hours": 2.5,
-            "avg_sec": 147,
-            "pct": 70.1
           }
         ],
-        "videos_2026": [
+        "traffic": [
           {
-            "title": "シンデレラ戦争",
-            "published_at": "2026-03-29",
-            "views": 122,
-            "hours": 5.8,
-            "avg_sec": 170,
-            "pct": 90.7
+            "label": "再生リスト",
+            "views": 4393,
+            "hours": 140.5
           },
           {
-            "title": "Around The World",
-            "published_at": "2026-03-29",
-            "views": 110,
-            "hours": 3.4,
-            "avg_sec": 110,
-            "pct": 78.0
+            "label": "直接アクセス・URL共有・その他",
+            "views": 575,
+            "hours": 12.1
           },
           {
-            "title": "New Kawaii",
-            "published_at": "2026-03-29",
-            "views": 77,
-            "hours": 3.1,
-            "avg_sec": 151,
-            "pct": 55.6
+            "label": "チャンネルページ",
+            "views": 181,
+            "hours": 2.5
           },
           {
-            "title": "rose",
-            "published_at": "2026-10-25",
-            "views": 73,
-            "hours": 2.5,
-            "avg_sec": 128,
-            "pct": 78.6
+            "label": "外部リンク（Slack / SNS / LINE 等）",
+            "views": 160,
+            "hours": 4.2
           },
           {
-            "title": "ふたりのことば",
-            "published_at": "2026-10-25",
-            "views": 64,
-            "hours": 2.8,
-            "avg_sec": 199,
-            "pct": 67.8
+            "label": "登録チャンネル・通知",
+            "views": 102,
+            "hours": 4.6
           },
           {
-            "title": "Losin' Streak",
-            "published_at": "2026-03-29",
-            "views": 57,
-            "hours": 1.4,
-            "avg_sec": 89,
-            "pct": 85.0
-          },
-          {
-            "title": "Exwives",
-            "published_at": "2026-03-29",
-            "views": 42,
-            "hours": 2.2,
-            "avg_sec": 196,
-            "pct": 77.0
-          },
-          {
-            "title": "ミラクルショッピング",
-            "published_at": "2026-10-25",
-            "views": 41,
-            "hours": 1.2,
-            "avg_sec": 105,
-            "pct": 74.9
-          },
-          {
-            "title": "Lily's  Eyes",
-            "published_at": "2026-03-29",
-            "views": 41,
-            "hours": 1.4,
-            "avg_sec": 126,
-            "pct": 66.8
-          },
-          {
-            "title": "ぼよよん行進曲",
-            "published_at": "2026-10-25",
-            "views": 40,
-            "hours": 1.1,
-            "avg_sec": 111,
-            "pct": 83.9
-          },
-          {
-            "title": "とくベチュ、して",
-            "published_at": "2026-10-25",
-            "views": 37,
-            "hours": 0.8,
-            "avg_sec": 75,
-            "pct": 35.0
-          },
-          {
-            "title": "Into the frenzy",
-            "published_at": "2026-03-29",
-            "views": 33,
-            "hours": 0.6,
-            "avg_sec": 68,
-            "pct": 44.4
+            "label": "YouTubeその他機能",
+            "views": 89,
+            "hours": 4.4
           }
         ],
-        "top_retention_2026": [
+        "devices": [
           {
-            "title": "シンデレラ戦争",
-            "published_at": "2026-03-29",
-            "views": 122,
-            "hours": 5.8,
-            "avg_sec": 170,
-            "pct": 90.7
+            "label": "スマホ",
+            "views": 4718,
+            "hours": 147.3
           },
           {
-            "title": "Losin' Streak",
-            "published_at": "2026-03-29",
-            "views": 57,
-            "hours": 1.4,
-            "avg_sec": 89,
-            "pct": 85.0
+            "label": "タブレット",
+            "views": 453,
+            "hours": 12.2
           },
           {
-            "title": "ぼよよん行進曲",
-            "published_at": "2026-10-25",
-            "views": 40,
-            "hours": 1.1,
-            "avg_sec": 111,
-            "pct": 83.9
+            "label": "PC",
+            "views": 306,
+            "hours": 6.5
           },
           {
-            "title": "start of something new",
-            "published_at": "2026-10-25",
-            "views": 21,
-            "hours": 0.9,
-            "avg_sec": 158,
-            "pct": 81.5
-          },
-          {
-            "title": "rose",
-            "published_at": "2026-10-25",
-            "views": 73,
-            "hours": 2.5,
-            "avg_sec": 128,
-            "pct": 78.6
-          },
-          {
-            "title": "Around The World",
-            "published_at": "2026-03-29",
-            "views": 110,
-            "hours": 3.4,
-            "avg_sec": 110,
-            "pct": 78.0
-          },
-          {
-            "title": "Exwives",
-            "published_at": "2026-03-29",
-            "views": 42,
-            "hours": 2.2,
-            "avg_sec": 196,
-            "pct": 77.0
-          },
-          {
-            "title": "ミラクルショッピング",
-            "published_at": "2026-10-25",
-            "views": 41,
-            "hours": 1.2,
-            "avg_sec": 105,
-            "pct": 74.9
-          },
-          {
-            "title": "Juicy",
-            "published_at": "2026-10-25",
-            "views": 12,
-            "hours": 0.3,
-            "avg_sec": 106,
-            "pct": 70.3
-          },
-          {
-            "title": "ふたりのことば",
-            "published_at": "2026-10-25",
-            "views": 64,
-            "hours": 2.8,
-            "avg_sec": 199,
-            "pct": 67.8
+            "label": "テレビ",
+            "views": 69,
+            "hours": 2.6
           }
         ]
+      }
+    },
+    "all": {
+      "period": {
+        "start_date": "2023-01-01",
+        "end_date": "2026-12-22"
       },
-      {
-        "key": "workshop",
-        "label_ja": "ワークショップ",
-        "label_en": "Workshop",
-        "views": 326,
-        "hours": 10.7,
-        "views_2026": 290,
-        "hours_2026": 8.7,
-        "uploads_2026": 14,
-        "total_videos": 52,
+      "trend_mode": "yearly",
+      "combined": {
+        "views": 123583,
+        "hours": 1186.0,
+        "likes": 816,
+        "shares": 483,
+        "yoy": null,
+        "uploads": {
+          "count": 455,
+          "prev_year_count": 0,
+          "yoy_pct": null
+        }
+      },
+      "public": {
+        "channel": {
+          "title": "Otsumami Musical",
+          "subscribers": 7230,
+          "lifetime_views": 111554,
+          "video_count": 65
+        },
+        "summary": {
+          "views": 113953,
+          "hours": 864.1,
+          "avg_sec": 28,
+          "avg_pct": 12.6,
+          "likes": 710,
+          "shares": 306
+        },
+        "yoy": null,
+        "uploads": {
+          "count": 66,
+          "prev_year_count": 0,
+          "yoy_pct": null
+        },
+        "trend": [
+          {
+            "key": "2023",
+            "label": "2023年",
+            "views": 462,
+            "hours": 5.5
+          },
+          {
+            "key": "2024",
+            "label": "2024年",
+            "views": 84356,
+            "hours": 396.7
+          },
+          {
+            "key": "2025",
+            "label": "2025年",
+            "views": 9094,
+            "hours": 155.1
+          },
+          {
+            "key": "2026",
+            "label": "2026年",
+            "views": 20041,
+            "hours": 298.1
+          }
+        ],
         "videos": [
           {
-            "title": "ダンスWS[エチオピアダンス vol2]",
-            "published_at": "2026-01-24",
-            "views": 39,
-            "hours": 0.6,
-            "avg_sec": 52,
-            "pct": 2.0
+            "id": "-jhP0d9y_5E",
+            "title": "【The Greatest Showman】This is me",
+            "url": "https://www.youtube.com/watch?v=-jhP0d9y_5E",
+            "thumb": "https://i.ytimg.com/vi/-jhP0d9y_5E/mqdefault.jpg",
+            "published_at": "2024-01-10",
+            "views": 35304,
+            "hours": 158.7,
+            "avg_sec": 16,
+            "pct": 6.6,
+            "likes": 61,
+            "shares": 19
           },
           {
-            "title": "歌WS[アカペラ体験してみよう会] 発表3",
-            "published_at": "2026-02-14",
-            "views": 39,
-            "hours": 0.5,
-            "avg_sec": 46,
-            "pct": 124.8
+            "id": "rg9VkXy7YD4",
+            "title": "【Aladdin】Arabian Nights",
+            "url": "https://www.youtube.com/watch?v=rg9VkXy7YD4",
+            "thumb": "https://i.ytimg.com/vi/rg9VkXy7YD4/mqdefault.jpg",
+            "published_at": "2024-01-14",
+            "views": 23704,
+            "hours": 105.0,
+            "avg_sec": 15,
+            "pct": 6.4,
+            "likes": 48,
+            "shares": 4
           },
           {
-            "title": "【撮影WS】ジンバルでダンスを撮ってみよう！",
-            "published_at": "2026-10-04",
-            "views": 39,
-            "hours": 0.9,
-            "avg_sec": 88,
-            "pct": 38.0
+            "id": "m35TDCG1S84",
+            "title": "【Hercules】ZERO TO HERO",
+            "url": "https://www.youtube.com/watch?v=m35TDCG1S84",
+            "thumb": "https://i.ytimg.com/vi/m35TDCG1S84/mqdefault.jpg",
+            "published_at": "2024-01-26",
+            "views": 9040,
+            "hours": 44.0,
+            "avg_sec": 17,
+            "pct": 11.8,
+            "likes": 22,
+            "shares": 6
           },
           {
-            "title": "ダンスWS[テーマパークダンス]",
-            "published_at": "2026-12-05",
-            "views": 29,
-            "hours": 1.4,
-            "avg_sec": 180,
-            "pct": 5.6
+            "id": "578yKbQ7n9c",
+            "title": "【踊ってみた】ザ・ヴィランズ・ハロウィーン“Into the Frenzy“ (エディット・バージョン)",
+            "url": "https://www.youtube.com/watch?v=578yKbQ7n9c",
+            "thumb": "https://i.ytimg.com/vi/578yKbQ7n9c/mqdefault.jpg",
+            "published_at": "2025-09-19",
+            "views": 5768,
+            "hours": 104.7,
+            "avg_sec": 76,
+            "pct": 37.7,
+            "likes": 52,
+            "shares": 35
           },
           {
-            "title": "歌WS[アカペラ体験してみよう会] 発表2",
-            "published_at": "2026-02-14",
-            "views": 26,
-            "hours": 0.2,
-            "avg_sec": 23,
-            "pct": 57.7
+            "id": "LVXj-houBQo",
+            "title": "【Charlie and the chocolate factory】Queen of Pop",
+            "url": "https://www.youtube.com/watch?v=LVXj-houBQo",
+            "thumb": "https://i.ytimg.com/vi/LVXj-houBQo/mqdefault.jpg",
+            "published_at": "2024-01-14",
+            "views": 4018,
+            "hours": 25.1,
+            "avg_sec": 22,
+            "pct": 14.9,
+            "likes": 18,
+            "shares": 0
           },
           {
-            "title": "歌WS[感情レッスン]",
-            "published_at": "2026-01-11",
-            "views": 24,
-            "hours": 0.8,
-            "avg_sec": 128,
-            "pct": 5.9
+            "id": "ZYxem6zH23Y",
+            "title": "【Mean Girls】Apex Predator",
+            "url": "https://www.youtube.com/watch?v=ZYxem6zH23Y",
+            "thumb": "https://i.ytimg.com/vi/ZYxem6zH23Y/mqdefault.jpg",
+            "published_at": "2024-01-10",
+            "views": 3970,
+            "hours": 18.6,
+            "avg_sec": 16,
+            "pct": 8.3,
+            "likes": 13,
+            "shares": 2
           },
           {
-            "title": "歌WS[アカペラ体験してみよう会] 発表1",
-            "published_at": "2026-02-14",
-            "views": 21,
-            "hours": 0.1,
-            "avg_sec": 26,
-            "pct": 65.6
+            "id": "hvHGsXIapX0",
+            "title": "【踊ってみた】FRUITS ZIPPER「NEW KAWAII」",
+            "url": "https://www.youtube.com/watch?v=hvHGsXIapX0",
+            "thumb": "https://i.ytimg.com/vi/hvHGsXIapX0/mqdefault.jpg",
+            "published_at": "2026-03-27",
+            "views": 2459,
+            "hours": 36.6,
+            "avg_sec": 55,
+            "pct": 19.8,
+            "likes": 15,
+            "shares": 13
           },
           {
-            "title": "【Vol1】発声練習",
-            "published_at": "2024-11-30",
-            "views": 17,
-            "hours": 1.5,
-            "avg_sec": 370,
-            "pct": 28.6
+            "id": "tM5eibeG7yg",
+            "title": "【Charlie and the chocolate factory】I've golden ticket",
+            "url": "https://www.youtube.com/watch?v=tM5eibeG7yg",
+            "thumb": "https://i.ytimg.com/vi/tM5eibeG7yg/mqdefault.jpg",
+            "published_at": "2024-01-14",
+            "views": 1665,
+            "hours": 8.9,
+            "avg_sec": 19,
+            "pct": 7.4,
+            "likes": 11,
+            "shares": 0
           },
           {
-            "title": "体力WS[キックボクシング]",
-            "published_at": "2026-12-14",
-            "views": 15,
-            "hours": 0.5,
-            "avg_sec": 125,
-            "pct": 5.5
+            "id": "hGdfQ39eSWs",
+            "title": "【踊ってみた】「革命のDancin' night」/timelesz project",
+            "url": "https://www.youtube.com/watch?v=hGdfQ39eSWs",
+            "thumb": "https://i.ytimg.com/vi/hGdfQ39eSWs/mqdefault.jpg",
+            "published_at": "2026-08-17",
+            "views": 1518,
+            "hours": 7.3,
+            "avg_sec": 43,
+            "pct": 26.2,
+            "likes": 7,
+            "shares": 6
           },
           {
-            "title": "【歌WS】相対音感流!楽譜の読み方•音の取り方講座",
-            "published_at": "2026-05-17",
-            "views": 13,
-            "hours": 2.1,
-            "avg_sec": 586,
-            "pct": 28.4
+            "id": "SSU9aD_Uskc",
+            "title": "【CATS】Mungojerrie and Rumpleteazer(マンゴジェリーとランペルティーザ - 小泥棒)",
+            "url": "https://www.youtube.com/watch?v=SSU9aD_Uskc",
+            "thumb": "https://i.ytimg.com/vi/SSU9aD_Uskc/mqdefault.jpg",
+            "published_at": "2024-01-14",
+            "views": 1300,
+            "hours": 9.2,
+            "avg_sec": 25,
+            "pct": 10.6,
+            "likes": 6,
+            "shares": 2
           },
           {
-            "title": "ダンスWS[エチオピアダンス vol1]",
-            "published_at": "2025-01-12",
-            "views": 12,
-            "hours": 0.4,
-            "avg_sec": 131,
-            "pct": 7.9
+            "id": "iE2nDAJ-efQ",
+            "title": "【Aladdin】A Million Miles Away(行こうよどこまでも)",
+            "url": "https://www.youtube.com/watch?v=iE2nDAJ-efQ",
+            "thumb": "https://i.ytimg.com/vi/iE2nDAJ-efQ/mqdefault.jpg",
+            "published_at": "2024-02-02",
+            "views": 1245,
+            "hours": 8.4,
+            "avg_sec": 24,
+            "pct": 11.8,
+            "likes": 10,
+            "shares": 4
           },
           {
-            "title": "【歌WS】ベルカント唱法で大きな声を出してみよう",
-            "published_at": "2026-08-22",
-            "views": 12,
-            "hours": 0.7,
-            "avg_sec": 196,
-            "pct": 9.1
+            "id": "EI39BRxX2es",
+            "title": "【リトルマーメイド】マエムキニ",
+            "url": "https://www.youtube.com/watch?v=EI39BRxX2es",
+            "thumb": "https://i.ytimg.com/vi/EI39BRxX2es/mqdefault.jpg",
+            "published_at": "2025-03-04",
+            "views": 1155,
+            "hours": 25.1,
+            "avg_sec": 82,
+            "pct": 37.1,
+            "likes": 15,
+            "shares": 11
+          },
+          {
+            "id": "PIi5MiQIJYQ",
+            "title": "【Kinky Boots】 Land of Lola",
+            "url": "https://www.youtube.com/watch?v=PIi5MiQIJYQ",
+            "thumb": "https://i.ytimg.com/vi/PIi5MiQIJYQ/mqdefault.jpg",
+            "published_at": "2025-09-03",
+            "views": 1039,
+            "hours": 24.8,
+            "avg_sec": 89,
+            "pct": 40.8,
+            "likes": 15,
+            "shares": 11
+          },
+          {
+            "id": "TP6i1ULjXRs",
+            "title": "【Hazbin Hotel】Loser, Baby",
+            "url": "https://www.youtube.com/watch?v=TP6i1ULjXRs",
+            "thumb": "https://i.ytimg.com/vi/TP6i1ULjXRs/mqdefault.jpg",
+            "published_at": "2025-03-16",
+            "views": 1005,
+            "hours": 20.0,
+            "avg_sec": 73,
+            "pct": 39.9,
+            "likes": 22,
+            "shares": 8
+          },
+          {
+            "id": "Pd6HuQLN2X8",
+            "title": "【THE SCARLET PIMPERNEL】A Piece of Courage(ひとかけらの勇気)",
+            "url": "https://www.youtube.com/watch?v=Pd6HuQLN2X8",
+            "thumb": "https://i.ytimg.com/vi/Pd6HuQLN2X8/mqdefault.jpg",
+            "published_at": "2024-02-09",
+            "views": 1001,
+            "hours": 6.8,
+            "avg_sec": 24,
+            "pct": 12.9,
+            "likes": 11,
+            "shares": 0
+          },
+          {
+            "id": "6ee71ALogKA",
+            "title": "【モンスターズ•インク】君がいないと",
+            "url": "https://www.youtube.com/watch?v=6ee71ALogKA",
+            "thumb": "https://i.ytimg.com/vi/6ee71ALogKA/mqdefault.jpg",
+            "published_at": "2025-05-11",
+            "views": 842,
+            "hours": 11.3,
+            "avg_sec": 50,
+            "pct": 27.9,
+            "likes": 12,
+            "shares": 5
+          },
+          {
+            "id": "-F0oboZq4R0",
+            "title": "【ノートルダムの鐘】陽ざしの中へ",
+            "url": "https://www.youtube.com/watch?v=-F0oboZq4R0",
+            "thumb": "https://i.ytimg.com/vi/-F0oboZq4R0/mqdefault.jpg",
+            "published_at": "2024-01-10",
+            "views": 825,
+            "hours": 5.2,
+            "avg_sec": 22,
+            "pct": 11.9,
+            "likes": 7,
+            "shares": 0
+          },
+          {
+            "id": "lYBU2q0P4zs",
+            "title": "【BURLESQUE】Show me how you Burlesque",
+            "url": "https://www.youtube.com/watch?v=lYBU2q0P4zs",
+            "thumb": "https://i.ytimg.com/vi/lYBU2q0P4zs/mqdefault.jpg",
+            "published_at": "2025-04-12",
+            "views": 819,
+            "hours": 10.1,
+            "avg_sec": 44,
+            "pct": 22.4,
+            "likes": 11,
+            "shares": 4
+          },
+          {
+            "id": "Kfvy35XRuMM",
+            "title": "【The Greatest Showman】The Other Side",
+            "url": "https://www.youtube.com/watch?v=Kfvy35XRuMM",
+            "thumb": "https://i.ytimg.com/vi/Kfvy35XRuMM/mqdefault.jpg",
+            "published_at": "2024-03-05",
+            "views": 813,
+            "hours": 7.8,
+            "avg_sec": 34,
+            "pct": 15.4,
+            "likes": 7,
+            "shares": 3
+          },
+          {
+            "id": "O676AFD9YO8",
+            "title": "【Hazbin Hotel】POISON",
+            "url": "https://www.youtube.com/watch?v=O676AFD9YO8",
+            "thumb": "https://i.ytimg.com/vi/O676AFD9YO8/mqdefault.jpg",
+            "published_at": "2026-09-21",
+            "views": 716,
+            "hours": 3.8,
+            "avg_sec": 38,
+            "pct": 28.6,
+            "likes": 12,
+            "shares": 0
+          },
+          {
+            "id": "ecpMkjx7-iQ",
+            "title": "【CHICAGO】Nowadays",
+            "url": "https://www.youtube.com/watch?v=ecpMkjx7-iQ",
+            "thumb": "https://i.ytimg.com/vi/ecpMkjx7-iQ/mqdefault.jpg",
+            "published_at": "2024-12-04",
+            "views": 695,
+            "hours": 9.1,
+            "avg_sec": 47,
+            "pct": 26.0,
+            "likes": 12,
+            "shares": 8
+          },
+          {
+            "id": "-huHLJj0VSo",
+            "title": "【ハリー・ポッターと呪いの子】The Hogwarts Express 〜 Staircase Ballet",
+            "url": "https://www.youtube.com/watch?v=-huHLJj0VSo",
+            "thumb": "https://i.ytimg.com/vi/-huHLJj0VSo/mqdefault.jpg",
+            "published_at": "2026-10-09",
+            "views": 605,
+            "hours": 1.6,
+            "avg_sec": 33,
+            "pct": 13.2,
+            "likes": 2,
+            "shares": 1
+          },
+          {
+            "id": "N-naC8XScIY",
+            "title": "【The Phantom of the Opera】The Point Of No Return",
+            "url": "https://www.youtube.com/watch?v=N-naC8XScIY",
+            "thumb": "https://i.ytimg.com/vi/N-naC8XScIY/mqdefault.jpg",
+            "published_at": "2025-11-07",
+            "views": 587,
+            "hours": 7.4,
+            "avg_sec": 48,
+            "pct": 12.0,
+            "likes": 5,
+            "shares": 3
+          },
+          {
+            "id": "aWh5Y4i34EY",
+            "title": "【デスノート THE MUSICAL】残酷な夢",
+            "url": "https://www.youtube.com/watch?v=aWh5Y4i34EY",
+            "thumb": "https://i.ytimg.com/vi/aWh5Y4i34EY/mqdefault.jpg",
+            "published_at": "2026-04-03",
+            "views": 545,
+            "hours": 11.6,
+            "avg_sec": 91,
+            "pct": 28.9,
+            "likes": 8,
+            "shares": 12
+          },
+          {
+            "id": "aoBcLdwzFOM",
+            "title": "【SIX】The MegaSIX",
+            "url": "https://www.youtube.com/watch?v=aoBcLdwzFOM",
+            "thumb": "https://i.ytimg.com/vi/aoBcLdwzFOM/mqdefault.jpg",
+            "published_at": "2026-06-07",
+            "views": 518,
+            "hours": 15.5,
+            "avg_sec": 120,
+            "pct": 28.6,
+            "likes": 7,
+            "shares": 13
           }
         ],
         "top_retention": [
           {
-            "title": "歌WS[アカペラ体験してみよう会] 発表3",
-            "published_at": "2026-02-14",
-            "views": 39,
-            "hours": 0.5,
-            "avg_sec": 46,
-            "pct": 124.8
+            "id": "t6BrrgT_rtQ",
+            "title": "【Coco】Un Poco Loco",
+            "url": "https://www.youtube.com/watch?v=t6BrrgT_rtQ",
+            "thumb": "https://i.ytimg.com/vi/t6BrrgT_rtQ/mqdefault.jpg",
+            "published_at": "2025-08-03",
+            "views": 180,
+            "hours": 3.1,
+            "avg_sec": 64,
+            "pct": 54.2,
+            "likes": 7,
+            "shares": 1
           },
           {
-            "title": "歌WS[アカペラ体験してみよう会] 発表1",
-            "published_at": "2026-02-14",
-            "views": 21,
-            "hours": 0.1,
-            "avg_sec": 26,
-            "pct": 65.6
+            "id": "sKaj042maMA",
+            "title": "【Little Shop of Horrors】Suddenly Seymour",
+            "url": "https://www.youtube.com/watch?v=sKaj042maMA",
+            "thumb": "https://i.ytimg.com/vi/sKaj042maMA/mqdefault.jpg",
+            "published_at": "2026-01-30",
+            "views": 209,
+            "hours": 5.2,
+            "avg_sec": 99,
+            "pct": 43.8,
+            "likes": 5,
+            "shares": 2
           },
           {
-            "title": "歌WS[アカペラ体験してみよう会] 発表2",
-            "published_at": "2026-02-14",
-            "views": 26,
-            "hours": 0.2,
-            "avg_sec": 23,
-            "pct": 57.7
+            "id": "RYsPrXIdbrY",
+            "title": "【ロボット・イン・ザ・ガーデン】ラストリゾート",
+            "url": "https://www.youtube.com/watch?v=RYsPrXIdbrY",
+            "thumb": "https://i.ytimg.com/vi/RYsPrXIdbrY/mqdefault.jpg",
+            "published_at": "2026-09-02",
+            "views": 336,
+            "hours": 1.8,
+            "avg_sec": 52,
+            "pct": 42.4,
+            "likes": 4,
+            "shares": 2
           },
           {
-            "title": "【撮影WS】ジンバルでダンスを撮ってみよう！",
-            "published_at": "2026-10-04",
-            "views": 39,
-            "hours": 0.9,
+            "id": "PIi5MiQIJYQ",
+            "title": "【Kinky Boots】 Land of Lola",
+            "url": "https://www.youtube.com/watch?v=PIi5MiQIJYQ",
+            "thumb": "https://i.ytimg.com/vi/PIi5MiQIJYQ/mqdefault.jpg",
+            "published_at": "2025-09-03",
+            "views": 1039,
+            "hours": 24.8,
+            "avg_sec": 89,
+            "pct": 40.8,
+            "likes": 15,
+            "shares": 11
+          },
+          {
+            "id": "OYV3YyQXkW0",
+            "title": "【The Princess and the Frog】When We're Human(もうすぐ人間だ)",
+            "url": "https://www.youtube.com/watch?v=OYV3YyQXkW0",
+            "thumb": "https://i.ytimg.com/vi/OYV3YyQXkW0/mqdefault.jpg",
+            "published_at": "2024-12-02",
+            "views": 245,
+            "hours": 4.2,
+            "avg_sec": 61,
+            "pct": 40.7,
+            "likes": 5,
+            "shares": 2
+          },
+          {
+            "id": "f-9YAzttmA8",
+            "title": "【The Greatest Showman】Come Alive",
+            "url": "https://www.youtube.com/watch?v=f-9YAzttmA8",
+            "thumb": "https://i.ytimg.com/vi/f-9YAzttmA8/mqdefault.jpg",
+            "published_at": "2026-02-27",
+            "views": 235,
+            "hours": 5.4,
+            "avg_sec": 94,
+            "pct": 40.3,
+            "likes": 3,
+            "shares": 4
+          },
+          {
+            "id": "TP6i1ULjXRs",
+            "title": "【Hazbin Hotel】Loser, Baby",
+            "url": "https://www.youtube.com/watch?v=TP6i1ULjXRs",
+            "thumb": "https://i.ytimg.com/vi/TP6i1ULjXRs/mqdefault.jpg",
+            "published_at": "2025-03-16",
+            "views": 1005,
+            "hours": 20.0,
+            "avg_sec": 73,
+            "pct": 39.9,
+            "likes": 22,
+            "shares": 8
+          },
+          {
+            "id": "7JiXEefhfBw",
+            "title": "【1789】世界を我が手に",
+            "url": "https://www.youtube.com/watch?v=7JiXEefhfBw",
+            "thumb": "https://i.ytimg.com/vi/7JiXEefhfBw/mqdefault.jpg",
+            "published_at": "2025-06-27",
+            "views": 350,
+            "hours": 6.8,
+            "avg_sec": 74,
+            "pct": 39.1,
+            "likes": 5,
+            "shares": 2
+          },
+          {
+            "id": "578yKbQ7n9c",
+            "title": "【踊ってみた】ザ・ヴィランズ・ハロウィーン“Into the Frenzy“ (エディット・バージョン)",
+            "url": "https://www.youtube.com/watch?v=578yKbQ7n9c",
+            "thumb": "https://i.ytimg.com/vi/578yKbQ7n9c/mqdefault.jpg",
+            "published_at": "2025-09-19",
+            "views": 5768,
+            "hours": 104.7,
+            "avg_sec": 76,
+            "pct": 37.7,
+            "likes": 52,
+            "shares": 35
+          },
+          {
+            "id": "5rA_XnomG54",
+            "title": "【RENT】Take Me or Leave Me",
+            "url": "https://www.youtube.com/watch?v=5rA_XnomG54",
+            "thumb": "https://i.ytimg.com/vi/5rA_XnomG54/mqdefault.jpg",
+            "published_at": "2026-02-13",
+            "views": 277,
+            "hours": 6.4,
             "avg_sec": 88,
-            "pct": 38.0
+            "pct": 37.4,
+            "likes": 9,
+            "shares": 6
+          }
+        ],
+        "releases_2026": [],
+        "traffic": [
+          {
+            "label": "広告",
+            "views": 77280,
+            "hours": 320.0
           },
           {
+            "label": "登録チャンネル・通知",
+            "views": 9839,
+            "hours": 119.1
+          },
+          {
+            "label": "YouTube検索",
+            "views": 9465,
+            "hours": 115.3
+          },
+          {
+            "label": "チャンネルページ",
+            "views": 5227,
+            "hours": 79.8
+          },
+          {
+            "label": "関連動画・おすすめ",
+            "views": 4324,
+            "hours": 73.8
+          },
+          {
+            "label": "再生リスト",
+            "views": 2786,
+            "hours": 72.0
+          },
+          {
+            "label": "外部リンク（Slack / SNS / LINE 等）",
+            "views": 2263,
+            "hours": 35.7
+          }
+        ],
+        "devices": [
+          {
+            "label": "スマホ",
+            "views": 104383,
+            "hours": 703.1
+          },
+          {
+            "label": "PC",
+            "views": 4317,
+            "hours": 56.2
+          },
+          {
+            "label": "テレビ",
+            "views": 2874,
+            "hours": 58.0
+          },
+          {
+            "label": "タブレット",
+            "views": 2362,
+            "hours": 46.5
+          }
+        ]
+      },
+      "members": {
+        "summary": {
+          "views": 9630,
+          "hours": 321.9,
+          "avg_sec": 122,
+          "avg_pct": 31.0,
+          "likes": 106,
+          "shares": 177
+        },
+        "yoy": null,
+        "uploads": {
+          "count": 389,
+          "prev_year_count": 0,
+          "yoy_pct": null
+        },
+        "categories": [
+          {
+            "key": "performance",
+            "label_ja": "本番映像",
+            "label_en": "Performance",
+            "views": 4309,
+            "hours": 161.7,
+            "video_count": 123,
+            "videos": [
+              {
+                "id": "BmL2FFZaa4g",
+                "title": "NEW KAWAII",
+                "url": "https://www.youtube.com/watch?v=BmL2FFZaa4g",
+                "thumb": "https://i.ytimg.com/vi/BmL2FFZaa4g/mqdefault.jpg",
+                "published_at": "2025-08-31",
+                "views": 336,
+                "hours": 14.2,
+                "avg_sec": 154,
+                "pct": 55.1
+              },
+              {
+                "id": "Fg9Jh7lCkPk",
+                "title": "おつまみ vol6 25/08",
+                "url": "https://www.youtube.com/watch?v=Fg9Jh7lCkPk",
+                "thumb": "https://i.ytimg.com/vi/Fg9Jh7lCkPk/mqdefault.jpg",
+                "published_at": "2025-09-06",
+                "views": 198,
+                "hours": 5.9,
+                "avg_sec": 106,
+                "pct": 30.9
+              },
+              {
+                "id": "dcvSKfsJW00",
+                "title": "Ex Waves",
+                "url": "https://www.youtube.com/watch?v=dcvSKfsJW00",
+                "thumb": "https://i.ytimg.com/vi/dcvSKfsJW00/mqdefault.jpg",
+                "published_at": "2025-08-31",
+                "views": 189,
+                "hours": 10.9,
+                "avg_sec": 208,
+                "pct": 74.5
+              },
+              {
+                "id": "1CSc2OtFVCk",
+                "title": "おつまみ vol5 25/02",
+                "url": "https://www.youtube.com/watch?v=1CSc2OtFVCk",
+                "thumb": "https://i.ytimg.com/vi/1CSc2OtFVCk/mqdefault.jpg",
+                "published_at": "2025-03-07",
+                "views": 139,
+                "hours": 4.1,
+                "avg_sec": 107,
+                "pct": 38.5
+              },
+              {
+                "id": "mUwFiDtsmpE",
+                "title": "おつまみ vol7 26/03",
+                "url": "https://www.youtube.com/watch?v=mUwFiDtsmpE",
+                "thumb": "https://i.ytimg.com/vi/mUwFiDtsmpE/mqdefault.jpg",
+                "published_at": "2026-04-04",
+                "views": 129,
+                "hours": 2.8,
+                "avg_sec": 87,
+                "pct": 32.0
+              },
+              {
+                "id": "DXcde1PpKaY",
+                "title": "QUEEN's Presept",
+                "url": "https://www.youtube.com/watch?v=DXcde1PpKaY",
+                "thumb": "https://i.ytimg.com/vi/DXcde1PpKaY/mqdefault.jpg",
+                "published_at": "2025-08-31",
+                "views": 122,
+                "hours": 4.1,
+                "avg_sec": 122,
+                "pct": 47.0
+              },
+              {
+                "id": "79GNyawkYaM",
+                "title": "盛れ！ミ・アモーレ",
+                "url": "https://www.youtube.com/watch?v=79GNyawkYaM",
+                "thumb": "https://i.ytimg.com/vi/79GNyawkYaM/mqdefault.jpg",
+                "published_at": "2026-10-25",
+                "views": 114,
+                "hours": 5.8,
+                "avg_sec": 190,
+                "pct": 62.1
+              },
+              {
+                "id": "AFb-CVLR9tc",
+                "title": "From Now On",
+                "url": "https://www.youtube.com/watch?v=AFb-CVLR9tc",
+                "thumb": "https://i.ytimg.com/vi/AFb-CVLR9tc/mqdefault.jpg",
+                "published_at": "2024-09-10",
+                "views": 112,
+                "hours": 3.5,
+                "avg_sec": 112,
+                "pct": 26.6
+              },
+              {
+                "id": "hb7NyOBNHOI",
+                "title": "Hey Big Spender",
+                "url": "https://www.youtube.com/watch?v=hb7NyOBNHOI",
+                "thumb": "https://i.ytimg.com/vi/hb7NyOBNHOI/mqdefault.jpg",
+                "published_at": "2025-08-31",
+                "views": 99,
+                "hours": 3.9,
+                "avg_sec": 140,
+                "pct": 52.4
+              },
+              {
+                "id": "PjAZ1UyQ13I",
+                "title": "Into the Frenzy",
+                "url": "https://www.youtube.com/watch?v=PjAZ1UyQ13I",
+                "thumb": "https://i.ytimg.com/vi/PjAZ1UyQ13I/mqdefault.jpg",
+                "published_at": "2025-08-31",
+                "views": 92,
+                "hours": 8.1,
+                "avg_sec": 321,
+                "pct": 29.6
+              },
+              {
+                "id": "6UxwGrjvrCg",
+                "title": "Histeric Bullet",
+                "url": "https://www.youtube.com/watch?v=6UxwGrjvrCg",
+                "thumb": "https://i.ytimg.com/vi/6UxwGrjvrCg/mqdefault.jpg",
+                "published_at": "2025-02-23",
+                "views": 89,
+                "hours": 3.5,
+                "avg_sec": 143,
+                "pct": 36.4
+              },
+              {
+                "id": "P_bZiASYd8k",
+                "title": "Brotherhood of Men",
+                "url": "https://www.youtube.com/watch?v=P_bZiASYd8k",
+                "thumb": "https://i.ytimg.com/vi/P_bZiASYd8k/mqdefault.jpg",
+                "published_at": "2026-03-29",
+                "views": 80,
+                "hours": 4.5,
+                "avg_sec": 201,
+                "pct": 41.9
+              }
+            ],
+            "top_retention": [
+              {
+                "id": "twoXRRXJtNI",
+                "title": "革命のDancing Night",
+                "url": "https://www.youtube.com/watch?v=twoXRRXJtNI",
+                "thumb": "https://i.ytimg.com/vi/twoXRRXJtNI/mqdefault.jpg",
+                "published_at": "2026-03-29",
+                "views": 43,
+                "hours": 2.8,
+                "avg_sec": 232,
+                "pct": 98.0
+              },
+              {
+                "id": "9pWEM93D8xY",
+                "title": "One Short Day",
+                "url": "https://www.youtube.com/watch?v=9pWEM93D8xY",
+                "thumb": "https://i.ytimg.com/vi/9pWEM93D8xY/mqdefault.jpg",
+                "published_at": "2025-08-31",
+                "views": 53,
+                "hours": 1.1,
+                "avg_sec": 71,
+                "pct": 76.4
+              },
+              {
+                "id": "dcvSKfsJW00",
+                "title": "Ex Waves",
+                "url": "https://www.youtube.com/watch?v=dcvSKfsJW00",
+                "thumb": "https://i.ytimg.com/vi/dcvSKfsJW00/mqdefault.jpg",
+                "published_at": "2025-08-31",
+                "views": 189,
+                "hours": 10.9,
+                "avg_sec": 208,
+                "pct": 74.5
+              },
+              {
+                "id": "SkwFIAj41OQ",
+                "title": "+Addition",
+                "url": "https://www.youtube.com/watch?v=SkwFIAj41OQ",
+                "thumb": "https://i.ytimg.com/vi/SkwFIAj41OQ/mqdefault.jpg",
+                "published_at": "2026-10-25",
+                "views": 16,
+                "hours": 0.7,
+                "avg_sec": 162,
+                "pct": 69.3
+              },
+              {
+                "id": "SQqESV2-B1M",
+                "title": "Poison サイドカメラ",
+                "url": "https://www.youtube.com/watch?v=SQqESV2-B1M",
+                "thumb": "https://i.ytimg.com/vi/SQqESV2-B1M/mqdefault.jpg",
+                "published_at": "2026-03-29",
+                "views": 17,
+                "hours": 0.4,
+                "avg_sec": 87,
+                "pct": 66.1
+              },
+              {
+                "id": "LmIymQJ9TOI",
+                "title": "Pink Panther",
+                "url": "https://www.youtube.com/watch?v=LmIymQJ9TOI",
+                "thumb": "https://i.ytimg.com/vi/LmIymQJ9TOI/mqdefault.jpg",
+                "published_at": "2025-08-31",
+                "views": 25,
+                "hours": 0.6,
+                "avg_sec": 84,
+                "pct": 65.1
+              },
+              {
+                "id": "dUzduMQl0Wo",
+                "title": "ハクナマタタ",
+                "url": "https://www.youtube.com/watch?v=dUzduMQl0Wo",
+                "thumb": "https://i.ytimg.com/vi/dUzduMQl0Wo/mqdefault.jpg",
+                "published_at": "2026-03-29",
+                "views": 20,
+                "hours": 1.1,
+                "avg_sec": 211,
+                "pct": 64.4
+              },
+              {
+                "id": "OLpWPC9mKWU",
+                "title": "革命のDancing Night サイドカメラ",
+                "url": "https://www.youtube.com/watch?v=OLpWPC9mKWU",
+                "thumb": "https://i.ytimg.com/vi/OLpWPC9mKWU/mqdefault.jpg",
+                "published_at": "2026-03-29",
+                "views": 18,
+                "hours": 0.5,
+                "avg_sec": 104,
+                "pct": 63.9
+              },
+              {
+                "id": "-BUj_s02Ihk",
+                "title": "Six MegaSix サイドカメラ",
+                "url": "https://www.youtube.com/watch?v=-BUj_s02Ihk",
+                "thumb": "https://i.ytimg.com/vi/-BUj_s02Ihk/mqdefault.jpg",
+                "published_at": "2026-03-29",
+                "views": 22,
+                "hours": 1.7,
+                "avg_sec": 275,
+                "pct": 63.7
+              },
+              {
+                "id": "T4t05R009zs",
+                "title": "Revolting Children",
+                "url": "https://www.youtube.com/watch?v=T4t05R009zs",
+                "thumb": "https://i.ytimg.com/vi/T4t05R009zs/mqdefault.jpg",
+                "published_at": "2024-10-01",
+                "views": 29,
+                "hours": 0.7,
+                "avg_sec": 92,
+                "pct": 63.5
+              }
+            ]
+          },
+          {
+            "key": "karaoke",
+            "label_ja": "カラオケ映像",
+            "label_en": "Karaoke",
+            "views": 2497,
+            "hours": 72.7,
+            "video_count": 197,
+            "videos": [
+              {
+                "id": "dGJBjawTIpA",
+                "title": "シンデレラ戦争",
+                "url": "https://www.youtube.com/watch?v=dGJBjawTIpA",
+                "thumb": "https://i.ytimg.com/vi/dGJBjawTIpA/mqdefault.jpg",
+                "published_at": "2026-03-29",
+                "views": 122,
+                "hours": 5.8,
+                "avg_sec": 170,
+                "pct": 90.7
+              },
+              {
+                "id": "jVcmeJlmtJk",
+                "title": "Around The World",
+                "url": "https://www.youtube.com/watch?v=jVcmeJlmtJk",
+                "thumb": "https://i.ytimg.com/vi/jVcmeJlmtJk/mqdefault.jpg",
+                "published_at": "2026-03-29",
+                "views": 110,
+                "hours": 3.4,
+                "avg_sec": 110,
+                "pct": 78.0
+              },
+              {
+                "id": "6-1rMhVNh30",
+                "title": "Gift",
+                "url": "https://www.youtube.com/watch?v=6-1rMhVNh30",
+                "thumb": "https://i.ytimg.com/vi/6-1rMhVNh30/mqdefault.jpg",
+                "published_at": "2025-08-31",
+                "views": 91,
+                "hours": 3.8,
+                "avg_sec": 149,
+                "pct": 71.0
+              },
+              {
+                "id": "zqSa6CcWeHY",
+                "title": "New Kawaii",
+                "url": "https://www.youtube.com/watch?v=zqSa6CcWeHY",
+                "thumb": "https://i.ytimg.com/vi/zqSa6CcWeHY/mqdefault.jpg",
+                "published_at": "2026-03-29",
+                "views": 77,
+                "hours": 3.1,
+                "avg_sec": 151,
+                "pct": 55.6
+              },
+              {
+                "id": "gZdvuBPUYro",
+                "title": "rose",
+                "url": "https://www.youtube.com/watch?v=gZdvuBPUYro",
+                "thumb": "https://i.ytimg.com/vi/gZdvuBPUYro/mqdefault.jpg",
+                "published_at": "2026-10-25",
+                "views": 73,
+                "hours": 2.5,
+                "avg_sec": 128,
+                "pct": 78.6
+              },
+              {
+                "id": "9k0IDqulEoI",
+                "title": "僕こそミュージック",
+                "url": "https://www.youtube.com/watch?v=9k0IDqulEoI",
+                "thumb": "https://i.ytimg.com/vi/9k0IDqulEoI/mqdefault.jpg",
+                "published_at": "2025-08-31",
+                "views": 72,
+                "hours": 3.2,
+                "avg_sec": 162,
+                "pct": 90.9
+              },
+              {
+                "id": "Z9tQoJ0SNx8",
+                "title": "CHOPPY CHOPPY",
+                "url": "https://www.youtube.com/watch?v=Z9tQoJ0SNx8",
+                "thumb": "https://i.ytimg.com/vi/Z9tQoJ0SNx8/mqdefault.jpg",
+                "published_at": "2025-08-31",
+                "views": 68,
+                "hours": 3.1,
+                "avg_sec": 166,
+                "pct": 74.8
+              },
+              {
+                "id": "1p0MlTO-nv0",
+                "title": "ふたりのことば",
+                "url": "https://www.youtube.com/watch?v=1p0MlTO-nv0",
+                "thumb": "https://i.ytimg.com/vi/1p0MlTO-nv0/mqdefault.jpg",
+                "published_at": "2026-10-25",
+                "views": 64,
+                "hours": 2.8,
+                "avg_sec": 199,
+                "pct": 67.8
+              },
+              {
+                "id": "b35IE_U5Jy8",
+                "title": "Take me or leave me",
+                "url": "https://www.youtube.com/watch?v=b35IE_U5Jy8",
+                "thumb": "https://i.ytimg.com/vi/b35IE_U5Jy8/mqdefault.jpg",
+                "published_at": "2024-09-30",
+                "views": 61,
+                "hours": 1.8,
+                "avg_sec": 104,
+                "pct": 45.0
+              },
+              {
+                "id": "0SsKibxozV4",
+                "title": "Losin' Streak",
+                "url": "https://www.youtube.com/watch?v=0SsKibxozV4",
+                "thumb": "https://i.ytimg.com/vi/0SsKibxozV4/mqdefault.jpg",
+                "published_at": "2026-03-29",
+                "views": 57,
+                "hours": 1.4,
+                "avg_sec": 89,
+                "pct": 85.0
+              },
+              {
+                "id": "NAI1Y-Er9r4",
+                "title": "誰のために踊らされているのか",
+                "url": "https://www.youtube.com/watch?v=NAI1Y-Er9r4",
+                "thumb": "https://i.ytimg.com/vi/NAI1Y-Er9r4/mqdefault.jpg",
+                "published_at": "2025-02-23",
+                "views": 50,
+                "hours": 0.5,
+                "avg_sec": 35,
+                "pct": 40.1
+              },
+              {
+                "id": "AIQFjw30oAk",
+                "title": "Exwives",
+                "url": "https://www.youtube.com/watch?v=AIQFjw30oAk",
+                "thumb": "https://i.ytimg.com/vi/AIQFjw30oAk/mqdefault.jpg",
+                "published_at": "2026-03-29",
+                "views": 42,
+                "hours": 2.2,
+                "avg_sec": 196,
+                "pct": 77.0
+              }
+            ],
+            "top_retention": [
+              {
+                "id": "9k0IDqulEoI",
+                "title": "僕こそミュージック",
+                "url": "https://www.youtube.com/watch?v=9k0IDqulEoI",
+                "thumb": "https://i.ytimg.com/vi/9k0IDqulEoI/mqdefault.jpg",
+                "published_at": "2025-08-31",
+                "views": 72,
+                "hours": 3.2,
+                "avg_sec": 162,
+                "pct": 90.9
+              },
+              {
+                "id": "dGJBjawTIpA",
+                "title": "シンデレラ戦争",
+                "url": "https://www.youtube.com/watch?v=dGJBjawTIpA",
+                "thumb": "https://i.ytimg.com/vi/dGJBjawTIpA/mqdefault.jpg",
+                "published_at": "2026-03-29",
+                "views": 122,
+                "hours": 5.8,
+                "avg_sec": 170,
+                "pct": 90.7
+              },
+              {
+                "id": "0SsKibxozV4",
+                "title": "Losin' Streak",
+                "url": "https://www.youtube.com/watch?v=0SsKibxozV4",
+                "thumb": "https://i.ytimg.com/vi/0SsKibxozV4/mqdefault.jpg",
+                "published_at": "2026-03-29",
+                "views": 57,
+                "hours": 1.4,
+                "avg_sec": 89,
+                "pct": 85.0
+              },
+              {
+                "id": "DN5NRCLwrPI",
+                "title": "ぼよよん行進曲",
+                "url": "https://www.youtube.com/watch?v=DN5NRCLwrPI",
+                "thumb": "https://i.ytimg.com/vi/DN5NRCLwrPI/mqdefault.jpg",
+                "published_at": "2026-10-25",
+                "views": 40,
+                "hours": 1.1,
+                "avg_sec": 111,
+                "pct": 83.9
+              },
+              {
+                "id": "b348GUEan00",
+                "title": "start of something new",
+                "url": "https://www.youtube.com/watch?v=b348GUEan00",
+                "thumb": "https://i.ytimg.com/vi/b348GUEan00/mqdefault.jpg",
+                "published_at": "2026-10-25",
+                "views": 21,
+                "hours": 0.9,
+                "avg_sec": 158,
+                "pct": 81.5
+              },
+              {
+                "id": "gZdvuBPUYro",
+                "title": "rose",
+                "url": "https://www.youtube.com/watch?v=gZdvuBPUYro",
+                "thumb": "https://i.ytimg.com/vi/gZdvuBPUYro/mqdefault.jpg",
+                "published_at": "2026-10-25",
+                "views": 73,
+                "hours": 2.5,
+                "avg_sec": 128,
+                "pct": 78.6
+              },
+              {
+                "id": "jVcmeJlmtJk",
+                "title": "Around The World",
+                "url": "https://www.youtube.com/watch?v=jVcmeJlmtJk",
+                "thumb": "https://i.ytimg.com/vi/jVcmeJlmtJk/mqdefault.jpg",
+                "published_at": "2026-03-29",
+                "views": 110,
+                "hours": 3.4,
+                "avg_sec": 110,
+                "pct": 78.0
+              },
+              {
+                "id": "AIQFjw30oAk",
+                "title": "Exwives",
+                "url": "https://www.youtube.com/watch?v=AIQFjw30oAk",
+                "thumb": "https://i.ytimg.com/vi/AIQFjw30oAk/mqdefault.jpg",
+                "published_at": "2026-03-29",
+                "views": 42,
+                "hours": 2.2,
+                "avg_sec": 196,
+                "pct": 77.0
+              },
+              {
+                "id": "TuIcMr6Z6vw",
+                "title": "ミラクルショッピング",
+                "url": "https://www.youtube.com/watch?v=TuIcMr6Z6vw",
+                "thumb": "https://i.ytimg.com/vi/TuIcMr6Z6vw/mqdefault.jpg",
+                "published_at": "2026-10-25",
+                "views": 41,
+                "hours": 1.2,
+                "avg_sec": 105,
+                "pct": 74.9
+              },
+              {
+                "id": "Z9tQoJ0SNx8",
+                "title": "CHOPPY CHOPPY",
+                "url": "https://www.youtube.com/watch?v=Z9tQoJ0SNx8",
+                "thumb": "https://i.ytimg.com/vi/Z9tQoJ0SNx8/mqdefault.jpg",
+                "published_at": "2025-08-31",
+                "views": 68,
+                "hours": 3.1,
+                "avg_sec": 166,
+                "pct": 74.8
+              }
+            ]
+          },
+          {
+            "key": "workshop",
+            "label_ja": "ワークショップ",
+            "label_en": "Workshop",
+            "views": 662,
+            "hours": 39.9,
+            "video_count": 52,
+            "videos": [
+              {
+                "id": "n5VFVmHC26Y",
+                "title": "【Vol1】発声練習",
+                "url": "https://www.youtube.com/watch?v=n5VFVmHC26Y",
+                "thumb": "https://i.ytimg.com/vi/n5VFVmHC26Y/mqdefault.jpg",
+                "published_at": "2024-11-30",
+                "views": 111,
+                "hours": 21.7,
+                "avg_sec": 716,
+                "pct": 55.2
+              },
+              {
+                "id": "mLxw_1Y68k8",
+                "title": "ダンスWS[エチオピアダンス vol1]",
+                "url": "https://www.youtube.com/watch?v=mLxw_1Y68k8",
+                "thumb": "https://i.ytimg.com/vi/mLxw_1Y68k8/mqdefault.jpg",
+                "published_at": "2025-01-12",
+                "views": 69,
+                "hours": 1.8,
+                "avg_sec": 96,
+                "pct": 5.8
+              },
+              {
+                "id": "2EkHC2X7RwA",
+                "title": "ダンスWS[エチオピアダンス vol2]",
+                "url": "https://www.youtube.com/watch?v=2EkHC2X7RwA",
+                "thumb": "https://i.ytimg.com/vi/2EkHC2X7RwA/mqdefault.jpg",
+                "published_at": "2026-01-24",
+                "views": 39,
+                "hours": 0.6,
+                "avg_sec": 52,
+                "pct": 2.0
+              },
+              {
+                "id": "7i0YFok8u_8",
+                "title": "歌WS[アカペラ体験してみよう会] 発表3",
+                "url": "https://www.youtube.com/watch?v=7i0YFok8u_8",
+                "thumb": "https://i.ytimg.com/vi/7i0YFok8u_8/mqdefault.jpg",
+                "published_at": "2026-02-14",
+                "views": 39,
+                "hours": 0.5,
+                "avg_sec": 46,
+                "pct": 124.8
+              },
+              {
+                "id": "ECPtXdW2ufc",
+                "title": "【撮影WS】ジンバルでダンスを撮ってみよう！",
+                "url": "https://www.youtube.com/watch?v=ECPtXdW2ufc",
+                "thumb": "https://i.ytimg.com/vi/ECPtXdW2ufc/mqdefault.jpg",
+                "published_at": "2026-10-04",
+                "views": 39,
+                "hours": 0.9,
+                "avg_sec": 88,
+                "pct": 38.0
+              },
+              {
+                "id": "z_B8HqxeNus",
+                "title": "【Vol3】個人レッスン わく",
+                "url": "https://www.youtube.com/watch?v=z_B8HqxeNus",
+                "thumb": "https://i.ytimg.com/vi/z_B8HqxeNus/mqdefault.jpg",
+                "published_at": "2025-06-28",
+                "views": 32,
+                "hours": 3.6,
+                "avg_sec": 402,
+                "pct": 53.1
+              },
+              {
+                "id": "MP33S-uloz4",
+                "title": "ダンスWS[社交ダンス]",
+                "url": "https://www.youtube.com/watch?v=MP33S-uloz4",
+                "thumb": "https://i.ytimg.com/vi/MP33S-uloz4/mqdefault.jpg",
+                "published_at": "2025-05-24",
+                "views": 29,
+                "hours": 0.7,
+                "avg_sec": 81,
+                "pct": 3.0
+              },
+              {
+                "id": "O3KM6b8O0xc",
+                "title": "ダンスWS[テーマパークダンス]",
+                "url": "https://www.youtube.com/watch?v=O3KM6b8O0xc",
+                "thumb": "https://i.ytimg.com/vi/O3KM6b8O0xc/mqdefault.jpg",
+                "published_at": "2026-12-05",
+                "views": 29,
+                "hours": 1.4,
+                "avg_sec": 180,
+                "pct": 5.6
+              },
+              {
+                "id": "yOaBTAv8rWM",
+                "title": "ダンスWS[タップダンス]",
+                "url": "https://www.youtube.com/watch?v=yOaBTAv8rWM",
+                "thumb": "https://i.ytimg.com/vi/yOaBTAv8rWM/mqdefault.jpg",
+                "published_at": "2025-12-13",
+                "views": 28,
+                "hours": 0.9,
+                "avg_sec": 116,
+                "pct": 4.3
+              },
+              {
+                "id": "FDYi3gaBSQw",
+                "title": "【Vol2】個人レッスン_わく",
+                "url": "https://www.youtube.com/watch?v=FDYi3gaBSQw",
+                "thumb": "https://i.ytimg.com/vi/FDYi3gaBSQw/mqdefault.jpg",
+                "published_at": "2025-02-02",
+                "views": 27,
+                "hours": 1.4,
+                "avg_sec": 181,
+                "pct": 21.4
+              },
+              {
+                "id": "tpJCJm-XZDo",
+                "title": "歌WS[アカペラ体験してみよう会] 発表2",
+                "url": "https://www.youtube.com/watch?v=tpJCJm-XZDo",
+                "thumb": "https://i.ytimg.com/vi/tpJCJm-XZDo/mqdefault.jpg",
+                "published_at": "2026-02-14",
+                "views": 26,
+                "hours": 0.2,
+                "avg_sec": 23,
+                "pct": 57.7
+              },
+              {
+                "id": "H6NCJqH6DBw",
+                "title": "歌WS[感情レッスン]",
+                "url": "https://www.youtube.com/watch?v=H6NCJqH6DBw",
+                "thumb": "https://i.ytimg.com/vi/H6NCJqH6DBw/mqdefault.jpg",
+                "published_at": "2026-01-11",
+                "views": 24,
+                "hours": 0.8,
+                "avg_sec": 128,
+                "pct": 5.9
+              }
+            ],
+            "top_retention": [
+              {
+                "id": "7i0YFok8u_8",
+                "title": "歌WS[アカペラ体験してみよう会] 発表3",
+                "url": "https://www.youtube.com/watch?v=7i0YFok8u_8",
+                "thumb": "https://i.ytimg.com/vi/7i0YFok8u_8/mqdefault.jpg",
+                "published_at": "2026-02-14",
+                "views": 39,
+                "hours": 0.5,
+                "avg_sec": 46,
+                "pct": 124.8
+              },
+              {
+                "id": "KcCjCg7gb6Y",
+                "title": "歌WS[アカペラ体験してみよう会] 発表1",
+                "url": "https://www.youtube.com/watch?v=KcCjCg7gb6Y",
+                "thumb": "https://i.ytimg.com/vi/KcCjCg7gb6Y/mqdefault.jpg",
+                "published_at": "2026-02-14",
+                "views": 21,
+                "hours": 0.1,
+                "avg_sec": 26,
+                "pct": 65.6
+              },
+              {
+                "id": "tpJCJm-XZDo",
+                "title": "歌WS[アカペラ体験してみよう会] 発表2",
+                "url": "https://www.youtube.com/watch?v=tpJCJm-XZDo",
+                "thumb": "https://i.ytimg.com/vi/tpJCJm-XZDo/mqdefault.jpg",
+                "published_at": "2026-02-14",
+                "views": 26,
+                "hours": 0.2,
+                "avg_sec": 23,
+                "pct": 57.7
+              },
+              {
+                "id": "n5VFVmHC26Y",
+                "title": "【Vol1】発声練習",
+                "url": "https://www.youtube.com/watch?v=n5VFVmHC26Y",
+                "thumb": "https://i.ytimg.com/vi/n5VFVmHC26Y/mqdefault.jpg",
+                "published_at": "2024-11-30",
+                "views": 111,
+                "hours": 21.7,
+                "avg_sec": 716,
+                "pct": 55.2
+              },
+              {
+                "id": "z_B8HqxeNus",
+                "title": "【Vol3】個人レッスン わく",
+                "url": "https://www.youtube.com/watch?v=z_B8HqxeNus",
+                "thumb": "https://i.ytimg.com/vi/z_B8HqxeNus/mqdefault.jpg",
+                "published_at": "2025-06-28",
+                "views": 32,
+                "hours": 3.6,
+                "avg_sec": 402,
+                "pct": 53.1
+              },
+              {
+                "id": "ECPtXdW2ufc",
+                "title": "【撮影WS】ジンバルでダンスを撮ってみよう！",
+                "url": "https://www.youtube.com/watch?v=ECPtXdW2ufc",
+                "thumb": "https://i.ytimg.com/vi/ECPtXdW2ufc/mqdefault.jpg",
+                "published_at": "2026-10-04",
+                "views": 39,
+                "hours": 0.9,
+                "avg_sec": 88,
+                "pct": 38.0
+              },
+              {
+                "id": "-yB5GZkWyvw",
+                "title": "【Vol1】For Good[全員]",
+                "url": "https://www.youtube.com/watch?v=-yB5GZkWyvw",
+                "thumb": "https://i.ytimg.com/vi/-yB5GZkWyvw/mqdefault.jpg",
+                "published_at": "2024-11-30",
+                "views": 16,
+                "hours": 0.3,
+                "avg_sec": 81,
+                "pct": 28.7
+              },
+              {
+                "id": "uXXgDG6Gacc",
+                "title": "【Vol1】ForGood[すーざんゆい]",
+                "url": "https://www.youtube.com/watch?v=uXXgDG6Gacc",
+                "thumb": "https://i.ytimg.com/vi/uXXgDG6Gacc/mqdefault.jpg",
+                "published_at": "2024-12-01",
+                "views": 17,
+                "hours": 1.1,
+                "avg_sec": 236,
+                "pct": 23.4
+              },
+              {
+                "id": "FDYi3gaBSQw",
+                "title": "【Vol2】個人レッスン_わく",
+                "url": "https://www.youtube.com/watch?v=FDYi3gaBSQw",
+                "thumb": "https://i.ytimg.com/vi/FDYi3gaBSQw/mqdefault.jpg",
+                "published_at": "2025-02-02",
+                "views": 27,
+                "hours": 1.4,
+                "avg_sec": 181,
+                "pct": 21.4
+              },
+              {
+                "id": "wnRIyWURhIA",
+                "title": "【Vol1】愛していれば[かせもえりょ]",
+                "url": "https://www.youtube.com/watch?v=wnRIyWURhIA",
+                "thumb": "https://i.ytimg.com/vi/wnRIyWURhIA/mqdefault.jpg",
+                "published_at": "2024-11-30",
+                "views": 16,
+                "hours": 0.5,
+                "avg_sec": 123,
+                "pct": 20.1
+              }
+            ]
+          }
+        ],
+        "trend": [
+          {
+            "key": "2023",
+            "label": "2023年",
+            "views": 0,
+            "hours": 0.0
+          },
+          {
+            "key": "2024",
+            "label": "2024年",
+            "views": 658,
+            "hours": 12.8
+          },
+          {
+            "key": "2025",
+            "label": "2025年",
+            "views": 3426,
+            "hours": 137.5
+          },
+          {
+            "key": "2026",
+            "label": "2026年",
+            "views": 5546,
+            "hours": 166.1
+          }
+        ],
+        "highlights": [
+          {
+            "id": "BmL2FFZaa4g",
+            "title": "NEW KAWAII",
+            "url": "https://www.youtube.com/watch?v=BmL2FFZaa4g",
+            "thumb": "https://i.ytimg.com/vi/BmL2FFZaa4g/mqdefault.jpg",
+            "published_at": "2025-08-31",
+            "views": 336,
+            "hours": 14.2,
+            "avg_sec": 154,
+            "pct": 55.1
+          },
+          {
+            "id": "Fg9Jh7lCkPk",
+            "title": "おつまみ vol6 25/08",
+            "url": "https://www.youtube.com/watch?v=Fg9Jh7lCkPk",
+            "thumb": "https://i.ytimg.com/vi/Fg9Jh7lCkPk/mqdefault.jpg",
+            "published_at": "2025-09-06",
+            "views": 198,
+            "hours": 5.9,
+            "avg_sec": 106,
+            "pct": 30.9
+          },
+          {
+            "id": "dcvSKfsJW00",
+            "title": "Ex Waves",
+            "url": "https://www.youtube.com/watch?v=dcvSKfsJW00",
+            "thumb": "https://i.ytimg.com/vi/dcvSKfsJW00/mqdefault.jpg",
+            "published_at": "2025-08-31",
+            "views": 189,
+            "hours": 10.9,
+            "avg_sec": 208,
+            "pct": 74.5
+          },
+          {
+            "id": "1CSc2OtFVCk",
+            "title": "おつまみ vol5 25/02",
+            "url": "https://www.youtube.com/watch?v=1CSc2OtFVCk",
+            "thumb": "https://i.ytimg.com/vi/1CSc2OtFVCk/mqdefault.jpg",
+            "published_at": "2025-03-07",
+            "views": 139,
+            "hours": 4.1,
+            "avg_sec": 107,
+            "pct": 38.5
+          },
+          {
+            "id": "mUwFiDtsmpE",
+            "title": "おつまみ vol7 26/03",
+            "url": "https://www.youtube.com/watch?v=mUwFiDtsmpE",
+            "thumb": "https://i.ytimg.com/vi/mUwFiDtsmpE/mqdefault.jpg",
+            "published_at": "2026-04-04",
+            "views": 129,
+            "hours": 2.8,
+            "avg_sec": 87,
+            "pct": 32.0
+          },
+          {
+            "id": "DXcde1PpKaY",
+            "title": "QUEEN's Presept",
+            "url": "https://www.youtube.com/watch?v=DXcde1PpKaY",
+            "thumb": "https://i.ytimg.com/vi/DXcde1PpKaY/mqdefault.jpg",
+            "published_at": "2025-08-31",
+            "views": 122,
+            "hours": 4.1,
+            "avg_sec": 122,
+            "pct": 47.0
+          },
+          {
+            "id": "dGJBjawTIpA",
+            "title": "シンデレラ戦争",
+            "url": "https://www.youtube.com/watch?v=dGJBjawTIpA",
+            "thumb": "https://i.ytimg.com/vi/dGJBjawTIpA/mqdefault.jpg",
+            "published_at": "2026-03-29",
+            "views": 122,
+            "hours": 5.8,
+            "avg_sec": 170,
+            "pct": 90.7
+          },
+          {
+            "id": "79GNyawkYaM",
+            "title": "盛れ！ミ・アモーレ",
+            "url": "https://www.youtube.com/watch?v=79GNyawkYaM",
+            "thumb": "https://i.ytimg.com/vi/79GNyawkYaM/mqdefault.jpg",
+            "published_at": "2026-10-25",
+            "views": 114,
+            "hours": 5.8,
+            "avg_sec": 190,
+            "pct": 62.1
+          },
+          {
+            "id": "AFb-CVLR9tc",
+            "title": "From Now On",
+            "url": "https://www.youtube.com/watch?v=AFb-CVLR9tc",
+            "thumb": "https://i.ytimg.com/vi/AFb-CVLR9tc/mqdefault.jpg",
+            "published_at": "2024-09-10",
+            "views": 112,
+            "hours": 3.5,
+            "avg_sec": 112,
+            "pct": 26.6
+          },
+          {
+            "id": "n5VFVmHC26Y",
             "title": "【Vol1】発声練習",
+            "url": "https://www.youtube.com/watch?v=n5VFVmHC26Y",
+            "thumb": "https://i.ytimg.com/vi/n5VFVmHC26Y/mqdefault.jpg",
             "published_at": "2024-11-30",
-            "views": 17,
-            "hours": 1.5,
-            "avg_sec": 370,
-            "pct": 28.6
+            "views": 111,
+            "hours": 21.7,
+            "avg_sec": 716,
+            "pct": 55.2
           },
           {
-            "title": "【歌WS】相対音感流!楽譜の読み方•音の取り方講座",
-            "published_at": "2026-05-17",
-            "views": 13,
-            "hours": 2.1,
-            "avg_sec": 586,
-            "pct": 28.4
+            "id": "jVcmeJlmtJk",
+            "title": "Around The World",
+            "url": "https://www.youtube.com/watch?v=jVcmeJlmtJk",
+            "thumb": "https://i.ytimg.com/vi/jVcmeJlmtJk/mqdefault.jpg",
+            "published_at": "2026-03-29",
+            "views": 110,
+            "hours": 3.4,
+            "avg_sec": 110,
+            "pct": 78.0
           },
           {
-            "title": "【歌WS】ベルカント唱法で大きな声を出してみよう",
-            "published_at": "2026-08-22",
-            "views": 12,
-            "hours": 0.7,
-            "avg_sec": 196,
-            "pct": 9.1
+            "id": "T-S0tCDP-1o",
+            "title": "フィナーレメドレー",
+            "url": "https://www.youtube.com/watch?v=T-S0tCDP-1o",
+            "thumb": "https://i.ytimg.com/vi/T-S0tCDP-1o/mqdefault.jpg",
+            "published_at": "2025-02-02",
+            "views": 103,
+            "hours": 4.5,
+            "avg_sec": 159,
+            "pct": 73.4
           },
           {
-            "title": "ダンスWS[エチオピアダンス vol1]",
-            "published_at": "2025-01-12",
-            "views": 12,
-            "hours": 0.4,
-            "avg_sec": 131,
-            "pct": 7.9
+            "id": "hb7NyOBNHOI",
+            "title": "Hey Big Spender",
+            "url": "https://www.youtube.com/watch?v=hb7NyOBNHOI",
+            "thumb": "https://i.ytimg.com/vi/hb7NyOBNHOI/mqdefault.jpg",
+            "published_at": "2025-08-31",
+            "views": 99,
+            "hours": 3.9,
+            "avg_sec": 140,
+            "pct": 52.4
           },
           {
-            "title": "歌WS[感情レッスン]",
-            "published_at": "2026-01-11",
-            "views": 24,
-            "hours": 0.8,
-            "avg_sec": 128,
-            "pct": 5.9
+            "id": "PjAZ1UyQ13I",
+            "title": "Into the Frenzy",
+            "url": "https://www.youtube.com/watch?v=PjAZ1UyQ13I",
+            "thumb": "https://i.ytimg.com/vi/PjAZ1UyQ13I/mqdefault.jpg",
+            "published_at": "2025-08-31",
+            "views": 92,
+            "hours": 8.1,
+            "avg_sec": 321,
+            "pct": 29.6
           },
           {
-            "title": "ダンスWS[テーマパークダンス]",
-            "published_at": "2026-12-05",
-            "views": 29,
-            "hours": 1.4,
-            "avg_sec": 180,
-            "pct": 5.6
+            "id": "6-1rMhVNh30",
+            "title": "Gift",
+            "url": "https://www.youtube.com/watch?v=6-1rMhVNh30",
+            "thumb": "https://i.ytimg.com/vi/6-1rMhVNh30/mqdefault.jpg",
+            "published_at": "2025-08-31",
+            "views": 91,
+            "hours": 3.8,
+            "avg_sec": 149,
+            "pct": 71.0
           }
         ],
-        "videos_2026": [
+        "top_retention": [
           {
-            "title": "ダンスWS[エチオピアダンス vol2]",
-            "published_at": "2026-01-24",
-            "views": 39,
-            "hours": 0.6,
-            "avg_sec": 52,
-            "pct": 2.0
-          },
-          {
+            "id": "7i0YFok8u_8",
             "title": "歌WS[アカペラ体験してみよう会] 発表3",
+            "url": "https://www.youtube.com/watch?v=7i0YFok8u_8",
+            "thumb": "https://i.ytimg.com/vi/7i0YFok8u_8/mqdefault.jpg",
             "published_at": "2026-02-14",
             "views": 39,
             "hours": 0.5,
@@ -1928,693 +3613,160 @@
             "pct": 124.8
           },
           {
-            "title": "【撮影WS】ジンバルでダンスを撮ってみよう！",
-            "published_at": "2026-10-04",
-            "views": 39,
-            "hours": 0.9,
-            "avg_sec": 88,
-            "pct": 38.0
+            "id": "twoXRRXJtNI",
+            "title": "革命のDancing Night",
+            "url": "https://www.youtube.com/watch?v=twoXRRXJtNI",
+            "thumb": "https://i.ytimg.com/vi/twoXRRXJtNI/mqdefault.jpg",
+            "published_at": "2026-03-29",
+            "views": 43,
+            "hours": 2.8,
+            "avg_sec": 232,
+            "pct": 98.0
           },
           {
-            "title": "ダンスWS[テーマパークダンス]",
-            "published_at": "2026-12-05",
-            "views": 29,
+            "id": "9k0IDqulEoI",
+            "title": "僕こそミュージック",
+            "url": "https://www.youtube.com/watch?v=9k0IDqulEoI",
+            "thumb": "https://i.ytimg.com/vi/9k0IDqulEoI/mqdefault.jpg",
+            "published_at": "2025-08-31",
+            "views": 72,
+            "hours": 3.2,
+            "avg_sec": 162,
+            "pct": 90.9
+          },
+          {
+            "id": "dGJBjawTIpA",
+            "title": "シンデレラ戦争",
+            "url": "https://www.youtube.com/watch?v=dGJBjawTIpA",
+            "thumb": "https://i.ytimg.com/vi/dGJBjawTIpA/mqdefault.jpg",
+            "published_at": "2026-03-29",
+            "views": 122,
+            "hours": 5.8,
+            "avg_sec": 170,
+            "pct": 90.7
+          },
+          {
+            "id": "0SsKibxozV4",
+            "title": "Losin' Streak",
+            "url": "https://www.youtube.com/watch?v=0SsKibxozV4",
+            "thumb": "https://i.ytimg.com/vi/0SsKibxozV4/mqdefault.jpg",
+            "published_at": "2026-03-29",
+            "views": 57,
             "hours": 1.4,
-            "avg_sec": 180,
-            "pct": 5.6
+            "avg_sec": 89,
+            "pct": 85.0
           },
           {
-            "title": "歌WS[アカペラ体験してみよう会] 発表2",
-            "published_at": "2026-02-14",
-            "views": 26,
-            "hours": 0.2,
-            "avg_sec": 23,
-            "pct": 57.7
+            "id": "DN5NRCLwrPI",
+            "title": "ぼよよん行進曲",
+            "url": "https://www.youtube.com/watch?v=DN5NRCLwrPI",
+            "thumb": "https://i.ytimg.com/vi/DN5NRCLwrPI/mqdefault.jpg",
+            "published_at": "2026-10-25",
+            "views": 40,
+            "hours": 1.1,
+            "avg_sec": 111,
+            "pct": 83.9
           },
           {
-            "title": "歌WS[感情レッスン]",
-            "published_at": "2026-01-11",
-            "views": 24,
-            "hours": 0.8,
-            "avg_sec": 128,
-            "pct": 5.9
-          },
-          {
-            "title": "歌WS[アカペラ体験してみよう会] 発表1",
-            "published_at": "2026-02-14",
+            "id": "b348GUEan00",
+            "title": "start of something new",
+            "url": "https://www.youtube.com/watch?v=b348GUEan00",
+            "thumb": "https://i.ytimg.com/vi/b348GUEan00/mqdefault.jpg",
+            "published_at": "2026-10-25",
             "views": 21,
-            "hours": 0.1,
-            "avg_sec": 26,
-            "pct": 65.6
+            "hours": 0.9,
+            "avg_sec": 158,
+            "pct": 81.5
           },
           {
-            "title": "体力WS[キックボクシング]",
-            "published_at": "2026-12-14",
-            "views": 15,
-            "hours": 0.5,
-            "avg_sec": 125,
-            "pct": 5.5
+            "id": "gZdvuBPUYro",
+            "title": "rose",
+            "url": "https://www.youtube.com/watch?v=gZdvuBPUYro",
+            "thumb": "https://i.ytimg.com/vi/gZdvuBPUYro/mqdefault.jpg",
+            "published_at": "2026-10-25",
+            "views": 73,
+            "hours": 2.5,
+            "avg_sec": 128,
+            "pct": 78.6
           },
           {
-            "title": "【歌WS】相対音感流!楽譜の読み方•音の取り方講座",
-            "published_at": "2026-05-17",
-            "views": 13,
-            "hours": 2.1,
-            "avg_sec": 586,
-            "pct": 28.4
+            "id": "jVcmeJlmtJk",
+            "title": "Around The World",
+            "url": "https://www.youtube.com/watch?v=jVcmeJlmtJk",
+            "thumb": "https://i.ytimg.com/vi/jVcmeJlmtJk/mqdefault.jpg",
+            "published_at": "2026-03-29",
+            "views": 110,
+            "hours": 3.4,
+            "avg_sec": 110,
+            "pct": 78.0
           },
           {
-            "title": "【歌WS】ベルカント唱法で大きな声を出してみよう",
-            "published_at": "2026-08-22",
-            "views": 12,
-            "hours": 0.7,
+            "id": "AIQFjw30oAk",
+            "title": "Exwives",
+            "url": "https://www.youtube.com/watch?v=AIQFjw30oAk",
+            "thumb": "https://i.ytimg.com/vi/AIQFjw30oAk/mqdefault.jpg",
+            "published_at": "2026-03-29",
+            "views": 42,
+            "hours": 2.2,
             "avg_sec": 196,
-            "pct": 9.1
-          },
-          {
-            "title": "【歌WS】声の可能性は無限大-歌い方の引き出しを増やそう講座-",
-            "published_at": "2026-07-19",
-            "views": 10,
-            "hours": 0.1,
-            "avg_sec": 20,
-            "pct": 0.8
-          },
-          {
-            "title": "歌WS[アカペラ体験してみよう会]",
-            "published_at": "2026-02-15",
-            "views": 10,
-            "hours": 0.1,
-            "avg_sec": 21,
-            "pct": 0.7
+            "pct": 77.0
           }
         ],
-        "top_retention_2026": [
+        "traffic": [
           {
-            "title": "歌WS[アカペラ体験してみよう会] 発表3",
-            "published_at": "2026-02-14",
-            "views": 39,
-            "hours": 0.5,
-            "avg_sec": 46,
-            "pct": 124.8
+            "label": "再生リスト",
+            "views": 7598,
+            "hours": 272.3
           },
           {
-            "title": "歌WS[アカペラ体験してみよう会] 発表1",
-            "published_at": "2026-02-14",
-            "views": 21,
-            "hours": 0.1,
-            "avg_sec": 26,
-            "pct": 65.6
+            "label": "直接アクセス・URL共有・その他",
+            "views": 906,
+            "hours": 20.2
           },
           {
-            "title": "歌WS[アカペラ体験してみよう会] 発表2",
-            "published_at": "2026-02-14",
-            "views": 26,
-            "hours": 0.2,
-            "avg_sec": 23,
-            "pct": 57.7
+            "label": "チャンネルページ",
+            "views": 325,
+            "hours": 5.0
           },
           {
-            "title": "【撮影WS】ジンバルでダンスを撮ってみよう！",
-            "published_at": "2026-10-04",
-            "views": 39,
-            "hours": 0.9,
-            "avg_sec": 88,
-            "pct": 38.0
+            "label": "登録チャンネル・通知",
+            "views": 252,
+            "hours": 8.6
           },
           {
-            "title": "【歌WS】相対音感流!楽譜の読み方•音の取り方講座",
-            "published_at": "2026-05-17",
-            "views": 13,
-            "hours": 2.1,
-            "avg_sec": 586,
-            "pct": 28.4
+            "label": "外部リンク（Slack / SNS / LINE 等）",
+            "views": 248,
+            "hours": 7.1
           },
           {
-            "title": "【歌WS】ベルカント唱法で大きな声を出してみよう",
-            "published_at": "2026-08-22",
-            "views": 12,
-            "hours": 0.7,
-            "avg_sec": 196,
-            "pct": 9.1
+            "label": "YouTubeその他機能",
+            "views": 201,
+            "hours": 7.6
+          }
+        ],
+        "devices": [
+          {
+            "label": "スマホ",
+            "views": 8016,
+            "hours": 277.4
           },
           {
-            "title": "歌WS[感情レッスン]",
-            "published_at": "2026-01-11",
-            "views": 24,
-            "hours": 0.8,
-            "avg_sec": 128,
-            "pct": 5.9
+            "label": "タブレット",
+            "views": 774,
+            "hours": 24.9
           },
           {
-            "title": "ダンスWS[テーマパークダンス]",
-            "published_at": "2026-12-05",
-            "views": 29,
-            "hours": 1.4,
-            "avg_sec": 180,
-            "pct": 5.6
+            "label": "PC",
+            "views": 691,
+            "hours": 14.0
           },
           {
-            "title": "体力WS[キックボクシング]",
-            "published_at": "2026-12-14",
-            "views": 15,
-            "hours": 0.5,
-            "avg_sec": 125,
-            "pct": 5.5
-          },
-          {
-            "title": "ダンスWS[エチオピアダンス vol2]",
-            "published_at": "2026-01-24",
-            "views": 39,
-            "hours": 0.6,
-            "avg_sec": 52,
-            "pct": 2.0
+            "label": "テレビ",
+            "views": 149,
+            "hours": 5.6
           }
         ]
       }
-    ],
-    "monthly": [
-      {
-        "month": "2026-01",
-        "views": 290,
-        "hours": 8.9
-      },
-      {
-        "month": "2026-02",
-        "views": 386,
-        "hours": 9.9
-      },
-      {
-        "month": "2026-03",
-        "views": 939,
-        "hours": 34.9
-      },
-      {
-        "month": "2026-04",
-        "views": 654,
-        "hours": 16.8
-      },
-      {
-        "month": "2026-05",
-        "views": 300,
-        "hours": 9.0
-      },
-      {
-        "month": "2026-06",
-        "views": 133,
-        "hours": 3.3
-      },
-      {
-        "month": "2026-07",
-        "views": 67,
-        "hours": 1.9
-      },
-      {
-        "month": "2026-08",
-        "views": 270,
-        "hours": 3.0
-      },
-      {
-        "month": "2026-09",
-        "views": 271,
-        "hours": 6.5
-      },
-      {
-        "month": "2026-10",
-        "views": 1498,
-        "hours": 49.3
-      },
-      {
-        "month": "2026-11",
-        "views": 597,
-        "hours": 18.4
-      },
-      {
-        "month": "2026-12",
-        "views": 141,
-        "hours": 4.2
-      }
-    ],
-    "highlights": [
-      {
-        "title": "おつまみ vol7 26/03",
-        "published_at": "2026-04-04",
-        "views": 129,
-        "hours": 2.8,
-        "avg_sec": 87,
-        "pct": 32.0
-      },
-      {
-        "title": "シンデレラ戦争",
-        "published_at": "2026-03-29",
-        "views": 122,
-        "hours": 5.8,
-        "avg_sec": 170,
-        "pct": 90.7
-      },
-      {
-        "title": "NEW KAWAII",
-        "published_at": "2025-08-31",
-        "views": 121,
-        "hours": 3.5,
-        "avg_sec": 106,
-        "pct": 38.0
-      },
-      {
-        "title": "盛れ！ミ・アモーレ",
-        "published_at": "2026-10-25",
-        "views": 114,
-        "hours": 5.8,
-        "avg_sec": 190,
-        "pct": 62.1
-      },
-      {
-        "title": "Around The World",
-        "published_at": "2026-03-29",
-        "views": 110,
-        "hours": 3.4,
-        "avg_sec": 110,
-        "pct": 78.0
-      },
-      {
-        "title": "おつまみ vol6 25/08",
-        "published_at": "2025-09-06",
-        "views": 108,
-        "hours": 3.0,
-        "avg_sec": 99,
-        "pct": 28.7
-      },
-      {
-        "title": "Brotherhood of Men",
-        "published_at": "2026-03-29",
-        "views": 80,
-        "hours": 4.5,
-        "avg_sec": 201,
-        "pct": 41.9
-      },
-      {
-        "title": "おつまみ vol8 26/10",
-        "published_at": "2026-11-04",
-        "views": 79,
-        "hours": 2.5,
-        "avg_sec": 115,
-        "pct": 31.9
-      },
-      {
-        "title": "New Kawaii",
-        "published_at": "2026-03-29",
-        "views": 77,
-        "hours": 3.1,
-        "avg_sec": 151,
-        "pct": 55.6
-      },
-      {
-        "title": "【SIX】 Ex-Wives",
-        "published_at": "2026-03-06",
-        "views": 73,
-        "hours": 2.3,
-        "avg_sec": 112,
-        "pct": 40.2
-      },
-      {
-        "title": "rose",
-        "published_at": "2026-10-25",
-        "views": 73,
-        "hours": 2.5,
-        "avg_sec": 128,
-        "pct": 78.6
-      },
-      {
-        "title": "QUEEN's Sanctuary",
-        "published_at": "2026-10-25",
-        "views": 65,
-        "hours": 2.6,
-        "avg_sec": 155,
-        "pct": 54.6
-      },
-      {
-        "title": "ふたりのことば",
-        "published_at": "2026-10-25",
-        "views": 64,
-        "hours": 2.8,
-        "avg_sec": 199,
-        "pct": 67.8
-      },
-      {
-        "title": "Gift",
-        "published_at": "2025-08-31",
-        "views": 62,
-        "hours": 2.5,
-        "avg_sec": 147,
-        "pct": 70.1
-      },
-      {
-        "title": "Ex Waves",
-        "published_at": "2025-08-31",
-        "views": 62,
-        "hours": 3.2,
-        "avg_sec": 183,
-        "pct": 65.7
-      }
-    ],
-    "highlights_2026": [
-      {
-        "title": "おつまみ vol7 26/03",
-        "published_at": "2026-04-04",
-        "views": 129,
-        "hours": 2.8,
-        "avg_sec": 87,
-        "pct": 32.0
-      },
-      {
-        "title": "シンデレラ戦争",
-        "published_at": "2026-03-29",
-        "views": 122,
-        "hours": 5.8,
-        "avg_sec": 170,
-        "pct": 90.7
-      },
-      {
-        "title": "盛れ！ミ・アモーレ",
-        "published_at": "2026-10-25",
-        "views": 114,
-        "hours": 5.8,
-        "avg_sec": 190,
-        "pct": 62.1
-      },
-      {
-        "title": "Around The World",
-        "published_at": "2026-03-29",
-        "views": 110,
-        "hours": 3.4,
-        "avg_sec": 110,
-        "pct": 78.0
-      },
-      {
-        "title": "Brotherhood of Men",
-        "published_at": "2026-03-29",
-        "views": 80,
-        "hours": 4.5,
-        "avg_sec": 201,
-        "pct": 41.9
-      },
-      {
-        "title": "おつまみ vol8 26/10",
-        "published_at": "2026-11-04",
-        "views": 79,
-        "hours": 2.5,
-        "avg_sec": 115,
-        "pct": 31.9
-      },
-      {
-        "title": "New Kawaii",
-        "published_at": "2026-03-29",
-        "views": 77,
-        "hours": 3.1,
-        "avg_sec": 151,
-        "pct": 55.6
-      },
-      {
-        "title": "【SIX】 Ex-Wives",
-        "published_at": "2026-03-06",
-        "views": 73,
-        "hours": 2.3,
-        "avg_sec": 112,
-        "pct": 40.2
-      },
-      {
-        "title": "rose",
-        "published_at": "2026-10-25",
-        "views": 73,
-        "hours": 2.5,
-        "avg_sec": 128,
-        "pct": 78.6
-      },
-      {
-        "title": "QUEEN's Sanctuary",
-        "published_at": "2026-10-25",
-        "views": 65,
-        "hours": 2.6,
-        "avg_sec": 155,
-        "pct": 54.6
-      },
-      {
-        "title": "ふたりのことば",
-        "published_at": "2026-10-25",
-        "views": 64,
-        "hours": 2.8,
-        "avg_sec": 199,
-        "pct": 67.8
-      },
-      {
-        "title": "Losin' Streak",
-        "published_at": "2026-03-29",
-        "views": 57,
-        "hours": 1.4,
-        "avg_sec": 89,
-        "pct": 85.0
-      },
-      {
-        "title": "本番_vol8_サイドカメラ",
-        "published_at": "2026-10-26",
-        "views": 55,
-        "hours": 4.5,
-        "avg_sec": 296,
-        "pct": 4.7
-      },
-      {
-        "title": "Poison",
-        "published_at": "2026-03-29",
-        "views": 54,
-        "hours": 1.6,
-        "avg_sec": 107,
-        "pct": 38.1
-      },
-      {
-        "title": "The Greatest Show",
-        "published_at": "2026-10-25",
-        "views": 54,
-        "hours": 2.4,
-        "avg_sec": 163,
-        "pct": 46.6
-      }
-    ],
-    "top_retention": [
-      {
-        "title": "歌WS[アカペラ体験してみよう会] 発表3",
-        "published_at": "2026-02-14",
-        "views": 39,
-        "hours": 0.5,
-        "avg_sec": 46,
-        "pct": 124.8
-      },
-      {
-        "title": "革命のDancing Night",
-        "published_at": "2026-03-29",
-        "views": 43,
-        "hours": 2.8,
-        "avg_sec": 232,
-        "pct": 98.0
-      },
-      {
-        "title": "One Short Day",
-        "published_at": "2025-08-31",
-        "views": 22,
-        "hours": 0.5,
-        "avg_sec": 86,
-        "pct": 92.4
-      },
-      {
-        "title": "シンデレラ戦争",
-        "published_at": "2026-03-29",
-        "views": 122,
-        "hours": 5.8,
-        "avg_sec": 170,
-        "pct": 90.7
-      },
-      {
-        "title": "Losin' Streak",
-        "published_at": "2026-03-29",
-        "views": 57,
-        "hours": 1.4,
-        "avg_sec": 89,
-        "pct": 85.0
-      },
-      {
-        "title": "ぼよよん行進曲",
-        "published_at": "2026-10-25",
-        "views": 40,
-        "hours": 1.1,
-        "avg_sec": 111,
-        "pct": 83.9
-      },
-      {
-        "title": "start of something new",
-        "published_at": "2026-10-25",
-        "views": 21,
-        "hours": 0.9,
-        "avg_sec": 158,
-        "pct": 81.5
-      },
-      {
-        "title": "rose",
-        "published_at": "2026-10-25",
-        "views": 73,
-        "hours": 2.5,
-        "avg_sec": 128,
-        "pct": 78.6
-      },
-      {
-        "title": "Around The World",
-        "published_at": "2026-03-29",
-        "views": 110,
-        "hours": 3.4,
-        "avg_sec": 110,
-        "pct": 78.0
-      },
-      {
-        "title": "Exwives",
-        "published_at": "2026-03-29",
-        "views": 42,
-        "hours": 2.2,
-        "avg_sec": 196,
-        "pct": 77.0
-      }
-    ],
-    "top_retention_2026": [
-      {
-        "title": "歌WS[アカペラ体験してみよう会] 発表3",
-        "published_at": "2026-02-14",
-        "views": 39,
-        "hours": 0.5,
-        "avg_sec": 46,
-        "pct": 124.8
-      },
-      {
-        "title": "革命のDancing Night",
-        "published_at": "2026-03-29",
-        "views": 43,
-        "hours": 2.8,
-        "avg_sec": 232,
-        "pct": 98.0
-      },
-      {
-        "title": "シンデレラ戦争",
-        "published_at": "2026-03-29",
-        "views": 122,
-        "hours": 5.8,
-        "avg_sec": 170,
-        "pct": 90.7
-      },
-      {
-        "title": "Losin' Streak",
-        "published_at": "2026-03-29",
-        "views": 57,
-        "hours": 1.4,
-        "avg_sec": 89,
-        "pct": 85.0
-      },
-      {
-        "title": "ぼよよん行進曲",
-        "published_at": "2026-10-25",
-        "views": 40,
-        "hours": 1.1,
-        "avg_sec": 111,
-        "pct": 83.9
-      },
-      {
-        "title": "start of something new",
-        "published_at": "2026-10-25",
-        "views": 21,
-        "hours": 0.9,
-        "avg_sec": 158,
-        "pct": 81.5
-      },
-      {
-        "title": "rose",
-        "published_at": "2026-10-25",
-        "views": 73,
-        "hours": 2.5,
-        "avg_sec": 128,
-        "pct": 78.6
-      },
-      {
-        "title": "Around The World",
-        "published_at": "2026-03-29",
-        "views": 110,
-        "hours": 3.4,
-        "avg_sec": 110,
-        "pct": 78.0
-      },
-      {
-        "title": "Exwives",
-        "published_at": "2026-03-29",
-        "views": 42,
-        "hours": 2.2,
-        "avg_sec": 196,
-        "pct": 77.0
-      },
-      {
-        "title": "ミラクルショッピング",
-        "published_at": "2026-10-25",
-        "views": 41,
-        "hours": 1.2,
-        "avg_sec": 105,
-        "pct": 74.9
-      }
-    ],
-    "traffic": [
-      {
-        "label": "再生リスト",
-        "views": 4393,
-        "hours": 140.5
-      },
-      {
-        "label": "直接アクセス・URL共有・その他",
-        "views": 575,
-        "hours": 12.1
-      },
-      {
-        "label": "チャンネルページ",
-        "views": 181,
-        "hours": 2.5
-      },
-      {
-        "label": "外部リンク（Slack / SNS / LINE 等）",
-        "views": 160,
-        "hours": 4.2
-      },
-      {
-        "label": "登録チャンネル・通知",
-        "views": 102,
-        "hours": 4.6
-      },
-      {
-        "label": "YouTubeその他機能",
-        "views": 89,
-        "hours": 4.4
-      }
-    ],
-    "devices": [
-      {
-        "label": "スマホ",
-        "views": 4718,
-        "hours": 147.3
-      },
-      {
-        "label": "タブレット",
-        "views": 453,
-        "hours": 12.2
-      },
-      {
-        "label": "PC",
-        "views": 306,
-        "hours": 6.5
-      },
-      {
-        "label": "テレビ",
-        "views": 69,
-        "hours": 2.6
-      }
-    ]
+    }
   }
 }

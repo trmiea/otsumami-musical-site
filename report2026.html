@@ -713,8 +713,17 @@
             gap: 10px;
             font-size: 0.8rem;
             color: #ccc;
+            text-decoration: none;
             min-width: 0;
             width: 100%;
+            padding: 3px 4px;
+            border-radius: 6px;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+        a.cat-top-item:hover {
+            background: rgba(194, 154, 91, 0.14);
+            color: #f3d778;
+            opacity: 1;
         }
         .cat-top-title {
             flex: 1;
@@ -1134,8 +1143,8 @@
     <header class="report-hero fade-in">
         <div class="container">
             <div class="eyebrow-badge"><span>✦</span><span>ANNUAL REVIEW</span><span>✦</span></div>
-            <h1 class="hero-title">2026 In Review</h1>
-            <div class="hero-period" id="report-period">2026.01.01 — 2026.12.21</div>
+            <h1 class="hero-title" id="hero-title">2026 In Review</h1>
+            <div class="hero-period" id="report-period">2026.01.01 — 2026.12.22</div>
 
             <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px;">
                 <div class="mode-bar" role="tablist" aria-label="チャンネル切替">
@@ -1143,8 +1152,8 @@
                     <button class="mode-pill" data-mode="public">Public</button>
                     <button class="mode-pill" data-mode="members">Members</button>
                 </div>
-                <div class="mode-bar" role="tablist" aria-label="対象作品期間">
-                    <button class="mode-pill is-active" data-scope="2026">2026年公開</button>
+                <div class="mode-bar" role="tablist" aria-label="集計期間">
+                    <button class="mode-pill is-active" data-scope="2026">2026</button>
                     <button class="mode-pill" data-scope="all">全期間</button>
                 </div>
             </div>
@@ -1161,7 +1170,7 @@
         <section class="report-section fade-in">
             <div class="glass-card">
                 <div class="card-head">
-                    <h2>2026 Awards</h2>
+                    <h2 id="awards-heading">2026 Awards</h2>
                 </div>
                 <div class="awards-grid" id="awards-grid"></div>
             </div>
@@ -1171,8 +1180,8 @@
         <section class="report-section fade-in">
             <div class="glass-card">
                 <div class="card-head">
-                    <h2>Monthly Trend</h2>
-                    <div class="seg-group" role="group" aria-label="月別指標切替">
+                    <h2 id="trend-heading">Monthly Trend</h2>
+                    <div class="seg-group" role="group" aria-label="推移指標切替">
                         <button class="seg-btn is-active" data-metric="views">再生回数</button>
                         <button class="seg-btn" data-metric="hours">再生時間 (h)</button>
                     </div>
@@ -1207,8 +1216,8 @@
                             <button class="seg-btn" data-sort="hours">再生時間</button>
                             <button class="seg-btn" data-sort="pct">視聴維持率</button>
                         </div>
-                        <div class="seg-group" role="group" aria-label="対象作品期間">
-                            <button class="seg-btn is-active" data-scope="2026">2026年公開</button>
+                        <div class="seg-group" role="group" aria-label="集計期間">
+                            <button class="seg-btn is-active" data-scope="2026">2026</button>
                             <button class="seg-btn" data-scope="all">全期間</button>
                         </div>
                     </div>
@@ -1223,9 +1232,6 @@
                     </div>
                 </div>
 
-                <div id="members-privacy-note" class="privacy-notice" style="display:none;">
-                    限定公開動画のURLは公式Slackよりご覧ください。
-                </div>
                 <div class="ranking-list" id="ranking-list"></div>
             </div>
         </section>
@@ -1328,32 +1334,54 @@
             return [...map.values()].sort((x, y) => y.views - x.views);
         }
 
+        function curScope() {
+            return state.data.scopes[state.scope];
+        }
+
+        function renderHeader() {
+            const d = curScope();
+            const is2026 = state.scope === '2026';
+            document.getElementById('hero-title').textContent = is2026 ? '2026 In Review' : 'All-Time Review';
+            if (d.period) {
+                const s = d.period.start_date.replaceAll('-', '.');
+                const e = d.period.end_date.replaceAll('-', '.');
+                document.getElementById('report-period').textContent = `${s} — ${e}`;
+            }
+        }
+
         function renderKPIs() {
-            const d = state.data;
+            const d = curScope();
+            const is2026 = state.scope === '2026';
             const pub = d.public.summary;
             const mem = d.members.summary;
+            const relLabel = is2026 ? '2026 RELEASES' : 'TOTAL VIDEOS';
             let cards = [];
 
             if (state.mode === 'all') {
                 cards = [
                     { label: 'TOTAL VIEWS', val: d.combined.views, dec: false, unit: '回', yoy: fmtYoy(d.combined.yoy?.views_pct), sub: `Public ${fmtNum(pub.views)} / Members ${fmtNum(mem.views)}` },
                     { label: 'WATCH TIME', val: d.combined.hours, dec: true, unit: 'h', yoy: fmtYoy(d.combined.yoy?.hours_pct), sub: `Public ${pub.hours}h / Members ${mem.hours}h` },
-                    { label: '2026 RELEASES', val: d.combined.uploads?.count || 0, dec: false, unit: '本', yoy: fmtYoy(d.combined.uploads?.yoy_pct), sub: `Public ${d.public.uploads?.count || 0} / Members ${d.members.uploads?.count || 0}` },
-                    { label: 'SUBSCRIBERS', val: d.public.channel.subscribers, dec: false, unit: '', yoy: '', sub: `累計 ${fmtNum(d.public.channel.lifetime_views)} 回` }
+                    { label: relLabel, val: d.combined.uploads?.count || 0, dec: false, unit: '本', yoy: fmtYoy(d.combined.uploads?.yoy_pct), sub: `Public ${d.public.uploads?.count || 0} / Members ${d.members.uploads?.count || 0}` },
+                    { label: 'SUBSCRIBERS', val: d.public.channel.subscribers, dec: false, unit: '', yoy: '', sub: `Likes ${fmtNum(d.combined.likes)} / Shares ${fmtNum(d.combined.shares)}` }
                 ];
             } else if (state.mode === 'public') {
                 cards = [
                     { label: 'PUBLIC VIEWS', val: pub.views, dec: false, unit: '回', yoy: fmtYoy(d.public.yoy?.views_pct), sub: '' },
                     { label: 'WATCH TIME', val: pub.hours, dec: true, unit: 'h', yoy: fmtYoy(d.public.yoy?.hours_pct), sub: `Avg ${fmtSec(pub.avg_sec)} · ${pub.avg_pct}%` },
-                    { label: '2026 RELEASES', val: d.public.uploads?.count || 0, dec: false, unit: '本', yoy: fmtYoy(d.public.uploads?.yoy_pct), sub: `2025: ${d.public.uploads?.prev_year_count || 0} 本` },
-                    { label: 'SUBSCRIBERS', val: d.public.channel.subscribers, dec: false, unit: '', yoy: '', sub: `累計 ${fmtNum(d.public.channel.lifetime_views)} 回` }
+                    { label: relLabel, val: d.public.uploads?.count || 0, dec: false, unit: '本', yoy: fmtYoy(d.public.uploads?.yoy_pct), sub: is2026 ? `2025: ${d.public.uploads?.prev_year_count || 0} 本` : '' },
+                    { label: 'SUBSCRIBERS', val: d.public.channel.subscribers, dec: false, unit: '', yoy: '', sub: `Likes ${fmtNum(pub.likes)} / Shares ${fmtNum(pub.shares)}` }
                 ];
             } else {
+                const plShare = (() => {
+                    const tSum = (d.members.traffic || []).reduce((s, x) => s + x.views, 0) || 1;
+                    const pl = (d.members.traffic || []).find(x => x.label.includes('再生リスト'));
+                    return pl ? Math.round((pl.views / tSum) * 1000) / 10 : 0;
+                })();
                 cards = [
                     { label: 'MEMBERS VIEWS', val: mem.views, dec: false, unit: '回', yoy: fmtYoy(d.members.yoy?.views_pct), sub: '' },
                     { label: 'WATCH TIME', val: mem.hours, dec: true, unit: 'h', yoy: fmtYoy(d.members.yoy?.hours_pct), sub: `Avg ${fmtSec(mem.avg_sec)} · ${mem.avg_pct}%` },
-                    { label: '2026 RELEASES', val: d.members.uploads?.count || 0, dec: false, unit: '本', yoy: fmtYoy(d.members.uploads?.yoy_pct), sub: `2025: ${d.members.uploads?.prev_year_count || 0} 本` },
-                    { label: 'PLAYLIST SHARE', val: 79.2, dec: true, unit: '%', yoy: '', sub: 'Peak 2026.10' }
+                    { label: relLabel, val: d.members.uploads?.count || 0, dec: false, unit: '本', yoy: fmtYoy(d.members.uploads?.yoy_pct), sub: is2026 ? `2025: ${d.members.uploads?.prev_year_count || 0} 本` : '' },
+                    { label: 'PLAYLIST SHARE', val: plShare, dec: true, unit: '%', yoy: '', sub: `Likes ${fmtNum(mem.likes)} / Shares ${fmtNum(mem.shares)}` }
                 ];
             }
 
@@ -1373,11 +1401,11 @@
         }
 
         function renderAwards() {
-            const d = state.data;
+            const d = curScope();
             const is2026 = state.scope === '2026';
-            const pool = is2026
-                ? [...(d.public.releases_2026 || [])].sort((a, b) => (b.views || 0) - (a.views || 0))
-                : [...(d.public.videos || [])];
+            document.getElementById('awards-heading').textContent = is2026 ? '2026 Awards' : 'All-Time Awards';
+
+            const pool = [...(d.public.videos || [])];
             if (!pool.length) return;
 
             const usedIds = new Set();
@@ -1388,16 +1416,14 @@
             };
 
             const topAll = pick(() => true);
-            const topNew = !is2026 ? pick(v => v.published_at.startsWith('2026')) : null;
+            const topDance = pick(v => v.title.includes('踊ってみた'));
             const topMusical = pick(v => !v.title.includes('踊ってみた'));
 
-            const retPool = is2026
-                ? [...pool].filter(v => v.pct != null && v.views >= 30).sort((a, b) => b.pct - a.pct)
-                : [...(d.public.top_retention || [])];
+            const retPool = [...(d.public.top_retention || [])];
             const topRetPub = retPool.find(v => !usedIds.has(v.id)) || retPool[0];
             if (topRetPub) usedIds.add(topRetPub.id);
 
-            const memRetList = is2026 ? (d.members.top_retention_2026 || []) : (d.members.top_retention || []);
+            const memRetList = d.members.top_retention || [];
             const topRetMemHot = memRetList.find(v => v.views >= 100) || memRetList[0];
 
             const longestWatch = [...pool]
@@ -1406,23 +1432,23 @@
             if (longestWatch) usedIds.add(longestWatch.id);
 
             const hiddenGem = [...pool]
-                .filter(v => !usedIds.has(v.id) && v.pct != null && v.views >= 30 && v.views < 350)
+                .filter(v => !usedIds.has(v.id) && v.pct != null && v.views >= 30 && v.views < (is2026 ? 350 : 1000))
                 .sort((a, b) => b.pct - a.pct)[0];
             if (hiddenGem) usedIds.add(hiddenGem.id);
 
-            const mostHours = is2026
-                ? [...pool].filter(v => !usedIds.has(v.id)).sort((a, b) => (b.hours || 0) - (a.hours || 0))[0]
-                : null;
+            const mostHours = [...pool]
+                .filter(v => !usedIds.has(v.id))
+                .sort((a, b) => (b.hours || 0) - (a.hours || 0))[0];
             if (mostHours) usedIds.add(mostHours.id);
 
             const awardItems = [
                 topAll && { tag: 'MOST PLAYED', video: topAll, meta: `${fmtNum(topAll.views)} views · ${topAll.hours}h` },
-                topNew && { tag: '2026 NEW RELEASE', video: topNew, meta: `${fmtNum(topNew.views)} views · ${topNew.hours}h · ${topNew.published_at}` },
                 topMusical && { tag: 'MUSICAL NUMBER', video: topMusical, meta: `${fmtNum(topMusical.views)} views · ${topMusical.published_at}` },
+                topDance && { tag: 'DANCE NUMBER', video: topDance, meta: `${fmtNum(topDance.views)} views · ${topDance.hours}h` },
                 topRetPub && { tag: 'TOP RETENTION', video: topRetPub, meta: `Public ${topRetPub.pct}%${topRetMemHot ? ` · Members「${topRetMemHot.title}」${topRetMemHot.pct}%` : ''}` },
-                hiddenGem && { tag: is2026 ? 'HIDDEN GEM' : 'HIDDEN GEM 2026', video: hiddenGem, meta: `維持率 ${hiddenGem.pct}% · ${fmtNum(hiddenGem.views)} views · ${hiddenGem.published_at}` },
-                longestWatch && { tag: 'LONGEST AVG WATCH', video: longestWatch, meta: `Avg ${fmtSec(longestWatch.avg_sec)} · ${fmtNum(longestWatch.views)} views · ${longestWatch.hours}h` },
-                mostHours && { tag: 'MOST WATCH TIME', video: mostHours, meta: `${mostHours.hours}h · ${fmtNum(mostHours.views)} views · ${mostHours.published_at}` }
+                hiddenGem && { tag: 'HIDDEN GEM', video: hiddenGem, meta: `維持率 ${hiddenGem.pct}% · ${fmtNum(hiddenGem.views)} views` },
+                longestWatch && { tag: 'LONGEST AVG WATCH', video: longestWatch, meta: `Avg ${fmtSec(longestWatch.avg_sec)} · ${fmtNum(longestWatch.views)} views` },
+                mostHours && { tag: 'MOST WATCH TIME', video: mostHours, meta: `${mostHours.hours}h · ${fmtNum(mostHours.views)} views` }
             ].filter(Boolean).slice(0, 6);
 
             document.getElementById('awards-grid').innerHTML = awardItems.map(item => `
@@ -1441,9 +1467,12 @@
         }
 
         function renderMonthly() {
-            const d = state.data;
-            const mPub = d.public.monthly;
-            const mMem = d.members.monthly;
+            const d = curScope();
+            const isYearly = d.trend_mode === 'yearly';
+            document.getElementById('trend-heading').textContent = isYearly ? 'Yearly Trend' : 'Monthly Trend';
+
+            const mPub = d.public.trend || [];
+            const mMem = d.members.trend || [];
             const metric = state.metric;
             const unit = metric === 'views' ? '回' : 'h';
 
@@ -1453,8 +1482,8 @@
                 const mv = m[metric];
                 const total = state.mode === 'all' ? pv + mv : state.mode === 'public' ? pv : mv;
                 return {
-                    label: `${i + 1}月`,
-                    month: p.month,
+                    label: p.label,
+                    month: p.key,
                     pub: pv,
                     mem: mv,
                     total: Math.round(total * 10) / 10
@@ -1474,16 +1503,15 @@
             }
 
             const maxVal = Math.max(...items.map(x => x.total), 1);
-            const niceMax = metric === 'views'
-                ? Math.ceil(maxVal / 500) * 500
-                : Math.ceil(maxVal / 20) * 20;
+            const roundUnit = metric === 'views' ? (maxVal > 10000 ? 10000 : 500) : (maxVal > 200 ? 100 : 20);
+            const niceMax = Math.ceil(maxVal / roundUnit) * roundUnit;
 
             const W = 760, H = 270;
-            const padL = 54, padR = 16, padT = 36, padB = 34;
+            const padL = 62, padR = 16, padT = 36, padB = 34;
             const plotW = W - padL - padR;
             const plotH = H - padT - padB;
-            const step = plotW / items.length;
-            const barW = Math.min(34, step * 0.6);
+            const step = plotW / Math.max(items.length, 1);
+            const barW = Math.min(isYearly ? 72 : 34, step * 0.56);
 
             const grid = [0, 0.25, 0.5, 0.75, 1].map(t => {
                 const y = padT + plotH * (1 - t);
@@ -1516,10 +1544,12 @@
                 }
 
                 let marker = '';
-                if (idx === 2) {
+                if (!isYearly && idx === 2) {
                     marker = `<text x="${cx}" y="${Math.max(yTop - 10, 16)}" text-anchor="middle" fill="#f3d778" font-size="12" font-weight="700" font-family="Cinzel, serif">Vol.7</text>`;
-                } else if (idx === 9) {
+                } else if (!isYearly && idx === 9) {
                     marker = `<text x="${cx}" y="${Math.max(yTop - 10, 16)}" text-anchor="middle" fill="#f3d778" font-size="12" font-weight="700" font-family="Cinzel, serif">Vol.8</text>`;
+                } else if (isYearly) {
+                    marker = `<text x="${cx}" y="${Math.max(yTop - 10, 16)}" text-anchor="middle" fill="#f3d778" font-size="12" font-weight="700">${metric === 'views' ? fmtNum(item.total) : item.total.toFixed(0) + 'h'}</text>`;
                 }
 
                 return `
@@ -1533,7 +1563,7 @@
             }).join('');
 
             document.getElementById('monthly-chart').innerHTML = `
-                <svg viewBox="0 0 ${W} ${H}" style="width:100%; min-width:560px; height:auto; display:block;" role="img" aria-label="2026年月別推移グラフ">
+                <svg viewBox="0 0 ${W} ${H}" style="width:100%; min-width:${isYearly ? 320 : 560}px; height:auto; display:block;" role="img" aria-label="推移グラフ">
                     <defs>
                         <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
                             <stop offset="0%" stop-color="#f3d778" />
@@ -1552,6 +1582,7 @@
             const readout = document.getElementById('monthly-readout');
             const peak = items.reduce((a, b) => (b.total > a.total ? b : a), items[0]);
             const showReadout = (item) => {
+                if (!item) return;
                 if (state.mode === 'all') {
                     readout.textContent = `${item.month}：合計 ${metric === 'views' ? fmtNum(item.total) : item.total.toFixed(1)}${unit}（公開 ${metric === 'views' ? fmtNum(item.pub) : item.pub.toFixed(1)}${unit} / 限定 ${metric === 'views' ? fmtNum(item.mem) : item.mem.toFixed(1)}${unit}）`;
                 } else {
@@ -1568,8 +1599,9 @@
         }
 
         function renderMembersCategories() {
+            const d = curScope();
             const section = document.getElementById('members-cat-section');
-            const cats = state.data.members.categories || [];
+            const cats = d.members.categories || [];
             if (!cats.length || state.mode === 'public') {
                 section.style.display = 'none';
                 return;
@@ -1578,15 +1610,17 @@
             section.style.display = 'block';
             document.getElementById('members-cat-grid').innerHTML = cats.map(c => {
                 const selected = state.mode === 'members' && state.memberCat === c.key;
-                const views = is2026 ? (c.views_2026 ?? c.views) : c.views;
-                const hours = is2026 ? (c.hours_2026 ?? c.hours) : c.hours;
-                const vList = is2026 ? (c.videos_2026 || []) : (c.videos || []);
-                const top3 = vList.slice(0, 3).map((v, idx) => `
-                    <div class="cat-top-item">
-                        <span class="cat-top-title">${idx + 1}. ${v.title}</span>
-                        <span class="cat-top-views">${fmtNum(v.views)}</span>
-                    </div>
-                `).join('');
+                const top3 = (c.videos || []).slice(0, 3).map((v, idx) =>
+                    v.url
+                        ? `<a class="cat-top-item" href="${v.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">
+                               <span class="cat-top-title">${idx + 1}. ${v.title}</span>
+                               <span class="cat-top-views">${fmtNum(v.views)} ▶</span>
+                           </a>`
+                        : `<div class="cat-top-item">
+                               <span class="cat-top-title">${idx + 1}. ${v.title}</span>
+                               <span class="cat-top-views">${fmtNum(v.views)}</span>
+                           </div>`
+                ).join('');
                 return `
                     <div class="cat-card ${selected ? 'is-selected' : ''}" data-pick-cat="${c.key}">
                         <div>
@@ -1594,8 +1628,8 @@
                             <div class="cat-ja">${c.label_ja}</div>
                         </div>
                         <div>
-                            <div class="cat-stat">${fmtNum(views)}<span class="kpi-unit">回</span></div>
-                            <div class="cat-sub">${Number(hours).toFixed(1)}h · ${is2026 ? `2026: ${c.uploads_2026}本` : `Total: ${c.total_videos}本`}</div>
+                            <div class="cat-stat">${fmtNum(c.views)}<span class="kpi-unit">回</span></div>
+                            <div class="cat-sub">${Number(c.hours).toFixed(1)}h · ${is2026 ? `2026: ${c.video_count}本` : `Total: ${c.video_count}本`}</div>
                         </div>
                         <div class="cat-top-list">${top3}</div>
                     </div>
@@ -1607,7 +1641,7 @@
                     const key = card.dataset.pickCat;
                     state.mode = 'members';
                     state.memberCat = key;
-                    document.querySelectorAll('.mode-pill[data-mode]').forEach(b =>
+                    document.querySelectorAll('[data-mode]').forEach(b =>
                         b.classList.toggle('is-active', b.dataset.mode === 'members')
                     );
                     document.querySelectorAll('[data-mcat]').forEach(b =>
@@ -1620,52 +1654,31 @@
         }
 
         function renderRanking() {
-            const d = state.data;
+            const d = curScope();
             const isMembers = state.mode === 'members';
-            const is2026 = state.scope === '2026';
-            document.getElementById('members-privacy-note').style.display = isMembers ? 'block' : 'none';
             document.getElementById('members-cat-filter').style.display = isMembers ? 'flex' : 'none';
 
             let list = [];
             let heading = 'Top Performances';
             if (isMembers) {
                 if (state.memberCat === 'all') {
-                    if (is2026) {
-                        list = state.sort === 'pct'
-                            ? [...(d.members.top_retention_2026 || [])]
-                            : [...(d.members.highlights_2026 || [])];
-                    } else {
-                        list = state.sort === 'pct'
-                            ? [...d.members.top_retention]
-                            : [...d.members.highlights];
-                    }
+                    list = state.sort === 'pct'
+                        ? [...(d.members.top_retention || [])]
+                        : [...(d.members.highlights || [])];
                     heading = 'Members Highlights';
                 } else {
                     const cat = (d.members.categories || []).find(c => c.key === state.memberCat);
                     if (cat) {
-                        if (is2026) {
-                            list = state.sort === 'pct'
-                                ? [...(cat.top_retention_2026 || [])]
-                                : [...(cat.videos_2026 || [])];
-                        } else {
-                            list = state.sort === 'pct'
-                                ? [...(cat.top_retention || [])]
-                                : [...(cat.videos || [])];
-                        }
+                        list = state.sort === 'pct'
+                            ? [...(cat.top_retention || [])]
+                            : [...(cat.videos || [])];
                         heading = `Members · ${cat.label_en}`;
                     }
                 }
             } else {
-                if (is2026) {
-                    const rel = [...(d.public.releases_2026 || [])];
-                    list = state.sort === 'pct'
-                        ? rel.filter(v => v.pct != null && v.views >= 15)
-                        : rel;
-                } else {
-                    list = state.sort === 'pct'
-                        ? [...d.public.top_retention]
-                        : [...d.public.videos];
-                }
+                list = state.sort === 'pct'
+                    ? [...(d.public.top_retention || [])]
+                    : [...(d.public.videos || [])];
             }
 
             const key = state.sort;
@@ -1685,7 +1698,7 @@
                     : `${Number(v.pct).toFixed(1)}%`;
                 const isNew = v.published_at && v.published_at.startsWith('2026');
                 const newBadge = isNew ? '<span class="new-pill">2026</span>' : '';
-                const clickable = !isMembers && Boolean(v.url);
+                const clickable = Boolean(v.url);
 
                 const thumbHtml = (clickable && v.thumb)
                     ? `<div class="thumb-wrap"><img class="rank-thumb" src="${v.thumb}" alt="${v.title}" loading="lazy"><span class="thumb-play">▶</span></div>`
@@ -1721,7 +1734,8 @@
         }
 
         function renderReleases() {
-            const list = [...(state.data.public.releases_2026 || [])];
+            const d = state.data.scopes['2026'];
+            const list = [...(d.public.releases_2026 || [])];
             if (state.relSort === 'views') {
                 list.sort((a, b) => (b.views || 0) - (a.views || 0));
             } else {
@@ -1746,7 +1760,7 @@
         }
 
         function renderTrafficAndDevices() {
-            const d = state.data;
+            const d = curScope();
             const palette = ['#e6c677', '#d48662', '#b8944f', '#8e7346', '#6f6556', '#544e45'];
 
             let traffic;
@@ -1818,6 +1832,7 @@
         }
 
         function renderAll() {
+            renderHeader();
             renderKPIs();
             renderAwards();
             renderMonthly();
@@ -1842,9 +1857,7 @@
                 document.querySelectorAll('[data-scope]').forEach(b =>
                     b.classList.toggle('is-active', b.dataset.scope === state.scope)
                 );
-                renderAwards();
-                renderMembersCategories();
-                renderRanking();
+                renderAll();
             });
         });
 
