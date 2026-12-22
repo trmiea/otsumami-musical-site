@@ -444,11 +444,12 @@
         .stat-number {
             display: block;
             font-family: 'Cinzel', serif;
-            font-size: 3.2rem;
+            font-size: clamp(2rem, 3.2vw, 3rem);
             color: #c29a5b;
             font-weight: 700;
             text-shadow: 0 0 20px rgba(194, 154, 91, 0.4);
             line-height: 1.2;
+            font-variant-numeric: tabular-nums;
         }
 
         .stat-label {
@@ -778,7 +779,7 @@
     </section>
 
     <footer>
-        <p>&copy; 2026 Otsumami Musical | University of Tsukuba ESSA Alumni Network</p>
+        <p>&copy; 2026–2027 Otsumami Musical | University of Tsukuba ESSA Alumni Network</p>
     </footer>
 
     <div id="back-to-top" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</div>
@@ -804,12 +805,12 @@
                 const progress = Math.min(elapsed / duration, 1);
                 const ease = 1 - Math.pow(1 - progress, 4); // easeOutQuart
                 const current = Math.round(startVal + (target - startVal) * ease);
-                el.textContent = current;
+                el.textContent = current.toLocaleString('ja-JP');
                 el.dataset.currentVal = current;
                 if (progress < 1) {
                     requestAnimationFrame(step);
                 } else {
-                    el.textContent = target;
+                    el.textContent = target.toLocaleString('ja-JP');
                     el.dataset.currentVal = target;
                 }
             }
@@ -905,7 +906,21 @@
                     return `
                     <a href="${s.url}" target="_blank" class="stat-item" style="text-decoration: none; color: inherit; display: flex; flex-direction: column;"><span class="stat-number" data-target-val="${s.num}"${idAttr}>0</span><span class="stat-label">${s.label}</span></a>
                 `;
-                }).join('');
+                }).join('') + `
+                    <a href="report2026.html" class="stat-item" style="text-decoration: none; color: inherit; display: flex; flex-direction: column;"><span class="stat-number" data-target-val="123583" id="stat-total-views">0</span><span class="stat-label">YOUTUBE VIEWS</span></a>
+                `;
+
+                // YouTube累計再生数をレポートJSONから自動反映
+                fetch(`./res/input/youtube_report_2026.json?v=${Date.now()}`, { cache: 'no-store' })
+                    .then(res => res.json())
+                    .then(rep => {
+                        const views = rep?.scopes?.all?.combined?.views;
+                        const viewsEl = document.getElementById('stat-total-views');
+                        if (viewsEl && views) {
+                            animateCountUp(viewsEl, views);
+                        }
+                    })
+                    .catch(() => {});
 
                 // スクロール時に統計数字のカウントアップを開始
                 const statsContainerEl = document.getElementById('stats-container');

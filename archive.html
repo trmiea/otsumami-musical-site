@@ -6,10 +6,10 @@
     <title>Archive | Otsumami Musical Official</title>
     <link rel="icon" type="image/png" href="./res/input/logo.png">
     
-    <meta property="og:title" content="Otsumami Musical Official">
-    <meta property="og:description" content="「おつまみのように気軽にミュージカルを楽しむ」をモットーとした、筑波大学ESSAのOB・OG中心のコミュニティ。">
+    <meta property="og:title" content="Performance Archive | Otsumami Musical Official">
+    <meta property="og:description" content="Otsumami Musicalの過去の発表会（Vol.1〜Vol.8）のダイジェスト映像・セットリスト・写真アーカイブ。">
     <meta property="og:image" content="https://trmiea.github.io/otsumami-musical-site/res/input/logo.png">
-    <meta property="og:url" content="https://trmiea.github.io/otsumami-musical-site/">
+    <meta property="og:url" content="https://trmiea.github.io/otsumami-musical-site/archive.html">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -336,6 +336,59 @@
             box-shadow: 0 6px 15px rgba(194, 154, 91, 0.45);
             opacity: 1;
         }
+
+        /* Archive Search Bar */
+        .archive-search-wrap {
+            max-width: 520px;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+        .archive-search-input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px 44px 13px 20px;
+            border-radius: 50px;
+            border: 1px solid rgba(194, 154, 91, 0.4);
+            background: rgba(16, 16, 16, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            color: #f5f5f5;
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 0.92rem;
+            letter-spacing: 0.04em;
+            outline: none;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .archive-search-input::placeholder { color: #888; }
+        .archive-search-input:focus {
+            border-color: #e0bb43;
+            box-shadow: 0 0 18px rgba(194, 154, 91, 0.25);
+        }
+        .archive-search-clear {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.08);
+            border: none;
+            color: #ccc;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+        }
+        .archive-search-clear:hover { background: rgba(194, 154, 91, 0.35); color: #fff; }
+        .archive-search-status {
+            text-align: center;
+            font-size: 0.82rem;
+            color: #c29a5b;
+            margin-top: 8px;
+            min-height: 1.2em;
+        }
         
         .archive-grid { display: flex; flex-direction: column; gap: 60px; margin-top: 20px; }
         .archive-card { scroll-margin-top: 110px; background: rgba(20, 20, 20, 0.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); padding: 50px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.08); border-top: 4px solid #c29a5b; transition: all 0.4s ease; position: relative; overflow: hidden; }
@@ -457,6 +510,11 @@
             <h1 class="hero-title">Performance Archive</h1>
             <p style="color: #888; margin-bottom: 20px;">過去の発表会の記録・セットリスト</p>
             <div class="archive-jump-nav" id="archive-jump-nav"></div>
+            <div class="archive-search-wrap">
+                <input type="search" id="archive-search" class="archive-search-input" placeholder="曲名・作品名で検索（例：Wicked、アラジン、踊ってみた）" aria-label="曲名・作品名で検索">
+                <button type="button" id="archive-search-clear" class="archive-search-clear" aria-label="検索をクリア">✕</button>
+                <div id="archive-search-status" class="archive-search-status"></div>
+            </div>
         </div>
     </header>
 
@@ -469,7 +527,7 @@
     </section>
 
     <footer>
-        <p>&copy; 2026 Otsumami Musical | University of Tsukuba ESSA Alumni Network</p>
+        <p>&copy; 2026–2027 Otsumami Musical | University of Tsukuba ESSA Alumni Network</p>
     </footer>
 
     <div id="back-to-top" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</div>
@@ -481,10 +539,20 @@
             return match ? match[1] : null;
         }
 
-        // Fetch info for background video
+        // Fetch info for background video & GA
         fetch(`./res/input/info.json?v=${Date.now()}`, { cache: 'no-store' })
             .then(res => res.json())
             .then(data => {
+                if (data.settings && data.settings.ga_id) {
+                    const gaScript = document.createElement('script');
+                    gaScript.async = true;
+                    gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${data.settings.ga_id}`;
+                    document.head.appendChild(gaScript);
+                    window.dataLayer = window.dataLayer || [];
+                    function gtag() { dataLayer.push(arguments); }
+                    gtag('js', new Date());
+                    gtag('config', data.settings.ga_id);
+                }
                 const startParam = data.hero.start ? `&start=${data.hero.start}` : '';
                 const expectedSrc = `https://www.youtube.com/embed/${data.hero.video_id}?autoplay=1&mute=1&controls=0&loop=1&playlist=${data.hero.video_id}&playsinline=1&showinfo=0&rel=0${startParam}`;
                 const existingIframe = document.getElementById('hero-bg-iframe');
@@ -583,6 +651,46 @@
                     }
                 });
                 
+                // Archive search filter
+                const searchInput = document.getElementById('archive-search');
+                const searchClear = document.getElementById('archive-search-clear');
+                const searchStatus = document.getElementById('archive-search-status');
+                const applySearch = () => {
+                    const q = (searchInput.value || '').trim().toLowerCase();
+                    searchClear.style.display = q ? 'inline-flex' : 'none';
+                    let matchedSongs = 0;
+                    let matchedVols = 0;
+                    document.querySelectorAll('#archive-container .archive-card').forEach(card => {
+                        const items = card.querySelectorAll('.song-item');
+                        let volHits = 0;
+                        items.forEach(li => {
+                            const txt = li.textContent.toLowerCase();
+                            const hit = !q || txt.includes(q);
+                            li.style.display = hit ? '' : 'none';
+                            if (hit) volHits++;
+                        });
+                        card.style.display = (!q || volHits > 0) ? '' : 'none';
+                        if (q && volHits > 0) {
+                            card.classList.add('visible');
+                            matchedVols++;
+                            matchedSongs += volHits;
+                        }
+                    });
+                    if (!q) {
+                        searchStatus.textContent = '';
+                    } else if (matchedSongs === 0) {
+                        searchStatus.textContent = `「${searchInput.value.trim()}」に一致する曲は見つかりませんでした`;
+                    } else {
+                        searchStatus.textContent = `${matchedSongs} 曲ヒット（${matchedVols} 公演）`;
+                    }
+                };
+                searchInput.addEventListener('input', applySearch);
+                searchClear.addEventListener('click', () => {
+                    searchInput.value = '';
+                    applySearch();
+                    searchInput.focus();
+                });
+
                 // Back to top logic
                 window.addEventListener('scroll', () => {
                     const btn = document.getElementById('back-to-top');

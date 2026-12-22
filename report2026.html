@@ -1315,9 +1315,24 @@
             .mode-pill { padding: 7px 14px; font-size: 0.8rem; }
             .glass-card { padding: 24px 18px; }
             .kpi-value { font-size: 1.65rem; }
-            .award-card { flex-direction: column; align-items: flex-start; }
+            .awards-grid {
+                display: flex;
+                gap: 14px;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                padding-bottom: 10px;
+                -webkit-overflow-scrolling: touch;
+            }
+            .award-card {
+                flex: 0 0 260px;
+                scroll-snap-align: start;
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 14px;
+                gap: 10px;
+            }
             .thumb-wrap { width: 100%; }
-            .award-thumb { width: 100%; height: 155px; }
+            .award-thumb { width: 100%; height: 135px; }
             .rank-row { flex-wrap: wrap; gap: 10px; padding: 12px; }
             .rank-thumb { width: 84px; height: 48px; }
             .rank-right { width: 100%; justify-content: flex-end; padding-top: 4px; border-top: 1px solid rgba(255,255,255,0.06); }

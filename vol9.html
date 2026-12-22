@@ -524,10 +524,20 @@
             }
         })();
 
-        // Fetch info for background video
+        // Fetch info for background video & GA
         fetch(`./res/input/info.json?v=${Date.now()}`, { cache: 'no-store' })
             .then(res => res.json())
             .then(data => {
+                if (data.settings && data.settings.ga_id) {
+                    const gaScript = document.createElement('script');
+                    gaScript.async = true;
+                    gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${data.settings.ga_id}`;
+                    document.head.appendChild(gaScript);
+                    window.dataLayer = window.dataLayer || [];
+                    function gtag() { dataLayer.push(arguments); }
+                    gtag('js', new Date());
+                    gtag('config', data.settings.ga_id);
+                }
                 const startParam = data.hero.start ? `&start=${data.hero.start}` : '';
                 const expectedSrc = `https://www.youtube.com/embed/${data.hero.video_id}?autoplay=1&mute=1&controls=0&loop=1&playlist=${data.hero.video_id}&playsinline=1&showinfo=0&rel=0${startParam}`;
                 const existingIframe = document.getElementById('hero-bg-iframe');
