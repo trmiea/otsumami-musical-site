@@ -588,16 +588,64 @@
         }
 
         .yt-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-            gap: 32px;
-            margin-top: 44px;
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding-bottom: 12px;
+            margin-top: 32px;
+            -webkit-overflow-scrolling: touch;
         }
 
-        @media (max-width: 500px) {
-            .yt-grid {
-                grid-template-columns: 1fr;
+        .yt-grid .yt-item {
+            flex: 0 0 360px;
+            scroll-snap-align: start;
+            box-sizing: border-box;
+        }
+
+        @media (max-width: 640px) {
+            .yt-grid .yt-item {
+                flex: 0 0 82vw;
+                padding: 18px;
             }
+        }
+
+        .review-metrics {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 36px;
+            flex-wrap: wrap;
+        }
+        .review-metric-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .review-metric-num {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2rem, 3.6vw, 2.8rem);
+            font-weight: 700;
+            color: #e6c677;
+            line-height: 1.15;
+            font-variant-numeric: tabular-nums;
+            text-shadow: 0 0 18px rgba(194, 154, 91, 0.35);
+        }
+        .review-metric-label {
+            font-size: 0.78rem;
+            color: #bbb;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+        .review-metric-divider {
+            width: 1px;
+            height: 44px;
+            background: rgba(194, 154, 91, 0.35);
+        }
+        @media (max-width: 500px) {
+            .review-metrics { gap: 22px; }
+            .review-metric-divider { height: 34px; }
         }
 
         .yt-item {
@@ -812,30 +860,48 @@
     <section class="section-youtube fade-in" id="youtube">
         <div class="container">
             <h2>YouTube Archives</h2>
-            <p id="yt-desc" style="text-align: center; color: #888; margin-bottom: 20px;">--</p>
-            <div style="text-align: center; margin-bottom: 50px; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px;">
+            <div style="text-align: center; margin: 24px 0 36px;">
                 <a href="https://www.youtube.com/@otsumami_musical" target="_blank" rel="noopener noreferrer" class="btn-gold"
                     style="font-size: 1rem; padding: 12px 30px;">YouTube チャンネル ↗</a>
-                <a href="report2026.html" class="btn-gold"
-                    style="font-size: 1rem; padding: 12px 30px;">✦ 2026 Annual Review →</a>
             </div>
 
             <div class="yt-grid" id="yt-container"></div>
+        </div>
+    </section>
+
+    <section id="annual-review" class="fade-in">
+        <div class="container">
+            <h2>2026 Annual Review</h2>
+            <div class="next-card">
+                <div class="review-metrics">
+                    <div class="review-metric-item">
+                        <span class="review-metric-num" id="review-2026-views">--</span>
+                        <span class="review-metric-label">2026 VIEWS</span>
+                    </div>
+                    <div class="review-metric-divider"></div>
+                    <div class="review-metric-item">
+                        <span class="review-metric-num" id="review-2026-videos">--</span>
+                        <span class="review-metric-label">2026 RELEASES</span>
+                    </div>
+                </div>
+                <p style="color: #bbb; font-size: 0.95rem; margin: 22px 0 28px;">2026年の再生回数・TOPナンバー・年間アワードをまとめました。</p>
+                <a href="report2026.html" class="btn-gold">2026 Annual Review →</a>
+            </div>
 
             <div class="next-nav-grid fade-in">
+                <a href="vol9.html" class="next-nav-card">
+                    <div>
+                        <div class="next-nav-eyebrow">Next Stage</div>
+                        <div class="next-nav-title">Otsumami Vol.9</div>
+                        <div class="next-nav-desc">2027.04.24 開催予定・全22曲</div>
+                    </div>
+                    <span class="next-nav-arrow">→</span>
+                </a>
                 <a href="archive.html" class="next-nav-card">
                     <div>
                         <div class="next-nav-eyebrow">Archive</div>
                         <div class="next-nav-title">Performance Archive</div>
                         <div class="next-nav-desc">Vol.1〜Vol.8 の映像・セットリスト</div>
-                    </div>
-                    <span class="next-nav-arrow">→</span>
-                </a>
-                <a href="report2026.html" class="next-nav-card">
-                    <div>
-                        <div class="next-nav-eyebrow">2026 Report</div>
-                        <div class="next-nav-title">2026 Annual Review</div>
-                        <div class="next-nav-desc">2026年のYouTube再生数・ランキング</div>
                     </div>
                     <span class="next-nav-arrow">→</span>
                 </a>
@@ -979,7 +1045,7 @@
                     <a href="report2026.html" class="stat-item" style="text-decoration: none; color: inherit; display: flex; flex-direction: column;"><span class="stat-number" data-target-val="123583" id="stat-total-views">0</span><span class="stat-label">YOUTUBE VIEWS</span></a>
                 `;
 
-                // YouTube累計再生数をレポートJSONから自動反映
+                // YouTube累計再生数 & 2026 Annual Review 指標をレポートJSONから自動反映
                 fetch(`./res/input/youtube_report_2026.json?v=${Date.now()}`, { cache: 'no-store' })
                     .then(res => res.json())
                     .then(rep => {
@@ -988,6 +1054,12 @@
                         if (viewsEl && views) {
                             animateCountUp(viewsEl, views);
                         }
+                        const v2026 = rep?.scopes?.['2026']?.combined?.views;
+                        const c2026 = rep?.scopes?.['2026']?.combined?.uploads?.count;
+                        const rViewsEl = document.getElementById('review-2026-views');
+                        const rVidsEl = document.getElementById('review-2026-videos');
+                        if (rViewsEl && v2026) rViewsEl.textContent = Math.round(v2026).toLocaleString('ja-JP');
+                        if (rVidsEl && c2026) rVidsEl.textContent = Math.round(c2026).toLocaleString('ja-JP');
                     })
                     .catch(() => {});
 
@@ -1085,8 +1157,6 @@
                 }
 
                 // YouTube
-                document.getElementById('yt-desc').textContent = data.youtube.section_desc;
-                
                 if (data.youtube.main_video) {
                     const mv = data.youtube.main_video;
                     document.getElementById('yt-main-container').innerHTML = `
