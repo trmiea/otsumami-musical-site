@@ -15,7 +15,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://www.youtube.com">
     <link rel="preconnect" href="https://i.ytimg.com">
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Noto+Sans+JP:wght@100;300;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Noto+Sans+JP:wght@100;300;500;700&display=swap" rel="stylesheet">
     <style>
         .hero-bg-video {
             position: fixed;
@@ -50,7 +50,7 @@
         }
 
         html { scroll-behavior: smooth; }
-        body { margin: 0; background: transparent; font-family: 'Noto Sans JP', sans-serif; background-color: #1a1a1a; color: #f5f5f5; line-height: 1.8; overflow-x: hidden; font-weight: 300; letter-spacing: 0.05em; }
+        body { margin: 0; font-family: 'Noto Sans JP', sans-serif; background-color: #050505; color: #f5f5f5; line-height: 1.8; overflow-x: hidden; font-weight: 300; letter-spacing: 0.05em; }
         
         ::selection { background: #c29a5b; color: #000; }
         ::-moz-selection { background: #c29a5b; color: #000; }
@@ -289,8 +289,9 @@
             }
         }
 
-        header { padding: 120px 0 40px; text-align: center; background: transparent; }
-        .hero-title { font-family: 'Cinzel', serif; font-size: 3rem; margin-bottom: 20px; font-weight: 700; color: #c29a5b; letter-spacing: 0.1em; text-shadow: 0 0 20px rgba(194, 154, 91, 0.4); }
+        header { padding: 124px 0 32px; text-align: center; background: transparent; }
+        .eyebrow-badge { display: inline-flex; align-items: center; gap: 8px; font-family: 'Cinzel', serif; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.16em; color: #f3d778; background: linear-gradient(135deg, rgba(194, 154, 91, 0.22), rgba(194, 154, 91, 0.06)); border: 1px solid rgba(194, 154, 91, 0.45); padding: 6px 20px; border-radius: 50px; margin-bottom: 16px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45); }
+        .hero-title { font-family: 'Cinzel', serif; font-size: 3rem; margin: 0 0 16px; font-weight: 700; letter-spacing: 0.1em; background: linear-gradient(135deg, #f8f2e4 0%, #e0bb43 52%, #c29a5b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: none; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.6)); }
 
         .countdown-badge {
             display: inline-flex;
@@ -315,7 +316,7 @@
         .archive-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.6); border-color: #d4af37; }
         .archive-card:hover::before { opacity: 1; }
         .archive-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 30px; border-bottom: 1px solid #333; padding-bottom: 15px; }
-        .archive-title { font-family: 'Cinzel', serif; font-size: 2rem; margin: 0; color: #c29a5b; font-weight: 700; }
+        .archive-title { font-family: 'Cinzel', serif; font-size: 1.8rem; margin: 0; font-weight: 700; background: linear-gradient(135deg, #f8f2e4 0%, #c29a5b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: none; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); }
         .archive-date { font-size: 1rem; color: #888; }
         .archive-content { display: flex; flex-direction: column; gap: 30px; }
         @media (max-width: 768px) { .archive-header { flex-direction: column; align-items: flex-start; gap: 10px; } }
@@ -365,7 +366,7 @@
         .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
         .fade-in.visible { opacity: 1; transform: translateY(0); }
         
-        #back-to-top { position: fixed; bottom: 30px; right: 30px; background: rgba(194, 154, 91, 0.8); color: #000; width: 50px; height: 50px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 1.5rem; font-weight: bold; cursor: pointer; z-index: 1000; opacity: 0; visibility: hidden; transition: 0.3s; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        #back-to-top { position: fixed; bottom: 28px; right: 28px; background: rgba(194, 154, 91, 0.85); color: #000; width: 48px; height: 48px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 1.35rem; font-weight: bold; cursor: pointer; z-index: 1000; opacity: 0; visibility: hidden; transition: 0.3s; box-shadow: 0 6px 18px rgba(0,0,0,0.5); }
         #back-to-top.show { opacity: 1; visibility: visible; }
         #back-to-top:hover { background: #c29a5b; transform: translateY(-3px); }
 
@@ -419,6 +420,7 @@
 
     <header class="fade-in" style="padding-bottom: 20px;">
         <div class="container">
+            <div class="eyebrow-badge"><span>✦</span><span>NEXT STAGE</span><span>✦</span></div>
             <h1 class="hero-title" style="font-size: 2.8rem;">Otsumami Musical Vol.9</h1>
             <p style="color: #c29a5b; font-size: 1.2rem; margin-bottom: 5px; font-weight: 700;">2027/4/24(土) <span style="font-size: 0.95rem; color: #aaa; font-weight: 300;">※予備日：4/25(日)</span></p>
             <div id="vol9-countdown-wrap"></div>

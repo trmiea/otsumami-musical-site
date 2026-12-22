@@ -263,6 +263,11 @@
             font-weight: 700;
             letter-spacing: 0.1em;
             line-height: 1.25;
+            background: linear-gradient(135deg, #f8f2e4 0%, #e0bb43 52%, #c29a5b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: none;
+            filter: drop-shadow(0 2px 6px rgba(0,0,0,0.6));
         }
         .hero-sub {
             color: #ccc;
@@ -1289,24 +1294,24 @@
 
         #back-to-top {
             position: fixed;
-            bottom: 30px;
-            right: 30px;
+            bottom: 28px;
+            right: 28px;
             background: rgba(194, 154, 91, 0.85);
             color: #000;
-            width: 50px;
-            height: 50px;
+            width: 48px;
+            height: 48px;
             border-radius: 50%;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 1.4rem;
+            font-size: 1.35rem;
             font-weight: bold;
             cursor: pointer;
             z-index: 1000;
             opacity: 0;
             visibility: hidden;
             transition: 0.3s;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
         }
         #back-to-top.show { opacity: 1; visibility: visible; }
         #back-to-top:hover { background: #e0bb43; transform: translateY(-3px); }
