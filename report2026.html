@@ -320,7 +320,7 @@
         /* ==========================================
            KPI STATS GRID (matching main.html stat-item)
         ========================================== */
-        .report-section { padding: 28px 0; }
+        .report-section { padding: 18px 0; }
         .kpi-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -772,12 +772,103 @@
         }
 
         /* ==========================================
-           2026 RELEASES GALLERY
+           2026 RELEASES GALLERY (Horizontal Rail / Expandable Grid)
         ========================================== */
+        .releases-rail {
+            display: flex;
+            gap: 14px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding-bottom: 10px;
+            -webkit-overflow-scrolling: touch;
+        }
+        .releases-rail .release-card {
+            flex: 0 0 245px;
+            scroll-snap-align: start;
+        }
         .releases-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
+            gap: 16px;
+        }
+        .expand-btn-wrap {
+            text-align: center;
+            margin-top: 16px;
+        }
+        .expand-btn {
+            background: rgba(194, 154, 91, 0.1);
+            border: 1px solid rgba(194, 154, 91, 0.42);
+            color: #e8d099;
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            padding: 9px 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.22s ease;
+        }
+        .expand-btn:hover {
+            background: linear-gradient(135deg, #e0bb43, #b58922);
+            color: #0a0a0a;
+            border-color: #f3d778;
+            font-weight: 700;
+        }
+
+        /* ==========================================
+           COLLAPSIBLE ANALYTICS DETAILS
+        ========================================== */
+        .details-toggle {
+            width: 100%;
+            background: rgba(18, 18, 18, 0.72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(194, 154, 91, 0.3);
+            border-radius: 16px;
+            padding: 18px 24px;
+            color: #f5f5f5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            box-sizing: border-box;
+            transition: border-color 0.25s ease, background 0.25s ease;
+        }
+        .details-toggle:hover {
+            border-color: #e0bb43;
+            background: rgba(28, 24, 18, 0.8);
+        }
+        .details-toggle-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: #e6c677;
+            text-align: left;
+        }
+        .details-toggle-sub {
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 300;
+            color: #aaa;
+            margin-left: 10px;
+        }
+        .details-chevron {
+            font-size: 1rem;
+            color: #c29a5b;
+            transition: transform 0.25s ease;
+            flex-shrink: 0;
+        }
+        .details-toggle.is-open .details-chevron {
+            transform: rotate(180deg);
+        }
+        .details-body {
+            display: none;
+            margin-top: 16px;
+        }
+        .details-body.is-open {
+            display: block;
         }
         .release-card {
             display: flex;
@@ -1122,6 +1213,9 @@
             .rank-thumb { width: 84px; height: 48px; }
             .rank-right { width: 100%; justify-content: flex-end; padding-top: 4px; border-top: 1px solid rgba(255,255,255,0.06); }
             .releases-grid { grid-template-columns: 1fr; }
+            .releases-rail .release-card { flex: 0 0 210px; }
+            .details-toggle { padding: 16px 18px; }
+            .details-toggle-sub { display: block; margin-left: 0; margin-top: 2px; }
             .device-wrap { flex-direction: column; }
             .btn-gold, .btn-ghost { width: 100%; box-sizing: border-box; text-align: center; }
         }
@@ -1260,6 +1354,9 @@
                 </div>
 
                 <div class="ranking-list" id="ranking-list"></div>
+                <div class="expand-btn-wrap" id="ranking-expand-wrap" style="display:none;">
+                    <button class="expand-btn" id="ranking-expand-btn">TOP 10 を見る</button>
+                </div>
             </div>
         </section>
 
@@ -1268,32 +1365,43 @@
             <div class="glass-card">
                 <div class="card-head">
                     <h2 id="releases-heading">2026 Releases</h2>
-                    <div class="seg-group" role="group" aria-label="2026作品並び替え">
-                        <button class="seg-btn is-active" data-relsort="date">公開日順</button>
-                        <button class="seg-btn" data-relsort="views">再生回数順</button>
+                    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                        <div class="seg-group" role="group" aria-label="2026作品並び替え">
+                            <button class="seg-btn is-active" data-relsort="date">公開日順</button>
+                            <button class="seg-btn" data-relsort="views">再生回数順</button>
+                        </div>
+                        <button class="expand-btn" id="releases-expand-btn" style="padding:6px 14px;">全24本を見る</button>
                     </div>
                 </div>
-                <div class="releases-grid" id="releases-grid"></div>
+                <div class="releases-rail" id="releases-grid"></div>
             </div>
         </section>
 
-        <!-- Traffic Sources & Devices -->
+        <!-- Traffic Sources & Devices (Collapsible) -->
         <section class="report-section fade-in">
-            <div class="two-col">
-                <div class="glass-card">
-                    <div class="card-head">
-                        <h2 style="font-size:1.35rem;">Traffic Sources</h2>
+            <button type="button" class="details-toggle" id="details-toggle" aria-expanded="false">
+                <span class="details-toggle-title">
+                    ANALYTICS DETAILS<span class="details-toggle-sub">流入元・視聴デバイス</span>
+                </span>
+                <span class="details-chevron">▾</span>
+            </button>
+            <div class="details-body" id="details-body">
+                <div class="two-col">
+                    <div class="glass-card">
+                        <div class="card-head">
+                            <h2 style="font-size:1.35rem;">Traffic Sources</h2>
+                        </div>
+                        <div class="share-list" id="traffic-list"></div>
                     </div>
-                    <div class="share-list" id="traffic-list"></div>
-                </div>
 
-                <div class="glass-card">
-                    <div class="card-head">
-                        <h2 style="font-size:1.35rem;">Devices</h2>
-                    </div>
-                    <div class="device-wrap">
-                        <div id="device-donut" style="flex-shrink:0;"></div>
-                        <div class="device-legend" id="device-legend"></div>
+                    <div class="glass-card">
+                        <div class="card-head">
+                            <h2 style="font-size:1.35rem;">Devices</h2>
+                        </div>
+                        <div class="device-wrap">
+                            <div id="device-donut" style="flex-shrink:0;"></div>
+                            <div class="device-legend" id="device-legend"></div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1328,7 +1436,9 @@
             metric: 'views',  // 'views' | 'hours'
             sort: 'views',    // 'views' | 'hours' | 'pct'
             relSort: 'date',  // 'date' | 'views'
-            memberCat: 'all'  // 'all' | 'performance' | 'karaoke' | 'workshop'
+            memberCat: 'all', // 'all' | 'performance' | 'karaoke' | 'workshop'
+            rankExpanded: false,
+            relExpanded: false
         };
 
         const fmtNum = (n) => Math.round(n).toLocaleString('ja-JP');
@@ -1719,8 +1829,21 @@
 
             const key = state.sort;
             list.sort((a, b) => (b[key] || 0) - (a[key] || 0));
-            const top = list.slice(0, 10);
-            const maxVal = Math.max(...top.map(v => v[key] || 0), 1);
+            const top10 = list.slice(0, 10);
+            const visibleCount = state.rankExpanded ? top10.length : Math.min(5, top10.length);
+            const top = top10.slice(0, visibleCount);
+            const maxVal = Math.max(...top10.map(v => v[key] || 0), 1);
+
+            const expWrap = document.getElementById('ranking-expand-wrap');
+            const expBtn = document.getElementById('ranking-expand-btn');
+            if (top10.length > 5) {
+                expWrap.style.display = 'block';
+                expBtn.textContent = state.rankExpanded
+                    ? 'TOP 5 に戻す'
+                    : `TOP ${top10.length} を見る`;
+            } else {
+                expWrap.style.display = 'none';
+            }
 
             document.getElementById('ranking-heading').textContent = heading;
 
@@ -1778,7 +1901,12 @@
                 list.sort((a, b) => String(b.published_at).localeCompare(String(a.published_at)));
             }
             document.getElementById('releases-heading').textContent = `2026 Releases (${list.length})`;
-            document.getElementById('releases-grid').innerHTML = list.map(v => `
+            const grid = document.getElementById('releases-grid');
+            grid.className = state.relExpanded ? 'releases-grid' : 'releases-rail';
+            const relBtn = document.getElementById('releases-expand-btn');
+            relBtn.textContent = state.relExpanded ? '横スクロールに戻す' : `全${list.length}本を見る`;
+
+            grid.innerHTML = list.map(v => `
                 <a class="release-card" href="${v.url}" target="_blank" rel="noopener noreferrer">
                     <div class="release-thumb-box">
                         <img src="${v.thumb}" alt="${v.title}" loading="lazy">
@@ -1932,6 +2060,24 @@
                 renderMembersCategories();
                 renderRanking();
             });
+        });
+
+        document.getElementById('ranking-expand-btn').addEventListener('click', () => {
+            state.rankExpanded = !state.rankExpanded;
+            renderRanking();
+        });
+
+        document.getElementById('releases-expand-btn').addEventListener('click', () => {
+            state.relExpanded = !state.relExpanded;
+            renderReleases();
+        });
+
+        document.getElementById('details-toggle').addEventListener('click', function() {
+            const body = document.getElementById('details-body');
+            const open = !body.classList.contains('is-open');
+            body.classList.toggle('is-open', open);
+            this.classList.toggle('is-open', open);
+            this.setAttribute('aria-expanded', String(open));
         });
 
         // Load report JSON
