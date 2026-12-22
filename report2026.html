@@ -1693,15 +1693,12 @@
 
         <!-- Share Section -->
         <section class="report-section fade-in">
-            <div class="cta-card" style="padding: 36px 24px;">
-                <div class="eyebrow-badge"><span>✦</span><span>MY 2026 STAGE</span><span>✦</span></div>
-                <h2 id="share-heading" style="font-family:'Cinzel',serif; font-size:1.65rem; margin:4px 0 8px;">My 2026 Stage Card</h2>
-                <div id="my-picks-status" class="my-picks-status">動画右上の ☆ で今年出た曲を選ぶと、自分だけの振り返りカードが作れます</div>
+            <div class="cta-card" style="padding: 32px 24px;">
+                <h2 id="share-heading" style="font-family:'Cinzel',serif; font-size:1.55rem; margin:0 0 8px;">My 2026 Stage</h2>
+                <div id="my-picks-status" class="my-picks-status">動画右上の ☆ で今年出た曲を選ぶと、動画URL入りのストーリー画像・X投稿が作れます</div>
                 <div class="share-bar">
-                    <button type="button" class="share-btn" id="btn-jump-pick">☆ 出演曲を選ぶ ↑</button>
                     <button type="button" class="share-btn is-primary" id="btn-story-card">ストーリー画像を保存</button>
                     <a class="share-btn" id="btn-share-x" href="#" target="_blank" rel="noopener noreferrer">X でポスト ↗</a>
-                    <button type="button" class="share-btn" id="btn-share-ig">文章・URLをコピー</button>
                 </div>
             </div>
         </section>
@@ -2507,26 +2504,16 @@
 
             const shareHeading = document.getElementById('share-heading');
             const pickStatus = document.getElementById('my-picks-status');
-            const jumpPickBtn = document.getElementById('btn-jump-pick');
-            if (jumpPickBtn) {
-                jumpPickBtn.style.display = ctx.hasPicks ? 'none' : 'inline-flex';
-                jumpPickBtn.onclick = () => {
-                    const target = document.getElementById('releases-section')?.style.display !== 'none'
-                        ? document.getElementById('releases-section')
-                        : document.getElementById('ranking-section');
-                    target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                };
-            }
             if (ctx.hasPicks) {
                 if (shareHeading) shareHeading.textContent = `My 2026 Stage (${ctx.top3.length})`;
                 if (pickStatus) {
-                    pickStatus.innerHTML = `${ctx.top3.map(v => `★ ${v.title}`).join('　')} <button type="button" id="btn-clear-picks" style="margin-left:8px; background:none; border:none; color:#aaa; text-decoration:underline; cursor:pointer; font-size:0.78rem;">選び直す</button>`;
+                    pickStatus.innerHTML = `${ctx.top3.map(v => `★ ${v.title}`).join('　')} <button type="button" id="btn-clear-picks" style="margin-left:8px; background:none; border:none; color:#aaa; text-decoration:underline; cursor:pointer; font-size:0.78rem;">クリア</button>`;
                     const clr = document.getElementById('btn-clear-picks');
                     if (clr) clr.onclick = () => { state.myPicks = []; saveMyPicks(); renderRanking(); renderReleases(); setupShareActions(); };
                 }
             } else {
-                if (shareHeading) shareHeading.textContent = 'My 2026 Stage Card';
-                if (pickStatus) pickStatus.textContent = '動画右上の ☆ で今年出た曲を選ぶと、再生数なしのシンプルな振り返り画像・投稿が作れます';
+                if (shareHeading) shareHeading.textContent = 'My 2026 Stage';
+                if (pickStatus) pickStatus.textContent = '動画右上の ☆ で今年出た曲を選ぶと、動画URL入りのストーリー画像・X投稿が作れます';
             }
 
             const shareText = ctx.hasPicks
@@ -2536,19 +2523,6 @@
             const xBtn = document.getElementById('btn-share-x');
             if (xBtn) {
                 xBtn.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
-            }
-
-            const igBtn = document.getElementById('btn-share-ig');
-            if (igBtn) {
-                igBtn.onclick = async () => {
-                    const copyBody = `${shareText}\n${shareUrl}`;
-                    try {
-                        await navigator.clipboard.writeText(copyBody);
-                        showToast('コピーしました！Instagramストーリーに貼ってシェア');
-                    } catch {
-                        showToast(shareUrl);
-                    }
-                };
             }
 
             const storyBtn = document.getElementById('btn-story-card');
@@ -2641,17 +2615,22 @@
                     const dateStr = v.published_at ? v.published_at.slice(0, 7).replace('-', '.') : '2026';
                     ctx.fillText(`${numStr}  ·  ${dateStr}`, 156, y + 54);
 
-                    // Wrap title into up to 2 clean lines
+                    // Wrap title into up to 2 clean lines + show short video URL
                     ctx.fillStyle = '#f8f2e4';
-                    ctx.font = '700 34px "Noto Sans JP", sans-serif';
+                    ctx.font = '700 32px "Noto Sans JP", sans-serif';
                     const maxChars = 22;
                     const t = v.title || '';
                     if (t.length <= maxChars) {
-                        ctx.fillText(t, 156, y + (cardH > 200 ? 142 : 122));
+                        ctx.fillText(t, 156, y + (cardH > 200 ? 128 : 108));
                     } else {
-                        ctx.fillText(t.slice(0, maxChars), 156, y + (cardH > 200 ? 124 : 108));
+                        ctx.fillText(t.slice(0, maxChars), 156, y + (cardH > 200 ? 112 : 98));
                         const line2 = t.length > maxChars * 2 ? t.slice(maxChars, maxChars * 2 - 1) + '…' : t.slice(maxChars);
-                        ctx.fillText(line2, 156, y + (cardH > 200 ? 174 : 152));
+                        ctx.fillText(line2, 156, y + (cardH > 200 ? 156 : 136));
+                    }
+                    if (v.id) {
+                        ctx.fillStyle = '#bfb5a3';
+                        ctx.font = '400 22px "Noto Sans JP", sans-serif';
+                        ctx.fillText(`youtu.be/${v.id}`, 156, y + cardH - 26);
                     }
                 });
             } else {
@@ -2726,12 +2705,18 @@
             ctx.fillText('#おつまみミュージカル  ·  Next Stage: Vol.9 (2027.04.24)', W / 2, 1785);
 
             const fileName = sc.hasPicks ? 'my-otsumami-2026-stage.png' : `otsumami-${state.scope}-${state.mode}.png`;
+            // Copy video URL (or report URL) so user can paste directly into Instagram Link Sticker
+            const stickerUrl = (sc.hasPicks && sc.top3[0]?.url)
+                ? sc.top3[0].url
+                : 'https://trmiea.github.io/otsumami-musical-site/report2026.html';
+            try { await navigator.clipboard.writeText(stickerUrl); } catch {}
+
             canvas.toBlob(async (blob) => {
                 if (!blob) return;
                 const file = new File([blob], fileName, { type: 'image/png' });
                 if (navigator.canShare && navigator.canShare({ files: [file] })) {
                     try {
-                        await navigator.share({ files: [file], title: `Otsumami Musical ${sc.scopeTitle}` });
+                        await navigator.share({ files: [file], title: `Otsumami Musical ${sc.scopeTitle}`, text: stickerUrl });
                         return;
                     } catch {}
                 }
@@ -2743,7 +2728,7 @@
                 a.click();
                 a.remove();
                 setTimeout(() => URL.revokeObjectURL(url), 1000);
-                showToast(`ストーリー画像を保存しました（${sc.modeLabel}）`);
+                showToast(sc.hasPicks ? '画像保存＆動画URLをコピーしました（リンクスタンプに貼れます）' : '画像保存＆URLをコピーしました');
             }, 'image/png');
         }
 

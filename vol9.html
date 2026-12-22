@@ -354,63 +354,6 @@
             box-shadow: 0 0 15px rgba(212, 175, 55, 0.65);
         }
 
-        /* Favorite Heart Button & Share Bar */
-        .song-item { display: flex; align-items: center; }
-        .song-item .song-item-content { flex: 1; min-width: 0; }
-        .fav-btn {
-            background: transparent;
-            border: 1px solid rgba(194, 154, 91, 0.35);
-            color: #999;
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.95rem;
-            cursor: pointer;
-            margin-right: 10px;
-            flex-shrink: 0;
-            transition: all 0.2s ease;
-        }
-        .fav-btn:hover { border-color: #e0bb43; color: #f3d778; }
-        .fav-btn.is-fav {
-            background: rgba(224, 187, 67, 0.22);
-            border-color: #f3d778;
-            color: #f3d778;
-        }
-        .fav-toolbar {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            margin-bottom: 14px;
-            padding: 10px 14px;
-            border-radius: 12px;
-            background: rgba(10, 10, 10, 0.55);
-            border: 1px solid rgba(194, 154, 91, 0.25);
-            font-size: 0.82rem;
-            color: #ccc;
-        }
-        .share-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
-        .share-btn {
-            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-            padding: 10px 20px; border-radius: 50px; font-size: 0.84rem; font-weight: 700;
-            letter-spacing: 0.06em; font-family: 'Noto Sans JP', sans-serif;
-            border: 1px solid rgba(194, 154, 91, 0.45); background: rgba(18, 18, 18, 0.72);
-            color: #f3d778 !important; cursor: pointer; text-decoration: none; transition: all 0.25s ease;
-        }
-        .share-btn:hover { background: linear-gradient(135deg, #e0bb43, #b58922); color: #0a0a0a !important; border-color: #f3d778; transform: translateY(-2px); opacity: 1; }
-        .share-toast {
-            position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(20px);
-            background: rgba(15, 15, 15, 0.94); border: 1px solid #c29a5b; color: #f3d778;
-            padding: 11px 22px; border-radius: 50px; font-size: 0.84rem; z-index: 10002;
-            opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7); white-space: nowrap;
-        }
-        .share-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
         .next-nav-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
         .next-nav-card {
             display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -427,7 +370,6 @@
         @media (max-width: 640px) {
             .next-nav-grid { grid-template-columns: 1fr; }
             .next-nav-card { padding: 18px 20px; }
-            .share-btn { width: 100%; box-sizing: border-box; }
         }
         
         .links-area { text-align: center; margin: 10px 0 30px; }
@@ -550,13 +492,6 @@
                             <h3 style="text-align: left; font-size: 1.2rem; margin-bottom: 10px; color: #c29a5b; border-bottom: 1px solid rgba(194,154,91,0.3); padding-bottom: 10px;">
                                 披露予定ナンバー <span style="font-size: 0.9rem; color: #888;">(順不同)</span>
                             </h3>
-                            <div class="fav-toolbar">
-                                <span id="fav-count-label">♡ 気になる曲をチェックしてシェア</span>
-                                <div style="display:flex; flex-wrap:wrap; gap:8px;">
-                                    <button type="button" id="btn-copy-favs" class="share-btn" style="padding: 6px 14px; font-size: 0.78rem; width: auto;">選んだ曲をコピー</button>
-                                    <a id="btn-post-favs-x" class="share-btn" href="https://twitter.com/intent/tweet?text=Otsumami+Musical+Vol.9%EF%BC%882027%2F4%2F24%E5%9C%9F+%E9%96%8B%E5%82%AC%E4%BA%88%E5%AE%9A%EF%BC%89+%23%E3%81%8A%E3%81%A4%E3%81%BE%E3%81%BF%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%AB%E3%83%AB&url=https%3A%2F%2Ftrmiea.github.io%2Fotsumami-musical-site%2Fvol9.html" target="_blank" rel="noopener noreferrer" style="padding: 6px 14px; font-size: 0.78rem; width: auto;">X でポスト ↗</a>
-                                </div>
-                            </div>
                             
                             <ul class="song-list">
                                 <li class="song-item"><a href="https://www.youtube.com/results?search_query=It%27s%20Only%20a%20Matter%20of%20Time%20Back%20to%20the%20Future%20Musical" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-left"><span class="song-num">01</span><span class="song-title">It's Only</span></div><span class="play-badge" title="YouTubeで検索">▶</span></a></li>
@@ -586,15 +521,6 @@
                     </div>
                 </div>
 
-                <!-- Share Section -->
-                <div class="archive-card fade-in" style="text-align: center; padding: 32px 22px;">
-                    <h2 class="archive-title" style="font-size: 1.5rem; margin-bottom: 6px;">Share Vol.9</h2>
-                    <div class="share-bar">
-                        <a class="share-btn" id="vol9-share-x" href="https://twitter.com/intent/tweet?text=Otsumami+Musical+Vol.9%EF%BC%882027%2F4%2F24%E5%9C%9F+%E9%96%8B%E5%82%AC%E4%BA%88%E5%AE%9A%EF%BC%89+%23%E3%81%8A%E3%81%A4%E3%81%BE%E3%81%BF%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%AB%E3%83%AB&url=https%3A%2F%2Ftrmiea.github.io%2Fotsumami-musical-site%2Fvol9.html" target="_blank" rel="noopener noreferrer">X でポスト ↗</a>
-                        <button type="button" class="share-btn" id="vol9-share-ig">Instagram用にリンクをコピー</button>
-                    </div>
-                </div>
-
                 <!-- Cross-Page Navigation -->
                 <div class="next-nav-grid fade-in">
                     <a href="archive.html" class="next-nav-card">
@@ -618,8 +544,6 @@
             </div>
         </div>
     </section>
-
-    <div class="share-toast" id="share-toast"></div>
 
     <footer>
         <p>&copy; 2026–2027 Otsumami Musical | University of Tsukuba ESSA Alumni Network</p>
@@ -695,103 +619,6 @@
             else btn.classList.remove('show');
         });
         
-        // Vol.9 Favorite Songs & SNS Share
-        (function() {
-            const STORAGE_KEY = 'otsumami_vol9_favs';
-            const toastEl = document.getElementById('share-toast');
-            const showToast = (msg) => {
-                if (!toastEl) return;
-                toastEl.textContent = msg;
-                toastEl.classList.add('show');
-                clearTimeout(toastEl._t);
-                toastEl._t = setTimeout(() => toastEl.classList.remove('show'), 2400);
-            };
-
-            let favs = new Set();
-            try {
-                favs = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
-            } catch {}
-
-            const saveFavs = () => {
-                try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...favs])); } catch {}
-            };
-
-            const countLabel = document.getElementById('fav-count-label');
-            const postXLink = document.getElementById('btn-post-favs-x');
-            const vol9Url = 'https://trmiea.github.io/otsumami-musical-site/vol9.html';
-            const updateLabel = () => {
-                if (countLabel) {
-                    countLabel.textContent = favs.size > 0
-                        ? `♥ ${favs.size}曲を選択中`
-                        : '♡ 気になる曲をチェックしてシェア';
-                }
-                if (postXLink) {
-                    const text = favs.size > 0
-                        ? `Otsumami Musical Vol.9（2027/4/24）で気になる曲：\n${[...favs].slice(0, 8).map(t => `・${t}`).join('\n')}${favs.size > 8 ? '\nほか' : ''}\n#おつまみミュージカル`
-                        : 'Otsumami Musical Vol.9（2027/4/24土 開催予定） #おつまみミュージカル';
-                    postXLink.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(vol9Url)}`;
-                }
-            };
-
-            document.querySelectorAll('.song-list .song-item').forEach((li) => {
-                const titleEl = li.querySelector('.song-title');
-                if (!titleEl) return;
-                const title = titleEl.textContent.trim();
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'fav-btn' + (favs.has(title) ? ' is-fav' : '');
-                btn.setAttribute('aria-label', `${title}をお気に入り`);
-                btn.textContent = favs.has(title) ? '♥' : '♡';
-                btn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    if (favs.has(title)) {
-                        favs.delete(title);
-                        btn.classList.remove('is-fav');
-                        btn.textContent = '♡';
-                    } else {
-                        favs.add(title);
-                        btn.classList.add('is-fav');
-                        btn.textContent = '♥';
-                    }
-                    saveFavs();
-                    updateLabel();
-                });
-                li.appendChild(btn);
-            });
-            updateLabel();
-
-            const copyFavBtn = document.getElementById('btn-copy-favs');
-            if (copyFavBtn) {
-                copyFavBtn.addEventListener('click', async () => {
-                    const url = 'https://trmiea.github.io/otsumami-musical-site/vol9.html';
-                    if (favs.size === 0) {
-                        showToast('まず気になる曲の ♡ を押してください');
-                        return;
-                    }
-                    const text = `Otsumami Musical Vol.9（2027/4/24）で気になる曲：\n${[...favs].map(t => `・${t}`).join('\n')}\n#おつまみミュージカル\n${url}`;
-                    try {
-                        await navigator.clipboard.writeText(text);
-                        showToast(`${favs.size}曲をコピーしました！SlackやSNSに貼れます`);
-                    } catch {
-                        showToast('コピーに失敗しました');
-                    }
-                });
-            }
-
-            const igBtn = document.getElementById('vol9-share-ig');
-            if (igBtn) {
-                igBtn.addEventListener('click', async () => {
-                    const text = `Otsumami Musical Vol.9（2027/4/24土 開催予定）\n#おつまみミュージカル\nhttps://trmiea.github.io/otsumami-musical-site/vol9.html`;
-                    try {
-                        await navigator.clipboard.writeText(text);
-                        showToast('コピーしました！Instagramストーリーに貼ってシェア');
-                    } catch {
-                        showToast('https://trmiea.github.io/otsumami-musical-site/vol9.html');
-                    }
-                });
-            }
-        })();
-
         // Unified Navigation Toggle Logic
         (function() {
             function initUnifiedNav() {
