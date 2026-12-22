@@ -1402,8 +1402,8 @@
             <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px;">
                 <div class="mode-bar" role="tablist" aria-label="チャンネル切替">
                     <button class="mode-pill is-active" data-mode="all">合算</button>
-                    <button class="mode-pill" data-mode="public">公開チャンネル</button>
-                    <button class="mode-pill" data-mode="members">限定公開チャンネル</button>
+                    <button class="mode-pill" data-mode="public">公開</button>
+                    <button class="mode-pill" data-mode="members">限定</button>
                 </div>
                 <div class="mode-bar" role="tablist" aria-label="集計期間">
                     <button class="mode-pill is-active" data-scope="2026">2026</button>
@@ -1452,7 +1452,7 @@
         <section class="report-section fade-in" id="members-cat-section">
             <div class="glass-card">
                 <div class="card-head">
-                    <h2>限定公開チャンネル 内訳</h2>
+                    <h2>限定 内訳</h2>
                 </div>
                 <div class="cat-grid" id="members-cat-grid"></div>
             </div>
@@ -1640,14 +1640,14 @@
 
             if (state.mode === 'all') {
                 cards = [
-                    { label: 'TOTAL VIEWS', val: d.combined.views, dec: false, unit: '回', yoy: fmtYoy(d.combined.yoy?.views_pct), sub: `公開 ${fmtNum(pub.views)} / 限定公開 ${fmtNum(mem.views)}` },
-                    { label: 'WATCH TIME', val: d.combined.hours, dec: true, unit: 'h', yoy: fmtYoy(d.combined.yoy?.hours_pct), sub: `公開 ${pub.hours}h / 限定公開 ${mem.hours}h` },
-                    { label: relLabel, val: d.combined.uploads?.count || 0, dec: false, unit: '本', yoy: fmtYoy(d.combined.uploads?.yoy_pct), sub: `公開 ${d.public.uploads?.count || 0} / 限定公開 ${d.members.uploads?.count || 0}` },
+                    { label: 'TOTAL VIEWS', val: d.combined.views, dec: false, unit: '回', yoy: fmtYoy(d.combined.yoy?.views_pct), sub: `公開 ${fmtNum(pub.views)} / 限定 ${fmtNum(mem.views)}` },
+                    { label: 'WATCH TIME', val: d.combined.hours, dec: true, unit: 'h', yoy: fmtYoy(d.combined.yoy?.hours_pct), sub: `公開 ${pub.hours}h / 限定 ${mem.hours}h` },
+                    { label: relLabel, val: d.combined.uploads?.count || 0, dec: false, unit: '本', yoy: fmtYoy(d.combined.uploads?.yoy_pct), sub: `公開 ${d.public.uploads?.count || 0} / 限定 ${d.members.uploads?.count || 0}` },
                     { label: 'SUBSCRIBERS', val: d.public.channel.subscribers, dec: false, unit: '', yoy: '', sub: `Likes ${fmtNum(d.combined.likes)} / Shares ${fmtNum(d.combined.shares)}` }
                 ];
             } else if (state.mode === 'public') {
                 cards = [
-                    { label: '公開チャンネル VIEWS', val: pub.views, dec: false, unit: '回', yoy: fmtYoy(d.public.yoy?.views_pct), sub: '' },
+                    { label: '公開 VIEWS', val: pub.views, dec: false, unit: '回', yoy: fmtYoy(d.public.yoy?.views_pct), sub: '' },
                     { label: 'WATCH TIME', val: pub.hours, dec: true, unit: 'h', yoy: fmtYoy(d.public.yoy?.hours_pct), sub: `Avg ${fmtSec(pub.avg_sec)} · ${pub.avg_pct}%` },
                     { label: relLabel, val: d.public.uploads?.count || 0, dec: false, unit: '本', yoy: fmtYoy(d.public.uploads?.yoy_pct), sub: is2026 ? `2025: ${d.public.uploads?.prev_year_count || 0} 本` : '' },
                     { label: 'SUBSCRIBERS', val: d.public.channel.subscribers, dec: false, unit: '', yoy: '', sub: `Likes ${fmtNum(pub.likes)} / Shares ${fmtNum(pub.shares)}` }
@@ -1659,7 +1659,7 @@
                     return pl ? Math.round((pl.views / tSum) * 1000) / 10 : 0;
                 })();
                 cards = [
-                    { label: '限定公開チャンネル VIEWS', val: mem.views, dec: false, unit: '回', yoy: fmtYoy(d.members.yoy?.views_pct), sub: '' },
+                    { label: '限定 VIEWS', val: mem.views, dec: false, unit: '回', yoy: fmtYoy(d.members.yoy?.views_pct), sub: '' },
                     { label: 'WATCH TIME', val: mem.hours, dec: true, unit: 'h', yoy: fmtYoy(d.members.yoy?.hours_pct), sub: `Avg ${fmtSec(mem.avg_sec)} · ${mem.avg_pct}%` },
                     { label: relLabel, val: d.members.uploads?.count || 0, dec: false, unit: '本', yoy: fmtYoy(d.members.uploads?.yoy_pct), sub: is2026 ? `2025: ${d.members.uploads?.prev_year_count || 0} 本` : '' },
                     { label: 'PLAYLIST SHARE', val: plShare, dec: true, unit: '%', yoy: '', sub: `Likes ${fmtNum(mem.likes)} / Shares ${fmtNum(mem.shares)}` }
@@ -1726,7 +1726,7 @@
                 topAll && { tag: 'MOST PLAYED', video: topAll, meta: `${fmtNum(topAll.views)} views · ${topAll.hours}h` },
                 topMusical && { tag: 'MUSICAL NUMBER', video: topMusical, meta: `${fmtNum(topMusical.views)} views · ${topMusical.published_at}` },
                 topDance && { tag: 'DANCE NUMBER', video: topDance, meta: `${fmtNum(topDance.views)} views · ${topDance.hours}h` },
-                topRetPub && { tag: 'TOP RETENTION', video: topRetPub, meta: `公開 ${topRetPub.pct}%${topRetMemHot ? ` · 限定公開「${topRetMemHot.title}」${topRetMemHot.pct}%` : ''}` },
+                topRetPub && { tag: 'TOP RETENTION', video: topRetPub, meta: `公開 ${topRetPub.pct}%${topRetMemHot ? ` · 限定「${topRetMemHot.title}」${topRetMemHot.pct}%` : ''}` },
                 hiddenGem && { tag: 'HIDDEN GEM', video: hiddenGem, meta: `維持率 ${hiddenGem.pct}% · ${fmtNum(hiddenGem.views)} views` },
                 longestWatch && { tag: 'LONGEST AVG WATCH', video: longestWatch, meta: `Avg ${fmtSec(longestWatch.avg_sec)} · ${fmtNum(longestWatch.views)} views` },
                 mostHours && { tag: 'MOST WATCH TIME', video: mostHours, meta: `${mostHours.hours}h · ${fmtNum(mostHours.views)} views` }
@@ -1774,13 +1774,13 @@
             const legEl = document.getElementById('monthly-legend');
             if (state.mode === 'all') {
                 legEl.innerHTML = `
-                    <span><span class="legend-dot" style="background:#e0bb43;"></span>公開チャンネル</span>
-                    <span><span class="legend-dot" style="background:#d48662;"></span>限定公開チャンネル</span>
+                    <span><span class="legend-dot" style="background:#e0bb43;"></span>公開</span>
+                    <span><span class="legend-dot" style="background:#d48662;"></span>限定</span>
                 `;
             } else if (state.mode === 'public') {
-                legEl.innerHTML = `<span><span class="legend-dot" style="background:#e0bb43;"></span>公開チャンネル</span>`;
+                legEl.innerHTML = `<span><span class="legend-dot" style="background:#e0bb43;"></span>公開</span>`;
             } else {
-                legEl.innerHTML = `<span><span class="legend-dot" style="background:#d48662;"></span>限定公開チャンネル</span>`;
+                legEl.innerHTML = `<span><span class="legend-dot" style="background:#d48662;"></span>限定</span>`;
             }
 
             const maxVal = Math.max(...items.map(x => x.total), 1);
@@ -1955,14 +1955,14 @@
                     list = state.sort === 'pct'
                         ? [...(d.members.top_retention || [])]
                         : [...(d.members.highlights || [])];
-                    heading = '限定公開チャンネル TOP';
+                    heading = '限定 TOP';
                 } else {
                     const cat = (d.members.categories || []).find(c => c.key === state.memberCat);
                     if (cat) {
                         list = state.sort === 'pct'
                             ? [...(cat.top_retention || [])]
                             : [...(cat.videos || [])];
-                        heading = `限定公開 · ${cat.label_ja}`;
+                        heading = `限定 · ${cat.label_ja}`;
                     }
                 }
             } else {
