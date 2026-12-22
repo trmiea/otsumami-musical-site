@@ -552,7 +552,10 @@
                             </h3>
                             <div class="fav-toolbar">
                                 <span id="fav-count-label">♡ 気になる曲をチェックしてシェア</span>
-                                <button type="button" id="btn-copy-favs" class="share-btn" style="padding: 6px 14px; font-size: 0.78rem; width: auto;">選んだ曲をコピー</button>
+                                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                                    <button type="button" id="btn-copy-favs" class="share-btn" style="padding: 6px 14px; font-size: 0.78rem; width: auto;">選んだ曲をコピー</button>
+                                    <a id="btn-post-favs-x" class="share-btn" href="https://twitter.com/intent/tweet?text=Otsumami+Musical+Vol.9%EF%BC%882027%2F4%2F24%E5%9C%9F+%E9%96%8B%E5%82%AC%E4%BA%88%E5%AE%9A%EF%BC%89+%23%E3%81%8A%E3%81%A4%E3%81%BE%E3%81%BF%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%AB%E3%83%AB&url=https%3A%2F%2Ftrmiea.github.io%2Fotsumami-musical-site%2Fvol9.html" target="_blank" rel="noopener noreferrer" style="padding: 6px 14px; font-size: 0.78rem; width: auto;">X でポスト ↗</a>
+                                </div>
                             </div>
                             
                             <ul class="song-list">
@@ -714,11 +717,20 @@
             };
 
             const countLabel = document.getElementById('fav-count-label');
+            const postXLink = document.getElementById('btn-post-favs-x');
+            const vol9Url = 'https://trmiea.github.io/otsumami-musical-site/vol9.html';
             const updateLabel = () => {
-                if (!countLabel) return;
-                countLabel.textContent = favs.size > 0
-                    ? `♥ ${favs.size}曲を選択中`
-                    : '♡ 気になる曲をチェックしてシェア';
+                if (countLabel) {
+                    countLabel.textContent = favs.size > 0
+                        ? `♥ ${favs.size}曲を選択中`
+                        : '♡ 気になる曲をチェックしてシェア';
+                }
+                if (postXLink) {
+                    const text = favs.size > 0
+                        ? `Otsumami Musical Vol.9（2027/4/24）で気になる曲：\n${[...favs].slice(0, 8).map(t => `・${t}`).join('\n')}${favs.size > 8 ? '\nほか' : ''}\n#おつまみミュージカル`
+                        : 'Otsumami Musical Vol.9（2027/4/24土 開催予定） #おつまみミュージカル';
+                    postXLink.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(vol9Url)}`;
+                }
             };
 
             document.querySelectorAll('.song-list .song-item').forEach((li) => {

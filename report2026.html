@@ -2164,6 +2164,12 @@
         }
 
         function renderReleases() {
+            const sec = document.getElementById('releases-section');
+            if (state.mode === 'members') {
+                sec.style.display = 'none';
+                return;
+            }
+            sec.style.display = 'block';
             const d = state.data.scopes['2026'];
             const list = [...(d.public.releases_2026 || [])];
             if (state.relSort === 'views') {
@@ -2273,6 +2279,7 @@
             renderMonthly();
             renderMembersCategories();
             renderRanking();
+            renderReleases();
             renderTrafficAndDevices();
             setupShareActions();
         }
