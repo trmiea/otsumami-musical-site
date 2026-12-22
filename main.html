@@ -608,6 +608,21 @@
             opacity: 1;
         }
 
+        .next-nav-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 56px; }
+        .next-nav-card {
+            display: flex; align-items: center; justify-content: space-between; gap: 16px;
+            padding: 24px 26px; border-radius: 16px; background: rgba(12, 12, 12, 0.42);
+            backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+            border: 1px solid rgba(194, 154, 91, 0.28); color: inherit; text-decoration: none; text-align: left; transition: all 0.28s ease;
+        }
+        .next-nav-card:hover { border-color: #e0bb43; background: rgba(28, 22, 14, 0.58); transform: translateY(-3px); opacity: 1; }
+        .next-nav-eyebrow { font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.14em; color: #c29a5b; text-transform: uppercase; }
+        .next-nav-title { font-family: 'Cinzel', serif; font-size: 1.25rem; font-weight: 700; color: #fff; margin-top: 3px; }
+        .next-nav-desc { font-size: 0.8rem; color: #aaa; margin-top: 2px; }
+        .next-nav-arrow { font-size: 1.3rem; color: #e0bb43; transition: transform 0.25s ease; flex-shrink: 0; }
+        .next-nav-card:hover .next-nav-arrow { transform: translateX(4px); }
+        @media (max-width: 640px) { .next-nav-grid { grid-template-columns: 1fr; } .next-nav-card { padding: 18px 20px; } }
+
         footer {
             padding: 48px 0;
             text-align: center;
@@ -771,11 +786,22 @@
 
             <div class="yt-grid" id="yt-container"></div>
 
-            <div style="text-align: center; margin-top: 100px; padding-top: 60px; border-top: 1px solid rgba(255,255,255,0.05);" class="fade-in">
-                <h3 style="font-size: 2rem; margin-bottom: 15px; color: #c29a5b;">Performance Archive</h3>
-                <p style="color: #aaa; margin-bottom: 40px; font-size: 0.95rem;">過去の発表会の記録・セットリストはこちらから</p>
-                <a href="archive.html" class="btn-gold" style="font-size: 1.1rem; padding: 18px 50px;">
-                    アーカイブページへ ↗
+            <div class="next-nav-grid fade-in">
+                <a href="archive.html" class="next-nav-card">
+                    <div>
+                        <div class="next-nav-eyebrow">Archive</div>
+                        <div class="next-nav-title">Performance Archive</div>
+                        <div class="next-nav-desc">Vol.1〜Vol.8 過去の発表記録・セットリスト</div>
+                    </div>
+                    <span class="next-nav-arrow">→</span>
+                </a>
+                <a href="report2026.html" class="next-nav-card">
+                    <div>
+                        <div class="next-nav-eyebrow">2026 Report</div>
+                        <div class="next-nav-title">2026 Annual Review</div>
+                        <div class="next-nav-desc">今年のYouTube再生数・ランキング振り返り</div>
+                    </div>
+                    <span class="next-nav-arrow">→</span>
                 </a>
             </div>
         </div>

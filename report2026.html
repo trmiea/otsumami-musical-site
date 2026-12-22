@@ -1278,6 +1278,123 @@
             opacity: 1;
         }
 
+        /* Share Bar & Toast */
+        .share-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 22px;
+        }
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            font-family: 'Noto Sans JP', sans-serif;
+            border: 1px solid rgba(194, 154, 91, 0.45);
+            background: rgba(18, 18, 18, 0.72);
+            color: #f3d778 !important;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+        .share-btn:hover {
+            background: linear-gradient(135deg, #e0bb43, #b58922);
+            color: #0a0a0a !important;
+            border-color: #f3d778;
+            transform: translateY(-2px);
+            opacity: 1;
+        }
+        .share-btn.is-primary {
+            background: linear-gradient(135deg, #e0bb43 0%, #c29a5b 55%, #9a7018 100%);
+            color: #0a0a0a !important;
+            border-color: rgba(255, 235, 170, 0.55);
+        }
+        .share-toast {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: rgba(15, 15, 15, 0.94);
+            border: 1px solid #c29a5b;
+            color: #f3d778;
+            padding: 11px 22px;
+            border-radius: 50px;
+            font-size: 0.84rem;
+            z-index: 10002;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            white-space: nowrap;
+        }
+        .share-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        /* Next Page Cross-Navigation Cards */
+        .next-nav-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+        .next-nav-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 24px 26px;
+            border-radius: 16px;
+            background: rgba(12, 12, 12, 0.42);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 1px solid rgba(194, 154, 91, 0.28);
+            color: inherit;
+            text-decoration: none;
+            transition: all 0.28s ease;
+        }
+        .next-nav-card:hover {
+            border-color: #e0bb43;
+            background: rgba(28, 22, 14, 0.58);
+            transform: translateY(-3px);
+            opacity: 1;
+        }
+        .next-nav-eyebrow {
+            font-family: 'Cinzel', serif;
+            font-size: 0.72rem;
+            letter-spacing: 0.14em;
+            color: #c29a5b;
+            text-transform: uppercase;
+        }
+        .next-nav-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #fff;
+            margin-top: 3px;
+        }
+        .next-nav-desc {
+            font-size: 0.8rem;
+            color: #aaa;
+            margin-top: 2px;
+        }
+        .next-nav-arrow {
+            font-size: 1.3rem;
+            color: #e0bb43;
+            transition: transform 0.25s ease;
+            flex-shrink: 0;
+        }
+        .next-nav-card:hover .next-nav-arrow { transform: translateX(4px); }
+        @media (max-width: 640px) {
+            .next-nav-grid { grid-template-columns: 1fr; }
+            .next-nav-card { padding: 18px 20px; }
+            .share-btn { width: 100%; box-sizing: border-box; }
+        }
+
         footer {
             padding: 48px 0;
             text-align: center;
@@ -1543,19 +1660,43 @@
             </div>
         </section>
 
-        <!-- Vol.9 Bridge CTA -->
+        <!-- Share Section -->
         <section class="report-section fade-in">
-            <div class="cta-card">
-                <div class="eyebrow-badge"><span>✦</span><span>NEXT STAGE</span><span>✦</span></div>
-                <h2 style="font-family:'Cinzel',serif; font-size:2rem; margin:4px 0 8px;">Otsumami Musical Vol.9</h2>
-                <p style="color:#aaa; margin:0 auto; font-size:0.95rem; letter-spacing:0.1em;">2027.04.24 (Sat)</p>
-                <div class="cta-actions">
-                    <a href="vol9.html" class="btn-gold">Vol.9 特設ページ ↗</a>
-                    <a href="https://www.youtube.com/@otsumami_musical" target="_blank" rel="noopener noreferrer" class="btn-ghost">YouTube チャンネル</a>
+            <div class="cta-card" style="padding: 36px 24px;">
+                <div class="eyebrow-badge"><span>✦</span><span>SHARE</span><span>✦</span></div>
+                <h2 style="font-family:'Cinzel',serif; font-size:1.65rem; margin:4px 0 8px;">Share 2026 Report</h2>
+                <div class="share-bar">
+                    <button type="button" class="share-btn is-primary" id="btn-story-card">Instagram ストーリー画像を保存</button>
+                    <a class="share-btn" id="btn-share-x" href="#" target="_blank" rel="noopener noreferrer">X でポスト ↗</a>
+                    <button type="button" class="share-btn" id="btn-share-ig">リンク・タグをコピー</button>
                 </div>
             </div>
         </section>
+
+        <!-- Cross-Page Navigation -->
+        <section class="report-section fade-in">
+            <div class="next-nav-grid">
+                <a href="vol9.html" class="next-nav-card">
+                    <div>
+                        <div class="next-nav-eyebrow">Next Stage</div>
+                        <div class="next-nav-title">Otsumami Vol.9</div>
+                        <div class="next-nav-desc">2027.04.24 開催予定・全22曲セットリスト</div>
+                    </div>
+                    <span class="next-nav-arrow">→</span>
+                </a>
+                <a href="archive.html" class="next-nav-card">
+                    <div>
+                        <div class="next-nav-eyebrow">Archive</div>
+                        <div class="next-nav-title">Performance Archive</div>
+                        <div class="next-nav-desc">Vol.1〜Vol.8 過去の発表記録・ダイジェスト</div>
+                    </div>
+                    <span class="next-nav-arrow">→</span>
+                </a>
+            </div>
+        </section>
     </main>
+
+    <div class="share-toast" id="share-toast"></div>
 
     <footer>
         <p>&copy; 2026–2027 Otsumami Musical | University of Tsukuba ESSA Alumni Network</p>
@@ -2210,6 +2351,182 @@
             this.setAttribute('aria-expanded', String(open));
         });
 
+        // Share & Instagram Story Card Generator
+        function showToast(msg) {
+            const el = document.getElementById('share-toast');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(el._t);
+            el._t = setTimeout(() => el.classList.remove('show'), 2600);
+        }
+
+        function setupShareActions() {
+            const d26 = state.data?.scopes?.['2026'];
+            if (!d26) return;
+            const shareUrl = 'https://trmiea.github.io/otsumami-musical-site/report2026.html';
+            const views = fmtNum(d26.combined.views);
+            const hours = d26.combined.hours;
+            const vids = d26.combined.uploads?.count || 0;
+            const shareText = `Otsumami Musical 2026 Annual Review\n再生回数 ${views}回 / 総再生時間 ${hours}h / 公開 ${vids}本\n#おつまみミュージカル`;
+
+            const xBtn = document.getElementById('btn-share-x');
+            if (xBtn) {
+                xBtn.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
+            }
+
+            const igBtn = document.getElementById('btn-share-ig');
+            if (igBtn) {
+                igBtn.onclick = async () => {
+                    const copyBody = `${shareText}\n${shareUrl}`;
+                    try {
+                        await navigator.clipboard.writeText(copyBody);
+                        showToast('コピーしました！Instagramストーリーに貼ってシェア');
+                    } catch {
+                        showToast(shareUrl);
+                    }
+                };
+            }
+
+            const storyBtn = document.getElementById('btn-story-card');
+            if (storyBtn) {
+                storyBtn.onclick = () => generateStoryImage(d26);
+            }
+        }
+
+        async function generateStoryImage(d26) {
+            const W = 1080, H = 1920;
+            const canvas = document.createElement('canvas');
+            canvas.width = W; canvas.height = H;
+            const ctx = canvas.getContext('2d');
+
+            // Deep theater background + radial gold glow
+            ctx.fillStyle = '#070707';
+            ctx.fillRect(0, 0, W, H);
+            const grad = ctx.createRadialGradient(W / 2, 460, 40, W / 2, 460, 620);
+            grad.addColorStop(0, 'rgba(194, 154, 91, 0.26)');
+            grad.addColorStop(1, 'rgba(7, 7, 7, 0)');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, W, H);
+
+            // Double gold border
+            ctx.strokeStyle = 'rgba(194, 154, 91, 0.55)';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(48, 48, W - 96, H - 96);
+            ctx.strokeStyle = 'rgba(194, 154, 91, 0.22)';
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(68, 68, W - 136, H - 136);
+
+            // Circular logo
+            try {
+                const img = new Image();
+                img.crossOrigin = 'anonymous';
+                await new Promise((resolve, reject) => {
+                    img.onload = resolve; img.onerror = reject;
+                    img.src = './res/input/logo.png';
+                });
+                const cx = W / 2, cy = 270, r = 105;
+                ctx.save();
+                ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.closePath(); ctx.clip();
+                const side = Math.min(img.width, img.height);
+                ctx.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, cx - r, cy - r, r * 2, r * 2);
+                ctx.restore();
+                ctx.strokeStyle = '#c29a5b'; ctx.lineWidth = 4;
+                ctx.beginPath(); ctx.arc(cx, cy, r + 8, 0, Math.PI * 2); ctx.stroke();
+            } catch {}
+
+            // Title
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#f3d778';
+            ctx.font = '700 64px Cinzel, serif';
+            ctx.fillText('2026 ANNUAL REVIEW', W / 2, 470);
+            ctx.fillStyle = '#bfb5a3';
+            ctx.font = '400 28px Cinzel, serif';
+            ctx.fillText('OTSUMAMI MUSICAL', W / 2, 522);
+
+            // Divider
+            ctx.strokeStyle = 'rgba(194, 154, 91, 0.5)';
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(240, 568); ctx.lineTo(W - 240, 568); ctx.stroke();
+
+            // 3 Big KPI Blocks
+            const kpis = [
+                { label: 'TOTAL VIEWS', val: `${fmtNum(d26.combined.views)}`, sub: d26.combined.yoy?.views_pct != null ? `+${Math.round(d26.combined.yoy.views_pct)}% vs 2025` : '' },
+                { label: 'WATCH TIME', val: `${d26.combined.hours} h`, sub: `Public ${d26.public.summary.hours}h / Private ${d26.members.summary.hours}h` },
+                { label: '2026 RELEASES', val: `${d26.combined.uploads?.count || 0} VIDEOS`, sub: `Public ${d26.public.uploads?.count || 0} / Private ${d26.members.uploads?.count || 0}` }
+            ];
+            kpis.forEach((k, i) => {
+                const y = 660 + i * 210;
+                ctx.fillStyle = 'rgba(22, 19, 14, 0.72)';
+                ctx.strokeStyle = 'rgba(194, 154, 91, 0.38)';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.roundRect(120, y - 55, W - 240, 172, 22);
+                ctx.fill(); ctx.stroke();
+
+                ctx.fillStyle = '#c29a5b';
+                ctx.font = '700 24px Cinzel, serif';
+                ctx.fillText(k.label, W / 2, y - 10);
+                ctx.fillStyle = '#f8f2e4';
+                ctx.font = '700 68px Cinzel, serif';
+                ctx.fillText(k.val, W / 2, y + 64);
+                if (k.sub) {
+                    ctx.fillStyle = '#d6b672';
+                    ctx.font = '500 24px "Noto Sans JP", sans-serif';
+                    ctx.fillText(k.sub, W / 2, y + 102);
+                }
+            });
+
+            // Top 3 Public 2026 Videos
+            ctx.fillStyle = '#c29a5b';
+            ctx.font = '700 28px Cinzel, serif';
+            ctx.fillText('TOP 2026 PERFORMANCES', W / 2, 1345);
+
+            const top3 = (d26.public.videos || []).slice(0, 3);
+            ctx.textAlign = 'left';
+            top3.forEach((v, i) => {
+                const y = 1418 + i * 86;
+                const cleanTitle = v.title.length > 26 ? v.title.slice(0, 25) + '…' : v.title;
+                ctx.fillStyle = '#f3d778';
+                ctx.font = '700 32px Cinzel, serif';
+                ctx.fillText(`0${i + 1}`, 130, y);
+                ctx.fillStyle = '#f5f5f5';
+                ctx.font = '700 28px "Noto Sans JP", sans-serif';
+                ctx.fillText(cleanTitle, 200, y);
+                ctx.textAlign = 'right';
+                ctx.fillStyle = '#c29a5b';
+                ctx.font = '700 28px Cinzel, serif';
+                ctx.fillText(`${fmtNum(v.views)}`, W - 130, y);
+                ctx.textAlign = 'left';
+            });
+
+            // Footer
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#888';
+            ctx.font = '400 24px "Noto Sans JP", sans-serif';
+            ctx.fillText('#おつまみミュージカル  ·  Next Stage: Vol.9 (2027.04.24)', W / 2, 1785);
+
+            canvas.toBlob(async (blob) => {
+                if (!blob) return;
+                const file = new File([blob], 'otsumami-2026-review.png', { type: 'image/png' });
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    try {
+                        await navigator.share({ files: [file], title: 'Otsumami Musical 2026 Review' });
+                        return;
+                    } catch {}
+                }
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'otsumami-2026-review.png';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast('ストーリー用画像を保存しました！');
+            }, 'image/png');
+        }
+
         // Load report JSON
         fetch(`./res/input/youtube_report_2026.json?v=${Date.now()}`, { cache: 'no-store' })
             .then(res => {
@@ -2223,6 +2540,7 @@
                 }
                 renderReleases();
                 renderAll();
+                setupShareActions();
             })
             .catch(err => {
                 console.error('Report load failed:', err);
