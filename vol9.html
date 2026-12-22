@@ -34,7 +34,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, rgba(20,20,20,0.7) 50%, rgba(10,10,10,0.9) 100%);
+            background: linear-gradient(to bottom, rgba(5,5,5,0.34) 0%, rgba(10,10,10,0.22) 50%, rgba(5,5,5,0.45) 100%);
             z-index: 1;
         }
         .hero-bg-video iframe {
@@ -46,7 +46,7 @@
             min-height: 100vh;
             min-width: 177.77vh;
             transform: translate(-50%, -50%);
-            opacity: 0.4;
+            opacity: 0.78;
         }
 
         html { scroll-behavior: smooth; }
@@ -310,7 +310,7 @@
         }
         
         .archive-grid { display: flex; flex-direction: column; gap: 60px; margin-top: 20px; }
-        .archive-card { background: rgba(20, 20, 20, 0.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); padding: 50px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.08); border-top: 4px solid #c29a5b; transition: all 0.4s ease; position: relative; overflow: hidden; }
+        .archive-card { background: rgba(12, 12, 12, 0.38); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); padding: 50px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.14); border-top: 4px solid #c29a5b; transition: all 0.4s ease; position: relative; overflow: hidden; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85); }
         .archive-card::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at top right, rgba(194,154,91,0.05), transparent 50%); opacity: 0; transition: 0.4s; pointer-events: none; }
         .archive-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.6); border-color: #d4af37; }
         .archive-card:hover::before { opacity: 1; }
@@ -431,7 +431,7 @@
             <div class="archive-grid" style="margin-top: 0;">
                 
                 <!-- How to Join Section -->
-                <div class="archive-card fade-in" style="border-top: 4px solid #c29a5b; background: rgba(20, 20, 20, 0.6); margin-bottom: 20px; text-align: center; padding: 40px 20px;">
+                <div class="archive-card fade-in" style="border-top: 4px solid #c29a5b; background: rgba(12, 12, 12, 0.38); margin-bottom: 20px; text-align: center; padding: 40px 20px;">
                     <h2 class="archive-title" style="color: #c29a5b; margin-bottom: 20px;">How to Join</h2>
                     <p style="font-size: 1rem; margin-bottom: 15px;">観覧・参加には<strong>公式Slackでの事前登録</strong>が必要です。</p>
                     <p style="font-size: 0.9rem; color: #ccc; margin-bottom: 30px;">
