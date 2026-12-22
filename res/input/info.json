@@ -10,7 +10,7 @@
     "start": 8
   },
   "about": {
-    "description": "「ミュージカルをもっと気軽に。」<br>月1回の練習で年2回のステージを目指します。<br>動画制作やボイトレなど、マイペースにミュージカルを楽しむ筑波大学ESSA OBコミュニティ。",
+    "description": "「ミュージカルをもっと気軽に。」<br>月1回の練習で年2回のステージを目指す、筑波大学ESSA OB・OGコミュニティ。",
     "stats": [
       {
         "num": "99",
@@ -33,13 +33,13 @@
     "title": "おつまみ Musical Vol.9",
     "date": "2027/4/24(土)",
     "venue": "未定",
-    "description": "※予備日：4/25(日)<br>バラエティ豊かな20以上のナンバーをお届けします！",
-    "btn_text": "Vol.9 特設ページへ ↗",
+    "description": "予備日：4/25(日) / 全22ナンバー予定",
+    "btn_text": "Vol.9 詳細を見る →",
     "btn_link": "vol9.html",
     "url": "https://docs.google.com/forms/d/e/1FAIpQLScchz9AbiB1mQlBYGvO7p5RMJv8FZumpCP144HquiOjxFAJ5g/viewform?usp=sharing&ouid=107683113805178822487"
   },
   "youtube": {
-    "section_desc": "おつまみミュージカルの動画を公開中",
+    "section_desc": "本番映像・編集版・カラオケを公開中",
     "playlists": [
       {
         "label": "おつまみ編集版 全曲集 ↗",
@@ -57,7 +57,7 @@
         "url": "https://www.youtube.com/playlist?list=PLSGdTZX1FuTTVn8Nkie1BFObl2XbWcX_n"
       },
       {
-        "label": "[限定公開] ボイトレ・WS ↗",
+        "label": "Private ボイトレ・WS ↗",
         "embed_id": "videoseries?list=PLSGdTZX1FuTQOIghA20VHCVWXqDqSfbhK",
         "url": "https://www.youtube.com/playlist?list=PLSGdTZX1FuTQOIghA20VHCVWXqDqSfbhK"
       }

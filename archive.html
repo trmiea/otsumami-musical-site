@@ -672,10 +672,10 @@
         <div class="container">
             <div class="eyebrow-badge"><span>✦</span><span>ARCHIVE</span><span>✦</span></div>
             <h1 class="hero-title">Performance Archive</h1>
-            <p style="color: #888; margin-bottom: 20px;">過去の発表会の記録・セットリスト</p>
+            <p style="color: #aaa; margin-bottom: 20px;">Vol.1〜Vol.8 の映像・セットリスト</p>
             <div class="archive-jump-nav" id="archive-jump-nav"></div>
             <div class="archive-search-wrap">
-                <input type="search" id="archive-search" class="archive-search-input" placeholder="曲名・作品名で検索（例：Wicked、アラジン、踊ってみた）" aria-label="曲名・作品名で検索">
+                <input type="search" id="archive-search" class="archive-search-input" placeholder="曲名・作品名で検索（例：Wicked、アラジン）" aria-label="曲名・作品名で検索">
                 <button type="button" id="archive-search-clear" class="archive-search-clear" aria-label="検索をクリア">✕</button>
                 <div id="archive-search-status" class="archive-search-status"></div>
             </div>
@@ -693,7 +693,7 @@
                     <div>
                         <div class="next-nav-eyebrow">Next Stage</div>
                         <div class="next-nav-title">Otsumami Vol.9</div>
-                        <div class="next-nav-desc">2027.04.24 開催予定・全22曲セットリスト</div>
+                        <div class="next-nav-desc">2027.04.24 開催予定・全22曲</div>
                     </div>
                     <span class="next-nav-arrow">→</span>
                 </a>
@@ -701,7 +701,7 @@
                     <div>
                         <div class="next-nav-eyebrow">2026 Report</div>
                         <div class="next-nav-title">2026 Annual Review</div>
-                        <div class="next-nav-desc">今年のYouTube再生数・ランキング振り返り</div>
+                        <div class="next-nav-desc">2026年のYouTube再生数・ランキング</div>
                     </div>
                     <span class="next-nav-arrow">→</span>
                 </a>
@@ -713,7 +713,7 @@
         <p>&copy; 2026–2027 Otsumami Musical | University of Tsukuba ESSA Alumni Network</p>
     </footer>
 
-    <div id="back-to-top" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</div>
+    <div id="back-to-top" aria-label="ページ上部へ戻る" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</div>
 
     <script>
         function getYouTubeId(url) {
@@ -840,11 +840,13 @@
                             </div>
                             ` : ''}
                             
+                            ${vol.album_url ? `
                             <div class="links-area">
-                                <a href="${vol.album_url}" target="_blank" class="btn-gold-outline" style="margin-top: 0; max-width: 400px; width: 100%; font-size: 1rem; padding: 15px 30px; border-radius: 50px;">
+                                <a href="${vol.album_url}" target="_blank" rel="noopener noreferrer" class="btn-gold-outline" style="margin-top: 0; max-width: 400px; width: 100%; font-size: 1rem; padding: 15px 30px; border-radius: 50px;">
                                     Photos & Videos ↗
                                 </a>
                             </div>
+                            ` : ''}
 
                             <div style="margin-top: 10px;">
                                 <div class="setlist-head">
@@ -958,7 +960,7 @@
                     if (!q) {
                         searchStatus.textContent = '';
                     } else if (matchedSongs === 0) {
-                        searchStatus.textContent = `「${searchInput.value.trim()}」に一致する曲は見つかりませんでした`;
+                        searchStatus.textContent = `「${searchInput.value.trim()}」に一致する曲はありません`;
                     } else {
                         searchStatus.textContent = `${matchedSongs} 曲ヒット（${matchedVols} 公演）`;
                     }

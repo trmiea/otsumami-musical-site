@@ -6,8 +6,8 @@
     <title>2026 Report | Otsumami Musical Official</title>
     <link rel="icon" type="image/png" href="./res/input/logo.png">
 
-    <meta property="og:title" content="2026 Annual Report | Otsumami Musical Official">
-    <meta property="og:description" content="2026年のおつまみミュージカルYouTube振り返りレポート。年間25,500回超再生・468時間超の軌跡とTOPナンバー、ミニアワードをお届けします。">
+    <meta property="og:title" content="2026 Annual Review | Otsumami Musical Official">
+    <meta property="og:description" content="2026年のおつまみミュージカルYouTube振り返り。再生回数・TOPナンバー・年間アワードをまとめました。">
     <meta property="og:image" content="https://trmiea.github.io/otsumami-musical-site/res/input/ogp.png">
     <meta property="og:url" content="https://trmiea.github.io/otsumami-musical-site/report2026.html">
     <meta name="twitter:card" content="summary_large_image">
@@ -240,22 +240,6 @@
             padding: 124px 0 22px;
             text-align: center;
         }
-        .eyebrow-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-family: 'Cinzel', serif;
-            font-size: 0.85rem;
-            font-weight: 700;
-            letter-spacing: 0.16em;
-            color: #f3d778;
-            background: linear-gradient(135deg, rgba(194, 154, 91, 0.22), rgba(194, 154, 91, 0.06));
-            border: 1px solid rgba(194, 154, 91, 0.45);
-            padding: 7px 22px;
-            border-radius: 50px;
-            margin-bottom: 18px;
-            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-        }
         .hero-title {
             font-family: 'Cinzel', serif;
             font-size: 3rem;
@@ -268,19 +252,6 @@
             -webkit-text-fill-color: transparent;
             text-shadow: none;
             filter: drop-shadow(0 2px 6px rgba(0,0,0,0.6));
-        }
-        .hero-sub {
-            color: #ccc;
-            font-size: 0.98rem;
-            max-width: 680px;
-            margin: 0 auto 8px;
-        }
-        .hero-period {
-            font-family: 'Cinzel', serif;
-            font-size: 0.85rem;
-            color: #9e8a66;
-            letter-spacing: 0.12em;
-            margin-bottom: 20px;
         }
 
         /* Channel Switcher Bar (matching archive-jump-nav) */
@@ -996,217 +967,6 @@
         .details-body.is-open {
             display: block;
         }
-        .release-card {
-            display: flex;
-            flex-direction: column;
-            background: rgba(10, 10, 10, 0.68);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 14px;
-            overflow: hidden;
-            color: inherit;
-            text-decoration: none;
-            transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
-        }
-        .release-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(194, 154, 91, 0.6);
-            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.6);
-            opacity: 1;
-        }
-        .release-thumb-box {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            overflow: hidden;
-            background: #111;
-        }
-        .release-thumb-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.35s ease;
-        }
-        .pick-btn {
-            position: absolute;
-            top: 8px;
-            right: 8px;
-            z-index: 3;
-            background: rgba(10, 10, 10, 0.78);
-            border: 1px solid rgba(194, 154, 91, 0.55);
-            color: #e8d099;
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-        .pick-btn:hover { border-color: #f3d778; transform: scale(1.08); }
-        .pick-btn.is-picked {
-            background: linear-gradient(135deg, #f3d778, #b58922);
-            color: #0a0a0a;
-            border-color: #fff;
-        }
-        .my-picks-status {
-            margin: 8px auto 0;
-            font-size: 0.82rem;
-            color: #d6b672;
-            max-width: 560px;
-            line-height: 1.6;
-        }
-        .release-card:hover .release-thumb-box img { transform: scale(1.04); }
-        .release-card:hover .thumb-play { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-        .release-body {
-            padding: 12px 14px 14px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            flex: 1;
-        }
-        .release-title {
-            font-size: 0.88rem;
-            font-weight: 700;
-            color: #f5f5f5;
-            line-height: 1.45;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-        .release-card:hover .release-title { color: #f3d778; }
-        .release-meta {
-            margin-top: auto;
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.76rem;
-            color: #999;
-            font-variant-numeric: tabular-nums;
-        }
-        .rank-num {
-            font-family: 'Cinzel', serif;
-            font-size: 1.05rem;
-            font-weight: 700;
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            background: rgba(255, 255, 255, 0.06);
-            color: #c29a5b;
-            border: 1px solid rgba(194, 154, 91, 0.3);
-        }
-        .rank-num.is-top {
-            background: linear-gradient(135deg, #f3d778, #b58922);
-            color: #0a0a0a;
-            border-color: #f3d778;
-            box-shadow: 0 0 14px rgba(194, 154, 91, 0.45);
-        }
-        .rank-thumb {
-            width: 104px;
-            height: 58px;
-            border-radius: 8px;
-            object-fit: cover;
-            flex-shrink: 0;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            background: #111;
-        }
-        .rank-main { flex: 1; min-width: 0; }
-        .rank-title {
-            font-size: 0.96rem;
-            font-weight: 700;
-            color: #fff;
-            display: block;
-            line-height: 1.4;
-            word-break: break-word;
-        }
-        a.rank-title:hover { color: #f3d778; opacity: 1; }
-        .rank-meta {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px 14px;
-            font-size: 0.78rem;
-            color: #aaa;
-            margin-top: 4px;
-        }
-        .new-pill {
-            display: inline-block;
-            font-size: 0.7rem;
-            font-weight: 700;
-            color: #0a0a0a;
-            background: #e0bb43;
-            padding: 1px 7px;
-            border-radius: 50px;
-            margin-left: 6px;
-            vertical-align: middle;
-        }
-        .rank-bar-track {
-            width: 100%;
-            height: 5px;
-            border-radius: 99px;
-            background: rgba(255, 255, 255, 0.08);
-            margin-top: 8px;
-            overflow: hidden;
-        }
-        .rank-bar-fill {
-            height: 100%;
-            border-radius: 99px;
-            background: linear-gradient(90deg, #9a7018, #e6c677);
-        }
-        .rank-bar-fill.is-members {
-            background: linear-gradient(90deg, #8a4f38, #e09a76);
-        }
-        .rank-right {
-            text-align: right;
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        .rank-metric {
-            font-family: 'Cinzel', serif;
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: #f3d778;
-            font-variant-numeric: tabular-nums;
-            white-space: nowrap;
-        }
-        .play-badge {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, rgba(194, 154, 91, 0.22), rgba(194, 154, 91, 0.06));
-            border: 1px solid rgba(194, 154, 91, 0.55);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            color: #e8d099;
-            font-size: 0.75rem;
-            padding-left: 2px;
-            box-sizing: border-box;
-            transition: all 0.25s ease;
-            flex-shrink: 0;
-        }
-        .play-badge:hover {
-            background: linear-gradient(135deg, #f3d778, #c29a5b);
-            color: #000;
-            transform: scale(1.08);
-            opacity: 1;
-        }
-        .privacy-notice {
-            font-size: 0.82rem;
-            color: #d6c5a3;
-            background: rgba(194, 154, 91, 0.1);
-            border: 1px solid rgba(194, 154, 91, 0.3);
-            border-radius: 12px;
-            padding: 12px 16px;
-            margin-bottom: 16px;
-        }
 
         /* ==========================================
            TRAFFIC & DEVICES 2-COLUMN
@@ -1503,15 +1263,11 @@
             }
             .thumb-wrap { width: 100%; }
             .award-thumb { width: 100%; height: 135px; }
-            .rank-row { flex-wrap: wrap; gap: 10px; padding: 12px; }
-            .rank-thumb { width: 84px; height: 48px; }
-            .rank-right { width: 100%; justify-content: flex-end; padding-top: 4px; border-top: 1px solid rgba(255,255,255,0.06); }
             .ranking-grid { grid-template-columns: 1fr; }
             .ranking-rail .rank-card { flex: 0 0 232px; }
             .details-toggle { padding: 16px 18px; }
             .details-toggle-sub { display: block; margin-left: 0; margin-top: 2px; }
             .device-wrap { flex-direction: column; }
-            .btn-gold, .btn-ghost { width: 100%; box-sizing: border-box; text-align: center; }
         }
     </style>
 </head>
@@ -1634,7 +1390,7 @@
                 </div>
 
                 <div id="members-cat-filter" class="cat-filter-row" style="display:none;">
-                    <div class="seg-group" role="group" aria-label="限定公開カテゴリ">
+                    <div class="seg-group" role="group" aria-label="Privateカテゴリ">
                         <button class="seg-btn is-active" data-mcat="all">すべて</button>
                         <button class="seg-btn" data-mcat="performance">本番映像</button>
                         <button class="seg-btn" data-mcat="karaoke">カラオケ映像</button>
@@ -1680,10 +1436,10 @@
         <section class="report-section fade-in">
             <div class="cta-card" style="padding: 32px 24px;">
                 <h2 id="share-heading" style="font-family:'Cinzel',serif; font-size:1.55rem; margin:0 0 8px;">My 2026 Stage</h2>
-                <div id="my-picks-status" class="my-picks-status">動画右上の ☆ で今年出た曲を選ぶと、動画リンク付きでそのままシェアできます</div>
+                <div id="my-picks-status" class="my-picks-status">動画右上の ☆ で出演曲を選ぶと、リンク付きでシェアできます</div>
                 <div class="share-bar">
                     <a class="share-btn is-primary" id="btn-share-x" href="#" target="_blank" rel="noopener noreferrer">X でポスト ↗</a>
-                    <button type="button" class="share-btn" id="btn-share-native">Instagram・他SNS用にシェア</button>
+                    <button type="button" class="share-btn" id="btn-share-native">リンクをシェア・コピー</button>
                 </div>
             </div>
         </section>
@@ -1695,7 +1451,7 @@
                     <div>
                         <div class="next-nav-eyebrow">Next Stage</div>
                         <div class="next-nav-title">Otsumami Vol.9</div>
-                        <div class="next-nav-desc">2027.04.24 開催予定・全22曲セットリスト</div>
+                        <div class="next-nav-desc">2027.04.24 開催予定・全22曲</div>
                     </div>
                     <span class="next-nav-arrow">→</span>
                 </a>
@@ -1703,7 +1459,7 @@
                     <div>
                         <div class="next-nav-eyebrow">Archive</div>
                         <div class="next-nav-title">Performance Archive</div>
-                        <div class="next-nav-desc">Vol.1〜Vol.8 過去の発表記録・ダイジェスト</div>
+                        <div class="next-nav-desc">Vol.1〜Vol.8 の映像・セットリスト</div>
                     </div>
                     <span class="next-nav-arrow">→</span>
                 </a>
@@ -1718,19 +1474,16 @@
         <p style="color:#555; margin-top:6px; font-size:0.72rem;" id="report-updated"></p>
     </footer>
 
-    <div id="back-to-top" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</div>
+    <div id="back-to-top" aria-label="ページ上部へ戻る" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</div>
 
     <script>
         const state = {
             data: null,
             mode: 'all',      // 'all' | 'public' | 'members'
             scope: '2026',    // '2026' (default) | 'all'
-            metric: 'views',  // 'views' | 'hours'
-            sort: 'views',    // 'views' | 'hours' | 'pct'
-            relSort: 'date',  // 'date' | 'views'
+            sort: 'views',    // 'views' | 'pct' | 'date'
             memberCat: 'all', // 'all' | 'performance' | 'karaoke' | 'workshop'
             rankExpanded: false,
-            relExpanded: false,
             myPicks: []       // [{id, title, views, url}]
         };
 
@@ -1768,7 +1521,6 @@
         }
 
         const fmtNum = (n) => Math.round(n).toLocaleString('ja-JP');
-        const fmtSec = (s) => `${Math.floor(s / 60)}:${String(Math.round(s) % 60).padStart(2, '0')}`;
         const fmtYoy = (pct) => (pct == null ? '' : `${pct >= 0 ? '+' : ''}${pct.toFixed(0)}% vs 2025`);
 
         function animateValue(el, target, isDecimal = false, suffix = '') {
@@ -1921,20 +1673,18 @@
 
             const mPub = d.public.trend || [];
             const mMem = d.members.trend || [];
-            const metric = state.metric;
-            const unit = metric === 'views' ? '回' : 'h';
 
             const items = mPub.map((p, i) => {
-                const m = mMem[i] || { views: 0, hours: 0 };
-                const pv = p[metric];
-                const mv = m[metric];
+                const m = mMem[i] || { views: 0 };
+                const pv = p.views || 0;
+                const mv = m.views || 0;
                 const total = state.mode === 'all' ? pv + mv : state.mode === 'public' ? pv : mv;
                 return {
                     label: p.label,
                     month: p.key,
                     pub: pv,
                     mem: mv,
-                    total: Math.round(total * 10) / 10
+                    total: Math.round(total)
                 };
             });
 
@@ -1951,7 +1701,7 @@
             }
 
             const maxVal = Math.max(...items.map(x => x.total), 1);
-            const roundUnit = metric === 'views' ? (maxVal > 10000 ? 10000 : 500) : (maxVal > 200 ? 100 : 20);
+            const roundUnit = maxVal > 10000 ? 10000 : 500;
             const niceMax = Math.ceil(maxVal / roundUnit) * roundUnit;
 
             const W = 760, H = 270;
@@ -1997,7 +1747,7 @@
                 } else if (!isYearly && idx === 9) {
                     marker = `<text x="${cx}" y="${Math.max(yTop - 10, 16)}" text-anchor="middle" fill="#f3d778" font-size="12" font-weight="700" font-family="Cinzel, serif">Vol.8</text>`;
                 } else if (isYearly) {
-                    marker = `<text x="${cx}" y="${Math.max(yTop - 10, 16)}" text-anchor="middle" fill="#f3d778" font-size="12" font-weight="700">${metric === 'views' ? fmtNum(item.total) : item.total.toFixed(0) + 'h'}</text>`;
+                    marker = `<text x="${cx}" y="${Math.max(yTop - 10, 16)}" text-anchor="middle" fill="#f3d778" font-size="12" font-weight="700">${fmtNum(item.total)}</text>`;
                 }
 
                 return `
@@ -2032,9 +1782,9 @@
             const showReadout = (item) => {
                 if (!item) return;
                 if (state.mode === 'all') {
-                    readout.textContent = `${item.month}：Total ${metric === 'views' ? fmtNum(item.total) : item.total.toFixed(1)}${unit}（Public ${metric === 'views' ? fmtNum(item.pub) : item.pub.toFixed(1)}${unit} / Private ${metric === 'views' ? fmtNum(item.mem) : item.mem.toFixed(1)}${unit}）`;
+                    readout.textContent = `${item.month}：Total ${fmtNum(item.total)}回（Public ${fmtNum(item.pub)} / Private ${fmtNum(item.mem)}）`;
                 } else {
-                    readout.textContent = `${item.month}：${metric === 'views' ? fmtNum(item.total) : item.total.toFixed(1)}${unit}`;
+                    readout.textContent = `${item.month}：${fmtNum(item.total)}回`;
                 }
             };
             showReadout(peak);
@@ -2295,15 +2045,6 @@
             });
         });
 
-        document.querySelectorAll('[data-metric]').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('[data-metric]').forEach(b => b.classList.remove('is-active'));
-                btn.classList.add('is-active');
-                state.metric = btn.dataset.metric;
-                renderMonthly();
-            });
-        });
-
         document.querySelectorAll('[data-sort]').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('[data-sort]').forEach(b => b.classList.remove('is-active'));
@@ -2367,17 +2108,15 @@
             const modeLabel = state.mode === 'all' ? 'Total' : state.mode === 'public' ? 'Public' : 'Private';
             const scopeTitle = is2026 ? '2026 ANNUAL REVIEW' : 'ALL-TIME REVIEW';
 
-            let views, hours, vids, yoyViews, top3, topHeading;
+            let views, vids, yoyViews, top3, topHeading;
             if (state.mode === 'public') {
                 views = d.public.summary.views;
-                hours = d.public.summary.hours;
                 vids = d.public.uploads?.count || 0;
                 yoyViews = d.public.yoy?.views_pct;
                 top3 = (d.public.videos || []).slice(0, 3);
                 topHeading = is2026 ? 'TOP 2026 PUBLIC' : 'TOP ALL-TIME PUBLIC';
             } else if (state.mode === 'members') {
                 views = d.members.summary.views;
-                hours = d.members.summary.hours;
                 vids = d.members.uploads?.count || 0;
                 yoyViews = d.members.yoy?.views_pct;
                 const cat = state.memberCat !== 'all'
@@ -2387,7 +2126,6 @@
                 topHeading = cat ? `TOP PRIVATE · ${cat.label_en.toUpperCase()}` : (is2026 ? 'TOP 2026 PRIVATE' : 'TOP ALL-TIME PRIVATE');
             } else {
                 views = d.combined.views;
-                hours = d.combined.hours;
                 vids = d.combined.uploads?.count || 0;
                 yoyViews = d.combined.yoy?.views_pct;
                 top3 = (d.public.videos || []).slice(0, 3);
@@ -2398,7 +2136,7 @@
                 top3 = state.myPicks.slice(0, 5);
                 topHeading = 'MY 2026 NUMBERS';
             }
-            return { d, is2026, modeLabel, scopeTitle, views, hours, vids, yoyViews, top3, topHeading, hasPicks };
+            return { d, is2026, modeLabel, scopeTitle, views, vids, yoyViews, top3, topHeading, hasPicks };
         }
 
         function setupShareActions() {
@@ -2420,7 +2158,7 @@
                 }
             } else {
                 if (shareHeading) shareHeading.textContent = 'My 2026 Stage';
-                if (pickStatus) pickStatus.textContent = '動画右上の ☆ で今年出た曲を選ぶと、動画リンク付きでそのままシェアできます';
+                if (pickStatus) pickStatus.textContent = '動画右上の ☆ で出演曲を選ぶと、リンク付きでシェアできます';
             }
 
             let shareText;
@@ -2459,7 +2197,7 @@
                     }
                     try {
                         await navigator.clipboard.writeText(directUrl);
-                        showToast('動画URLをコピーしました（Instagramのリンクスタンプに貼れます）');
+                        showToast('URLをコピーしました（ストーリーのリンクに貼れます）');
                     } catch {
                         showToast(directUrl);
                     }
@@ -2479,12 +2217,11 @@
                     document.getElementById('report-updated').textContent = `Last Updated: ${data.generated_at.replace('T', ' ')} (YouTube Analytics API)`;
                 }
                 renderAll();
-                setupShareActions();
             })
             .catch(err => {
                 console.error('Report load failed:', err);
                 document.getElementById('kpi-grid').innerHTML =
-                    '<div class="glass-card" style="grid-column:1/-1; text-align:center;">レポートデータの読み込みに失敗しました。ローカルプレビューの場合は簡易HTTPサーバー経由で開いてください。</div>';
+                    '<div class="glass-card" style="grid-column:1/-1; text-align:center;">データの読み込みに失敗しました。</div>';
             });
 
         // Sync GA from info.json (keep 2026/All-Time medley background)
