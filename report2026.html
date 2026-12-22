@@ -1694,13 +1694,14 @@
         <!-- Share Section -->
         <section class="report-section fade-in">
             <div class="cta-card" style="padding: 36px 24px;">
-                <div class="eyebrow-badge"><span>✦</span><span>SHARE</span><span>✦</span></div>
-                <h2 id="share-heading" style="font-family:'Cinzel',serif; font-size:1.65rem; margin:4px 0 8px;">Share 2026 Report</h2>
-                <div id="my-picks-status" class="my-picks-status">動画右上の ☆ で今年出た曲を選ぶと、自分だけのまとめ画像・投稿が作れます</div>
+                <div class="eyebrow-badge"><span>✦</span><span>MY 2026 STAGE</span><span>✦</span></div>
+                <h2 id="share-heading" style="font-family:'Cinzel',serif; font-size:1.65rem; margin:4px 0 8px;">My 2026 Stage Card</h2>
+                <div id="my-picks-status" class="my-picks-status">動画右上の ☆ で今年出た曲を選ぶと、自分だけの振り返りカードが作れます</div>
                 <div class="share-bar">
-                    <button type="button" class="share-btn is-primary" id="btn-story-card">Instagram ストーリー画像を保存</button>
+                    <button type="button" class="share-btn" id="btn-jump-pick">☆ 出演曲を選ぶ ↑</button>
+                    <button type="button" class="share-btn is-primary" id="btn-story-card">ストーリー画像を保存</button>
                     <a class="share-btn" id="btn-share-x" href="#" target="_blank" rel="noopener noreferrer">X でポスト ↗</a>
-                    <button type="button" class="share-btn" id="btn-share-ig">リンク・タグをコピー</button>
+                    <button type="button" class="share-btn" id="btn-share-ig">文章・URLをコピー</button>
                 </div>
             </div>
         </section>
@@ -1770,7 +1771,14 @@
                     showToast('出演曲は最大5曲まで選べます');
                     return;
                 }
-                state.myPicks.push({ id: video.id, title: video.title, views: video.views || 0, url: video.url || '' });
+                state.myPicks.push({
+                    id: video.id,
+                    title: video.title,
+                    views: video.views || 0,
+                    url: video.url || '',
+                    published_at: video.published_at || '',
+                    thumb: video.thumb || ''
+                });
             }
             saveMyPicks();
             renderRanking();
@@ -2198,7 +2206,7 @@
                     <div class="rank-card-thumb">
                         ${v.thumb ? `<img src="${v.thumb}" alt="${v.title}" loading="lazy">` : ''}
                         <span class="rank-pos-badge ${i < 3 ? 'is-top' : ''}">${i + 1}</span>
-                        ${v.id ? `<button type="button" class="pick-btn ${state.myPicks.some(p => p.id === v.id) ? 'is-picked' : ''}" data-pick-id="${v.id}" data-pick-title="${v.title.replace(/"/g, '&quot;')}" data-pick-views="${v.views || 0}" data-pick-url="${v.url || ''}" title="自分の出演曲に追加">${state.myPicks.some(p => p.id === v.id) ? '★' : '☆'}</button>` : ''}
+                        ${v.id ? `<button type="button" class="pick-btn ${state.myPicks.some(p => p.id === v.id) ? 'is-picked' : ''}" data-pick-id="${v.id}" data-pick-title="${v.title.replace(/"/g, '&quot;')}" data-pick-views="${v.views || 0}" data-pick-url="${v.url || ''}" data-pick-date="${v.published_at || ''}" data-pick-thumb="${v.thumb || ''}" title="自分の出演曲に追加">${state.myPicks.some(p => p.id === v.id) ? '★' : '☆'}</button>` : ''}
                         ${clickable ? '<span class="thumb-play">▶</span>' : ''}
                     </div>
                     <div class="rank-card-body">
@@ -2250,7 +2258,7 @@
                 <a class="release-card" href="${v.url}" target="_blank" rel="noopener noreferrer">
                     <div class="release-thumb-box">
                         <img src="${v.thumb}" alt="${v.title}" loading="lazy">
-                        <button type="button" class="pick-btn ${picked ? 'is-picked' : ''}" data-pick-id="${v.id}" data-pick-title="${v.title.replace(/"/g, '&quot;')}" data-pick-views="${v.views || 0}" data-pick-url="${v.url || ''}" title="自分の出演曲に追加">${picked ? '★' : '☆'}</button>
+                        <button type="button" class="pick-btn ${picked ? 'is-picked' : ''}" data-pick-id="${v.id}" data-pick-title="${v.title.replace(/"/g, '&quot;')}" data-pick-views="${v.views || 0}" data-pick-url="${v.url || ''}" data-pick-date="${v.published_at || ''}" data-pick-thumb="${v.thumb || ''}" title="自分の出演曲に追加">${picked ? '★' : '☆'}</button>
                         <span class="thumb-play">▶</span>
                     </div>
                     <div class="release-body">
@@ -2433,7 +2441,9 @@
                 id: pickBtn.dataset.pickId,
                 title: pickBtn.dataset.pickTitle,
                 views: Number(pickBtn.dataset.pickViews || 0),
-                url: pickBtn.dataset.pickUrl || ''
+                url: pickBtn.dataset.pickUrl || '',
+                published_at: pickBtn.dataset.pickDate || '',
+                thumb: pickBtn.dataset.pickThumb || ''
             });
         });
 
@@ -2497,21 +2507,31 @@
 
             const shareHeading = document.getElementById('share-heading');
             const pickStatus = document.getElementById('my-picks-status');
+            const jumpPickBtn = document.getElementById('btn-jump-pick');
+            if (jumpPickBtn) {
+                jumpPickBtn.style.display = ctx.hasPicks ? 'none' : 'inline-flex';
+                jumpPickBtn.onclick = () => {
+                    const target = document.getElementById('releases-section')?.style.display !== 'none'
+                        ? document.getElementById('releases-section')
+                        : document.getElementById('ranking-section');
+                    target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                };
+            }
             if (ctx.hasPicks) {
-                if (shareHeading) shareHeading.textContent = 'Share My 2026 Stage';
+                if (shareHeading) shareHeading.textContent = `My 2026 Stage (${ctx.top3.length})`;
                 if (pickStatus) {
-                    pickStatus.innerHTML = `★ 選択中（${ctx.top3.length}曲）：${ctx.top3.map(v => v.title).join(' / ')} <button type="button" id="btn-clear-picks" style="margin-left:8px; background:none; border:none; color:#aaa; text-decoration:underline; cursor:pointer; font-size:0.78rem;">クリア</button>`;
+                    pickStatus.innerHTML = `${ctx.top3.map(v => `★ ${v.title}`).join('　')} <button type="button" id="btn-clear-picks" style="margin-left:8px; background:none; border:none; color:#aaa; text-decoration:underline; cursor:pointer; font-size:0.78rem;">選び直す</button>`;
                     const clr = document.getElementById('btn-clear-picks');
                     if (clr) clr.onclick = () => { state.myPicks = []; saveMyPicks(); renderRanking(); renderReleases(); setupShareActions(); };
                 }
             } else {
-                if (shareHeading) shareHeading.textContent = 'Share 2026 Report';
-                if (pickStatus) pickStatus.textContent = '動画右上の ☆ で今年出た曲を選ぶと、自分だけのまとめ画像・投稿が作れます';
+                if (shareHeading) shareHeading.textContent = 'My 2026 Stage Card';
+                if (pickStatus) pickStatus.textContent = '動画右上の ☆ で今年出た曲を選ぶと、再生数なしのシンプルな振り返り画像・投稿が作れます';
             }
 
             const shareText = ctx.hasPicks
-                ? `今年おつまみミュージカルで出演した曲\n${ctx.top3.map(v => `・${v.title}`).join('\n')}\n#おつまみミュージカル`
-                : `Otsumami Musical ${periodLabel}（${ctx.modeLabel}）\n再生回数 ${fmtNum(ctx.views)}回 / 総再生時間 ${ctx.hours}h / ${ctx.vids}本\n#おつまみミュージカル`;
+                ? `2026年のステージ振り返り\n${ctx.top3.map(v => `・${v.title}`).join('\n')}\n#おつまみミュージカル`
+                : `Otsumami Musical ${periodLabel}（${ctx.modeLabel}）\n#おつまみミュージカル`;
 
             const xBtn = document.getElementById('btn-share-x');
             if (xBtn) {
@@ -2582,80 +2602,122 @@
             ctx.textAlign = 'center';
             ctx.fillStyle = '#f3d778';
             ctx.font = '700 62px Cinzel, serif';
-            ctx.fillText(sc.scopeTitle, W / 2, 470);
+            ctx.fillText(sc.hasPicks ? 'MY 2026 STAGE' : sc.scopeTitle, W / 2, 470);
             ctx.fillStyle = '#bfb5a3';
             ctx.font = '400 28px Cinzel, serif';
-            ctx.fillText(`OTSUMAMI MUSICAL  ·  ${sc.modeLabel.toUpperCase()}`, W / 2, 522);
+            ctx.fillText(sc.hasPicks ? 'OTSUMAMI MUSICAL' : `OTSUMAMI MUSICAL  ·  ${sc.modeLabel.toUpperCase()}`, W / 2, 522);
 
             // Divider
             ctx.strokeStyle = 'rgba(194, 154, 91, 0.5)';
             ctx.lineWidth = 2;
             ctx.beginPath(); ctx.moveTo(240, 568); ctx.lineTo(W - 240, 568); ctx.stroke();
 
-            // 3 Big KPI Blocks
-            const d = sc.d;
-            const kpis = [
-                {
-                    label: `${sc.modeLabel.toUpperCase()} VIEWS`,
-                    val: `${fmtNum(sc.views)}`,
-                    sub: sc.yoyViews != null ? `+${Math.round(sc.yoyViews)}% vs 2025` : (state.mode === 'all' ? `Public ${fmtNum(d.public.summary.views)} / Private ${fmtNum(d.members.summary.views)}` : '')
-                },
-                {
-                    label: 'WATCH TIME',
-                    val: `${sc.hours} h`,
-                    sub: state.mode === 'all' ? `Public ${d.public.summary.hours}h / Private ${d.members.summary.hours}h` : ''
-                },
-                {
-                    label: sc.is2026 ? '2026 RELEASES' : 'TOTAL VIDEOS',
-                    val: `${sc.vids} VIDEOS`,
-                    sub: state.mode === 'all' ? `Public ${d.public.uploads?.count || 0} / Private ${d.members.uploads?.count || 0}` : ''
-                }
-            ];
-            kpis.forEach((k, i) => {
-                const y = 660 + i * 210;
-                ctx.fillStyle = 'rgba(22, 19, 14, 0.72)';
-                ctx.strokeStyle = 'rgba(194, 154, 91, 0.38)';
-                ctx.lineWidth = 2;
-                ctx.beginPath();
-                ctx.roundRect(120, y - 55, W - 240, 172, 22);
-                ctx.fill(); ctx.stroke();
+            if (sc.hasPicks) {
+                // Personal Playbill Style (no view counts — clean, easy to share casually)
+                const list = sc.top3 || [];
+                const cardH = list.length <= 3 ? 250 : 185;
+                const gap = list.length <= 3 ? 42 : 26;
+                const totalH = list.length * cardH + (list.length - 1) * gap;
+                let startY = Math.max(630, Math.round(630 + (1040 - totalH) / 2));
 
                 ctx.fillStyle = '#c29a5b';
                 ctx.font = '700 24px Cinzel, serif';
-                ctx.fillText(k.label, W / 2, y - 10);
-                ctx.fillStyle = '#f8f2e4';
-                ctx.font = '700 68px Cinzel, serif';
-                ctx.fillText(k.val, W / 2, y + (k.sub ? 60 : 72));
-                if (k.sub) {
-                    ctx.fillStyle = '#d6b672';
-                    ctx.font = '500 24px "Noto Sans JP", sans-serif';
-                    ctx.fillText(k.sub, W / 2, y + 102);
-                }
-            });
+                ctx.fillText('2026 PERFORMANCES', W / 2, startY - 32);
 
-            // Top 3 or My 2026 Numbers (up to 5)
-            ctx.fillStyle = '#c29a5b';
-            ctx.font = '700 28px Cinzel, serif';
-            ctx.fillText(sc.topHeading, W / 2, 1345);
+                list.forEach((v, i) => {
+                    const y = startY + i * (cardH + gap);
+                    ctx.fillStyle = 'rgba(22, 19, 14, 0.8)';
+                    ctx.strokeStyle = 'rgba(194, 154, 91, 0.48)';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.roundRect(110, y, W - 220, cardH, 24);
+                    ctx.fill(); ctx.stroke();
 
-            ctx.textAlign = 'left';
-            const list = sc.top3 || [];
-            const rowGap = list.length > 3 ? 68 : 86;
-            list.forEach((v, i) => {
-                const y = 1412 + i * rowGap;
-                const cleanTitle = v.title.length > 26 ? v.title.slice(0, 25) + '…' : v.title;
-                ctx.fillStyle = '#f3d778';
-                ctx.font = '700 30px Cinzel, serif';
-                ctx.fillText(sc.hasPicks ? '★' : `0${i + 1}`, 130, y);
-                ctx.fillStyle = '#f5f5f5';
-                ctx.font = '700 26px "Noto Sans JP", sans-serif';
-                ctx.fillText(cleanTitle, 196, y);
-                ctx.textAlign = 'right';
+                    // Track number + date
+                    ctx.textAlign = 'left';
+                    ctx.fillStyle = '#e0bb43';
+                    ctx.font = '700 26px Cinzel, serif';
+                    const numStr = `0${i + 1}`;
+                    const dateStr = v.published_at ? v.published_at.slice(0, 7).replace('-', '.') : '2026';
+                    ctx.fillText(`${numStr}  ·  ${dateStr}`, 156, y + 54);
+
+                    // Wrap title into up to 2 clean lines
+                    ctx.fillStyle = '#f8f2e4';
+                    ctx.font = '700 34px "Noto Sans JP", sans-serif';
+                    const maxChars = 22;
+                    const t = v.title || '';
+                    if (t.length <= maxChars) {
+                        ctx.fillText(t, 156, y + (cardH > 200 ? 142 : 122));
+                    } else {
+                        ctx.fillText(t.slice(0, maxChars), 156, y + (cardH > 200 ? 124 : 108));
+                        const line2 = t.length > maxChars * 2 ? t.slice(maxChars, maxChars * 2 - 1) + '…' : t.slice(maxChars);
+                        ctx.fillText(line2, 156, y + (cardH > 200 ? 174 : 152));
+                    }
+                });
+            } else {
+                // Group Summary Mode (3 Big KPI Blocks + Top 3)
+                const d = sc.d;
+                const kpis = [
+                    {
+                        label: `${sc.modeLabel.toUpperCase()} VIEWS`,
+                        val: `${fmtNum(sc.views)}`,
+                        sub: sc.yoyViews != null ? `+${Math.round(sc.yoyViews)}% vs 2025` : (state.mode === 'all' ? `Public ${fmtNum(d.public.summary.views)} / Private ${fmtNum(d.members.summary.views)}` : '')
+                    },
+                    {
+                        label: 'WATCH TIME',
+                        val: `${sc.hours} h`,
+                        sub: state.mode === 'all' ? `Public ${d.public.summary.hours}h / Private ${d.members.summary.hours}h` : ''
+                    },
+                    {
+                        label: sc.is2026 ? '2026 RELEASES' : 'TOTAL VIDEOS',
+                        val: `${sc.vids} VIDEOS`,
+                        sub: state.mode === 'all' ? `Public ${d.public.uploads?.count || 0} / Private ${d.members.uploads?.count || 0}` : ''
+                    }
+                ];
+                kpis.forEach((k, i) => {
+                    const y = 660 + i * 210;
+                    ctx.fillStyle = 'rgba(22, 19, 14, 0.72)';
+                    ctx.strokeStyle = 'rgba(194, 154, 91, 0.38)';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.roundRect(120, y - 55, W - 240, 172, 22);
+                    ctx.fill(); ctx.stroke();
+
+                    ctx.fillStyle = '#c29a5b';
+                    ctx.font = '700 24px Cinzel, serif';
+                    ctx.fillText(k.label, W / 2, y - 10);
+                    ctx.fillStyle = '#f8f2e4';
+                    ctx.font = '700 68px Cinzel, serif';
+                    ctx.fillText(k.val, W / 2, y + (k.sub ? 60 : 72));
+                    if (k.sub) {
+                        ctx.fillStyle = '#d6b672';
+                        ctx.font = '500 24px "Noto Sans JP", sans-serif';
+                        ctx.fillText(k.sub, W / 2, y + 102);
+                    }
+                });
+
                 ctx.fillStyle = '#c29a5b';
-                ctx.font = '700 26px Cinzel, serif';
-                ctx.fillText(`${fmtNum(v.views)}`, W - 130, y);
+                ctx.font = '700 28px Cinzel, serif';
+                ctx.fillText(sc.topHeading, W / 2, 1345);
+
                 ctx.textAlign = 'left';
-            });
+                const list = sc.top3 || [];
+                list.forEach((v, i) => {
+                    const y = 1412 + i * 86;
+                    const cleanTitle = v.title.length > 26 ? v.title.slice(0, 25) + '…' : v.title;
+                    ctx.fillStyle = '#f3d778';
+                    ctx.font = '700 30px Cinzel, serif';
+                    ctx.fillText(`0${i + 1}`, 130, y);
+                    ctx.fillStyle = '#f5f5f5';
+                    ctx.font = '700 26px "Noto Sans JP", sans-serif';
+                    ctx.fillText(cleanTitle, 196, y);
+                    ctx.textAlign = 'right';
+                    ctx.fillStyle = '#c29a5b';
+                    ctx.font = '700 26px Cinzel, serif';
+                    ctx.fillText(`${fmtNum(v.views)}`, W - 130, y);
+                    ctx.textAlign = 'left';
+                });
+            }
 
             // Footer
             ctx.textAlign = 'center';
@@ -2663,7 +2725,7 @@
             ctx.font = '400 24px "Noto Sans JP", sans-serif';
             ctx.fillText('#おつまみミュージカル  ·  Next Stage: Vol.9 (2027.04.24)', W / 2, 1785);
 
-            const fileName = `otsumami-${state.scope}-${state.mode}.png`;
+            const fileName = sc.hasPicks ? 'my-otsumami-2026-stage.png' : `otsumami-${state.scope}-${state.mode}.png`;
             canvas.toBlob(async (blob) => {
                 if (!blob) return;
                 const file = new File([blob], fileName, { type: 'image/png' });
