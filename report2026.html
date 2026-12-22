@@ -1884,28 +1884,20 @@
             };
 
             const topAll = pick(() => true);
-            const topDance = pick(v => v.title.includes('踊ってみた'));
             const topMusical = pick(v => !v.title.includes('踊ってみた'));
 
-            const retPool = [...(d.public.top_retention || [])];
-            const topRetPub = retPool.find(v => !usedIds.has(v.id)) || retPool[0];
-            if (topRetPub) usedIds.add(topRetPub.id);
-
-            const memRetList = d.members.top_retention || [];
-            const topRetMemHot = memRetList.find(v => v.views >= 100) || memRetList[0];
-
-            const hiddenGem = [...pool]
-                .filter(v => !usedIds.has(v.id) && v.pct != null && v.views >= 30 && v.views < (is2026 ? 350 : 1000))
-                .sort((a, b) => b.pct - a.pct)[0];
-            if (hiddenGem) usedIds.add(hiddenGem.id);
+            const cats = d.members.categories || [];
+            const perfCat = cats.find(c => c.key === 'performance');
+            const karaCat = cats.find(c => c.key === 'karaoke');
+            const topPerf = perfCat?.videos?.find(v => !v.title.includes('おつまみ vol')) || perfCat?.videos?.[0];
+            const topKara = karaCat?.videos?.[0];
 
             const awardItems = [
-                topAll && { tag: 'MOST PLAYED', video: topAll, meta: `${fmtNum(topAll.views)} views · ${topAll.published_at}` },
-                topMusical && { tag: 'MUSICAL NUMBER', video: topMusical, meta: `${fmtNum(topMusical.views)} views · ${topMusical.published_at}` },
-                topDance && { tag: 'DANCE NUMBER', video: topDance, meta: `${fmtNum(topDance.views)} views · ${topDance.published_at}` },
-                topRetPub && { tag: 'TOP RETENTION', video: topRetPub, meta: `Public ${topRetPub.pct}%${topRetMemHot ? ` · Private「${topRetMemHot.title}」${topRetMemHot.pct}%` : ''}` },
-                hiddenGem && { tag: 'HIDDEN GEM', video: hiddenGem, meta: `維持率 ${hiddenGem.pct}% · ${fmtNum(hiddenGem.views)} views` }
-            ].filter(Boolean).slice(0, 4);
+                topAll && { tag: 'PUBLIC · MOST PLAYED', video: topAll, meta: `${fmtNum(topAll.views)} views · ${topAll.published_at}` },
+                topMusical && { tag: 'PUBLIC · MUSICAL', video: topMusical, meta: `${fmtNum(topMusical.views)} views · ${topMusical.published_at}` },
+                topPerf && { tag: 'PRIVATE · PERFORMANCE', video: topPerf, meta: `${fmtNum(topPerf.views)} views · ${topPerf.published_at}` },
+                topKara && { tag: 'PRIVATE · KARAOKE', video: topKara, meta: `${fmtNum(topKara.views)} views · ${topKara.published_at}` }
+            ].filter(Boolean);
 
             document.getElementById('awards-grid').innerHTML = awardItems.map(item => `
                 <a class="award-card" href="${item.video.url}" target="_blank" rel="noopener noreferrer">
