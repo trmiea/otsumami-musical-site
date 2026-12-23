@@ -1369,16 +1369,9 @@
         <div class="container">
             <h1 class="hero-title" id="hero-title" style="margin-bottom: 22px;">2026 Annual Review</h1>
 
-            <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px;">
-                <div class="mode-bar" role="tablist" aria-label="チャンネル切替">
-                    <button class="mode-pill is-active" data-mode="all">Total</button>
-                    <button class="mode-pill" data-mode="public">Public</button>
-                    <button class="mode-pill" data-mode="members">Private</button>
-                </div>
-                <div class="mode-bar" role="tablist" aria-label="集計期間">
-                    <button class="mode-pill is-active" data-scope="2026">2026</button>
-                    <button class="mode-pill" data-scope="all">All-Time</button>
-                </div>
+            <div class="mode-bar" role="tablist" aria-label="集計期間">
+                <button class="mode-pill is-active" data-scope="2026">2026</button>
+                <button class="mode-pill" data-scope="all">All-Time</button>
             </div>
         </div>
     </header>
@@ -2190,7 +2183,7 @@
             } else if (ctx.hasPicks) {
                 shareText = `${stagePrefix}\n${ctx.top3.map(v => `・${v.title} https://youtu.be/${v.id}`).join('\n')}\n#おつまみミュージカル`;
             } else {
-                shareText = `Otsumami Musical ${periodLabel}（${ctx.modeLabel}）\n#おつまみミュージカル`;
+                shareText = `Otsumami Musical ${periodLabel}\n#おつまみミュージカル`;
             }
 
             const xBtn = document.getElementById('btn-share-x');
