@@ -1390,7 +1390,7 @@
         <section class="report-section fade-in">
             <div class="glass-card">
                 <div class="card-head">
-                    <h2 id="awards-heading">2026 Awards</h2>
+                    <h2 id="awards-heading">Awards</h2>
                 </div>
                 <div class="awards-grid" id="awards-grid"></div>
             </div>
@@ -1415,7 +1415,7 @@
         <section class="report-section fade-in" id="ranking-section">
             <div class="glass-card">
                 <div class="card-head">
-                    <h2 id="ranking-heading">2026 Public Movies</h2>
+                    <h2 id="ranking-heading">Public Movies</h2>
                     <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
                         <div class="seg-group" role="group" aria-label="並び替え">
                             <button class="seg-btn is-active" data-sort="views">再生回数</button>
@@ -1434,7 +1434,7 @@
         <section class="report-section fade-in" id="members-cat-section">
             <div class="glass-card">
                 <div class="card-head">
-                    <h2 id="members-cat-heading">2026 Private Movies</h2>
+                    <h2 id="members-cat-heading">Private Movies</h2>
                 </div>
                 <div class="cat-grid" id="members-cat-grid"></div>
             </div>
@@ -1443,7 +1443,7 @@
         <!-- Share Section -->
         <section class="report-section fade-in">
             <div class="cta-card" style="padding: 32px 24px;">
-                <h2 id="share-heading" style="font-family:'Cinzel',serif; font-size:1.55rem; margin:0 0 8px;">My 2026 Stage</h2>
+                <h2 id="share-heading" style="font-family:'Cinzel',serif; font-size:1.55rem; margin:0 0 8px;">My Stage</h2>
                 <div id="my-picks-status" class="my-picks-status">動画右上の ☆ で出演曲を選ぶと、リンク付きでシェアできます</div>
                 <div class="share-bar">
                     <a class="share-btn is-primary" id="btn-share-x" href="#" target="_blank" rel="noopener noreferrer">X でポスト ↗</a>
@@ -1652,8 +1652,7 @@
 
         function renderAwards() {
             const d = curScope();
-            const is2026 = state.scope === '2026';
-            document.getElementById('awards-heading').textContent = is2026 ? '2026 Awards' : 'All-Time Awards';
+            document.getElementById('awards-heading').textContent = 'Awards';
 
             const pool = [...(d.public.videos || [])];
             if (!pool.length) return;
@@ -1837,7 +1836,7 @@
             const is2026 = state.scope === '2026';
             section.style.display = 'block';
             const catHeadingEl = document.getElementById('members-cat-heading');
-            if (catHeadingEl) catHeadingEl.textContent = is2026 ? '2026 Private Movies' : 'All-Time Private Movies';
+            if (catHeadingEl) catHeadingEl.textContent = 'Private Movies';
             document.getElementById('members-cat-grid').innerHTML = cats.map(c => {
                 const selected = state.mode === 'members' && state.memberCat === c.key;
                 const sortedVideos = [...(c.videos || [])].sort((a, b) => (b.views || 0) - (a.views || 0));
@@ -1883,7 +1882,7 @@
             }
             section.style.display = 'block';
 
-            const heading = state.scope === '2026' ? '2026 Public Movies' : 'All-Time Public Movies';
+            const heading = 'Public Movies';
             let list = state.sort === 'pct'
                 ? [...(d.public.top_retention || [])]
                 : [...(d.public.videos || [])];
@@ -2149,7 +2148,7 @@
 
             const shareHeading = document.getElementById('share-heading');
             const pickStatus = document.getElementById('my-picks-status');
-            const baseStageTitle = ctx.is2026 ? 'My 2026 Stage' : 'My Stage';
+            const baseStageTitle = 'My Stage';
             if (ctx.hasPicks) {
                 if (shareHeading) shareHeading.textContent = `${baseStageTitle} (${ctx.top3.length})`;
                 if (pickStatus) {
