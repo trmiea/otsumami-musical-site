@@ -1677,7 +1677,10 @@
             const releasePool = [...(d.public.videos || [])];
             if (!playedPool.length) return;
 
-            const isAwardExcluded = (v) => String(v?.title || '').toUpperCase().includes('POISON');
+            const isAwardExcluded = (v) => {
+                const t = String(v?.title || '');
+                return t.toUpperCase().includes('POISON') || t.includes('ハリー・ポッター') || t.toLowerCase().includes('harry potter');
+            };
             const usedIds = new Set();
             const pickFrom = (pool, fn) => {
                 const found = pool.find(v => !usedIds.has(v.id) && !isAwardExcluded(v) && fn(v));
