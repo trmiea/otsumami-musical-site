@@ -817,22 +817,27 @@
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 10px;
+            gap: 8px 12px;
         }
         .cat-row-left {
             display: flex;
             align-items: baseline;
-            flex-wrap: wrap;
-            gap: 6px 12px;
+            gap: 8px;
             min-width: 0;
         }
+        .cat-row-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: nowrap;
+        }
         .cat-pl-pill {
-            font-size: 0.74rem;
+            font-size: 0.78rem;
             font-weight: 700;
             color: #e8d099;
             background: rgba(194, 154, 91, 0.14);
             border: 1px solid rgba(194, 154, 91, 0.42);
-            padding: 4px 12px;
+            padding: 6px 14px;
             border-radius: 50px;
             white-space: nowrap;
             text-decoration: none;
@@ -1929,9 +1934,11 @@
                             <div class="cat-row-left">
                                 <span class="cat-en">${c.label_en}</span>
                                 <span class="cat-ja">${c.label_ja}</span>
-                                <span class="cat-inline-stat">${fmtNum(c.views)}回<span>${is2026 ? `2026: ${c.video_count}本` : `Total: ${c.video_count}本`}</span></span>
                             </div>
-                            ${c.playlist_url ? `<a class="cat-pl-pill" href="${c.playlist_url}" target="_blank" rel="noopener noreferrer">再生リスト ↗</a>` : ''}
+                            <div class="cat-row-right">
+                                <span class="cat-inline-stat">${fmtNum(c.views)}回<span>${c.video_count}本</span></span>
+                                ${c.playlist_url ? `<a class="cat-pl-pill" href="${c.playlist_url}" target="_blank" rel="noopener noreferrer">再生リスト ↗</a>` : ''}
+                            </div>
                         </div>
                         <div class="cat-video-rail">${railHtml}</div>
                     </div>
