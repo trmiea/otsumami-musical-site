@@ -1400,7 +1400,7 @@
         <section class="report-section fade-in">
             <div class="glass-card">
                 <div class="card-head">
-                    <h2 id="trend-heading">Views Trend</h2>
+                    <h2 id="trend-heading">Views</h2>
                 </div>
 
                 <div class="chart-meta-row">
@@ -1535,6 +1535,22 @@
             try { localStorage.setItem(PICKS_KEY, JSON.stringify(state.myPicks)); } catch {}
         }
 
+        function pickBtnHtml(v) {
+            if (!v || !v.id) return '';
+            const picked = state.myPicks.some(p => p.id === v.id);
+            const safeTitle = String(v.title || '').replace(/"/g, '&quot;');
+            return `<button type="button" class="pick-btn ${picked ? 'is-picked' : ''}" data-pick-id="${v.id}" data-pick-title="${safeTitle}" data-pick-views="${v.views || 0}" data-pick-url="${v.url || ''}" data-pick-date="${v.published_at || ''}" data-pick-thumb="${v.thumb || ''}" title="My Stageに追加">${picked ? '★' : '☆'}</button>`;
+        }
+
+        function syncPickButtons() {
+            const pickedIds = new Set(state.myPicks.map(p => p.id));
+            document.querySelectorAll('.pick-btn').forEach(btn => {
+                const isPicked = pickedIds.has(btn.dataset.pickId);
+                btn.classList.toggle('is-picked', isPicked);
+                btn.textContent = isPicked ? '★' : '☆';
+            });
+        }
+
         function toggleMyPick(video) {
             const idx = state.myPicks.findIndex(p => p.id === video.id);
             if (idx >= 0) {
@@ -1554,7 +1570,7 @@
                 });
             }
             saveMyPicks();
-            renderRanking();
+            syncPickButtons();
             setupShareActions();
         }
 
@@ -1684,6 +1700,7 @@
                 <a class="award-card" href="${item.video.url}" target="_blank" rel="noopener noreferrer">
                     <div class="thumb-wrap">
                         <img class="award-thumb" src="${item.video.thumb}" alt="${item.video.title}" loading="lazy">
+                        ${pickBtnHtml(item.video)}
                         <span class="thumb-play">▶</span>
                     </div>
                     <div class="award-body">
@@ -1698,7 +1715,7 @@
         function renderMonthly() {
             const d = curScope();
             const isYearly = d.trend_mode === 'yearly';
-            document.getElementById('trend-heading').textContent = isYearly ? 'Yearly Views Trend' : 'Monthly Views Trend';
+            document.getElementById('trend-heading').textContent = 'Views';
 
             const mPub = d.public.trend || [];
             const mMem = d.members.trend || [];
@@ -1845,6 +1862,7 @@
                         <div class="cat-video-thumb">
                             ${v.thumb ? `<img src="${v.thumb}" alt="${v.title}" loading="lazy">` : ''}
                             <span class="cat-video-rank ${idx < 3 ? 'is-top' : ''}">${idx + 1}</span>
+                            ${pickBtnHtml(v)}
                             ${v.url ? '<span class="thumb-play">▶</span>' : ''}
                         </div>
                         <div class="cat-video-body">
@@ -1916,7 +1934,7 @@
                     <div class="rank-card-thumb">
                         ${v.thumb ? `<img src="${v.thumb}" alt="${v.title}" loading="lazy">` : ''}
                         <span class="rank-pos-badge ${key !== 'date' && i < 3 ? 'is-top' : ''}">${i + 1}</span>
-                        ${v.id ? `<button type="button" class="pick-btn ${state.myPicks.some(p => p.id === v.id) ? 'is-picked' : ''}" data-pick-id="${v.id}" data-pick-title="${v.title.replace(/"/g, '&quot;')}" data-pick-views="${v.views || 0}" data-pick-url="${v.url || ''}" data-pick-date="${v.published_at || ''}" data-pick-thumb="${v.thumb || ''}" title="自分の出演曲に追加">${state.myPicks.some(p => p.id === v.id) ? '★' : '☆'}</button>` : ''}
+                        ${pickBtnHtml(v)}
                         ${clickable ? '<span class="thumb-play">▶</span>' : ''}
                     </div>
                     <div class="rank-card-body">
@@ -2154,7 +2172,7 @@
                 if (pickStatus) {
                     pickStatus.innerHTML = `${ctx.top3.map(v => `★ ${v.title}`).join('　')} <button type="button" id="btn-clear-picks" style="margin-left:8px; background:none; border:none; color:#aaa; text-decoration:underline; cursor:pointer; font-size:0.78rem;">クリア</button>`;
                     const clr = document.getElementById('btn-clear-picks');
-                    if (clr) clr.onclick = () => { state.myPicks = []; saveMyPicks(); renderRanking(); setupShareActions(); };
+                    if (clr) clr.onclick = () => { state.myPicks = []; saveMyPicks(); syncPickButtons(); setupShareActions(); };
                 }
             } else {
                 if (shareHeading) shareHeading.textContent = baseStageTitle;
