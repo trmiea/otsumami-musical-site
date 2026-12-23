@@ -1415,7 +1415,7 @@
         <section class="report-section fade-in" id="ranking-section">
             <div class="glass-card">
                 <div class="card-head">
-                    <h2 id="ranking-heading">2026 Movies</h2>
+                    <h2 id="ranking-heading">2026 Public Movies</h2>
                     <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
                         <div class="seg-group" role="group" aria-label="並び替え">
                             <button class="seg-btn is-active" data-sort="views">再生回数</button>
@@ -1447,9 +1447,21 @@
         <section class="report-section fade-in" id="members-cat-section">
             <div class="glass-card">
                 <div class="card-head">
-                    <h2>Private Playlists</h2>
+                    <h2 id="members-cat-heading">2026 Private Movies</h2>
                 </div>
                 <div class="cat-grid" id="members-cat-grid"></div>
+            </div>
+        </section>
+
+        <!-- Share Section -->
+        <section class="report-section fade-in">
+            <div class="cta-card" style="padding: 32px 24px;">
+                <h2 id="share-heading" style="font-family:'Cinzel',serif; font-size:1.55rem; margin:0 0 8px;">My 2026 Stage</h2>
+                <div id="my-picks-status" class="my-picks-status">動画右上の ☆ で出演曲を選ぶと、リンク付きでシェアできます</div>
+                <div class="share-bar">
+                    <a class="share-btn is-primary" id="btn-share-x" href="#" target="_blank" rel="noopener noreferrer">X でポスト ↗</a>
+                    <button type="button" class="share-btn" id="btn-share-native">リンクをシェア・コピー</button>
+                </div>
             </div>
         </section>
 
@@ -1479,18 +1491,6 @@
                             <div class="device-legend" id="device-legend"></div>
                         </div>
                     </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Share Section -->
-        <section class="report-section fade-in">
-            <div class="cta-card" style="padding: 32px 24px;">
-                <h2 id="share-heading" style="font-family:'Cinzel',serif; font-size:1.55rem; margin:0 0 8px;">My 2026 Stage</h2>
-                <div id="my-picks-status" class="my-picks-status">動画右上の ☆ で出演曲を選ぶと、リンク付きでシェアできます</div>
-                <div class="share-bar">
-                    <a class="share-btn is-primary" id="btn-share-x" href="#" target="_blank" rel="noopener noreferrer">X でポスト ↗</a>
-                    <button type="button" class="share-btn" id="btn-share-native">リンクをシェア・コピー</button>
                 </div>
             </div>
         </section>
@@ -1849,6 +1849,8 @@
             }
             const is2026 = state.scope === '2026';
             section.style.display = 'block';
+            const catHeadingEl = document.getElementById('members-cat-heading');
+            if (catHeadingEl) catHeadingEl.textContent = is2026 ? '2026 Private Movies' : 'All-Time Private Movies';
             document.getElementById('members-cat-grid').innerHTML = cats.map(c => {
                 const selected = state.mode === 'members' && state.memberCat === c.key;
                 const sortedVideos = [...(c.videos || [])].sort((a, b) => (b.views || 0) - (a.views || 0));
@@ -1891,7 +1893,7 @@
             document.getElementById('members-cat-filter').style.display = isMembers ? 'flex' : 'none';
 
             let list = [];
-            let heading = state.scope === '2026' ? '2026 Movies' : 'All-Time Movies';
+            let heading = state.scope === '2026' ? '2026 Public Movies' : 'All-Time Public Movies';
             if (isMembers) {
                 if (state.memberCat === 'all') {
                     list = state.sort === 'pct'
