@@ -1698,7 +1698,7 @@
                 ? pickFrom(releasePool, () => true)
                 : pickFrom(playedPool, v => v.title.includes('踊ってみた'));
             const topMusical = is2026
-                ? pickFrom(releasePool, v => !v.title.includes('踊ってみた'))
+                ? null
                 : pickFrom(playedPool, v => !v.title.includes('踊ってみた'));
 
             const cats = d.members.categories || [];
