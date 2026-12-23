@@ -410,22 +410,22 @@
         .archive-card { scroll-margin-top: 110px; background: rgba(12, 12, 12, 0.32); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); padding: 30px 30px; border-radius: 18px; border: 1px solid rgba(255, 255, 255, 0.14); border-top: 3px solid #c29a5b; transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease; position: relative; overflow: hidden; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85); }
         .archive-card::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at top right, rgba(194,154,91,0.08), transparent 55%); opacity: 0.7; pointer-events: none; }
         .archive-card:hover { transform: translateY(-4px); box-shadow: 0 18px 42px rgba(0,0,0,0.62); border-color: rgba(224, 187, 67, 0.65); }
-        .archive-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 16px; margin-bottom: 22px; border-bottom: 1px solid rgba(194, 154, 91, 0.25); padding-bottom: 14px; position: relative; z-index: 1; }
-        .archive-header-left { display: flex; flex-direction: column; gap: 10px; }
-        .archive-meta-row { display: flex; align-items: center; gap: 10px; font-family: 'Cinzel', serif; font-size: 0.9rem; color: #ddd; letter-spacing: 0.08em; }
+        .archive-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 14px; margin-bottom: 18px; border-bottom: 1px solid rgba(194, 154, 91, 0.22); padding-bottom: 12px; position: relative; z-index: 1; }
+        .archive-header-left { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+        .archive-meta-row { font-family: 'Cinzel', serif; font-size: 0.84rem; color: #aaa; letter-spacing: 0.08em; }
         .archive-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
         .vol-corner-label {
             font-family: 'Cinzel', serif;
-            font-size: 2.35rem;
+            font-size: 1.85rem;
             font-weight: 700;
-            line-height: 1;
+            line-height: 1.1;
             letter-spacing: 0.06em;
+            margin: 0;
             background: linear-gradient(135deg, #f8f2e4 0%, #e0bb43 58%, #c29a5b 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             text-shadow: none;
             filter: drop-shadow(0 2px 6px rgba(0,0,0,0.55));
-            margin-left: auto;
             white-space: nowrap;
         }
         .archive-pill-btn {
@@ -458,33 +458,62 @@
             color: #0a0a0a !important;
             border-color: rgba(255, 235, 170, 0.55);
         }
-        .picks-bar {
-            max-width: 720px;
-            margin: 10px auto 0;
-            padding: 12px 18px;
-            border-radius: 16px;
-            background: rgba(12, 12, 12, 0.42);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
-            border: 1px solid rgba(194, 154, 91, 0.32);
+        .picks-hint {
+            margin: 4px auto 0;
+            font-size: 0.78rem;
+            color: #9e8f75;
+            letter-spacing: 0.04em;
+        }
+        .floating-share-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(90px);
+            z-index: 10001;
             display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
             align-items: center;
-            gap: 10px 14px;
-            font-size: 0.82rem;
-            color: #d6c5a3;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 50px;
+            background: rgba(14, 12, 10, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(224, 187, 67, 0.6);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.78), 0 0 18px rgba(194, 154, 91, 0.25);
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.28s cubic-bezier(0.165, 0.84, 0.44, 1), opacity 0.25s ease;
+            max-width: calc(100vw - 24px);
+            box-sizing: border-box;
+        }
+        .floating-share-bar.is-visible {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .floating-count {
+            font-family: 'Cinzel', serif;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: #ffe58f;
+            padding: 0 6px;
+            white-space: nowrap;
         }
         .picks-clear-btn {
-            background: none;
+            background: rgba(255, 255, 255, 0.08);
             border: none;
-            color: #aaa;
-            text-decoration: underline;
+            color: #bbb;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             font-size: 0.78rem;
             cursor: pointer;
-            padding: 4px 6px;
+            transition: background 0.2s, color 0.2s;
         }
-        .picks-clear-btn:hover { color: #fff; }
+        .picks-clear-btn:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
         .pick-btn {
             position: absolute;
             top: 6px;
@@ -563,7 +592,7 @@
         }
         .archive-toast {
             position: fixed;
-            bottom: 28px;
+            bottom: 80px;
             left: 50%;
             transform: translateX(-50%) translateY(20px);
             background: rgba(15, 15, 15, 0.94);
@@ -839,16 +868,14 @@
 
     <header class="fade-in">
         <div class="container">
-            <div class="eyebrow-badge"><span>✦</span><span>ARCHIVE</span><span>✦</span></div>
             <h1 class="hero-title">Performance Archive</h1>
-            <p style="color: #aaa; margin-bottom: 20px;">Vol.1〜Vol.8 の映像・セットリスト</p>
             <div class="archive-jump-nav" id="archive-jump-nav"></div>
             <div class="archive-search-wrap">
-                <input type="search" id="archive-search" class="archive-search-input" placeholder="曲名・作品名で検索（例：Wicked、アラジン）" aria-label="曲名・作品名で検索">
+                <input type="search" id="archive-search" class="archive-search-input" placeholder="曲名・作品名で検索" aria-label="曲名・作品名で検索">
                 <button type="button" id="archive-search-clear" class="archive-search-clear" aria-label="検索をクリア">✕</button>
                 <div id="archive-search-status" class="archive-search-status"></div>
             </div>
-            <div class="picks-bar" id="archive-picks-bar"></div>
+            <div class="picks-hint">☆ で出演曲を選んでシェア</div>
         </div>
     </header>
 
@@ -883,6 +910,7 @@
         <p>&copy; 2026–2027 Otsumami Musical | University of Tsukuba ESSA Alumni Network</p>
     </footer>
 
+    <div class="floating-share-bar" id="archive-floating-bar"></div>
     <div class="archive-toast" id="archive-toast"></div>
     <div id="back-to-top" aria-label="ページ上部へ戻る" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</div>
 
@@ -1017,6 +1045,22 @@
             }
         }
 
+        function buildGroupedShareText() {
+            const groups = new Map();
+            archiveVolOrder.forEach(v => groups.set(v.id, { label: v.label, items: [] }));
+            archivePicks.forEach(p => {
+                if (!groups.has(p.volId)) groups.set(p.volId, { label: p.volLabel, items: [] });
+                groups.get(p.volId).items.push(p);
+            });
+            const sections = [];
+            groups.forEach(g => {
+                if (g.items.length) {
+                    sections.push(`【${g.label}】\n${g.items.map(x => `・${x.title} ${x.url}`).join('\n')}`);
+                }
+            });
+            return `${sections.join('\n\n')}\n#おつまみミュージカル`;
+        }
+
         function syncArchivePickUI() {
             const pickedKeys = new Set(archivePicks.map(p => p.key));
             document.querySelectorAll('.pick-btn').forEach(btn => {
@@ -1028,42 +1072,33 @@
             document.querySelectorAll('[data-copy-vol]').forEach(btn => {
                 const volId = btn.dataset.copyVol;
                 const cnt = archivePicks.filter(p => p.volId === volId).length;
-                btn.textContent = cnt > 0 ? `Copy Links (${cnt})` : 'Copy Link';
+                btn.textContent = cnt > 0 ? `Copy (${cnt})` : 'Copy';
                 btn.classList.toggle('is-primary', cnt > 0);
             });
 
-            const bar = document.getElementById('archive-picks-bar');
+            const bar = document.getElementById('archive-floating-bar');
             if (!bar) return;
             if (archivePicks.length === 0) {
-                bar.innerHTML = '<span>動画右上の ☆ で出演曲を選ぶと、Volごとにまとめてコピーできます</span>';
-            } else {
-                bar.innerHTML = `
-                    <span style="color:#f3d778; font-weight:700;">★ ${archivePicks.length}曲選択中</span>
-                    <button type="button" class="archive-pill-btn is-primary" id="btn-copy-all-picks">Volごとにまとめてコピー</button>
-                    <button type="button" class="picks-clear-btn" id="btn-clear-archive-picks">クリア</button>
-                `;
-                document.getElementById('btn-copy-all-picks').onclick = () => {
-                    const groups = new Map();
-                    archiveVolOrder.forEach(v => groups.set(v.id, { label: v.label, items: [] }));
-                    archivePicks.forEach(p => {
-                        if (!groups.has(p.volId)) groups.set(p.volId, { label: p.volLabel, items: [] });
-                        groups.get(p.volId).items.push(p);
-                    });
-                    const sections = [];
-                    groups.forEach(g => {
-                        if (g.items.length) {
-                            sections.push(`【${g.label}】\n${g.items.map(x => `・${x.title} ${x.url}`).join('\n')}`);
-                        }
-                    });
-                    const text = `おつまみミュージカル 出演まとめ\n\n${sections.join('\n\n')}\n\n#おつまみミュージカル`;
-                    copyTextToClipboard(text, `Volごとにまとめてコピーしました（${archivePicks.length}曲）`);
-                };
-                document.getElementById('btn-clear-archive-picks').onclick = () => {
-                    archivePicks = [];
-                    saveArchivePicks();
-                    syncArchivePickUI();
-                };
+                bar.classList.remove('is-visible');
+                return;
             }
+            const shareText = buildGroupedShareText();
+            const xHref = `https://twitter.com/intent/tweet?${new URLSearchParams({ text: shareText }).toString()}`;
+            bar.innerHTML = `
+                <span class="floating-count">★ ${archivePicks.length}</span>
+                <a href="${xHref}" target="_blank" rel="noopener noreferrer" class="archive-pill-btn is-primary">X ↗</a>
+                <button type="button" class="archive-pill-btn" id="btn-copy-all-picks">コピー</button>
+                <button type="button" class="picks-clear-btn" id="btn-clear-archive-picks" aria-label="選択をクリア">✕</button>
+            `;
+            bar.classList.add('is-visible');
+            document.getElementById('btn-copy-all-picks').onclick = () => {
+                copyTextToClipboard(shareText, `Volごとにコピーしました（${archivePicks.length}曲）`);
+            };
+            document.getElementById('btn-clear-archive-picks').onclick = () => {
+                archivePicks = [];
+                saveArchivePicks();
+                syncArchivePickUI();
+            };
         }
 
         document.addEventListener('click', (e) => {
@@ -1142,17 +1177,13 @@
                     <div class="archive-card" id="${vol.id}" data-digest-id="${digestId || ''}">
                         <div class="archive-header">
                             <div class="archive-header-left">
-                                <div class="archive-meta-row">
-                                    <span>${vol.date}</span>
-                                    <span>·</span>
-                                    <span>${otherSongs.length} Movies</span>
-                                </div>
-                                <div class="archive-actions">
-                                    ${vol.album_url ? `<a href="${vol.album_url}" target="_blank" rel="noopener noreferrer" class="archive-pill-btn">Photos & Videos ↗</a>` : ''}
-                                    <button type="button" class="archive-pill-btn" data-copy-vol="${vol.id}" data-vol-label="${volLabel}">Copy Link</button>
-                                </div>
+                                <h2 class="vol-corner-label">${volLabel}</h2>
+                                <span class="archive-meta-row">${vol.date}</span>
                             </div>
-                            <h2 class="vol-corner-label">${volLabel}</h2>
+                            <div class="archive-actions">
+                                ${vol.album_url ? `<a href="${vol.album_url}" target="_blank" rel="noopener noreferrer" class="archive-pill-btn">Album ↗</a>` : ''}
+                                <button type="button" class="archive-pill-btn" data-copy-vol="${vol.id}" data-vol-label="${volLabel}">Copy</button>
+                            </div>
                         </div>
                         <div class="archive-content">
                             ${digestId ? `
@@ -1161,11 +1192,7 @@
                             </div>
                             ` : ''}
 
-                            <div>
-                                <div class="setlist-head">
-                                    <h3>Setlist</h3>
-                                </div>
-                                <ul class="song-rail" id="list-${vol.id}">
+                            <ul class="song-rail" id="list-${vol.id}">
                                     ${otherSongs.map((song, idx) => {
                                         const trackNum = String(idx + 1).padStart(2, '0');
                                         const ytId = getYouTubeId(song.youtube_url);
@@ -1193,7 +1220,6 @@
                                         </li>
                                     `}).join('')}
                                 </ul>
-                            </div>
                         </div>
                     </div>
                 `}).join('');
