@@ -545,10 +545,17 @@
             display: block;
         }
         a.award-title:hover { color: #f3d778; opacity: 1; }
+        .award-reason {
+            font-size: 0.76rem;
+            color: #d6c5a3;
+            margin-bottom: 3px;
+            line-height: 1.4;
+        }
         .award-meta {
-            font-size: 0.8rem;
-            color: #bbb;
-            line-height: 1.5;
+            font-size: 0.76rem;
+            color: #999;
+            line-height: 1.4;
+            font-variant-numeric: tabular-nums;
         }
 
         /* ==========================================
@@ -1670,9 +1677,10 @@
             const releasePool = [...(d.public.videos || [])];
             if (!playedPool.length) return;
 
+            const isAwardExcluded = (v) => String(v?.title || '').toUpperCase().includes('POISON');
             const usedIds = new Set();
             const pickFrom = (pool, fn) => {
-                const found = pool.find(v => !usedIds.has(v.id) && fn(v));
+                const found = pool.find(v => !usedIds.has(v.id) && !isAwardExcluded(v) && fn(v));
                 if (found) usedIds.add(found.id);
                 return found;
             };
@@ -1689,17 +1697,47 @@
             const perfCat = cats.find(c => c.key === 'performance');
             const karaCat = cats.find(c => c.key === 'karaoke');
             const wsCat = cats.find(c => c.key === 'workshop');
-            const topPerf = perfCat?.videos?.find(v => !v.title.includes('おつまみ vol')) || perfCat?.videos?.[0];
-            const topKara = karaCat?.videos?.[0];
-            const topWs = wsCat?.videos?.[0];
+            const topPerf = perfCat?.videos?.find(v => !isAwardExcluded(v) && !v.title.includes('おつまみ vol')) || perfCat?.videos?.[0];
+            const topKara = karaCat?.videos?.find(v => !isAwardExcluded(v));
+            const topWs = wsCat?.videos?.find(v => !isAwardExcluded(v));
 
             const awardItems = [
-                topPlayed && { tag: 'PUBLIC · MOST PLAYED', video: topPlayed, meta: `${fmtNum(topPlayed.views)} views · ${topPlayed.published_at}` },
-                secondPublic && { tag: is2026 ? 'PUBLIC · NEW RELEASE' : 'PUBLIC · DANCE', video: secondPublic, meta: `${fmtNum(secondPublic.views)} views · ${secondPublic.published_at}` },
-                topMusical && { tag: 'PUBLIC · MUSICAL', video: topMusical, meta: `${fmtNum(topMusical.views)} views · ${topMusical.published_at}` },
-                topPerf && { tag: 'PRIVATE · PERFORMANCE', video: topPerf, meta: `${fmtNum(topPerf.views)} views · ${topPerf.published_at}` },
-                topKara && { tag: 'PRIVATE · KARAOKE', video: topKara, meta: `${fmtNum(topKara.views)} views · ${topKara.published_at}` },
-                topWs && { tag: 'PRIVATE · WORKSHOP', video: topWs, meta: `${fmtNum(topWs.views)} views · ${topWs.published_at}` }
+                topPlayed && {
+                    tag: 'PUBLIC · MOST PLAYED',
+                    reason: is2026 ? '2026年にもっとも再生された公開動画' : '全期間でもっとも再生された公開動画',
+                    video: topPlayed,
+                    meta: `${fmtNum(topPlayed.views)} views · ${topPlayed.published_at}`
+                },
+                secondPublic && {
+                    tag: is2026 ? 'PUBLIC · NEW RELEASE' : 'PUBLIC · DANCE',
+                    reason: is2026 ? '2026年公開の新作トップ' : '「踊ってみた」最多再生',
+                    video: secondPublic,
+                    meta: `${fmtNum(secondPublic.views)} views · ${secondPublic.published_at}`
+                },
+                topMusical && {
+                    tag: 'PUBLIC · MUSICAL',
+                    reason: is2026 ? '2026年公開ミュージカルナンバー最多再生' : 'ミュージカルナンバー最多再生',
+                    video: topMusical,
+                    meta: `${fmtNum(topMusical.views)} views · ${topMusical.published_at}`
+                },
+                topPerf && {
+                    tag: 'PRIVATE · PERFORMANCE',
+                    reason: '限定公開「本番映像」最多再生',
+                    video: topPerf,
+                    meta: `${fmtNum(topPerf.views)} views · ${topPerf.published_at}`
+                },
+                topKara && {
+                    tag: 'PRIVATE · KARAOKE',
+                    reason: '限定公開「カラオケ映像」最多再生',
+                    video: topKara,
+                    meta: `${fmtNum(topKara.views)} views · ${topKara.published_at}`
+                },
+                topWs && {
+                    tag: 'PRIVATE · WORKSHOP',
+                    reason: '限定公開「ワークショップ」最多再生',
+                    video: topWs,
+                    meta: `${fmtNum(topWs.views)} views · ${topWs.published_at}`
+                }
             ].filter(Boolean);
 
             document.getElementById('awards-grid').innerHTML = awardItems.map(item => `
@@ -1712,6 +1750,7 @@
                     <div class="award-body">
                         <div class="award-tag">${item.tag}</div>
                         <div class="award-title">${item.video.title}</div>
+                        <div class="award-reason">${item.reason}</div>
                         <div class="award-meta">${item.meta}</div>
                     </div>
                 </a>
