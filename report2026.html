@@ -6,7 +6,7 @@
     <title>2026 Review | Otsumami Musical Official</title>
     <link rel="icon" type="image/png" href="./res/input/logo.png">
 
-    <meta property="og:title" content="2026 Annual Review | Otsumami Musical Official">
+    <meta property="og:title" content="2026 Review | Otsumami Musical Official">
     <meta property="og:description" content="2026年のおつまみミュージカルYouTube振り返り。再生回数・TOPナンバー・年間アワードをまとめました。">
     <meta property="og:image" content="https://trmiea.github.io/otsumami-musical-site/res/input/ogp.png">
     <meta property="og:url" content="https://trmiea.github.io/otsumami-musical-site/report2026.html">
@@ -1374,7 +1374,7 @@
     <!-- Hero -->
     <header class="report-hero fade-in">
         <div class="container">
-            <h1 class="hero-title" id="hero-title" style="margin-bottom: 22px;">2026 Annual Review</h1>
+            <h1 class="hero-title" id="hero-title" style="margin-bottom: 22px;">2026 Review</h1>
 
             <div class="mode-bar" role="tablist" aria-label="集計期間">
                 <button class="mode-pill is-active" data-scope="2026">2026</button>
@@ -1624,7 +1624,7 @@
 
         function renderHeader() {
             const is2026 = state.scope === '2026';
-            document.getElementById('hero-title').textContent = is2026 ? '2026 Annual Review' : 'All-Time Review';
+            document.getElementById('hero-title').textContent = is2026 ? '2026 Review' : 'All-Time Review';
             syncBgMedley(state.scope);
         }
 
@@ -2152,7 +2152,7 @@
             const d = curScope();
             const is2026 = state.scope === '2026';
             const modeLabel = state.mode === 'all' ? 'Total' : state.mode === 'public' ? 'Public' : 'Private';
-            const scopeTitle = is2026 ? '2026 ANNUAL REVIEW' : 'ALL-TIME REVIEW';
+            const scopeTitle = is2026 ? '2026 REVIEW' : 'ALL-TIME REVIEW';
 
             let views, vids, yoyViews, top3, topHeading;
             if (state.mode === 'public') {
@@ -2191,7 +2191,7 @@
             const shareUrl = (ctx.hasPicks && ctx.top3.length === 1 && ctx.top3[0].url)
                 ? ctx.top3[0].url
                 : 'https://trmiea.github.io/otsumami-musical-site/report2026.html';
-            const periodLabel = ctx.is2026 ? '2026 Annual Review' : 'All-Time Review';
+            const periodLabel = ctx.is2026 ? '2026 Review' : 'All-Time Review';
 
             const shareHeading = document.getElementById('share-heading');
             const pickStatus = document.getElementById('my-picks-status');
