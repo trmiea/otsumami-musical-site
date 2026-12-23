@@ -1407,7 +1407,7 @@
             </div>
         </section>
 
-        <!-- Public Movies (Horizontal Rail / Expandable Grid) -->
+        <!-- Public Movies (Horizontal Rail) -->
         <section class="report-section fade-in" id="ranking-section">
             <div class="glass-card">
                 <div class="card-head">
@@ -1417,7 +1417,7 @@
                             <button class="seg-btn is-active" data-sort="views">再生回数</button>
                             <button class="seg-btn" data-sort="date">公開日</button>
                         </div>
-                        <button class="expand-btn" id="ranking-expand-btn" style="padding:6px 14px;">一覧で見る</button>
+                        <a class="cat-pl-pill" href="https://www.youtube.com/playlist?list=PLSGdTZX1FuTTLhJun70R1KCWgyMMu4JcX" target="_blank" rel="noopener noreferrer" style="padding:6px 14px; font-size:0.78rem;">再生リスト ↗</a>
                     </div>
                 </div>
 
@@ -1919,9 +1919,7 @@
             const maxVal = Math.max(...top.map(v => v.views || 0), 1);
 
             const listEl = document.getElementById('ranking-list');
-            listEl.className = state.rankExpanded ? 'ranking-grid' : 'ranking-rail';
-            const expBtn = document.getElementById('ranking-expand-btn');
-            expBtn.textContent = state.rankExpanded ? '横スクロールに戻す' : '一覧で見る';
+            listEl.className = 'ranking-rail';
 
             document.getElementById('ranking-heading').textContent = heading;
 
@@ -2076,11 +2074,6 @@
                 renderMembersCategories();
                 renderRanking();
             });
-        });
-
-        document.getElementById('ranking-expand-btn').addEventListener('click', () => {
-            state.rankExpanded = !state.rankExpanded;
-            renderRanking();
         });
 
         document.getElementById('details-toggle').addEventListener('click', function() {

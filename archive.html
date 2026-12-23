@@ -851,7 +851,6 @@
                             <div style="margin-top: 10px;">
                                 <div class="setlist-head">
                                     <h3>Setlist <span style="font-size: 0.85rem; color: #888;">(${otherSongs.length} songs)</span></h3>
-                                    <button type="button" class="setlist-expand-btn" data-toggle-list="list-${vol.id}">一覧で見る</button>
                                 </div>
                                 <ul class="song-rail" id="list-${vol.id}">
                                     ${otherSongs.map((song, idx) => {
@@ -902,17 +901,6 @@
                     }
                 });
                 
-                // Toggle horizontal rail / grid list per Vol
-                document.querySelectorAll('[data-toggle-list]').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        const ul = document.getElementById(btn.dataset.toggleList);
-                        if (!ul) return;
-                        const isGrid = ul.classList.toggle('song-grid');
-                        ul.classList.toggle('song-rail', !isGrid);
-                        btn.textContent = isGrid ? '横スクロールに戻す' : '一覧で見る';
-                    });
-                });
-
                 // Fast scroll-synced background switch (120ms debounce + instant poster)
                 let bgSwitchTimer = null;
                 const bgObserver = new IntersectionObserver((entries) => {
