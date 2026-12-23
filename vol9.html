@@ -73,9 +73,9 @@
             left: 0;
             width: 100%;
             height: 90px;
-            background: rgba(10, 10, 10, 0.85);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
+            background: rgba(8, 8, 8, 0.68);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border-bottom: 1px solid rgba(194, 154, 91, 0.25);
             z-index: 9999;
             box-sizing: border-box;
@@ -311,7 +311,7 @@
         }
         
         .archive-grid { display: flex; flex-direction: column; gap: 36px; margin-top: 12px; }
-        .archive-card { background: rgba(12, 12, 12, 0.38); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); padding: 38px 36px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.14); border-top: 4px solid #c29a5b; transition: all 0.4s ease; position: relative; overflow: hidden; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85); }
+        .archive-card { background: rgba(12, 12, 12, 0.32); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); padding: 38px 36px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.14); border-top: 4px solid #c29a5b; transition: all 0.4s ease; position: relative; overflow: hidden; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85); }
         .archive-card::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at top right, rgba(194,154,91,0.05), transparent 50%); opacity: 0; transition: 0.4s; pointer-events: none; }
         .archive-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.6); border-color: #d4af37; }
         .archive-card:hover::before { opacity: 1; }
@@ -357,8 +357,8 @@
         .next-nav-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
         .next-nav-card {
             display: flex; align-items: center; justify-content: space-between; gap: 16px;
-            padding: 24px 26px; border-radius: 16px; background: rgba(12, 12, 12, 0.42);
-            backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+            padding: 24px 26px; border-radius: 16px; background: rgba(12, 12, 12, 0.34);
+            backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
             border: 1px solid rgba(194, 154, 91, 0.28); color: inherit; text-decoration: none; transition: all 0.28s ease;
         }
         .next-nav-card:hover { border-color: #e0bb43; background: rgba(28, 22, 14, 0.58); transform: translateY(-3px); opacity: 1; }
@@ -379,7 +379,7 @@
         .btn-gold-outline:hover::after { left: 150%; }
         .btn-gold-outline:active { transform: translateY(-1px); }
         
-        footer { padding: 48px 0; text-align: center; font-size: 0.78rem; color: #666; background: rgba(0,0,0,0.65); margin-top: 56px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+        footer { padding: 48px 0; text-align: center; font-size: 0.78rem; color: #777; background: rgba(5, 5, 5, 0.45); margin-top: 56px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
         
         .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
         .fade-in.visible { opacity: 1; transform: translateY(0); }
@@ -451,7 +451,7 @@
             <div class="archive-grid" style="margin-top: 0;">
                 
                 <!-- How to Join Section -->
-                <div class="archive-card fade-in" style="border-top: 4px solid #c29a5b; background: rgba(12, 12, 12, 0.38); text-align: center; padding: 32px 22px;">
+                <div class="archive-card fade-in" style="border-top: 4px solid #c29a5b; text-align: center; padding: 32px 22px;">
                     <h2 class="archive-title" style="margin-bottom: 12px;">How to Join</h2>
                     <p style="font-size: 0.92rem; color: #ccc; margin: 0 0 22px;">参加・観覧の案内は公式Slackで行っています。</p>
                     <a href="https://docs.google.com/forms/d/e/1FAIpQLScchz9AbiB1mQlBYGvO7p5RMJv8FZumpCP144HquiOjxFAJ5g/viewform?usp=sharing&ouid=107683113805178822487" target="_blank" rel="noopener noreferrer" class="btn-gold-outline" style="max-width: 360px; margin: 0 auto;">公式Slack 加入申請 ↗</a>
