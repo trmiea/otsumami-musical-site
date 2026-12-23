@@ -1400,7 +1400,7 @@
         <section class="report-section fade-in">
             <div class="glass-card">
                 <div class="card-head">
-                    <h2 id="trend-heading">Monthly Trend</h2>
+                    <h2 id="trend-heading">Views Trend</h2>
                 </div>
 
                 <div class="chart-meta-row">
@@ -1712,7 +1712,7 @@
         function renderMonthly() {
             const d = curScope();
             const isYearly = d.trend_mode === 'yearly';
-            document.getElementById('trend-heading').textContent = isYearly ? 'Yearly Trend' : 'Monthly Trend';
+            document.getElementById('trend-heading').textContent = isYearly ? 'Yearly Views Trend' : 'Monthly Views Trend';
 
             const mPub = d.public.trend || [];
             const mMem = d.members.trend || [];
