@@ -343,9 +343,10 @@
             transition: all 0.25s ease;
             box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12);
         }
-        .jump-pill:hover {
+        .jump-pill:hover,
+        .jump-pill.is-active {
             background: linear-gradient(135deg, #e0bb43, #b58922);
-            color: #000;
+            color: #0a0a0a;
             border-color: #f3d778;
             transform: translateY(-2px);
             box-shadow: 0 6px 15px rgba(194, 154, 91, 0.45);
@@ -405,16 +406,103 @@
             min-height: 1.2em;
         }
         
-        .archive-grid { display: flex; flex-direction: column; gap: 40px; margin-top: 10px; }
-        .archive-card { scroll-margin-top: 110px; background: rgba(12, 12, 12, 0.32); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); padding: 40px 36px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.14); border-top: 4px solid #c29a5b; transition: all 0.4s ease; position: relative; overflow: hidden; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85); }
-        .archive-card::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at top right, rgba(194,154,91,0.05), transparent 50%); opacity: 0; transition: 0.4s; pointer-events: none; }
-        .archive-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.6); border-color: #d4af37; }
-        .archive-card:hover::before { opacity: 1; }
-        .archive-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 30px; border-bottom: 1px solid #333; padding-bottom: 15px; }
-        .archive-title { font-family: 'Cinzel', serif; font-size: 1.85rem; margin: 0; font-weight: 700; background: linear-gradient(135deg, #f8f2e4 0%, #c29a5b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: none; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); }
-        .archive-date { font-size: 1rem; color: #888; font-family: 'Cinzel', serif; letter-spacing: 0.08em; }
-        .archive-content { display: flex; flex-direction: column; gap: 30px; }
-        @media (max-width: 768px) { .archive-header { flex-direction: column; align-items: flex-start; gap: 10px; } }
+        .archive-grid { display: flex; flex-direction: column; gap: 36px; margin-top: 10px; }
+        .archive-card { scroll-margin-top: 110px; background: rgba(12, 12, 12, 0.32); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); padding: 34px 32px; border-radius: 18px; border: 1px solid rgba(255, 255, 255, 0.14); border-top: 3px solid #c29a5b; transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease; position: relative; overflow: hidden; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85); }
+        .archive-card::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at top right, rgba(194,154,91,0.08), transparent 55%); opacity: 0.7; pointer-events: none; }
+        .archive-card:hover { transform: translateY(-4px); box-shadow: 0 18px 42px rgba(0,0,0,0.62); border-color: rgba(224, 187, 67, 0.65); }
+        .vol-watermark {
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            font-family: 'Cinzel', serif;
+            font-size: 6.5rem;
+            font-weight: 700;
+            line-height: 1;
+            color: rgba(224, 187, 67, 0.07);
+            letter-spacing: 0.06em;
+            pointer-events: none;
+            user-select: none;
+        }
+        .archive-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 24px; border-bottom: 1px solid rgba(194, 154, 91, 0.25); padding-bottom: 16px; position: relative; z-index: 1; }
+        .archive-header-left { display: flex; flex-direction: column; gap: 4px; }
+        .vol-eyebrow { font-family: 'Cinzel', serif; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.18em; color: #c29a5b; text-transform: uppercase; }
+        .archive-title { font-family: 'Cinzel', serif; font-size: 1.85rem; margin: 0; font-weight: 700; text-align: left; background: linear-gradient(135deg, #f8f2e4 0%, #e0bb43 60%, #c29a5b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: none; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); }
+        .archive-meta-row { display: flex; align-items: center; gap: 10px; font-family: 'Cinzel', serif; font-size: 0.85rem; color: #bbb; letter-spacing: 0.08em; }
+        .archive-album-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: #f3d778 !important;
+            background: rgba(194, 154, 91, 0.14);
+            border: 1px solid rgba(194, 154, 91, 0.48);
+            padding: 8px 18px;
+            border-radius: 50px;
+            white-space: nowrap;
+            transition: all 0.25s ease;
+        }
+        .archive-album-pill:hover {
+            background: linear-gradient(135deg, #e0bb43, #b58922);
+            color: #0a0a0a !important;
+            border-color: #f3d778;
+            transform: translateY(-2px);
+            opacity: 1;
+        }
+        .digest-frame {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 14px;
+            border: 1px solid rgba(194, 154, 91, 0.35);
+            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.65);
+            background: #080808;
+        }
+        .archive-content { display: flex; flex-direction: column; gap: 24px; position: relative; z-index: 1; }
+        .song-private-badge {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            padding: 2px 7px;
+            border-radius: 50px;
+            background: rgba(20, 12, 10, 0.86);
+            border: 1px solid rgba(212, 134, 98, 0.72);
+            color: #f0b08e;
+            text-transform: uppercase;
+        }
+        .song-drive-fallback {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cinzel', serif;
+            font-size: 0.76rem;
+            letter-spacing: 0.14em;
+            color: #e6c677;
+            background: linear-gradient(135deg, rgba(36, 28, 16, 0.9), rgba(10, 10, 10, 0.95));
+        }
+        .song-bar {
+            width: 100%;
+            height: 3px;
+            border-radius: 99px;
+            background: linear-gradient(90deg, #9a7018, #e6c677);
+            margin-top: auto;
+            opacity: 0.75;
+        }
+        .song-bar.is-private {
+            background: linear-gradient(90deg, #8a4f38, #e09a76);
+        }
+        @media (max-width: 768px) {
+            .vol-watermark { font-size: 4.5rem; top: 0; right: 12px; }
+            .archive-header { align-items: flex-start; }
+        }
         
         /* Horizontal Scrollable Setlist Cards (matching report2026) */
         .setlist-head {
@@ -815,9 +903,9 @@
                 // Quick Jump Bar
                 const jumpNav = document.getElementById('archive-jump-nav');
                 if (jumpNav) {
-                    jumpNav.innerHTML = data.map(vol => {
+                    jumpNav.innerHTML = data.map((vol, idx) => {
                         const shortLabel = vol.id.replace(/^vol/i, 'Vol.');
-                        return `<a href="#${vol.id}" class="jump-pill">${shortLabel}</a>`;
+                        return `<a href="#${vol.id}" class="jump-pill ${idx === 0 ? 'is-active' : ''}" data-jump-id="${vol.id}">${shortLabel}</a>`;
                     }).join('');
                 }
 
@@ -826,48 +914,55 @@
                     const digestSong = vol.songs.find(s => s.title.includes("ダイジェスト"));
                     const otherSongs = vol.songs.filter(s => !s.title.includes("ダイジェスト"));
                     const digestId = digestSong ? getYouTubeId(digestSong.youtube_url) : null;
+                    const volNum = vol.id.replace(/^vol/i, '').padStart(2, '0');
                     
                     return `
                     <div class="archive-card" id="${vol.id}" data-digest-id="${digestId || ''}">
+                        <span class="vol-watermark">${volNum}</span>
                         <div class="archive-header">
-                            <h2 class="archive-title">${vol.title}</h2>
-                            <div class="archive-date">${vol.date}</div>
+                            <div class="archive-header-left">
+                                <span class="vol-eyebrow">STAGE ${volNum}</span>
+                                <h2 class="archive-title">${vol.title}</h2>
+                                <div class="archive-meta-row">
+                                    <span>${vol.date}</span>
+                                    <span>·</span>
+                                    <span>${otherSongs.length} Movies</span>
+                                </div>
+                            </div>
+                            ${vol.album_url ? `
+                            <a href="${vol.album_url}" target="_blank" rel="noopener noreferrer" class="archive-album-pill">Photos & Videos ↗</a>
+                            ` : ''}
                         </div>
                         <div class="archive-content">
                             ${digestId ? `
-                            <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.6);">
+                            <div class="digest-frame">
                                 <iframe loading="lazy" style="position: absolute; top:0; left:0; width:100%; height:100%; border:none;" src="https://www.youtube.com/embed/${digestId}" allowfullscreen></iframe>
                             </div>
                             ` : ''}
-                            
-                            ${vol.album_url ? `
-                            <div class="links-area">
-                                <a href="${vol.album_url}" target="_blank" rel="noopener noreferrer" class="btn-gold-outline" style="margin-top: 0; max-width: 400px; width: 100%; font-size: 1rem; padding: 15px 30px; border-radius: 50px;">
-                                    Photos & Videos ↗
-                                </a>
-                            </div>
-                            ` : ''}
 
-                            <div style="margin-top: 10px;">
+                            <div>
                                 <div class="setlist-head">
-                                    <h3>Setlist <span style="font-size: 0.85rem; color: #888;">(${otherSongs.length} songs)</span></h3>
+                                    <h3>Setlist</h3>
                                 </div>
                                 <ul class="song-rail" id="list-${vol.id}">
                                     ${otherSongs.map((song, idx) => {
                                         const trackNum = String(idx + 1).padStart(2, '0');
                                         const ytId = getYouTubeId(song.youtube_url);
                                         const thumb = ytId ? `https://i.ytimg.com/vi/${ytId}/mqdefault.jpg` : '';
+                                        const isPriv = Boolean(song.private);
                                         return `
                                         <li class="song-item">
                                             ${song.youtube_url ? `<a href="${song.youtube_url}" target="_blank" rel="noopener noreferrer" class="song-item-content">` : `<div class="song-item-content">`}
                                                 <div class="song-card-thumb">
-                                                    ${thumb ? `<img src="${thumb}" alt="${song.title}" loading="lazy">` : ''}
+                                                    ${thumb ? `<img src="${thumb}" alt="${song.title}" loading="lazy">` : `<div class="song-drive-fallback">▶ VIDEO</div>`}
                                                     <span class="song-num-badge">${trackNum}</span>
+                                                    ${isPriv ? '<span class="song-private-badge">Private</span>' : ''}
                                                     ${song.youtube_url ? '<span class="thumb-play">▶</span>' : ''}
                                                 </div>
                                                 <div class="song-card-body">
                                                     <span class="song-title">${song.title}</span>
                                                     <span class="song-work">${song.work || ''}</span>
+                                                    <div class="song-bar ${isPriv ? 'is-private' : ''}"></div>
                                                 </div>
                                             ${song.youtube_url ? `</a>` : `</div>`}
                                         </li>
@@ -901,11 +996,15 @@
                     }
                 });
                 
-                // Fast scroll-synced background switch (120ms debounce + instant poster)
+                // Fast scroll-synced background switch & active jump pill highlight
                 let bgSwitchTimer = null;
                 const bgObserver = new IntersectionObserver((entries) => {
                     entries.forEach(entry => {
                         if (entry.isIntersecting) {
+                            const volId = entry.target.id;
+                            document.querySelectorAll('.jump-pill[data-jump-id]').forEach(p => {
+                                p.classList.toggle('is-active', p.dataset.jumpId === volId);
+                            });
                             const vid = entry.target.dataset.digestId;
                             if (vid && vid !== currentBgVideoId) {
                                 setBgPoster(vid);

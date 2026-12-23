@@ -12,37 +12,43 @@
       {
         "title": "The Greatest Show",
         "work": "The Greatest Showman",
-        "youtube_url": "https://youtu.be/q6XzeZHNwBw"
+        "youtube_url": "https://youtu.be/q6XzeZHNwBw",
+        "private": true
       },
       {
         "title": "女王は私",
         "work": "魔法にかけられて2",
-        "youtube_url": "https://youtu.be/ox8ZXGL4WmY"
+        "youtube_url": "https://youtu.be/ox8ZXGL4WmY",
+        "private": true
       },
       {
         "title": "皇后の務め",
         "work": "エリザベート",
-        "youtube_url": "https://youtu.be/a5ljvVFqDRI"
+        "youtube_url": "https://youtu.be/a5ljvVFqDRI",
+        "private": true
       },
       {
         "title": "Sister Act",
         "work": "天使にラブ・ソングを…",
-        "youtube_url": "https://youtu.be/hDYy3f4whTE"
+        "youtube_url": "https://youtu.be/hDYy3f4whTE",
+        "private": true
       },
       {
         "title": "Blue Jeans",
         "work": "HANA",
-        "youtube_url": "https://youtu.be/dcbj-O3wByc"
+        "youtube_url": "https://youtu.be/F8lGKOemGhs"
       },
       {
         "title": "ただ一つの未来",
         "work": "フランケンシュタイン",
-        "youtube_url": "https://youtu.be/4CvRIFSWga0"
+        "youtube_url": "https://youtu.be/4CvRIFSWga0",
+        "private": true
       },
       {
         "title": "盛れ！ミ・アモーレ",
         "work": "Juice=Juice",
-        "youtube_url": "https://youtu.be/79GNyawkYaM"
+        "youtube_url": "https://youtu.be/79GNyawkYaM",
+        "private": true
       },
       {
         "title": "QUEEN's Sanctuary",
@@ -52,67 +58,78 @@
       {
         "title": "Rewrite the Stars",
         "work": "The Greatest Showman",
-        "youtube_url": "https://youtu.be/SeOKs_Nybqs"
+        "youtube_url": "https://youtu.be/SeOKs_Nybqs",
+        "private": true
       },
       {
         "title": "Alice in Musicland",
         "work": "OSTER project",
-        "youtube_url": "https://youtu.be/wGi8cfrShQ8"
+        "youtube_url": "https://youtu.be/wGi8cfrShQ8",
+        "private": true
       },
       {
         "title": "The World Will Remember Us",
         "work": "Bonnie & Clyde",
-        "youtube_url": "https://youtu.be/buL4iTFzA6g"
+        "youtube_url": "https://youtu.be/buL4iTFzA6g",
+        "private": true
       },
       {
         "title": "Gravity",
         "work": "Hazbin Hotel",
-        "youtube_url": "https://youtu.be/oIncJiLwdao"
+        "youtube_url": "https://youtu.be/oIncJiLwdao",
+        "private": true
       },
       {
         "title": "僕にピアノが聴こえないなら",
         "work": "四月は君の嘘",
-        "youtube_url": "https://youtu.be/A1XRwC19rYs"
+        "youtube_url": "https://youtu.be/A1XRwC19rYs",
+        "private": true
       },
       {
         "title": "俺は違う",
         "work": "ゴースト＆レディ",
-        "youtube_url": "https://youtu.be/RecLRC19wM8"
+        "youtube_url": "https://youtu.be/RecLRC19wM8",
+        "private": true
       },
       {
         "title": "Over Drive",
         "work": "JUDY AND MARY",
-        "youtube_url": "https://youtu.be/U46C4lcOOUI"
+        "youtube_url": "https://youtu.be/U46C4lcOOUI",
+        "private": true
       },
       {
         "title": "+Addition",
         "work": "踊ってみた",
-        "youtube_url": "https://youtu.be/SkwFIAj41OQ"
+        "youtube_url": "https://youtu.be/bmfzecWimz0"
       },
       {
         "title": "free free",
         "work": "ロボット・イン・ザ・ガーデン",
-        "youtube_url": "https://youtu.be/I9oGtD3pMCs"
+        "youtube_url": "https://youtu.be/I9oGtD3pMCs",
+        "private": true
       },
       {
         "title": "エミリーと15の約束",
         "work": "majiko",
-        "youtube_url": "https://youtu.be/-4h6IgHofPs"
+        "youtube_url": "https://youtu.be/6cy_WMayL50"
       },
       {
         "title": "誰にでも夢はある",
         "work": "塔の上のラプンツェル",
-        "youtube_url": "https://youtu.be/99sIX-GoUwQ"
+        "youtube_url": "https://youtu.be/99sIX-GoUwQ",
+        "private": true
       },
       {
         "title": "イントゥ・ジ・アンノウン",
         "work": "アナと雪の女王2",
-        "youtube_url": "https://youtu.be/pROypetIYec"
+        "youtube_url": "https://youtu.be/pROypetIYec",
+        "private": true
       },
       {
         "title": "ハーモニー・イン・カラー",
         "work": "ディズニー",
-        "youtube_url": "https://youtu.be/umAM97ughQw"
+        "youtube_url": "https://youtu.be/umAM97ughQw",
+        "private": true
       }
     ],
     "album_url": "https://photos.app.goo.gl/wSUho19BBtNQHYUz9"
@@ -130,57 +147,58 @@
       {
         "title": "呪いの子",
         "work": "ハリーポッターと呪いの子",
-        "youtube_url": "https://youtu.be/ji6EsyBonUA?si=fRfENsIy_eqOkUh-"
+        "youtube_url": "https://youtu.be/-huHLJj0VSo"
       },
       {
         "title": "ハクナ･マタタ",
         "work": "ライオンキング",
-        "youtube_url": "https://youtu.be/dUzduMQl0Wo?si=TnSbvgkbQkUz1Ws4"
+        "youtube_url": "https://youtu.be/7EzUs2Nk4lY"
       },
       {
         "title": "Brotherhood of Men",
         "work": "How to Succeed in business",
-        "youtube_url": "https://youtu.be/P_bZiASYd8k?si=Lj2oWG-0FrnqoVdN"
+        "youtube_url": "https://youtu.be/5CmSRJ2Rn_Q"
       },
       {
         "title": "bitter days,sweet nights",
         "work": "bitter days,sweet nights",
-        "youtube_url": "https://youtu.be/xxNJ5Ysq-zg?si=MCx7cHjPYhfgYx2_"
+        "youtube_url": "https://youtu.be/nQsbQArs12A"
       },
       {
         "title": "Poison",
         "work": "Hazbin Hotel",
-        "youtube_url": "https://youtu.be/B-WesaysGl4?si=31IyzoGW8SD1Cd1d"
+        "youtube_url": "https://youtu.be/O676AFD9YO8"
       },
       {
         "title": "言葉にすれば",
         "work": "合唱",
-        "youtube_url": "https://youtu.be/VNJ5kFzoRys?si=ShT-LOVw4xLHGqY_"
+        "youtube_url": "https://youtu.be/_30B3Slg9Pc"
       },
       {
         "title": "革命のdancing night",
         "work": "Timelesz",
-        "youtube_url": "https://youtu.be/twoXRRXJtNI?si=Jg_4Fbl5QLGhLKii"
+        "youtube_url": "https://youtu.be/hGdfQ39eSWs"
       },
       {
         "title": "迷え",
         "work": "モアナ2",
-        "youtube_url": "https://youtu.be/CH01E0XZBMw?si=mvAHKAi4B3d6-tAu"
+        "youtube_url": "https://youtu.be/CfIXhqKJ1us"
       },
       {
         "title": "偽善者と呼ばれても",
         "work": "ゴースト＆レディ",
-        "youtube_url": "https://youtu.be/TxWl53dBwu8?si=R41M_3L8U1iCNqW5"
+        "youtube_url": "https://youtu.be/TxWl53dBwu8?si=R41M_3L8U1iCNqW5",
+        "private": true
       },
       {
         "title": "ラストリゾート",
         "work": "ロボットインザガーデン",
-        "youtube_url": "https://youtu.be/hxrVdfC86P0?si=mWbMYHIf9F0T4J7o"
+        "youtube_url": "https://youtu.be/RYsPrXIdbrY"
       },
       {
         "title": "Six~MegaSIX",
         "work": "SIX",
-        "youtube_url": "https://youtu.be/bIqu9hQtzQE?si=PpGAqbKF-yGeeai5"
+        "youtube_url": "https://youtu.be/aoBcLdwzFOM"
       },
       {
         "title": "残酷な夢",
@@ -203,7 +221,8 @@
       {
         "title": "フィナーレメドレー",
         "work": "アラジン, リトルマーメイド, Wicked",
-        "youtube_url": "https://youtu.be/7yqO_xi2WqI?si=7Rse35wZe_ZkslFw"
+        "youtube_url": "https://youtu.be/7yqO_xi2WqI?si=7Rse35wZe_ZkslFw",
+        "private": true
       },
       {
         "title": "NEW KAWAII",
@@ -213,12 +232,14 @@
       {
         "title": "Ready For This",
         "work": "Hazbin Hotel",
-        "youtube_url": "https://youtu.be/_A0yIKqC7AU?si=-0cW-CDIFgLmXh8p"
+        "youtube_url": "https://youtu.be/_A0yIKqC7AU?si=-0cW-CDIFgLmXh8p",
+        "private": true
       },
       {
         "title": "Ex-Wives",
         "work": "Six",
-        "youtube_url": "https://youtu.be/6UVjJP5q7O4?si=68gi6AZu0a8CtiTv"
+        "youtube_url": "https://youtu.be/6UVjJP5q7O4?si=68gi6AZu0a8CtiTv",
+        "private": true
       },
       {
         "title": "Come Alive",
@@ -233,7 +254,8 @@
       {
         "title": "最高の世界",
         "work": "モアナ2",
-        "youtube_url": "https://youtu.be/2SR_k4yxpRU?si=SvrhFhoLz64cEhGT"
+        "youtube_url": "https://youtu.be/2SR_k4yxpRU?si=SvrhFhoLz64cEhGT",
+        "private": true
       },
       {
         "title": "Pink Panther Theme",
@@ -258,22 +280,25 @@
       {
         "title": "One Short Day",
         "work": "Wicked",
-        "youtube_url": "https://youtu.be/9pWEM93D8xY?si=1JOcsoxtgLdd1Xyz"
+        "youtube_url": "https://youtu.be/9pWEM93D8xY?si=1JOcsoxtgLdd1Xyz",
+        "private": true
       },
       {
         "title": "Hey Big Spender",
         "work": "CHICAGO",
-        "youtube_url": "https://youtu.be/hb7NyOBNHOI?si=pm6O7Ao6KaDbK76F"
+        "youtube_url": "https://youtu.be/hb7NyOBNHOI?si=pm6O7Ao6KaDbK76F",
+        "private": true
       },
       {
         "title": "君じゃなきゃだめみたい",
         "work": "オーイシマサヨシ",
-        "youtube_url": "https://youtu.be/hCpaLgxDehs?si=3tooSxFp7uhU37VJ"
+        "youtube_url": "https://youtu.be/hCpaLgxDehs?si=3tooSxFp7uhU37VJ",
+        "private": true
       },
       {
         "title": "QUEEN's Precepts",
         "work": "ヒプシノスマイク",
-        "youtube_url": "https://youtu.be/DXcde1PpKaY?si=RRFGnpYHEWg7jYAW"
+        "youtube_url": "https://youtu.be/S8XSFAbw2aE"
       }
     ],
     "album_url": "https://photos.app.goo.gl/H6n1AHyWUyMJBuBJ7"
@@ -326,17 +351,20 @@
       {
         "title": "It's Tough to Be a God",
         "work": "The Road to El Dorado",
-        "youtube_url": "https://youtu.be/W4_SAhO-KJ4?si=NxdC_vpYqItbYIFa"
+        "youtube_url": "https://youtu.be/W4_SAhO-KJ4?si=NxdC_vpYqItbYIFa",
+        "private": true
       },
       {
         "title": "魔法使いと私",
         "work": "Wicked",
-        "youtube_url": "https://youtu.be/uwsVyRcIvic?si=BOxC9oArxd9HHRy6"
+        "youtube_url": "https://youtu.be/uwsVyRcIvic?si=BOxC9oArxd9HHRy6",
+        "private": true
       },
       {
         "title": "Rip up the recipe",
         "work": "シングフォーミーライル",
-        "youtube_url": "https://youtu.be/yAvomrWQqO0?si=LBALbDyc8lSyQmiH"
+        "youtube_url": "https://youtu.be/yAvomrWQqO0?si=LBALbDyc8lSyQmiH",
+        "private": true
       }
     ],
     "album_url": "https://photos.app.goo.gl/fMuspcWkaVbDZaAU8"
@@ -422,7 +450,8 @@
       {
         "title": "王様になるのが待ちきれない",
         "work": "ライオンキング",
-        "youtube_url": "https://youtu.be/2EhDLW8ZQf4?si=JWj5zk42ldCjgate"
+        "youtube_url": "https://youtu.be/2EhDLW8ZQf4?si=JWj5zk42ldCjgate",
+        "private": true
       },
       {
         "title": "Land of Lola",
@@ -432,7 +461,8 @@
       {
         "title": "Revolting Children",
         "work": "マチルダ",
-        "youtube_url": "https://youtu.be/mZUkYt-KAlc"
+        "youtube_url": "https://youtu.be/mZUkYt-KAlc",
+        "private": true
       },
       {
         "title": "Un Poco Loco",
@@ -477,22 +507,26 @@
       {
         "title": "夜のプリンセス",
         "work": "1789",
-        "youtube_url": "https://youtu.be/G2R8rO_D8wU?si=G7z5_MloUthRCyE0J"
+        "youtube_url": "https://youtu.be/G2R8rO_D8wU?si=G7z5_MloUthRCyE0J",
+        "private": true
       },
       {
         "title": "私を愛して",
         "work": "CASANOVA",
-        "youtube_url": "https://youtu.be/86Tr4YLAO7o?si=AwltMM9wyXC51AGm"
+        "youtube_url": "https://youtu.be/86Tr4YLAO7o?si=AwltMM9wyXC51AGm",
+        "private": true
       },
       {
         "title": "we both reach for the gun",
         "work": "CHICAGO",
-        "youtube_url": "https://youtu.be/lbwuc2AHRqU?si=P7ps91bOoNziBKTb"
+        "youtube_url": "https://youtu.be/lbwuc2AHRqU?si=P7ps91bOoNziBKTb",
+        "private": true
       },
       {
         "title": "Speechless",
         "work": "アラジン",
-        "youtube_url": "https://youtu.be/qM2uA37bR6E?si=04dtGEpn5xLTkr-M"
+        "youtube_url": "https://youtu.be/qM2uA37bR6E?si=04dtGEpn5xLTkr-M",
+        "private": true
       }
     ],
     "album_url": "https://photos.app.goo.gl/gAbsD7CXpdEvjePTA"
@@ -560,7 +594,8 @@
       {
         "title": "Poor Unfortunately Soul",
         "work": "リトルマーメイド",
-        "youtube_url": "https://youtu.be/0Zmi6dqXXNY?si=5aqXTnYMXxr0OEX5"
+        "youtube_url": "https://youtu.be/0Zmi6dqXXNY?si=5aqXTnYMXxr0OEX5",
+        "private": true
       }
     ],
     "album_url": "https://photos.app.goo.gl/vx2JxcaQhHgMe9pZ8"
@@ -613,12 +648,14 @@
       {
         "title": "誰の為に踊らされているのか",
         "work": "1789",
-        "youtube_url": "https://www.youtube.com/watch?v=n1yrZfMwN6Q&list=PLSGdTZX1FuTSz_hcYuCJuXNf8I-3JBjpd&index=4"
+        "youtube_url": "https://www.youtube.com/watch?v=n1yrZfMwN6Q&list=PLSGdTZX1FuTSz_hcYuCJuXNf8I-3JBjpd&index=4",
+        "private": true
       },
       {
         "title": "It must believed to be seen",
         "work": "チャーリーとチョコレート工場",
-        "youtube_url": "https://www.youtube.com/watch?v=6pJUMSmVurM&list=PLSGdTZX1FuTSz_hcYuCJuXNf8I-3JBjpd&index=5"
+        "youtube_url": "https://www.youtube.com/watch?v=6pJUMSmVurM&list=PLSGdTZX1FuTSz_hcYuCJuXNf8I-3JBjpd&index=5",
+        "private": true
       }
     ],
     "album_url": "https://photos.app.goo.gl/jcaGnTKyrf8mhHxf8"
