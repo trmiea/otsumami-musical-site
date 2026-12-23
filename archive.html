@@ -897,9 +897,12 @@
             document.head.appendChild(tag);
         })();
 
-        fetch(`./res/input/archive.json?v=${Date.now()}`, { cache: 'no-store' })
-            .then(res => res.json())
-            .then(data => {
+        Promise.all([
+            fetch(`./res/input/archive.json?v=${Date.now()}`, { cache: 'no-store' }).then(res => res.json()),
+            fetch(`./res/input/youtube_report_2026.json?v=${Date.now()}`, { cache: 'no-store' }).then(res => res.json()).catch(() => ({}))
+        ])
+            .then(([data, reportData]) => {
+                const viewsMap = (reportData && reportData.video_views) ? reportData.video_views : {};
                 // Quick Jump Bar
                 const jumpNav = document.getElementById('archive-jump-nav');
                 if (jumpNav) {
@@ -912,7 +915,19 @@
                 const container = document.getElementById('archive-container');
                 container.innerHTML = data.map(vol => {
                     const digestSong = vol.songs.find(s => s.title.includes("ダイジェスト"));
-                    const otherSongs = vol.songs.filter(s => !s.title.includes("ダイジェスト"));
+                    const otherSongs = vol.songs
+                        .filter(s => !s.title.includes("ダイジェスト"))
+                        .sort((a, b) => {
+                            const aId = getYouTubeId(a.youtube_url);
+                            const bId = getYouTubeId(b.youtube_url);
+                            const aPriv = (a.private || !aId) ? 1 : 0;
+                            const bPriv = (b.private || !bId) ? 1 : 0;
+                            if (aPriv !== bPriv) return aPriv - bPriv;
+                            const aNoYt = aId ? 0 : 1;
+                            const bNoYt = bId ? 0 : 1;
+                            if (aNoYt !== bNoYt) return aNoYt - bNoYt;
+                            return (viewsMap[bId] || 0) - (viewsMap[aId] || 0);
+                        });
                     const digestId = digestSong ? getYouTubeId(digestSong.youtube_url) : null;
                     const volNum = vol.id.replace(/^vol/i, '').padStart(2, '0');
                     
