@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2026 Report | Otsumami Musical Official</title>
+    <title>2026 Review | Otsumami Musical Official</title>
     <link rel="icon" type="image/png" href="./res/input/logo.png">
 
     <meta property="og:title" content="2026 Annual Review | Otsumami Musical Official">
@@ -1341,7 +1341,7 @@
                 <li><a href="main.html">Home</a></li>
                 <li><a href="vol9.html">Next</a></li>
                 <li><a href="archive.html">Archive</a></li>
-                <li><a href="report2026.html" class="is-current">2026 Report</a></li>
+                <li><a href="report2026.html" class="is-current">2026 Review</a></li>
             </ul>
 
             <button class="hamburger-btn" id="unified-hamburger-btn" aria-label="Toggle navigation">
@@ -1356,7 +1356,7 @@
                 <li><a href="main.html">Home</a></li>
                 <li><a href="vol9.html">Next</a></li>
                 <li><a href="archive.html">Archive</a></li>
-                <li><a href="report2026.html" class="is-current">2026 Report</a></li>
+                <li><a href="report2026.html" class="is-current">2026 Review</a></li>
             </ul>
         </div>
     </nav>
@@ -1374,7 +1374,7 @@
                 </div>
                 <div class="mode-bar" role="tablist" aria-label="集計期間">
                     <button class="mode-pill is-active" data-scope="2026">2026</button>
-                    <button class="mode-pill" data-scope="all">全期間</button>
+                    <button class="mode-pill" data-scope="all">All-Time</button>
                 </div>
             </div>
         </div>
@@ -1411,7 +1411,7 @@
             </div>
         </section>
 
-        <!-- Top Videos Ranking (Unified with 2026 Releases) -->
+        <!-- Public Movies (Horizontal Rail / Expandable Grid) -->
         <section class="report-section fade-in" id="ranking-section">
             <div class="glass-card">
                 <div class="card-head">
@@ -1422,20 +1422,7 @@
                             <button class="seg-btn" data-sort="pct">視聴維持率</button>
                             <button class="seg-btn" data-sort="date">公開日</button>
                         </div>
-                        <div class="seg-group" role="group" aria-label="集計期間">
-                            <button class="seg-btn is-active" data-scope="2026">2026</button>
-                            <button class="seg-btn" data-scope="all">全期間</button>
-                        </div>
                         <button class="expand-btn" id="ranking-expand-btn" style="padding:6px 14px;">一覧で見る</button>
-                    </div>
-                </div>
-
-                <div id="members-cat-filter" class="cat-filter-row" style="display:none;">
-                    <div class="seg-group" role="group" aria-label="Privateカテゴリ">
-                        <button class="seg-btn is-active" data-mcat="all">すべて</button>
-                        <button class="seg-btn" data-mcat="performance">本番映像</button>
-                        <button class="seg-btn" data-mcat="karaoke">カラオケ映像</button>
-                        <button class="seg-btn" data-mcat="workshop">ワークショップ</button>
                     </div>
                 </div>
 
@@ -1469,7 +1456,7 @@
         <section class="report-section fade-in">
             <button type="button" class="details-toggle" id="details-toggle" aria-expanded="false">
                 <span class="details-toggle-title">
-                    ANALYTICS DETAILS<span class="details-toggle-sub">流入元・視聴デバイス</span>
+                    Analytics Details<span class="details-toggle-sub">流入元・デバイス</span>
                 </span>
                 <span class="details-chevron">▾</span>
             </button>
@@ -1889,31 +1876,17 @@
 
         function renderRanking() {
             const d = curScope();
-            const isMembers = state.mode === 'members';
-            document.getElementById('members-cat-filter').style.display = isMembers ? 'flex' : 'none';
-
-            let list = [];
-            let heading = state.scope === '2026' ? '2026 Public Movies' : 'All-Time Public Movies';
-            if (isMembers) {
-                if (state.memberCat === 'all') {
-                    list = state.sort === 'pct'
-                        ? [...(d.members.top_retention || [])]
-                        : [...(d.members.highlights || [])];
-                    heading = 'Private Movies';
-                } else {
-                    const cat = (d.members.categories || []).find(c => c.key === state.memberCat);
-                    if (cat) {
-                        list = state.sort === 'pct'
-                            ? [...(cat.top_retention || [])]
-                            : [...(cat.videos || [])];
-                        heading = `Private · ${cat.label_en}`;
-                    }
-                }
-            } else {
-                list = state.sort === 'pct'
-                    ? [...(d.public.top_retention || [])]
-                    : [...(d.public.videos || [])];
+            const section = document.getElementById('ranking-section');
+            if (state.mode === 'members') {
+                section.style.display = 'none';
+                return;
             }
+            section.style.display = 'block';
+
+            const heading = state.scope === '2026' ? '2026 Public Movies' : 'All-Time Public Movies';
+            let list = state.sort === 'pct'
+                ? [...(d.public.top_retention || [])]
+                : [...(d.public.videos || [])];
 
             const key = state.sort;
             if (key === 'date') {
@@ -1921,7 +1894,7 @@
             } else {
                 list.sort((a, b) => (b[key] || 0) - (a[key] || 0));
             }
-            const top = (!isMembers && state.scope === '2026') ? list : list.slice(0, 15);
+            const top = state.scope === '2026' ? list : list.slice(0, 15);
             const barKey = key === 'date' ? 'views' : key;
             const maxVal = Math.max(...top.map(v => v[barKey] || 0), 1);
 
@@ -1958,7 +1931,7 @@
                             ${v.pct != null ? `<span>維持率 ${Number(v.pct).toFixed(1)}%</span>` : ''}
                         </div>
                         <div class="rank-bar-track">
-                            <div class="rank-bar-fill ${isMembers ? 'is-members' : ''}" style="width:${pctW}%;"></div>
+                            <div class="rank-bar-fill" style="width:${pctW}%;"></div>
                         </div>
                     </div>
                 `;
@@ -2176,23 +2149,25 @@
 
             const shareHeading = document.getElementById('share-heading');
             const pickStatus = document.getElementById('my-picks-status');
+            const baseStageTitle = ctx.is2026 ? 'My 2026 Stage' : 'My Stage';
             if (ctx.hasPicks) {
-                if (shareHeading) shareHeading.textContent = `My 2026 Stage (${ctx.top3.length})`;
+                if (shareHeading) shareHeading.textContent = `${baseStageTitle} (${ctx.top3.length})`;
                 if (pickStatus) {
                     pickStatus.innerHTML = `${ctx.top3.map(v => `★ ${v.title}`).join('　')} <button type="button" id="btn-clear-picks" style="margin-left:8px; background:none; border:none; color:#aaa; text-decoration:underline; cursor:pointer; font-size:0.78rem;">クリア</button>`;
                     const clr = document.getElementById('btn-clear-picks');
                     if (clr) clr.onclick = () => { state.myPicks = []; saveMyPicks(); renderRanking(); setupShareActions(); };
                 }
             } else {
-                if (shareHeading) shareHeading.textContent = 'My 2026 Stage';
+                if (shareHeading) shareHeading.textContent = baseStageTitle;
                 if (pickStatus) pickStatus.textContent = '動画右上の ☆ で出演曲を選ぶと、リンク付きでシェアできます';
             }
 
+            const stagePrefix = ctx.is2026 ? '2026年のステージ振り返り' : 'おつまみミュージカルのステージ振り返り';
             let shareText;
             if (ctx.hasPicks && ctx.top3.length === 1) {
-                shareText = `2026年のステージ振り返り\n${ctx.top3[0].title}\n#おつまみミュージカル`;
+                shareText = `${stagePrefix}\n${ctx.top3[0].title}\n#おつまみミュージカル`;
             } else if (ctx.hasPicks) {
-                shareText = `2026年のステージ振り返り\n${ctx.top3.map(v => `・${v.title} https://youtu.be/${v.id}`).join('\n')}\n#おつまみミュージカル`;
+                shareText = `${stagePrefix}\n${ctx.top3.map(v => `・${v.title} https://youtu.be/${v.id}`).join('\n')}\n#おつまみミュージカル`;
             } else {
                 shareText = `Otsumami Musical ${periodLabel}（${ctx.modeLabel}）\n#おつまみミュージカル`;
             }
