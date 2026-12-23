@@ -1103,11 +1103,11 @@
                 document.getElementById('about-desc').innerHTML = data.about.description;
                 document.getElementById('stats-container').innerHTML = data.about.stats.map(s => {
                     const isMember = s.label.toUpperCase().includes('MEMBER');
-                    const isSongs = s.label.toUpperCase().includes('SONGS');
+                    const isMovies = s.label.toUpperCase().includes('MOVIE') || s.label.toUpperCase().includes('SONGS');
                     const isWorkshops = s.label.toUpperCase().includes('WORKSHOP');
                     let idAttr = '';
                     if (isMember) idAttr = ' id="stat-total-members"';
-                    else if (isSongs) idAttr = ' id="stat-total-songs"';
+                    else if (isMovies) idAttr = ' id="stat-total-movies"';
                     else if (isWorkshops) idAttr = ' id="stat-total-workshops"';
 
                     return `
@@ -1125,6 +1125,11 @@
                         const viewsEl = document.getElementById('stat-total-views');
                         if (viewsEl && views) {
                             animateCountUp(viewsEl, views);
+                        }
+                        const totalMovies = rep?.scopes?.all?.combined?.uploads?.count;
+                        const moviesEl = document.getElementById('stat-total-movies');
+                        if (moviesEl && totalMovies) {
+                            animateCountUp(moviesEl, totalMovies);
                         }
                         const v2026 = rep?.scopes?.['2026']?.combined?.views;
                         const c2026 = rep?.scopes?.['2026']?.combined?.uploads?.count;
@@ -1177,26 +1182,9 @@
                         console.warn('Failed to fetch dynamic member count from spreadsheet:', err);
                     });
 
-                // Songs & Workshops 数を自動取得
+                // Workshops 数を自動取得
                 const DATA_SHEET_ID = '14z8Gj5NfRcjcDWpLeZntWNuGn5FBOamtvS604c-4gro';
-                const songsCsvUrl = `https://docs.google.com/spreadsheets/d/${DATA_SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Songs&v=${Date.now()}`;
                 const wsCsvUrl = `https://docs.google.com/spreadsheets/d/${DATA_SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Workshops&v=${Date.now()}`;
-                
-                // Songs
-                fetch(songsCsvUrl, { cache: 'no-store' })
-                    .then(res => res.text())
-                    .then(csvText => {
-                        const rows = parseCSV(csvText);
-                        if (rows.length >= 2 && rows[1].length >= 2) {
-                            let songsCount = rows[1][1]; // Cell B2
-                            songsCount = songsCount.replace(/^["']|["']$/g, '');
-                            const songsEl = document.getElementById('stat-total-songs');
-                            if (songsEl && !isNaN(parseInt(songsCount))) {
-                                animateCountUp(songsEl, parseInt(songsCount));
-                            }
-                        }
-                    })
-                    .catch(e => console.warn('Songs fetch failed', e));
 
                 // Workshops
                 fetch(wsCsvUrl, { cache: 'no-store' })
