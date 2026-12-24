@@ -395,7 +395,7 @@
         
         .song-list {
             list-style: none;
-            padding: 4px 2px 12px;
+            padding: 6px 2px 14px;
             margin: 0;
             display: flex;
             gap: 12px;
@@ -408,23 +408,38 @@
         .song-list::-webkit-scrollbar-thumb { background: rgba(194, 154, 91, 0.45); border-radius: 99px; }
         .song-list::-webkit-scrollbar-thumb:hover { background: #e0bb43; }
         .song-item {
-            flex: 0 0 185px;
+            flex: 0 0 212px;
             scroll-snap-align: start;
-            background: rgba(10, 10, 10, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 12px;
+            background: linear-gradient(155deg, rgba(24, 20, 14, 0.68) 0%, rgba(10, 10, 10, 0.62) 100%);
+            border: 1px solid rgba(194, 154, 91, 0.22);
+            border-radius: 14px;
             overflow: hidden;
-            transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease, background 0.24s ease;
+            position: relative;
+            transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
         }
+        .song-item::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, transparent 25%, rgba(243, 215, 120, 0.08) 50%, transparent 75%);
+            transform: translateX(-100%);
+            transition: transform 0.65s ease;
+            pointer-events: none;
+        }
+        .song-item:hover::before { transform: translateX(100%); }
         .song-item:hover {
-            transform: translateY(-4px);
-            border-color: rgba(224, 187, 67, 0.72);
-            background: rgba(26, 20, 12, 0.64);
-            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.58);
+            transform: translateY(-5px);
+            border-color: rgba(224, 187, 67, 0.78);
+            background: linear-gradient(155deg, rgba(38, 29, 17, 0.78) 0%, rgba(14, 12, 10, 0.72) 100%);
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.62), 0 0 18px rgba(224, 187, 67, 0.14);
+        }
+        .song-item.is-wished {
+            border-color: rgba(243, 215, 120, 0.85);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), 0 0 18px rgba(243, 215, 120, 0.22);
         }
         .song-item-content {
-            padding: 16px 15px 14px;
-            min-height: 118px;
+            padding: 15px 15px 14px;
+            min-height: 144px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -433,6 +448,7 @@
             text-decoration: none;
             box-sizing: border-box;
             position: relative;
+            z-index: 1;
         }
         .song-item-content::after {
             content: "";
@@ -441,28 +457,68 @@
             height: 3px;
             border-radius: 99px;
             background: linear-gradient(90deg, #9a7018, #e6c677);
-            opacity: 0.7;
-            transition: opacity 0.25s ease;
+            opacity: 0.65;
+            transition: opacity 0.25s ease, box-shadow 0.25s ease;
         }
-        .song-item:hover .song-item-content::after { opacity: 1; }
+        .song-item:hover .song-item-content::after,
+        .song-item.is-wished .song-item-content::after {
+            opacity: 1;
+            box-shadow: 0 0 10px rgba(243, 215, 120, 0.6);
+        }
+        .song-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
         .song-left {
             display: flex;
             flex-direction: column;
             align-items: flex-start;
-            gap: 10px;
+            gap: 5px;
             min-width: 0;
-            padding-right: 36px;
         }
         .song-num {
             font-family: 'Cinzel', serif;
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             font-weight: 700;
             color: #e6c677;
             background: rgba(194, 154, 91, 0.14);
             border: 1px solid rgba(194, 154, 91, 0.45);
             border-radius: 999px;
-            padding: 1px 8px;
+            padding: 2px 9px;
             letter-spacing: 0.08em;
+        }
+        .song-card-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .wish-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(12, 10, 8, 0.72);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            cursor: pointer;
+            padding: 0;
+            opacity: 0.72;
+            filter: grayscale(0.5);
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, filter 0.2s ease;
+        }
+        .wish-btn:hover { opacity: 1; filter: none; border-color: #f3d778; transform: scale(1.14) rotate(-6deg); }
+        .wish-btn.is-picked {
+            background: linear-gradient(135deg, #ffe58f, #d4af37);
+            border-color: #fff;
+            opacity: 1;
+            filter: none;
+            box-shadow: 0 0 14px rgba(255, 229, 143, 0.85);
+            transform: scale(1.06);
         }
         .song-title {
             font-weight: 700;
@@ -472,16 +528,23 @@
             overflow: hidden;
             color: #fff;
             transition: color 0.25s ease;
-            font-size: 0.94rem;
-            line-height: 1.45;
+            font-size: 0.96rem;
+            line-height: 1.4;
             letter-spacing: 0.03em;
         }
+        .song-work {
+            font-size: 0.76rem;
+            color: #cbb584;
+            line-height: 1.35;
+            letter-spacing: 0.03em;
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
         .play-badge {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            width: 30px;
-            height: 30px;
+            width: 28px;
+            height: 28px;
             border-radius: 50%;
             background: linear-gradient(135deg, rgba(194, 154, 91, 0.22), rgba(194, 154, 91, 0.06));
             border: 1px solid rgba(194, 154, 91, 0.55);
@@ -489,7 +552,7 @@
             align-items: center;
             justify-content: center;
             color: #e8d099;
-            font-size: 0.68rem;
+            font-size: 0.64rem;
             padding-left: 2px;
             box-sizing: border-box;
             box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.15);
@@ -505,6 +568,56 @@
             transform: scale(1.1);
             box-shadow: 0 0 15px rgba(212, 175, 55, 0.65);
         }
+        .rail-nav-group { display: inline-flex; align-items: center; gap: 6px; }
+        .rail-arrow-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1px solid rgba(194, 154, 91, 0.42);
+            background: rgba(12, 12, 12, 0.55);
+            color: #e8d099;
+            font-size: 1rem;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .rail-arrow-btn:hover { background: #e0bb43; color: #0a0a0a; border-color: #f3d778; transform: scale(1.06); }
+        .wish-counter-pill {
+            display: none;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 11px;
+            border-radius: 999px;
+            background: rgba(224, 187, 67, 0.16);
+            border: 1px solid rgba(224, 187, 67, 0.55);
+            color: #f3d778;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+        }
+        .wish-counter-pill.is-visible { display: inline-flex; }
+        .karaoke-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 16px 0 14px;
+        }
+        .karaoke-tag {
+            font-size: 0.78rem;
+            color: #e8d099;
+            background: rgba(194, 154, 91, 0.12);
+            border: 1px solid rgba(194, 154, 91, 0.38);
+            border-radius: 999px;
+            padding: 4px 13px;
+            letter-spacing: 0.04em;
+        }
+        .countdown-badge { cursor: pointer; transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .countdown-badge:hover { transform: scale(1.04); }
+        .countdown-badge:active { transform: scale(0.96); }
 
         .next-nav-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
         .next-nav-card {
@@ -655,7 +768,7 @@
             <h1 class="hero-title" style="font-size: 2.8rem;">Otsumami Musical Vol.9</h1>
             <p style="color: #c29a5b; font-size: 1.2rem; margin-bottom: 5px; font-weight: 700;">2027/4/24(土) <span style="font-size: 0.95rem; color: #aaa; font-weight: 300;">※予備日：4/25(日)</span></p>
             <div id="vol9-countdown-wrap"></div>
-            <p style="color: #fff; font-size: 1.02rem; margin-top: 6px;">全22ナンバー予定</p>
+            <p style="color: #fff; font-size: 0.98rem; margin-top: 6px; letter-spacing: 0.08em;">22 Numbers · Open Karaoke</p>
         </div>
     </header>
 
@@ -699,7 +812,12 @@
                         <h2 class="archive-title">Open Karaoke</h2>
                     </div>
                     <div style="text-align: center;">
-                        <p style="font-size: 0.95rem; color: #ddd; margin: 0 0 12px;">本番では、会場の誰でも飛び入りできる「お客様参加型カラオケ企画」も開催予定！<br>観るだけでなく、お気に入りの1曲で一緒にステージを楽しめます。</p>
+                        <p style="font-size: 0.95rem; color: #ddd; margin: 0;">本番では、会場の誰でも飛び入りできる「お客様参加型カラオケ企画」も開催予定！<br>観るだけでなく、お気に入りの1曲で一緒にステージを楽しめます。</p>
+                        <div class="karaoke-tags">
+                            <span class="karaoke-tag">🎤 飛び入りOK</span>
+                            <span class="karaoke-tag">🎶 推し曲歓迎</span>
+                            <span class="karaoke-tag">✨ 観覧のみもOK</span>
+                        </div>
                         <p style="font-size: 0.84rem; color: #aaa; margin: 0;">※曲のリクエスト・エントリー方法は公式Slackにてご案内します。</p>
                     </div>
                 </div>
@@ -710,34 +828,39 @@
                         <h2 class="archive-title">Setlist</h2>
                         <div class="setlist-head-right">
                             <span class="archive-date">22 Numbers · 順不同</span>
+                            <span class="wish-counter-pill" id="vol9-wish-counter">👌 <span id="vol9-wish-count">0</span></span>
                             <button type="button" class="pick-one-btn" id="vol9-pick-one" title="22曲からランダムで1曲ピックアップ">🎲 Pick One</button>
+                            <div class="rail-nav-group">
+                                <button type="button" class="rail-arrow-btn" id="vol9-rail-prev" aria-label="前へスクロール">‹</button>
+                                <button type="button" class="rail-arrow-btn" id="vol9-rail-next" aria-label="次へスクロール">›</button>
+                            </div>
                         </div>
                     </div>
                     <div class="archive-content">
                         <div>
                             <ul class="song-list" id="vol9-song-list">
-                                <li class="song-item"><a href="https://www.youtube.com/results?search_query=It%27s%20Only%20a%20Matter%20of%20Time%20Back%20to%20the%20Future%20Musical" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-left"><span class="song-num">01</span><span class="song-title">It's Only</span></div><span class="play-badge" title="YouTubeで検索">▶</span></a></li>
-                                <li class="song-item"><a href="https://www.youtube.com/results?search_query=Supercalifragilisticexpialidocious%20Mary%20Poppins" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-left"><span class="song-num">02</span><span class="song-title">スパカリ</span></div><span class="play-badge" title="YouTubeで検索">▶</span></a></li>
-                                <li class="song-item"><a href="https://www.youtube.com/results?search_query=%E6%88%91%E3%82%89%E6%81%AF%E7%B5%B6%E3%81%88%E3%81%97%E8%80%85%E3%81%A9%E3%82%82%20%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%AB%E3%83%AB" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-left"><span class="song-num">03</span><span class="song-title">我ら息絶えし者ども</span></div><span class="play-badge" title="YouTubeで検索">▶</span></a></li>
-                                <li class="song-item"><a href="https://www.youtube.com/results?search_query=%E5%90%88%E5%94%B1%20%E6%96%B9%E8%88%9F" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-left"><span class="song-num">04</span><span class="song-title">(合唱)方舟</span></div><span class="play-badge" title="YouTubeで検索">▶</span></a></li>
-                                <li class="song-item"><a href="https://www.youtube.com/results?search_query=Welcome%20to%20the%20Rock%20Come%20From%20Away" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-left"><span class="song-num">05</span><span class="song-title">Welcome to the rock</span></div><span class="play-badge" title="YouTubeで検索">▶</span></a></li>
-                                <li class="song-item"><a href="https://www.youtube.com/results?search_query=Wand%20Dance%20Harry%20Potter%20and%20the%20Cursed%20Child" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-left"><span class="song-num">06</span><span class="song-title">Wand Dance</span></div><span class="play-badge" title="YouTubeで検索">▶</span></a></li>
-                                <li class="song-item"><a href="https://www.youtube.com/results?search_query=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F%E6%98%A0%E7%94%BB%E3%83%A1%E3%83%89%E3%83%AC%E3%83%BC" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-left"><span class="song-num">07</span><span class="song-title">ちいかわ映画メドレー</span></div><span class="play-badge" title="YouTubeで検索">▶</span></a></li>
-                                <li class="song-item"><a href="https://www.youtube.com/results?search_query=%E3%83%8B%E3%83%9B%E3%83%B3%E3%83%8E%E3%83%9F%E3%82%AB%E3%82%BF" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-left"><span class="song-num">08</span><span class="song-title">ニホンノミカタ</span></div><span class="play-badge" title="YouTubeで検索">▶</span></a></li>
-                                <li class="song-item"><a href="https://www.youtube.com/results?search_query=%E7%A7%81%E3%81%98%E3%82%83%E3%83%80%E3%83%A1%E3%81%8B%E3%81%97%E3%82%89%20%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%AB%E3%83%AB" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-left"><span class="song-num">09</span><span class="song-title">私じゃダメかしら？</span></div><span class="play-badge" title="YouTubeで検索">▶</span></a></li>
-                                <li class="song-item"><a href="https://www.youtube.com/results?search_query=%E7%A7%81%E3%81%AF%E4%BD%95%E3%82%82%E8%AD%B2%E3%82%89%E3%81%AA%E3%81%84%20%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%AB%E3%83%AB" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-left"><span class="song-num">10</span><span class="song-title">私は何も譲らない</span></div><span class="play-badge" title="YouTubeで検索">▶</span></a></li>
-                                <li class="song-item"><a href="https://www.youtube.com/results?search_query=%E3%82%BE%E3%82%AF%E3%82%BE%E3%82%AF%20%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%AB%E3%83%AB" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-left"><span class="song-num">11</span><span class="song-title">ゾクゾク</span></div><span class="play-badge" title="YouTubeで検索">▶</span></a></li>
-                                <li class="song-item"><a href="https://www.youtube.com/results?search_query=%E6%81%8B%E3%81%97%E3%81%A6%E3%82%8B%20%E3%83%98%E3%83%A9%E3%82%AF%E3%83%AC%E3%82%B9" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-left"><span class="song-num">12</span><span class="song-title">恋してる</span></div><span class="play-badge" title="YouTubeで検索">▶</span></a></li>
-                                <li class="song-item"><a href="https://www.youtube.com/results?search_query=Popular%20Wicked" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-left"><span class="song-num">13</span><span class="song-title">popular</span></div><span class="play-badge" title="YouTubeで検索">▶</span></a></li>
-                                <li class="song-item"><a href="https://www.youtube.com/results?search_query=Dancing%20Queen%20Mamma%20Mia" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-left"><span class="song-num">14</span><span class="song-title">ダンシング・クイーン</span></div><span class="play-badge" title="YouTubeで検索">▶</span></a></li>
-                                <li class="song-item"><a href="https://www.youtube.com/results?search_query=Moonlight%E3%81%AE%E3%81%9B%E3%81%84%E3%81%AB%E3%81%97%E3%81%A6" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-left"><span class="song-num">15</span><span class="song-title">MoonNightのせいにして</span></div><span class="play-badge" title="YouTubeで検索">▶</span></a></li>
-                                <li class="song-item"><a href="https://www.youtube.com/results?search_query=%E4%BB%8A%E3%82%92%E7%94%9F%E3%81%8D%E3%82%8B%20%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%AB%E3%83%AB" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-left"><span class="song-num">16</span><span class="song-title">今を生きる</span></div><span class="play-badge" title="YouTubeで検索">▶</span></a></li>
-                                <li class="song-item"><a href="https://www.youtube.com/results?search_query=%E3%82%AB%E3%83%95%E3%82%A7%E6%A8%82%E5%9C%92" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-left"><span class="song-num">17</span><span class="song-title">カフェ樂園</span></div><span class="play-badge" title="YouTubeで検索">▶</span></a></li>
-                                <li class="song-item"><a href="https://www.youtube.com/results?search_query=That%27s%20Life%20Frank%20Sinatra" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-left"><span class="song-num">18</span><span class="song-title">That's Life</span></div><span class="play-badge" title="YouTubeで検索">▶</span></a></li>
-                                <li class="song-item"><a href="https://www.youtube.com/results?search_query=Bop%20to%20the%20Top%20High%20School%20Musical" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-left"><span class="song-num">19</span><span class="song-title">Bop to Top</span></div><span class="play-badge" title="YouTubeで検索">▶</span></a></li>
-                                <li class="song-item"><a href="https://www.youtube.com/results?search_query=%E6%89%89%E9%96%8B%E3%81%91%E3%81%A6%20%E3%82%A2%E3%83%8A%E3%81%A8%E9%9B%AA%E3%81%AE%E5%A5%B3%E7%8E%8B" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-left"><span class="song-num">20</span><span class="song-title">扉開けて</span></div><span class="play-badge" title="YouTubeで検索">▶</span></a></li>
-                                <li class="song-item"><a href="https://www.youtube.com/results?search_query=Take%20a%20Hint%20Victorious" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-left"><span class="song-num">21</span><span class="song-title">Take a hint</span></div><span class="play-badge" title="YouTubeで検索">▶</span></a></li>
-                                <li class="song-item"><a href="https://www.youtube.com/results?search_query=%E3%83%8A%E3%83%83%E3%82%B7%E3%83%B3%E3%82%B0%20%E3%82%B3%E3%83%BC%E3%83%A9%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%B3" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-left"><span class="song-num">22</span><span class="song-title">ナッシング</span></div><span class="play-badge" title="YouTubeで検索">▶</span></a></li>
+                                <li class="song-item" data-song-id="01"><a href="https://www.youtube.com/results?search_query=It%27s%20Only%20a%20Matter%20of%20Time%20Back%20to%20the%20Future%20Musical" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-top-row"><span class="song-num">01</span><div class="song-card-actions"><button type="button" class="wish-btn" data-wish-id="01" title="楽しみマーク">👌</button><span class="play-badge" title="YouTubeで検索">▶</span></div></div><div class="song-left"><span class="song-title">It's Only</span><span class="song-work">Back to the Future</span></div></a></li>
+                                <li class="song-item" data-song-id="02"><a href="https://www.youtube.com/results?search_query=Supercalifragilisticexpialidocious%20Mary%20Poppins" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-top-row"><span class="song-num">02</span><div class="song-card-actions"><button type="button" class="wish-btn" data-wish-id="02" title="楽しみマーク">👌</button><span class="play-badge" title="YouTubeで検索">▶</span></div></div><div class="song-left"><span class="song-title">スパカリ</span><span class="song-work">メリー・ポピンズ</span></div></a></li>
+                                <li class="song-item" data-song-id="03"><a href="https://www.youtube.com/results?search_query=%E6%88%91%E3%82%89%E6%81%AF%E7%B5%B6%E3%81%88%E3%81%97%E8%80%85%E3%81%A9%E3%82%82%20%E3%82%A8%E3%83%AA%E3%82%B6%E3%83%99%E3%83%BC%E3%83%88" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-top-row"><span class="song-num">03</span><div class="song-card-actions"><button type="button" class="wish-btn" data-wish-id="03" title="楽しみマーク">👌</button><span class="play-badge" title="YouTubeで検索">▶</span></div></div><div class="song-left"><span class="song-title">我ら息絶えし者ども</span><span class="song-work">エリザベート</span></div></a></li>
+                                <li class="song-item" data-song-id="04"><a href="https://www.youtube.com/results?search_query=%E5%90%88%E5%94%B1%20%E6%96%B9%E8%88%9F%20%E6%9C%A8%E4%B8%8B%E7%89%A7%E5%AD%90" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-top-row"><span class="song-num">04</span><div class="song-card-actions"><button type="button" class="wish-btn" data-wish-id="04" title="楽しみマーク">👌</button><span class="play-badge" title="YouTubeで検索">▶</span></div></div><div class="song-left"><span class="song-title">(合唱)方舟</span><span class="song-work">木下牧子</span></div></a></li>
+                                <li class="song-item" data-song-id="05"><a href="https://www.youtube.com/results?search_query=Welcome%20to%20the%20Rock%20Come%20From%20Away" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-top-row"><span class="song-num">05</span><div class="song-card-actions"><button type="button" class="wish-btn" data-wish-id="05" title="楽しみマーク">👌</button><span class="play-badge" title="YouTubeで検索">▶</span></div></div><div class="song-left"><span class="song-title">Welcome to the rock</span><span class="song-work">Come From Away</span></div></a></li>
+                                <li class="song-item" data-song-id="06"><a href="https://www.youtube.com/results?search_query=Wand%20Dance%20Harry%20Potter%20and%20the%20Cursed%20Child" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-top-row"><span class="song-num">06</span><div class="song-card-actions"><button type="button" class="wish-btn" data-wish-id="06" title="楽しみマーク">👌</button><span class="play-badge" title="YouTubeで検索">▶</span></div></div><div class="song-left"><span class="song-title">Wand Dance</span><span class="song-work">ハリー・ポッターと呪いの子</span></div></a></li>
+                                <li class="song-item" data-song-id="07"><a href="https://www.youtube.com/results?search_query=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F%E6%98%A0%E7%94%BB%E3%83%A1%E3%83%89%E3%83%AC%E3%83%BC" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-top-row"><span class="song-num">07</span><div class="song-card-actions"><button type="button" class="wish-btn" data-wish-id="07" title="楽しみマーク">👌</button><span class="play-badge" title="YouTubeで検索">▶</span></div></div><div class="song-left"><span class="song-title">ちいかわ映画メドレー</span><span class="song-work">ちいかわ</span></div></a></li>
+                                <li class="song-item" data-song-id="08"><a href="https://www.youtube.com/results?search_query=%E3%83%8B%E3%83%9B%E3%83%B3%E3%83%8E%E3%83%9F%E3%82%AB%E3%82%BF%20%E7%9F%A2%E5%B3%B6%E7%BE%8E%E5%AE%B9%E5%AE%A4" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-top-row"><span class="song-num">08</span><div class="song-card-actions"><button type="button" class="wish-btn" data-wish-id="08" title="楽しみマーク">👌</button><span class="play-badge" title="YouTubeで検索">▶</span></div></div><div class="song-left"><span class="song-title">ニホンノミカタ</span><span class="song-work">矢島美容室</span></div></a></li>
+                                <li class="song-item" data-song-id="09"><a href="https://www.youtube.com/results?search_query=%E7%A7%81%E3%81%98%E3%82%83%E3%83%80%E3%83%A1%E3%81%8B%E3%81%97%E3%82%89%20%E3%83%9E%E3%83%89%E3%83%A2%E3%82%A2%E3%82%BC%E3%83%AB%E3%83%A2%E3%83%BC%E3%83%84%E3%82%A1%E3%83%AB%E3%83%88" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-top-row"><span class="song-num">09</span><div class="song-card-actions"><button type="button" class="wish-btn" data-wish-id="09" title="楽しみマーク">👌</button><span class="play-badge" title="YouTubeで検索">▶</span></div></div><div class="song-left"><span class="song-title">私じゃダメかしら？</span><span class="song-work">マドモアゼル・モーツァルト</span></div></a></li>
+                                <li class="song-item" data-song-id="10"><a href="https://www.youtube.com/results?search_query=%E7%A7%81%E3%81%AF%E4%BD%95%E3%82%82%E8%AD%B2%E3%82%89%E3%81%AA%E3%81%84%20%E9%BB%92%E5%9F%B7%E4%BA%8B" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-top-row"><span class="song-num">10</span><div class="song-card-actions"><button type="button" class="wish-btn" data-wish-id="10" title="楽しみマーク">👌</button><span class="play-badge" title="YouTubeで検索">▶</span></div></div><div class="song-left"><span class="song-title">私は何も譲らない</span><span class="song-work">ミュージカル『黒執事』</span></div></a></li>
+                                <li class="song-item" data-song-id="11"><a href="https://www.youtube.com/results?search_query=%E3%82%BE%E3%82%AF%E3%82%BE%E3%82%AF%20%E3%83%95%E3%82%A1%E3%83%B3%E3%83%88%E3%83%A0%E3%82%B7%E3%83%BC%E3%82%BF" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-top-row"><span class="song-num">11</span><div class="song-card-actions"><button type="button" class="wish-btn" data-wish-id="11" title="楽しみマーク">👌</button><span class="play-badge" title="YouTubeで検索">▶</span></div></div><div class="song-left"><span class="song-title">ゾクゾク</span><span class="song-work">ファントムシータ</span></div></a></li>
+                                <li class="song-item" data-song-id="12"><a href="https://www.youtube.com/results?search_query=%E6%81%8B%E3%81%97%E3%81%A6%E3%82%8B%20%E3%83%98%E3%83%A9%E3%82%AF%E3%83%AC%E3%82%B9" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-top-row"><span class="song-num">12</span><div class="song-card-actions"><button type="button" class="wish-btn" data-wish-id="12" title="楽しみマーク">👌</button><span class="play-badge" title="YouTubeで検索">▶</span></div></div><div class="song-left"><span class="song-title">恋してる</span><span class="song-work">ヘラクレス</span></div></a></li>
+                                <li class="song-item" data-song-id="13"><a href="https://www.youtube.com/results?search_query=Popular%20Wicked" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-top-row"><span class="song-num">13</span><div class="song-card-actions"><button type="button" class="wish-btn" data-wish-id="13" title="楽しみマーク">👌</button><span class="play-badge" title="YouTubeで検索">▶</span></div></div><div class="song-left"><span class="song-title">popular</span><span class="song-work">ウィキッド</span></div></a></li>
+                                <li class="song-item" data-song-id="14"><a href="https://www.youtube.com/results?search_query=Dancing%20Queen%20Mamma%20Mia" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-top-row"><span class="song-num">14</span><div class="song-card-actions"><button type="button" class="wish-btn" data-wish-id="14" title="楽しみマーク">👌</button><span class="play-badge" title="YouTubeで検索">▶</span></div></div><div class="song-left"><span class="song-title">ダンシング・クイーン</span><span class="song-work">マンマ・ミーア！</span></div></a></li>
+                                <li class="song-item" data-song-id="15"><a href="https://www.youtube.com/results?search_query=MOON%20NIGHT%E3%81%AE%E3%81%9B%E3%81%84%E3%81%AB%E3%81%97%E3%81%A6%20SideM" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-top-row"><span class="song-num">15</span><div class="song-card-actions"><button type="button" class="wish-btn" data-wish-id="15" title="楽しみマーク">👌</button><span class="play-badge" title="YouTubeで検索">▶</span></div></div><div class="song-left"><span class="song-title">MoonNightのせいにして</span><span class="song-work">アイドルマスター SideM</span></div></a></li>
+                                <li class="song-item" data-song-id="16"><a href="https://www.youtube.com/results?search_query=%E4%BB%8A%E3%82%92%E7%94%9F%E3%81%8D%E3%82%8B%20Play%20a%20Life" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-top-row"><span class="song-num">16</span><div class="song-card-actions"><button type="button" class="wish-btn" data-wish-id="16" title="楽しみマーク">👌</button><span class="play-badge" title="YouTubeで検索">▶</span></div></div><div class="song-left"><span class="song-title">今を生きる</span><span class="song-work">Play a Life</span></div></a></li>
+                                <li class="song-item" data-song-id="17"><a href="https://www.youtube.com/results?search_query=%E3%82%AB%E3%83%95%E3%82%A7%E6%A8%82%E5%9C%92%20%E2%89%A0ME" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-top-row"><span class="song-num">17</span><div class="song-card-actions"><button type="button" class="wish-btn" data-wish-id="17" title="楽しみマーク">👌</button><span class="play-badge" title="YouTubeで検索">▶</span></div></div><div class="song-left"><span class="song-title">カフェ樂園</span><span class="song-work">≠ME</span></div></a></li>
+                                <li class="song-item" data-song-id="18"><a href="https://www.youtube.com/results?search_query=That%27s%20Life%20Frank%20Sinatra" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-top-row"><span class="song-num">18</span><div class="song-card-actions"><button type="button" class="wish-btn" data-wish-id="18" title="楽しみマーク">👌</button><span class="play-badge" title="YouTubeで検索">▶</span></div></div><div class="song-left"><span class="song-title">That's Life</span><span class="song-work">Frank Sinatra</span></div></a></li>
+                                <li class="song-item" data-song-id="19"><a href="https://www.youtube.com/results?search_query=Bop%20to%20the%20Top%20High%20School%20Musical" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-top-row"><span class="song-num">19</span><div class="song-card-actions"><button type="button" class="wish-btn" data-wish-id="19" title="楽しみマーク">👌</button><span class="play-badge" title="YouTubeで検索">▶</span></div></div><div class="song-left"><span class="song-title">Bop to Top</span><span class="song-work">ハイスクール・ミュージカル</span></div></a></li>
+                                <li class="song-item" data-song-id="20"><a href="https://www.youtube.com/results?search_query=%E6%89%89%E9%96%8B%E3%81%91%E3%81%A6%20%E3%82%A2%E3%83%8A%E3%81%A8%E9%9B%AA%E3%81%AE%E5%A5%B3%E7%8E%8B" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-top-row"><span class="song-num">20</span><div class="song-card-actions"><button type="button" class="wish-btn" data-wish-id="20" title="楽しみマーク">👌</button><span class="play-badge" title="YouTubeで検索">▶</span></div></div><div class="song-left"><span class="song-title">扉開けて</span><span class="song-work">アナと雪の女王</span></div></a></li>
+                                <li class="song-item" data-song-id="21"><a href="https://www.youtube.com/results?search_query=Take%20a%20Hint%20Victorious" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-top-row"><span class="song-num">21</span><div class="song-card-actions"><button type="button" class="wish-btn" data-wish-id="21" title="楽しみマーク">👌</button><span class="play-badge" title="YouTubeで検索">▶</span></div></div><div class="song-left"><span class="song-title">Take a hint</span><span class="song-work">Victorious</span></div></a></li>
+                                <li class="song-item" data-song-id="22"><a href="https://www.youtube.com/results?search_query=%E3%83%8A%E3%83%83%E3%82%B7%E3%83%B3%E3%82%B0%20%E3%82%B3%E3%83%BC%E3%83%A9%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%B3" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-top-row"><span class="song-num">22</span><div class="song-card-actions"><button type="button" class="wish-btn" data-wish-id="22" title="楽しみマーク">👌</button><span class="play-badge" title="YouTubeで検索">▶</span></div></div><div class="song-left"><span class="song-title">ナッシング</span><span class="song-work">コーラスライン</span></div></a></li>
                             </ul>
                         </div>
                     </div>
@@ -850,22 +973,27 @@
             else btn.classList.remove('show');
         });
         
-        // Setlist ランダム1曲ピックアップ（遊び心）
+        // Setlist インタラクション（ランダム1曲・楽しみ👌マーク・左右レール操作・カウントダウンスパークル）
         (function() {
             const pickBtn = document.getElementById('vol9-pick-one');
             const list = document.getElementById('vol9-song-list');
-            if (!pickBtn || !list) return;
+            const prevBtn = document.getElementById('vol9-rail-prev');
+            const nextBtn = document.getElementById('vol9-rail-next');
+            const wishCounter = document.getElementById('vol9-wish-counter');
+            const wishCountEl = document.getElementById('vol9-wish-count');
+            const STORAGE_KEY = 'otsumami_vol9_wishes_v1';
             let lastIdx = -1;
 
-            function burstSparkles(x, y) {
+            function burstSparkles(x, y, count) {
                 if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
                 const glyphs = ['✦', '♪', '✨', '👌'];
-                for (let i = 0; i < 7; i++) {
+                const total = count || 7;
+                for (let i = 0; i < total; i++) {
                     const el = document.createElement('span');
                     el.className = 'mini-sparkle';
                     el.textContent = glyphs[i % glyphs.length];
-                    const angle = (Math.PI * 2 * i) / 7 + (Math.random() - 0.5) * 0.4;
-                    const dist = 36 + Math.random() * 28;
+                    const angle = (Math.PI * 2 * i) / total + (Math.random() - 0.5) * 0.4;
+                    const dist = 34 + Math.random() * 28;
                     el.style.left = x + 'px';
                     el.style.top = y + 'px';
                     el.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
@@ -876,22 +1004,82 @@
                 }
             }
 
-            pickBtn.addEventListener('click', function(e) {
-                const items = Array.from(list.querySelectorAll('.song-item'));
-                if (!items.length) return;
-                let idx = Math.floor(Math.random() * items.length);
-                if (items.length > 1 && idx === lastIdx) idx = (idx + 1) % items.length;
-                lastIdx = idx;
+            // カウントダウンバッジのタップ遊び心
+            const countdownWrap = document.getElementById('vol9-countdown-wrap');
+            if (countdownWrap) {
+                countdownWrap.addEventListener('click', (e) => {
+                    const badge = e.target.closest('.countdown-badge');
+                    if (!badge) return;
+                    const rect = badge.getBoundingClientRect();
+                    burstSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 9);
+                });
+            }
 
-                items.forEach(item => item.classList.remove('is-spotlight'));
-                const target = items[idx];
-                void target.offsetWidth;
-                target.classList.add('is-spotlight');
-                target.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            if (!list) return;
 
-                const rect = pickBtn.getBoundingClientRect();
-                burstSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2);
+            // 左右矢印スクロール
+            if (prevBtn) prevBtn.addEventListener('click', () => list.scrollBy({ left: -440, behavior: 'smooth' }));
+            if (nextBtn) nextBtn.addEventListener('click', () => list.scrollBy({ left: 440, behavior: 'smooth' }));
+
+            // 👌 楽しみマークの保存・同期
+            let wishedIds = [];
+            try {
+                const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+                if (Array.isArray(raw)) wishedIds = raw;
+            } catch (_) {}
+
+            function syncWishes() {
+                const set = new Set(wishedIds);
+                list.querySelectorAll('.song-item').forEach(item => {
+                    const id = item.dataset.songId;
+                    const on = set.has(id);
+                    item.classList.toggle('is-wished', on);
+                    const btn = item.querySelector('.wish-btn');
+                    if (btn) btn.classList.toggle('is-picked', on);
+                });
+                if (wishCounter && wishCountEl) {
+                    wishCountEl.textContent = wishedIds.length;
+                    wishCounter.classList.toggle('is-visible', wishedIds.length > 0);
+                }
+            }
+            syncWishes();
+
+            list.addEventListener('click', (e) => {
+                const btn = e.target.closest('.wish-btn');
+                if (!btn) return;
+                e.preventDefault();
+                e.stopPropagation();
+                const id = btn.dataset.wishId;
+                const idx = wishedIds.indexOf(id);
+                if (idx >= 0) {
+                    wishedIds.splice(idx, 1);
+                } else {
+                    wishedIds.push(id);
+                    const rect = btn.getBoundingClientRect();
+                    burstSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 6);
+                }
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(wishedIds)); } catch (_) {}
+                syncWishes();
             });
+
+            if (pickBtn) {
+                pickBtn.addEventListener('click', function() {
+                    const items = Array.from(list.querySelectorAll('.song-item'));
+                    if (!items.length) return;
+                    let idx = Math.floor(Math.random() * items.length);
+                    if (items.length > 1 && idx === lastIdx) idx = (idx + 1) % items.length;
+                    lastIdx = idx;
+
+                    items.forEach(item => item.classList.remove('is-spotlight'));
+                    const target = items[idx];
+                    void target.offsetWidth;
+                    target.classList.add('is-spotlight');
+                    target.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+
+                    const rect = pickBtn.getBoundingClientRect();
+                    burstSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 8);
+                });
+            }
         })();
 
         // Unified Navigation Toggle Logic
