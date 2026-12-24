@@ -455,24 +455,52 @@
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            border-bottom: 1px solid rgba(194, 154, 91, 0.25);
-            padding-bottom: 14px;
-            margin-bottom: 24px;
+            align-items: baseline;
+            gap: 8px 12px;
+            border-bottom: 1px solid rgba(194, 154, 91, 0.24);
+            padding-bottom: 12px;
+            margin-bottom: 22px;
         }
 
         .card-head h2 {
             font-family: 'Cinzel', serif;
-            font-size: 1.65rem;
+            font-size: 1.55rem;
             margin: 0;
             text-align: left;
             font-weight: 700;
         }
 
+        .card-head-sub {
+            font-size: 0.78rem;
+            color: #a89778;
+            letter-spacing: 0.1em;
+        }
+
         .card-center {
             text-align: center;
-            padding: 10px 0 6px;
+            padding: 8px 0 4px;
+        }
+
+        .card-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .digest-frame {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 14px;
+            border: 1px solid rgba(194, 154, 91, 0.35);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+            background: #080808;
+            max-width: 780px;
+            margin: 26px auto 0;
         }
 
         .section-intro {
@@ -482,66 +510,62 @@
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 14px;
-            margin-top: 24px;
+            gap: 12px;
+            margin-top: 22px;
         }
 
         .stat-item {
-            background: linear-gradient(180deg, rgba(24, 20, 16, 0.36) 0%, rgba(12, 11, 10, 0.44) 100%);
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
-            padding: 36px 20px;
-            border: 1px solid rgba(194, 154, 91, 0.25);
-            border-bottom: 3px solid #c29a5b;
+            background: rgba(10, 10, 10, 0.42);
+            padding: 22px 12px 18px;
+            border: 1px solid rgba(194, 154, 91, 0.24);
+            border-bottom: 2px solid #c29a5b;
             text-align: center;
-            transition: all 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
-            border-radius: 16px 16px 8px 8px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(194, 154, 91, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+            border-radius: 12px;
             cursor: pointer;
             position: relative;
         }
 
         .stat-item:hover {
-            transform: translateY(-6px);
-            background: linear-gradient(180deg, rgba(55, 50, 40, 0.75) 0%, rgba(30, 28, 22, 0.85) 100%);
-            border-color: rgba(212, 175, 55, 0.6);
-            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.7), 0 6px 20px rgba(194, 154, 91, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transform: translateY(-4px);
+            background: rgba(28, 22, 14, 0.56);
+            border-color: rgba(224, 187, 67, 0.65);
             opacity: 1;
         }
 
         .stat-item:active {
-            transform: translateY(-2px);
+            transform: translateY(-1px);
         }
 
         .stat-number {
             display: block;
             font-family: 'Cinzel', serif;
-            font-size: clamp(2rem, 3.2vw, 3rem);
-            color: #c29a5b;
+            font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+            color: #e6c677;
             font-weight: 700;
-            text-shadow: 0 0 20px rgba(194, 154, 91, 0.4);
+            text-shadow: 0 0 16px rgba(194, 154, 91, 0.35);
             line-height: 1.2;
             font-variant-numeric: tabular-nums;
         }
 
         .stat-label {
-            font-size: 0.85rem;
-            color: #ccc;
+            font-size: 0.74rem;
+            color: #bbb;
             letter-spacing: 0.12em;
             text-transform: uppercase;
             margin-top: 6px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
+            gap: 5px;
         }
 
         .stat-label::after {
             content: '↗';
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             color: #c29a5b;
             opacity: 0.75;
-            transition: transform 0.3s ease, opacity 0.3s ease;
+            transition: transform 0.25s ease, opacity 0.25s ease;
         }
 
         .stat-item:hover .stat-label::after {
@@ -549,35 +573,13 @@
             opacity: 1;
         }
 
-        .next-card {
-            background: rgba(12, 12, 12, 0.32);
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
-            padding: 80px 40px;
-            border-radius: 24px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            text-align: center;
-            position: relative;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-            overflow: hidden;
-        }
-
-        .next-card::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: linear-gradient(90deg, transparent, #c29a5b, transparent);
-        }
-
         .next-date {
-            font-size: 2.5rem;
-            color: #c29a5b;
-            margin: 20px 0 12px;
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+            color: #e6c677;
+            margin: 6px 0 12px;
             font-weight: 700;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.06em;
         }
 
         .countdown-badge {
@@ -993,15 +995,17 @@
             <div class="glass-card">
                 <div class="card-head">
                     <h2>About Us</h2>
+                    <span class="card-head-sub">団体紹介</span>
                 </div>
                 <div class="intro-text" id="about-desc"
-                    style="text-align: center; color: #ccc; max-width: 720px; margin: 0 auto;">--</div>
+                    style="text-align: center; color: #ddd; max-width: 680px; margin: 0 auto; font-size: 0.96rem;">--</div>
                 <div class="stats-grid" id="stats-container"></div>
                 
-                <div id="yt-main-container" style="margin-top: 36px;"></div>
+                <div id="yt-main-container"></div>
                 
-                <div style="text-align: center; margin-top: 28px;">
+                <div class="card-actions">
                     <a href="https://docs.google.com/forms/d/e/1FAIpQLScchz9AbiB1mQlBYGvO7p5RMJv8FZumpCP144HquiOjxFAJ5g/viewform?usp=sharing&ouid=107683113805178822487" target="_blank" rel="noopener noreferrer" class="btn-gold">Join Us ↗</a>
+                    <a id="digest-playlist-link" href="https://www.youtube.com/playlist?list=PLSGdTZX1FuTRedIPSuT-8rTb7dcCPSDq4" target="_blank" rel="noopener noreferrer" class="btn-ghost">ダイジェスト集 ↗</a>
                 </div>
             </div>
         </div>
@@ -1012,12 +1016,13 @@
             <div class="glass-card">
                 <div class="card-head">
                     <h2>Next</h2>
+                    <span class="card-head-sub">次回公演</span>
                 </div>
                 <div class="card-center">
-                    <h3 id="next-title" style="margin: 0 0 8px;">--</h3>
-                    <div class="next-date" id="next-date" style="margin: 10px 0 12px;">--</div>
+                    <h3 id="next-title" style="margin: 0 0 6px; font-size: 1.15rem;">--</h3>
+                    <div class="next-date" id="next-date">--</div>
                     <div id="next-countdown-wrap"></div>
-                    <p id="next-desc" style="color: #bbb; font-size: 0.95rem; margin: 18px 0 24px;">--</p>
+                    <p id="next-desc" style="color: #bbb; font-size: 0.9rem; margin: 14px 0 22px;">--</p>
                     <a href="#" id="next-link" class="btn-gold">--</a>
                 </div>
             </div>
@@ -1029,9 +1034,10 @@
             <div class="glass-card">
                 <div class="card-head">
                     <h2>YouTube Archives</h2>
+                    <span class="card-head-sub">公式動画</span>
                 </div>
                 <div class="yt-grid" id="yt-container" style="margin-top: 0;"></div>
-                <div class="yt-actions" style="margin: 24px 0 4px;">
+                <div class="card-actions">
                     <a href="archive.html" class="btn-gold">Archive を見る →</a>
                     <a href="https://www.youtube.com/@otsumami_musical" target="_blank" rel="noopener noreferrer" class="btn-ghost">YouTube チャンネル ↗</a>
                 </div>
@@ -1044,6 +1050,7 @@
             <div class="glass-card">
                 <div class="card-head">
                     <h2>2026 Review</h2>
+                    <span class="card-head-sub">年間振り返り</span>
                 </div>
                 <div class="card-center">
                     <div class="review-metrics">
@@ -1057,7 +1064,7 @@
                             <span class="review-metric-label">2026 RELEASES</span>
                         </div>
                     </div>
-                    <p style="color: #bbb; font-size: 0.95rem; margin: 20px 0 24px;">2026年の再生回数・TOPナンバー・年間アワードをまとめました。</p>
+                    <p style="color: #bbb; font-size: 0.9rem; margin: 16px 0 22px;">今年の再生数・アワードまとめ</p>
                     <a href="report2026.html" class="btn-gold">レビューを見る →</a>
                 </div>
             </div>
@@ -1303,11 +1310,12 @@
                 if (data.youtube.main_video) {
                     const mv = data.youtube.main_video;
                     document.getElementById('yt-main-container').innerHTML = `
-                        <div class="yt-item" style="max-width: 800px; margin: 0 auto; border-color: rgba(194,154,91,0.4); box-shadow: 0 15px 40px rgba(194,154,91,0.2);">
-                            <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px;"><iframe loading="lazy" style="position: absolute; top:0; left:0; width:100%; height:100%; border:none;" src="https://www.youtube.com/embed/${mv.embed_id}" allowfullscreen></iframe></div>
-                            <a href="${mv.url}" class="yt-label" target="_blank" rel="noopener noreferrer" style="margin-top:25px; font-size: 1.15rem;">${mv.label}</a>
+                        <div class="digest-frame">
+                            <iframe loading="lazy" style="position: absolute; top:0; left:0; width:100%; height:100%; border:none;" src="https://www.youtube.com/embed/${mv.embed_id}" allowfullscreen></iframe>
                         </div>
                     `;
+                    const plLink = document.getElementById('digest-playlist-link');
+                    if (plLink && mv.url) plLink.href = mv.url;
                 }
 
                 document.getElementById('yt-container').innerHTML = data.youtube.playlists.map(p => {
