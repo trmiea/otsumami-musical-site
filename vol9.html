@@ -591,9 +591,10 @@
             padding: 4px 13px;
             letter-spacing: 0.04em;
         }
-        .countdown-badge { cursor: pointer; transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .countdown-badge { cursor: pointer; transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1); font-variant-numeric: tabular-nums; }
         .countdown-badge:hover { transform: scale(1.04); }
         .countdown-badge:active { transform: scale(0.96); }
+        .countdown-clock { opacity: 0.85; font-size: 0.82rem; letter-spacing: 0.1em; }
         .picks-hint {
             margin: 0 0 10px;
             font-size: 0.78rem;
@@ -792,11 +793,11 @@
         #back-to-top:hover { background: #c29a5b; transform: translateY(-3px); }
 
         @media (max-width: 768px) {
-            section { padding: 80px 0; }
+            section { padding: 14px 0; }
             .hero-title { font-size: 2.2rem !important; }
             h2 { font-size: 1.8rem; }
             .archive-title { font-size: 1.5rem; }
-            .archive-card { padding: 25px; }
+            .archive-card { padding: 24px 20px; }
         }
     </style>
 </head>
@@ -980,29 +981,41 @@
     <div id="back-to-top" aria-label="ページ上部へ戻る" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</div>
 
     <script>
-        // カウントダウンバッジ描画
+        // ライブ・カウントダウンバッジ描画（日＋リアルタイム時分秒）
         (function() {
             const wrap = document.getElementById('vol9-countdown-wrap');
             if (!wrap) return;
-            const targetDate = new Date(2027, 3, 24); // 2027/4/24
-            const now = new Date();
-            const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-            const diffDays = Math.round((targetDate - today) / (1000 * 60 * 60 * 24));
-            if (diffDays > 0) {
-                wrap.innerHTML = `<div class="countdown-badge"><span>✦</span><span>SHOWTIME IN <span id="vol9-countdown-days">0</span> DAYS</span><span>✦</span></div>`;
-                const el = document.getElementById('vol9-countdown-days');
-                if (el) {
+            const targetTime = new Date(2027, 3, 24, 13, 0, 0).getTime(); // 2027/4/24 13:00 JST
+            const nowMs = Date.now();
+            const diffMs = targetTime - nowMs;
+            if (diffMs > 0) {
+                const initDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+                wrap.innerHTML = `<div class="countdown-badge" title="タップでスパークル"><span>✦</span><span>SHOWTIME IN <span id="vol9-countdown-days">0</span> DAYS</span><span class="countdown-clock" id="vol9-countdown-clock"></span><span>✦</span></div>`;
+                const daysEl = document.getElementById('vol9-countdown-days');
+                const clockEl = document.getElementById('vol9-countdown-clock');
+
+                function updateClock() {
+                    const rem = Math.max(0, targetTime - Date.now());
+                    const h = String(Math.floor((rem / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+                    const m = String(Math.floor((rem / (1000 * 60)) % 60)).padStart(2, '0');
+                    const s = String(Math.floor((rem / 1000) % 60)).padStart(2, '0');
+                    if (clockEl) clockEl.textContent = `· ${h}:${m}:${s}`;
+                }
+                updateClock();
+                setInterval(updateClock, 1000);
+
+                if (daysEl) {
                     const start = performance.now();
                     const dur = 1100;
-                    (function tick(now) {
-                        const p = Math.min((now - start) / dur, 1);
+                    (function tick(t) {
+                        const p = Math.min((t - start) / dur, 1);
                         const ease = 1 - Math.pow(1 - p, 4);
-                        el.textContent = Math.round(diffDays * ease).toLocaleString('ja-JP');
+                        daysEl.textContent = Math.round(initDays * ease).toLocaleString('ja-JP');
                         if (p < 1) requestAnimationFrame(tick);
                     })(start);
                 }
-            } else if (diffDays === 0) {
-                wrap.innerHTML = `<div class="countdown-badge"><span>✦</span><span>TODAY IS SHOWTIME!</span><span>✦</span></div>`;
+            } else {
+                wrap.innerHTML = `<div class="countdown-badge"><span>✦</span><span>SHOWTIME!</span><span>✦</span></div>`;
             }
         })();
 
