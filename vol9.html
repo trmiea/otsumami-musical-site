@@ -582,6 +582,102 @@
         .countdown-badge { cursor: pointer; transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1); }
         .countdown-badge:hover { transform: scale(1.04); }
         .countdown-badge:active { transform: scale(0.96); }
+        .picks-hint {
+            margin: 0 0 10px;
+            font-size: 0.78rem;
+            color: #9e8f75;
+            letter-spacing: 0.04em;
+        }
+        .floating-share-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(90px);
+            z-index: 10001;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 50px;
+            background: rgba(14, 12, 10, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(224, 187, 67, 0.6);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.78), 0 0 18px rgba(194, 154, 91, 0.25);
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.28s cubic-bezier(0.165, 0.84, 0.44, 1), opacity 0.25s ease;
+            max-width: calc(100vw - 24px);
+            box-sizing: border-box;
+        }
+        .floating-share-bar.is-visible {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .floating-count {
+            font-family: 'Cinzel', 'Noto Sans JP', serif;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: #ffe58f;
+            padding: 0 6px;
+            white-space: nowrap;
+        }
+        .vol9-pill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 14px;
+            border-radius: 50px;
+            background: rgba(194, 154, 91, 0.14);
+            border: 1px solid rgba(194, 154, 91, 0.48);
+            color: #f3d778 !important;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.22s ease;
+            white-space: nowrap;
+        }
+        .vol9-pill-btn:hover { background: rgba(224, 187, 67, 0.26); border-color: #f3d778; opacity: 1; }
+        .vol9-pill-btn.is-primary {
+            background: linear-gradient(135deg, #e0bb43 0%, #c29a5b 60%, #9a7018 100%);
+            color: #0a0a0a !important;
+            border-color: rgba(255, 235, 170, 0.55);
+        }
+        .vol9-pill-btn.is-primary:hover { filter: brightness(1.08); }
+        .picks-clear-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.08);
+            color: #bbb;
+            font-size: 0.78rem;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+        .picks-clear-btn:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
+        .vol9-toast {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: rgba(15, 15, 15, 0.94);
+            border: 1px solid #c29a5b;
+            color: #f3d778;
+            padding: 11px 22px;
+            border-radius: 50px;
+            font-size: 0.84rem;
+            z-index: 10002;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            white-space: nowrap;
+        }
+        .vol9-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
         .next-nav-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
         .next-nav-card {
@@ -801,6 +897,7 @@
                     </div>
                     <div class="archive-content">
                         <div>
+                            <div class="picks-hint">👌 で楽しみな曲を選んでシェア</div>
                             <ul class="song-list" id="vol9-song-list">
                                 <li class="song-item" data-song-id="01"><a href="https://www.youtube.com/results?search_query=It%27s%20Only%20a%20Matter%20of%20Time%20Back%20to%20the%20Future%20Musical" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-top-row"><span class="song-num">01</span><div class="song-card-actions"><button type="button" class="wish-btn" data-wish-id="01" title="楽しみマーク">👌</button><span class="play-badge" title="YouTubeで検索">▶</span></div></div><div class="song-left"><span class="song-title">It's Only</span><span class="song-work">Back to the Future</span></div></a></li>
                                 <li class="song-item" data-song-id="02"><a href="https://www.youtube.com/results?search_query=Supercalifragilisticexpialidocious%20Mary%20Poppins" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-top-row"><span class="song-num">02</span><div class="song-card-actions"><button type="button" class="wish-btn" data-wish-id="02" title="楽しみマーク">👌</button><span class="play-badge" title="YouTubeで検索">▶</span></div></div><div class="song-left"><span class="song-title">スパカリ</span><span class="song-work">メリー・ポピンズ</span></div></a></li>
@@ -855,6 +952,8 @@
         <p>&copy; 2026–2027 Otsumami Musical | University of Tsukuba ESSA Alumni Network</p>
     </footer>
 
+    <div class="floating-share-bar" id="vol9-floating-bar"></div>
+    <div class="vol9-toast" id="vol9-toast"></div>
     <div id="back-to-top" aria-label="ページ上部へ戻る" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</div>
 
     <script>
@@ -982,12 +1081,36 @@
             if (prevBtn) prevBtn.addEventListener('click', () => list.scrollBy({ left: -440, behavior: 'smooth' }));
             if (nextBtn) nextBtn.addEventListener('click', () => list.scrollBy({ left: 440, behavior: 'smooth' }));
 
-            // 👌 楽しみマークの保存・同期
+            // 👌 楽しみマークの保存・同期・シェアバー
+            const floatingBar = document.getElementById('vol9-floating-bar');
+            const toastEl = document.getElementById('vol9-toast');
             let wishedIds = [];
             try {
                 const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
                 if (Array.isArray(raw)) wishedIds = raw;
             } catch (_) {}
+
+            function showToast(msg) {
+                if (!toastEl) return;
+                toastEl.textContent = msg;
+                toastEl.classList.add('show');
+                clearTimeout(toastEl._t);
+                toastEl._t = setTimeout(() => toastEl.classList.remove('show'), 2200);
+            }
+
+            function buildShareText() {
+                const lines = ['Otsumami Musical Vol.9 (2027/4/24) で楽しみな曲👌'];
+                wishedIds.forEach(id => {
+                    const item = list.querySelector(`.song-item[data-song-id="${id}"]`);
+                    if (!item) return;
+                    const title = (item.querySelector('.song-title')?.textContent || '').trim();
+                    const work = (item.querySelector('.song-work')?.textContent || '').trim();
+                    lines.push(work ? `・${title}（${work}）` : `・${title}`);
+                });
+                lines.push('https://trmiea.github.io/otsumami-musical-site/vol9.html');
+                lines.push('#おつまみミュージカル');
+                return lines.join('\n');
+            }
 
             function syncWishes() {
                 const set = new Set(wishedIds);
@@ -1002,8 +1125,54 @@
                     wishCountEl.textContent = wishedIds.length;
                     wishCounter.classList.toggle('is-visible', wishedIds.length > 0);
                 }
+                if (floatingBar) {
+                    if (wishedIds.length > 0) {
+                        const xUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(buildShareText())}`;
+                        floatingBar.innerHTML = `
+                            <span class="floating-count">👌 ${wishedIds.length}曲</span>
+                            <a class="vol9-pill-btn is-primary" href="${xUrl}" target="_blank" rel="noopener noreferrer">X ↗</a>
+                            <button type="button" class="vol9-pill-btn" id="vol9-share-copy">Share</button>
+                            <button type="button" class="picks-clear-btn" id="vol9-picks-clear" title="選択をクリア" aria-label="選択をクリア">✕</button>
+                        `;
+                        floatingBar.classList.add('is-visible');
+                    } else {
+                        floatingBar.classList.remove('is-visible');
+                    }
+                }
             }
             syncWishes();
+
+            if (floatingBar) {
+                floatingBar.addEventListener('click', async (e) => {
+                    if (e.target.closest('#vol9-picks-clear')) {
+                        wishedIds = [];
+                        try { localStorage.setItem(STORAGE_KEY, '[]'); } catch (_) {}
+                        syncWishes();
+                        showToast('選択をクリアしました');
+                        return;
+                    }
+                    const shareBtn = e.target.closest('#vol9-share-copy');
+                    if (shareBtn) {
+                        const text = buildShareText();
+                        const rect = shareBtn.getBoundingClientRect();
+                        burstSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 7);
+                        if (navigator.share) {
+                            try {
+                                await navigator.share({ title: 'Otsumami Musical Vol.9', text });
+                                return;
+                            } catch (err) {
+                                if (err && err.name === 'AbortError') return;
+                            }
+                        }
+                        try {
+                            await navigator.clipboard.writeText(text);
+                            showToast('楽しみ曲リストをコピーしました 👌');
+                        } catch (_) {
+                            showToast('コピーに失敗しました');
+                        }
+                    }
+                });
+            }
 
             list.addEventListener('click', (e) => {
                 const btn = e.target.closest('.wish-btn');
