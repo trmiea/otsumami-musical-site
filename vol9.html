@@ -776,14 +776,13 @@
         .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
         .fade-in.visible { opacity: 1; transform: translateY(0); }
         @keyframes kotokoto {
-            0% { transform: translateY(10px) scale(0.95) rotate(0deg); }
-            28% { transform: translateY(-5px) scale(1.03) rotate(-2.5deg); }
-            52% { transform: translateY(0px) scale(1) rotate(2.2deg); }
-            74% { transform: translateY(-2px) scale(1.01) rotate(-1.2deg); }
-            100% { transform: translateY(0) scale(1) rotate(0deg); }
+            0% { transform: translateY(5px) rotate(0deg); }
+            35% { transform: translateY(-3px) rotate(-1.2deg); }
+            65% { transform: translateY(0px) rotate(1deg); }
+            100% { transform: translateY(0) rotate(0deg); }
         }
         .is-kotokoto {
-            animation: kotokoto 0.72s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+            animation: kotokoto 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
         .unified-nav .logo img { transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
         .unified-nav .logo:hover img { transform: rotate(-10deg) scale(1.1); }
@@ -1063,22 +1062,17 @@
             else btn.classList.remove('show');
         });
 
-        // Scroll-triggered コトコト button wiggle
+        // Scroll-triggered subtle コトッ nudge (once per CTA button)
         (function() {
             const kotoObs = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
-                        const el = entry.target;
-                        el.classList.remove('is-kotokoto');
-                        void el.offsetWidth;
-                        el.classList.add('is-kotokoto');
+                        entry.target.classList.add('is-kotokoto');
+                        kotoObs.unobserve(entry.target);
                     }
                 });
-            }, { threshold: 0.35 });
-            document.querySelectorAll('.btn-gold-outline, .btn-ghost, .next-nav-card').forEach((el, idx) => {
-                el.style.animationDelay = `${(idx % 3) * 80}ms`;
-                kotoObs.observe(el);
-            });
+            }, { threshold: 0.4 });
+            document.querySelectorAll('.btn-gold-outline').forEach(el => kotoObs.observe(el));
         })();
         
         // Setlist インタラクション（楽しみ👌マーク・左右レール操作・カウントダウンスパークル）
