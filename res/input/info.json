@@ -2,7 +2,8 @@
   "settings": {
     "ga_id": "G-CGHPG04GL2",
     "favicon_path": "./res/input/logo.png",
-    "ogp_image_url": "https://trmiea.github.io/otsumami-musical-site/res/input/ogp.png"
+    "ogp_image_url": "https://trmiea.github.io/otsumami-musical-site/res/input/ogp.png",
+    "vol9_wish_api_url": ""
   },
   "hero": {
     "title": "Otsumami Musical",

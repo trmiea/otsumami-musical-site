@@ -262,9 +262,6 @@
         const logoImg = logoLink.querySelector('img');
 
         const isHomePage = /(?:^|\/)(?:main\.html|index\.html)?$/i.test(window.location.pathname);
-        let tapCount = 0;
-        let resetTimer = null;
-        let navTimer = null;
 
         function popLogo(x, y) {
             if (logoImg) {
@@ -272,7 +269,7 @@
                 void logoImg.offsetWidth;
                 logoImg.classList.add('is-logo-pop');
             }
-            burstSparkles(x, y, 3);
+            burstSparkles(x, y, 5);
         }
 
         logoLink.addEventListener('click', (e) => {
@@ -282,31 +279,12 @@
             }
 
             e.preventDefault();
-            clearTimeout(navTimer);
-            clearTimeout(resetTimer);
-            tapCount += 1;
-
             const rect = (logoImg || logoLink).getBoundingClientRect();
             popLogo(rect.left + rect.width / 2, rect.top + rect.height / 2);
+            triggerCurtainCall();
 
-            if (tapCount >= 5) {
-                tapCount = 0;
-                triggerCurtainCall();
-                return;
-            }
-
-            resetTimer = setTimeout(() => {
-                tapCount = 0;
-            }, 1800);
-
-            if (isHomePage) {
-                if (tapCount === 1) {
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                }
-            } else if (tapCount === 1) {
-                navTimer = setTimeout(() => {
-                    window.location.href = logoLink.getAttribute('href') || 'main.html';
-                }, 380);
+            if (isHomePage && window.scrollY > 40) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
             }
         });
     }
