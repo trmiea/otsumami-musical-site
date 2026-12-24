@@ -85,6 +85,56 @@
                 100% { background-position: 240% center; }
             }
 
+            /* Unified high-contrast, unmistakable buttons across all pages */
+            .btn-gold,
+            .btn-gold-outline,
+            .share-btn.is-primary,
+            .vol9-pill-btn.is-primary,
+            .archive-pill-btn.is-primary {
+                background: linear-gradient(135deg, #fff1ba 0%, #f0c95c 52%, #d8a836 100%) !important;
+                color: #141008 !important;
+                text-shadow: none !important;
+                border: 1px solid rgba(255, 248, 220, 0.85) !important;
+                box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55), 0 0 18px rgba(240, 201, 92, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.8) !important;
+                font-weight: 700 !important;
+            }
+            .btn-gold:hover,
+            .btn-gold-outline:hover,
+            .share-btn.is-primary:hover,
+            .vol9-pill-btn.is-primary:hover,
+            .archive-pill-btn.is-primary:hover {
+                background: linear-gradient(135deg, #fff7d6 0%, #f7d674 52%, #e3b544 100%) !important;
+                color: #0d0a04 !important;
+                box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65), 0 0 26px rgba(247, 214, 116, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.95) !important;
+                opacity: 1 !important;
+            }
+            .btn-ghost,
+            .hero-quick-pill,
+            .share-btn:not(.is-primary),
+            .archive-pill-btn:not(.is-primary),
+            .vol9-pill-btn:not(.is-primary),
+            .otsu-lb-btn {
+                background: rgba(14, 12, 9, 0.82) !important;
+                color: #fff3cc !important;
+                text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6) !important;
+                border: 1.5px solid rgba(235, 198, 96, 0.72) !important;
+                box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 243, 204, 0.14) !important;
+                font-weight: 600 !important;
+            }
+            .btn-ghost:hover,
+            .hero-quick-pill:hover,
+            .share-btn:not(.is-primary):hover,
+            .archive-pill-btn:not(.is-primary):hover,
+            .vol9-pill-btn:not(.is-primary):hover,
+            .otsu-lb-btn:hover:not(:disabled) {
+                background: linear-gradient(135deg, #fff1ba 0%, #e8be4a 100%) !important;
+                color: #141008 !important;
+                text-shadow: none !important;
+                border-color: #fff5d1 !important;
+                box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6), 0 0 20px rgba(240, 201, 92, 0.45) !important;
+                opacity: 1 !important;
+            }
+
             /* Scrolled navbar refinement */
             nav.unified-nav {
                 transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
