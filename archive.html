@@ -574,6 +574,11 @@
             box-shadow: 0 16px 38px rgba(0, 0, 0, 0.65);
             background: #080808;
         }
+        .digest-frame .pick-btn {
+            top: 10px;
+            right: 10px;
+            z-index: 6;
+        }
         .archive-content { display: flex; flex-direction: column; gap: 22px; position: relative; z-index: 1; }
         .song-private-badge {
             position: absolute;
@@ -1214,8 +1219,11 @@
                             if (aNoYt !== bNoYt) return aNoYt - bNoYt;
                             return (viewsMap[bId] || 0) - (viewsMap[aId] || 0);
                         });
-                    const digestId = digestSong ? getYouTubeId(digestSong.youtube_url) : null;
                     const volLabel = vol.id.replace(/^vol/i, 'Vol.');
+                    const digestId = digestSong ? getYouTubeId(digestSong.youtube_url) : null;
+                    const digestPickKey = digestId ? `${vol.id}:${digestId}` : '';
+                    const digestCleanUrl = digestId ? `https://youtu.be/${digestId}` : '';
+                    const safeDigestTitle = String((digestSong && digestSong.title) || `${volLabel} ダイジェスト`).replace(/"/g, '&quot;');
                     
                     return `
                     <div class="archive-card" id="${vol.id}" data-digest-id="${digestId || ''}">
@@ -1233,6 +1241,7 @@
                             ${digestId ? `
                             <div class="digest-frame">
                                 <iframe loading="lazy" style="position: absolute; top:0; left:0; width:100%; height:100%; border:none;" src="https://www.youtube.com/embed/${digestId}" allowfullscreen></iframe>
+                                <button type="button" class="pick-btn" data-pick-key="${digestPickKey}" data-vol-id="${vol.id}" data-vol-label="${volLabel}" data-title="${safeDigestTitle}" data-url="${digestCleanUrl}" title="ダイジェストを追加">👌</button>
                             </div>
                             ` : ''}
 

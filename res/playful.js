@@ -9,6 +9,25 @@
         const style = document.createElement('style');
         style.id = 'otsumami-playful-style';
         style.textContent = `
+            /* Top gold scroll progress bar */
+            .otsu-scroll-progress {
+                position: fixed;
+                top: 0;
+                left: 0;
+                height: 2px;
+                width: 0%;
+                z-index: 10040;
+                background: linear-gradient(90deg, #9a7018 0%, #e0bb43 55%, #fff0b3 100%);
+                box-shadow: 0 0 10px rgba(243, 215, 120, 0.75);
+                pointer-events: none;
+                transition: width 0.08s linear;
+            }
+            /* Subtle theater spotlight following cursor on cards */
+            .glass-card.has-spotlight,
+            .archive-card.has-spotlight,
+            .next-nav-card.has-spotlight {
+                background-image: radial-gradient(360px circle at var(--spot-x, -999px) var(--spot-y, -999px), rgba(224, 187, 67, 0.085), transparent 62%);
+            }
             @keyframes otsuStatBounce {
                 0% { transform: translateY(-2px) scale(1); }
                 40% { transform: translateY(-7px) scale(1.045); }
@@ -56,6 +75,20 @@
                 85% { opacity: 0.9; }
                 100% { transform: translate3d(var(--drift, 30px), 108vh, 0) rotate(var(--spin, 220deg)) scale(1.05); opacity: 0; }
             }
+            .otsu-applause-float {
+                position: fixed;
+                pointer-events: none;
+                z-index: 10060;
+                font-size: 1.05rem;
+                color: #f3d778;
+                text-shadow: 0 0 10px rgba(224, 187, 67, 0.7);
+                animation: otsuApplauseRise 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            }
+            @keyframes otsuApplauseRise {
+                0% { transform: translate(-50%, 0) scale(0.6); opacity: 0; }
+                20% { opacity: 1; }
+                100% { transform: translate(calc(-50% + var(--drift, 0px)), -120px) scale(1.18) rotate(var(--rot, 0deg)); opacity: 0; }
+            }
             .otsu-curtain-toast {
                 position: fixed;
                 left: 50%;
@@ -82,8 +115,23 @@
                 opacity: 1;
                 transform: translate(-50%, 0);
             }
+            footer { cursor: pointer; }
         `;
         document.head.appendChild(style);
+    }
+
+    function showToast(message) {
+        let toast = document.getElementById('otsu-curtain-toast');
+        if (!toast) {
+            toast = document.createElement('div');
+            toast.id = 'otsu-curtain-toast';
+            toast.className = 'otsu-curtain-toast';
+            document.body.appendChild(toast);
+        }
+        toast.textContent = message;
+        requestAnimationFrame(() => toast.classList.add('is-visible'));
+        clearTimeout(toast._hideTimer);
+        toast._hideTimer = setTimeout(() => toast.classList.remove('is-visible'), 2600);
     }
 
     function burstSparkles(x, y, count) {
@@ -106,18 +154,8 @@
         }
     }
 
-    function triggerCurtainCall() {
-        let toast = document.getElementById('otsu-curtain-toast');
-        if (!toast) {
-            toast = document.createElement('div');
-            toast.id = 'otsu-curtain-toast';
-            toast.className = 'otsu-curtain-toast';
-            document.body.appendChild(toast);
-        }
-        toast.textContent = '✦ Encore! Otsumami Musical 👌';
-        requestAnimationFrame(() => toast.classList.add('is-visible'));
-        clearTimeout(toast._hideTimer);
-        toast._hideTimer = setTimeout(() => toast.classList.remove('is-visible'), 2800);
+    function triggerCurtainCall(customMsg) {
+        showToast(customMsg || '✦ Encore! Otsumami Musical 👌');
 
         if (prefersReducedMotion()) return;
         const glyphs = ['✦', '♪', '✨', '👌', '♫'];
@@ -137,6 +175,51 @@
             document.body.appendChild(petal);
             setTimeout(() => petal.remove(), (dur + delay) * 1000 + 200);
         }
+    }
+
+    function initScrollProgressBar() {
+        const bar = document.createElement('div');
+        bar.className = 'otsu-scroll-progress';
+        bar.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(bar);
+
+        let ticking = false;
+        function update() {
+            ticking = false;
+            const doc = document.documentElement;
+            const max = doc.scrollHeight - window.innerHeight;
+            const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+            bar.style.width = pct.toFixed(2) + '%';
+        }
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                ticking = true;
+                requestAnimationFrame(update);
+            }
+        }, { passive: true });
+        update();
+    }
+
+    function initCardSpotlight() {
+        if (prefersReducedMotion()) return;
+        if (window.matchMedia && !window.matchMedia('(hover: hover)').matches) return;
+
+        document.addEventListener('pointermove', (e) => {
+            const card = e.target.closest('.glass-card, .archive-card, .next-nav-card');
+            if (!card) return;
+            const rect = card.getBoundingClientRect();
+            card.classList.add('has-spotlight');
+            card.style.setProperty('--spot-x', (e.clientX - rect.left).toFixed(1) + 'px');
+            card.style.setProperty('--spot-y', (e.clientY - rect.top).toFixed(1) + 'px');
+        }, { passive: true });
+    }
+
+    function initCtaSparkles() {
+        document.addEventListener('pointerdown', (e) => {
+            const btn = e.target.closest('.btn-gold, .btn-gold-outline, .hero-quick-pill');
+            if (!btn) return;
+            burstSparkles(e.clientX, e.clientY, 4);
+        });
     }
 
     function initHomeStatsPlayfulness() {
@@ -228,10 +311,58 @@
         });
     }
 
+    function initFooterApplause() {
+        const footer = document.querySelector('footer');
+        if (!footer) return;
+        let claps = 0;
+        footer.addEventListener('click', (e) => {
+            claps += 1;
+            const glyphs = ['👏', '✦', '♪', '👌'];
+            if (!prefersReducedMotion()) {
+                for (let i = 0; i < 6; i++) {
+                    const el = document.createElement('span');
+                    el.className = 'otsu-applause-float';
+                    el.textContent = glyphs[i % glyphs.length];
+                    el.style.left = (e.clientX + (Math.random() - 0.5) * 90).toFixed(1) + 'px';
+                    el.style.top = (e.clientY - 10).toFixed(1) + 'px';
+                    el.style.setProperty('--drift', ((Math.random() - 0.5) * 60).toFixed(1) + 'px');
+                    el.style.setProperty('--rot', ((Math.random() - 0.5) * 35).toFixed(1) + 'deg');
+                    document.body.appendChild(el);
+                    setTimeout(() => el.remove(), 1250);
+                }
+            }
+            if (claps >= 3) {
+                claps = 0;
+                triggerCurtainCall('👏 Standing Ovation! 👌');
+            } else {
+                showToast('👏 Bravo!');
+            }
+        });
+    }
+
+    function initSecretKeyword() {
+        let buffer = '';
+        document.addEventListener('keydown', (e) => {
+            if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+            if (e.key && e.key.length === 1) {
+                buffer = (buffer + e.key.toLowerCase()).slice(-8);
+                if (buffer === 'otsumami') {
+                    buffer = '';
+                    triggerCurtainCall('✦ Secret Encore! Otsumami Musical 👌');
+                }
+            }
+        });
+    }
+
     function init() {
         injectStyles();
+        initScrollProgressBar();
+        initCardSpotlight();
+        initCtaSparkles();
         initHomeStatsPlayfulness();
         initLogoCurtainCall();
+        initFooterApplause();
+        initSecretKeyword();
     }
 
     if (document.readyState === 'loading') {
