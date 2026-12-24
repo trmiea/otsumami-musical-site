@@ -522,27 +522,35 @@
             top: 6px;
             right: 6px;
             z-index: 3;
-            background: rgba(15, 12, 8, 0.88);
-            border: 1.5px solid #f3d778;
-            color: #ffe58f;
-            width: 28px;
-            height: 28px;
+            background: rgba(15, 12, 8, 0.86);
+            border: 1.5px solid rgba(243, 215, 120, 0.78);
+            width: 30px;
+            height: 30px;
             border-radius: 50%;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             line-height: 1;
             cursor: pointer;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.78), 0 0 8px rgba(243, 215, 120, 0.45);
-            transition: all 0.2s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.78), 0 0 8px rgba(243, 215, 120, 0.4);
+            opacity: 0.85;
+            filter: grayscale(0.45);
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, background 0.2s ease, filter 0.2s ease, opacity 0.2s ease;
         }
-        .pick-btn:hover { border-color: #fff; background: rgba(194, 154, 91, 0.35); transform: scale(1.12); }
+        .pick-btn:hover { border-color: #fff; opacity: 1; filter: none; transform: scale(1.14); }
         .pick-btn.is-picked {
             background: linear-gradient(135deg, #ffe58f, #d4af37);
-            color: #0a0a0a;
             border-color: #fff;
-            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.75), 0 0 12px rgba(255, 229, 143, 0.75);
+            opacity: 1;
+            filter: none;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.75), 0 0 14px rgba(255, 229, 143, 0.85);
+            animation: otsumamiPop 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @keyframes otsumamiPop {
+            0% { transform: scale(0.8); }
+            55% { transform: scale(1.26) rotate(-8deg); }
+            100% { transform: scale(1) rotate(0deg); }
         }
         .digest-frame {
             position: relative;
@@ -878,7 +886,7 @@
                 <button type="button" id="archive-search-clear" class="archive-search-clear" aria-label="検索をクリア">✕</button>
                 <div id="archive-search-status" class="archive-search-status"></div>
             </div>
-            <div class="picks-hint">☆ で出演曲を選んでシェア</div>
+            <div class="picks-hint">👌 で出演曲を選んでシェア</div>
         </div>
     </header>
 
@@ -1069,7 +1077,7 @@
             document.querySelectorAll('.pick-btn').forEach(btn => {
                 const on = pickedKeys.has(btn.dataset.pickKey);
                 btn.classList.toggle('is-picked', on);
-                btn.textContent = on ? '★' : '☆';
+                btn.textContent = '👌';
             });
 
             document.querySelectorAll('[data-copy-vol]').forEach(btn => {
@@ -1088,7 +1096,7 @@
             const shareText = buildGroupedShareText();
             const xHref = `https://twitter.com/intent/tweet?${new URLSearchParams({ text: shareText }).toString()}`;
             bar.innerHTML = `
-                <span class="floating-count">★ ${archivePicks.length}</span>
+                <span class="floating-count">👌 ${archivePicks.length}</span>
                 <a href="${xHref}" target="_blank" rel="noopener noreferrer" class="archive-pill-btn is-primary">X ↗</a>
                 <button type="button" class="archive-pill-btn" id="btn-copy-all-picks">コピー</button>
                 <button type="button" class="picks-clear-btn" id="btn-clear-archive-picks" aria-label="選択をクリア">✕</button>
@@ -1136,7 +1144,7 @@
                     copyTextToClipboard(text, `${volLabel} の出演曲（${volPicks.length}曲）をコピーしました`);
                 } else {
                     const url = `https://trmiea.github.io/otsumami-musical-site/archive.html#${volId}`;
-                    copyTextToClipboard(url, `${volLabel} のリンクをコピーしました（☆で曲も選べます）`);
+                    copyTextToClipboard(url, `${volLabel} のリンクをコピーしました（👌で曲も選べます）`);
                 }
             }
         });
@@ -1210,7 +1218,7 @@
                                                 <div class="song-card-thumb">
                                                     ${thumb ? `<img src="${thumb}" alt="${song.title}" loading="lazy">` : `<div class="song-drive-fallback">▶ VIDEO</div>`}
                                                     <span class="song-num-badge">${trackNum}</span>
-                                                    ${cleanUrl ? `<button type="button" class="pick-btn" data-pick-key="${pickKey}" data-vol-id="${vol.id}" data-vol-label="${volLabel}" data-title="${safeTitle}" data-url="${cleanUrl}" title="出演曲に追加">☆</button>` : ''}
+                                                    ${cleanUrl ? `<button type="button" class="pick-btn" data-pick-key="${pickKey}" data-vol-id="${vol.id}" data-vol-label="${volLabel}" data-title="${safeTitle}" data-url="${cleanUrl}" title="出演曲に追加">👌</button>` : ''}
                                                     ${isPriv ? '<span class="song-private-badge">Private</span>' : ''}
                                                     ${song.youtube_url ? '<span class="thumb-play">▶</span>' : ''}
                                                 </div>
