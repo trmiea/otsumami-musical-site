@@ -289,7 +289,74 @@
             }
         }
 
-        header { padding: 124px 0 32px; text-align: center; background: transparent; }
+        header { padding: 124px 0 32px; text-align: center; background: transparent; position: relative; overflow: hidden; }
+        .stage-sparkles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+        .stage-sparkle-dot {
+            position: absolute;
+            bottom: -10px;
+            font-size: 0.9rem;
+            color: rgba(243, 215, 120, 0.35);
+            animation: stageFloat var(--dur, 10s) linear var(--delay, 0s) infinite;
+        }
+        @keyframes stageFloat {
+            0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.55; }
+            85% { opacity: 0.35; }
+            100% { transform: translateY(-280px) translateX(var(--drift, 16px)) rotate(18deg); opacity: 0; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .stage-sparkle-dot { animation: none; display: none; }
+        }
+        .setlist-head-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .pick-one-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(194, 154, 91, 0.5);
+            background: rgba(194, 154, 91, 0.12);
+            color: #f3d778;
+            font-family: 'Cinzel', 'Noto Sans JP', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            cursor: pointer;
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+        }
+        .pick-one-btn:hover {
+            background: linear-gradient(135deg, #e0bb43, #c29a5b);
+            color: #0a0a0a;
+            border-color: #f3d778;
+            transform: translateY(-2px) scale(1.03);
+        }
+        .pick-one-btn:active { transform: scale(0.96); }
+        .song-item.is-spotlight {
+            background: linear-gradient(90deg, rgba(224, 187, 67, 0.22), rgba(194, 154, 91, 0.06));
+            border-radius: 10px;
+            box-shadow: inset 3px 0 0 #e0bb43, 0 0 20px rgba(224, 187, 67, 0.2);
+            animation: spotlightPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .song-item.is-spotlight .song-title { color: #f3d778; }
+        .song-item.is-spotlight .song-num { color: #f3d778; }
+        @keyframes spotlightPop {
+            0% { transform: scale(0.98); }
+            55% { transform: scale(1.015); }
+            100% { transform: scale(1); }
+        }
+        .mini-sparkle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 0.9rem;
+            color: #f3d778;
+            text-shadow: 0 0 8px rgba(243, 215, 120, 0.8);
+            animation: miniSparkleFly 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes miniSparkleFly {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+            100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.1) rotate(var(--rot)); opacity: 0; }
+        }
         .eyebrow-badge { display: inline-flex; align-items: center; gap: 8px; font-family: 'Cinzel', serif; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.16em; color: #f3d778; background: linear-gradient(135deg, rgba(194, 154, 91, 0.22), rgba(194, 154, 91, 0.06)); border: 1px solid rgba(194, 154, 91, 0.45); padding: 6px 20px; border-radius: 50px; margin-bottom: 16px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45); }
         .hero-title { font-family: 'Cinzel', serif; font-size: 3rem; margin: 0 0 16px; font-weight: 700; letter-spacing: 0.1em; background: linear-gradient(135deg, #f8f2e4 0%, #e0bb43 52%, #c29a5b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: none; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.6)); }
 
@@ -497,7 +564,13 @@
     </nav>
 
     <header class="fade-in" style="padding-bottom: 20px;">
-        <div class="container">
+        <div class="stage-sparkles" aria-hidden="true">
+            <span class="stage-sparkle-dot" style="left:14%; --dur:9s; --delay:0s; --drift:16px;">✦</span>
+            <span class="stage-sparkle-dot" style="left:32%; --dur:11s; --delay:2s; --drift:-14px;">♪</span>
+            <span class="stage-sparkle-dot" style="left:68%; --dur:9.5s; --delay:1s; --drift:18px;">✦</span>
+            <span class="stage-sparkle-dot" style="left:85%; --dur:10.5s; --delay:3.2s; --drift:-16px;">♪</span>
+        </div>
+        <div class="container" style="position: relative; z-index: 1;">
             <div class="eyebrow-badge"><span>✦</span><span>NEXT STAGE</span><span>✦</span></div>
             <h1 class="hero-title" style="font-size: 2.8rem;">Otsumami Musical Vol.9</h1>
             <p style="color: #c29a5b; font-size: 1.2rem; margin-bottom: 5px; font-weight: 700;">2027/4/24(土) <span style="font-size: 0.95rem; color: #aaa; font-weight: 300;">※予備日：4/25(日)</span></p>
@@ -514,7 +587,6 @@
                 <div class="archive-card fade-in" style="border-top: 3px solid #c29a5b; padding: 32px 30px;">
                     <div class="archive-header" style="border-bottom: 1px solid rgba(194,154,91,0.25); margin-bottom: 20px;">
                         <h2 class="archive-title">How to Join</h2>
-                        <div class="archive-date">参加方法</div>
                     </div>
                     <div style="text-align: center;">
                         <p style="font-size: 0.92rem; color: #ccc; margin: 0 0 22px;">参加・観覧の案内は公式Slackで行っています。</p>
@@ -526,7 +598,6 @@
                 <div class="archive-card fade-in" style="border-top: 3px solid #c29a5b; padding: 32px 30px;">
                     <div class="archive-header" style="border-bottom: 1px solid rgba(194,154,91,0.25); margin-bottom: 20px;">
                         <h2 class="archive-title">Event Info</h2>
-                        <div class="archive-date">開催概要</div>
                     </div>
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px;">
                         <div>
@@ -546,7 +617,6 @@
                 <div class="archive-card fade-in" style="border-top: 3px solid #c29a5b; padding: 32px 30px;">
                     <div class="archive-header" style="border-bottom: 1px solid rgba(194,154,91,0.25); margin-bottom: 20px;">
                         <h2 class="archive-title">Open Karaoke</h2>
-                        <div class="archive-date">お客様参加型</div>
                     </div>
                     <div style="text-align: center;">
                         <p style="font-size: 0.95rem; color: #ddd; margin: 0 0 12px;">本番では、会場の誰でも飛び入りできる「お客様参加型カラオケ企画」も開催予定！<br>観るだけでなく、お気に入りの1曲で一緒にステージを楽しめます。</p>
@@ -558,15 +628,14 @@
                 <div class="archive-card fade-in" style="padding: 40px;">
                     <div class="archive-header" style="border-bottom: 1px solid rgba(194,154,91,0.3); margin-bottom: 20px;">
                         <h2 class="archive-title">Setlist</h2>
-                        <div class="archive-date">全22曲（予定）</div>
+                        <div class="setlist-head-right">
+                            <span class="archive-date">22 Numbers · 順不同</span>
+                            <button type="button" class="pick-one-btn" id="vol9-pick-one" title="22曲からランダムで1曲ピックアップ">🎲 Pick One</button>
+                        </div>
                     </div>
                     <div class="archive-content">
-                        <div style="margin-top: 10px;">
-                            <h3 style="text-align: left; font-size: 1.2rem; margin-bottom: 10px; color: #c29a5b; border-bottom: 1px solid rgba(194,154,91,0.3); padding-bottom: 10px;">
-                                予定ナンバー <span style="font-size: 0.9rem; color: #888;">(順不同)</span>
-                            </h3>
-                            
-                            <ul class="song-list">
+                        <div>
+                            <ul class="song-list" id="vol9-song-list">
                                 <li class="song-item"><a href="https://www.youtube.com/results?search_query=It%27s%20Only%20a%20Matter%20of%20Time%20Back%20to%20the%20Future%20Musical" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-left"><span class="song-num">01</span><span class="song-title">It's Only</span></div><span class="play-badge" title="YouTubeで検索">▶</span></a></li>
                                 <li class="song-item"><a href="https://www.youtube.com/results?search_query=Supercalifragilisticexpialidocious%20Mary%20Poppins" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-left"><span class="song-num">02</span><span class="song-title">スパカリ</span></div><span class="play-badge" title="YouTubeで検索">▶</span></a></li>
                                 <li class="song-item"><a href="https://www.youtube.com/results?search_query=%E6%88%91%E3%82%89%E6%81%AF%E7%B5%B6%E3%81%88%E3%81%97%E8%80%85%E3%81%A9%E3%82%82%20%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%AB%E3%83%AB" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-left"><span class="song-num">03</span><span class="song-title">我ら息絶えし者ども</span></div><span class="play-badge" title="YouTubeで検索">▶</span></a></li>
@@ -598,7 +667,6 @@
                 <div class="next-nav-grid fade-in">
                     <a href="archive.html" class="next-nav-card">
                         <div>
-                            <div class="next-nav-eyebrow">Archive</div>
                             <div class="next-nav-title">Performance Archive</div>
                             <div class="next-nav-desc">Vol.1〜Vol.8 の映像・セットリスト</div>
                         </div>
@@ -606,7 +674,6 @@
                     </a>
                     <a href="report2026.html" class="next-nav-card">
                         <div>
-                            <div class="next-nav-eyebrow">2026 Review</div>
                             <div class="next-nav-title">2026 Review</div>
                             <div class="next-nav-desc">2026年のYouTube再生数・ランキング</div>
                         </div>
@@ -703,6 +770,50 @@
             else btn.classList.remove('show');
         });
         
+        // Setlist ランダム1曲ピックアップ（遊び心）
+        (function() {
+            const pickBtn = document.getElementById('vol9-pick-one');
+            const list = document.getElementById('vol9-song-list');
+            if (!pickBtn || !list) return;
+            let lastIdx = -1;
+
+            function burstSparkles(x, y) {
+                if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                const glyphs = ['✦', '♪', '✨', '👌'];
+                for (let i = 0; i < 7; i++) {
+                    const el = document.createElement('span');
+                    el.className = 'mini-sparkle';
+                    el.textContent = glyphs[i % glyphs.length];
+                    const angle = (Math.PI * 2 * i) / 7 + (Math.random() - 0.5) * 0.4;
+                    const dist = 36 + Math.random() * 28;
+                    el.style.left = x + 'px';
+                    el.style.top = y + 'px';
+                    el.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+                    el.style.setProperty('--ty', Math.sin(angle) * dist - 14 + 'px');
+                    el.style.setProperty('--rot', ((Math.random() - 0.5) * 60) + 'deg');
+                    document.body.appendChild(el);
+                    setTimeout(() => el.remove(), 780);
+                }
+            }
+
+            pickBtn.addEventListener('click', function(e) {
+                const items = Array.from(list.querySelectorAll('.song-item'));
+                if (!items.length) return;
+                let idx = Math.floor(Math.random() * items.length);
+                if (items.length > 1 && idx === lastIdx) idx = (idx + 1) % items.length;
+                lastIdx = idx;
+
+                items.forEach(item => item.classList.remove('is-spotlight'));
+                const target = items[idx];
+                void target.offsetWidth;
+                target.classList.add('is-spotlight');
+                target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                const rect = pickBtn.getBoundingClientRect();
+                burstSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2);
+            });
+        })();
+
         // Unified Navigation Toggle Logic
         (function() {
             function initUnifiedNav() {
@@ -737,5 +848,6 @@
             }
         })();
     </script>
+    <script src="res/playful.js" defer></script>
 </body>
 </html>
