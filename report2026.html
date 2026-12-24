@@ -590,7 +590,16 @@
         }
         .chart-scroll { width: 100%; overflow-x: auto; }
         .bar-col { cursor: pointer; }
-        .bar-col rect.bar-fill { transition: opacity 0.18s ease; }
+        .bar-col rect.bar-fill {
+            transition: opacity 0.18s ease;
+            transform-box: fill-box;
+            transform-origin: center bottom;
+            animation: barGrowUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        @keyframes barGrowUp {
+            from { transform: scaleY(0); opacity: 0.25; }
+            to { transform: scaleY(1); opacity: 1; }
+        }
         .bar-col:hover rect.bar-fill { opacity: 0.82; }
 
         /* ==========================================
@@ -1945,7 +1954,7 @@
                                 <span class="cat-ja">${c.label_ja}</span>
                             </div>
                             <div class="cat-row-right">
-                                <span class="cat-inline-stat">${fmtNum(c.views)}回<span>${c.video_count}本</span></span>
+                                <span class="cat-inline-stat"><span class="cat-count-num" data-target="${c.views}" data-suffix="回">0回</span><span><span class="cat-count-num" data-target="${c.video_count}" data-suffix="本">0本</span></span></span>
                                 ${c.playlist_url ? `<a class="cat-pl-pill" href="${c.playlist_url}" target="_blank" rel="noopener noreferrer">再生リスト ↗</a>` : ''}
                             </div>
                         </div>
@@ -1953,6 +1962,35 @@
                     </div>
                 `;
             }).join('');
+
+            const runCatCounts = () => {
+                section.querySelectorAll('.cat-count-num').forEach(el => {
+                    const target = Number(el.dataset.target || 0);
+                    const suffix = el.dataset.suffix || '';
+                    const startTime = performance.now();
+                    const dur = 850;
+                    (function tick(now) {
+                        const p = Math.min((now - startTime) / dur, 1);
+                        const ease = 1 - Math.pow(1 - p, 4);
+                        el.textContent = fmtNum(target * ease) + suffix;
+                        if (p < 1) requestAnimationFrame(tick);
+                    })(startTime);
+                });
+            };
+            if (section.dataset.animatedOnce) {
+                runCatCounts();
+            } else {
+                const catObs = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            section.dataset.animatedOnce = 'true';
+                            runCatCounts();
+                            catObs.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.15 });
+                catObs.observe(section);
+            }
         }
 
         function renderRanking() {

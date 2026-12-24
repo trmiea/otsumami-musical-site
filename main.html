@@ -1121,7 +1121,20 @@
             const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
             const diffDays = Math.round((targetDate - today) / (1000 * 60 * 60 * 24));
             if (diffDays > 0) {
-                wrap.innerHTML = `<div class="countdown-badge"><span>✦</span><span>SHOWTIME IN ${diffDays} DAYS</span><span>✦</span></div>`;
+                wrap.innerHTML = `<div class="countdown-badge"><span>✦</span><span>SHOWTIME IN <span id="next-countdown-days" data-target-val="${diffDays}">0</span> DAYS</span><span>✦</span></div>`;
+                const daysEl = document.getElementById('next-countdown-days');
+                if (daysEl) {
+                    const cdObs = new IntersectionObserver((entries) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                daysEl.dataset.inView = 'true';
+                                animateCountUp(daysEl, diffDays, 1200);
+                                cdObs.unobserve(entry.target);
+                            }
+                        });
+                    }, { threshold: 0.2 });
+                    cdObs.observe(wrap);
+                }
                 const heroPill = document.getElementById('hero-vol9-pill');
                 if (heroPill) heroPill.textContent = `✦ Vol.9: 2027.04.24（あと${diffDays}日） →`;
             } else if (diffDays === 0) {
@@ -1225,10 +1238,27 @@
                         const c2026 = rep?.scopes?.['2026']?.combined?.uploads?.count;
                         const rViewsEl = document.getElementById('review-2026-views');
                         const rVidsEl = document.getElementById('review-2026-videos');
-                        if (rViewsEl && v2026) rViewsEl.textContent = Math.round(v2026).toLocaleString('ja-JP');
-                        if (rVidsEl && c2026) rVidsEl.textContent = Math.round(c2026).toLocaleString('ja-JP');
+                        if (rViewsEl && v2026) animateCountUp(rViewsEl, Math.round(v2026));
+                        if (rVidsEl && c2026) animateCountUp(rVidsEl, Math.round(c2026));
                     })
                     .catch(() => {});
+
+                // 2026 Review セクションのカウントアップもスクロール連動
+                const reviewSec = document.getElementById('annual-review');
+                if (reviewSec) {
+                    const revObs = new IntersectionObserver((entries) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                reviewSec.querySelectorAll('.review-metric-num').forEach(numEl => {
+                                    numEl.dataset.inView = 'true';
+                                    if (numEl.dataset.targetVal) animateCountUp(numEl, numEl.dataset.targetVal, 1300);
+                                });
+                                revObs.unobserve(entry.target);
+                            }
+                        });
+                    }, { threshold: 0.2 });
+                    revObs.observe(reviewSec);
+                }
 
                 // スクロール時に統計数字のカウントアップを開始
                 const statsContainerEl = document.getElementById('stats-container');

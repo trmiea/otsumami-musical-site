@@ -617,7 +617,18 @@
             const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
             const diffDays = Math.round((targetDate - today) / (1000 * 60 * 60 * 24));
             if (diffDays > 0) {
-                wrap.innerHTML = `<div class="countdown-badge"><span>✦</span><span>SHOWTIME IN ${diffDays} DAYS</span><span>✦</span></div>`;
+                wrap.innerHTML = `<div class="countdown-badge"><span>✦</span><span>SHOWTIME IN <span id="vol9-countdown-days">0</span> DAYS</span><span>✦</span></div>`;
+                const el = document.getElementById('vol9-countdown-days');
+                if (el) {
+                    const start = performance.now();
+                    const dur = 1100;
+                    (function tick(now) {
+                        const p = Math.min((now - start) / dur, 1);
+                        const ease = 1 - Math.pow(1 - p, 4);
+                        el.textContent = Math.round(diffDays * ease).toLocaleString('ja-JP');
+                        if (p < 1) requestAnimationFrame(tick);
+                    })(start);
+                }
             } else if (diffDays === 0) {
                 wrap.innerHTML = `<div class="countdown-badge"><span>✦</span><span>TODAY IS SHOWTIME!</span><span>✦</span></div>`;
             }
