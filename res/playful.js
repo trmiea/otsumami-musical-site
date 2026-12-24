@@ -4,6 +4,46 @@
     const prefersReducedMotion = () =>
         window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    const VOL9_SONGS = [
+        { title: "It's Only", work: "Back to the Future", url: "https://www.youtube.com/results?search_query=It%27s%20Only%20a%20Matter%20of%20Time%20Back%20to%20the%20Future%20Musical" },
+        { title: "スパカリ", work: "メリー・ポピンズ", url: "https://www.youtube.com/results?search_query=Supercalifragilisticexpialidocious%20Mary%20Poppins" },
+        { title: "我ら息絶えし者ども", work: "エリザベート", url: "https://www.youtube.com/results?search_query=%E6%88%91%E3%82%89%E6%81%AF%E7%B5%B6%E3%81%88%E3%81%97%E8%80%85%E3%81%A9%E3%82%82%20%E3%82%A8%E3%83%AA%E3%82%B6%E3%83%99%E3%83%BC%E3%83%88" },
+        { title: "(合唱)方舟", work: "木下牧子", url: "https://www.youtube.com/results?search_query=%E5%90%88%E5%94%B1%20%E6%96%B9%E8%88%9F%20%E6%9C%A8%E4%B8%8B%E7%89%A7%E5%AD%90" },
+        { title: "Welcome to the rock", work: "Come From Away", url: "https://www.youtube.com/results?search_query=Welcome%20to%20the%20Rock%20Come%20From%20Away" },
+        { title: "Wand Dance", work: "ハリー・ポッターと呪いの子", url: "https://www.youtube.com/results?search_query=Wand%20Dance%20Harry%20Potter%20and%20the%20Cursed%20Child" },
+        { title: "ちいかわ映画メドレー", work: "ちいかわ", url: "https://www.youtube.com/results?search_query=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F%E6%98%A0%E7%94%BB%E3%83%A1%E3%83%89%E3%83%AC%E3%83%BC" },
+        { title: "ニホンノミカタ", work: "矢島美容室", url: "https://www.youtube.com/results?search_query=%E3%83%8B%E3%83%9B%E3%83%B3%E3%83%8E%E3%83%9F%E3%82%AB%E3%82%BF%20%E7%9F%A2%E5%B3%B6%E7%BE%8E%E5%AE%B9%E5%AE%A4" },
+        { title: "私じゃダメかしら？", work: "マドモアゼル・モーツァルト", url: "https://www.youtube.com/results?search_query=%E7%A7%81%E3%81%98%E3%82%83%E3%83%80%E3%83%A1%E3%81%8B%E3%81%97%E3%82%89%20%E3%83%9E%E3%83%89%E3%83%A2%E3%82%A2%E3%82%BC%E3%83%AB%E3%83%A2%E3%83%BC%E3%83%84%E3%82%A1%E3%83%AB%E3%83%88" },
+        { title: "私は何も譲らない", work: "ミュージカル『黒執事』", url: "https://www.youtube.com/results?search_query=%E7%A7%81%E3%81%AF%E4%BD%95%E3%82%82%E8%AD%B2%E3%82%89%E3%81%AA%E3%81%84%20%E9%BB%92%E5%9F%B7%E4%BA%8B" },
+        { title: "ゾクゾク", work: "ファントムシータ", url: "https://www.youtube.com/results?search_query=%E3%82%BE%E3%82%AF%E3%82%BE%E3%82%AF%20%E3%83%95%E3%82%A1%E3%83%B3%E3%83%88%E3%83%A0%E3%82%B7%E3%83%BC%E3%82%BF" },
+        { title: "恋してる", work: "ヘラクレス", url: "https://www.youtube.com/results?search_query=%E6%81%8B%E3%81%97%E3%81%A6%E3%82%8B%20%E3%83%98%E3%83%A9%E3%82%AF%E3%83%AC%E3%82%B9" },
+        { title: "popular", work: "ウィキッド", url: "https://www.youtube.com/results?search_query=Popular%20Wicked" },
+        { title: "ダンシング・クイーン", work: "マンマ・ミーア！", url: "https://www.youtube.com/results?search_query=Dancing%20Queen%20Mamma%20Mia" },
+        { title: "MoonNightのせいにして", work: "アイドルマスター SideM", url: "https://www.youtube.com/results?search_query=MOON%20NIGHT%E3%81%AE%E3%81%9B%E3%81%84%E3%81%AB%E3%81%97%E3%81%A6%20SideM" },
+        { title: "今を生きる", work: "Play a Life", url: "https://www.youtube.com/results?search_query=%E4%BB%8A%E3%82%92%E7%94%9F%E3%81%8D%E3%82%8B%20Play%20a%20Life" },
+        { title: "カフェ樂園", work: "≠ME", url: "https://www.youtube.com/results?search_query=%E3%82%AB%E3%83%95%E3%82%A7%E6%A8%82%E5%9C%92%20%E2%89%A0ME" },
+        { title: "That's Life", work: "Frank Sinatra", url: "https://www.youtube.com/results?search_query=That%27s%20Life%20Frank%20Sinatra" },
+        { title: "Bop to Top", work: "ハイスクール・ミュージカル", url: "https://www.youtube.com/results?search_query=Bop%20to%20the%20Top%20High%20School%20Musical" },
+        { title: "扉開けて", work: "アナと雪の女王", url: "https://www.youtube.com/results?search_query=%E6%89%89%E9%96%8B%E3%81%91%E3%81%A6%20%E3%82%A2%E3%83%8A%E3%81%A8%E9%9B%AA%E3%81%AE%E5%A5%B3%E7%8E%8B" },
+        { title: "Take a hint", work: "Victorious", url: "https://www.youtube.com/results?search_query=Take%20a%20Hint%20Victorious" },
+        { title: "ナッシング", work: "コーラスライン", url: "https://www.youtube.com/results?search_query=%E3%83%8A%E3%83%83%E3%82%B7%E3%83%B3%E3%82%B0%20%E3%82%B3%E3%83%BC%E3%83%A9%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%B3" }
+    ];
+
+    function extractYouTubeId(url) {
+        if (!url) return null;
+        if (/youtube\.com\/(results|playlist|channel|@)/i.test(url)) return null;
+        const m = String(url).match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|shorts\/|watch\?v=|watch\?.+&v=))([\w-]{11})/);
+        return m ? m[1] : null;
+    }
+
+    function escapeHtml(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
     function injectStyles() {
         if (document.getElementById('otsumami-playful-style')) return;
         const style = document.createElement('style');
@@ -55,6 +95,55 @@
                 box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
             }
 
+            /* Nav search button (desktop & mobile) */
+            .otsu-nav-right-controls {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+            }
+            .otsu-search-trigger {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                height: 34px;
+                padding: 0 11px;
+                border-radius: 999px;
+                border: 1px solid rgba(194, 154, 91, 0.4);
+                background: rgba(18, 16, 12, 0.55);
+                color: #e8d099;
+                cursor: pointer;
+                font-family: 'Noto Sans JP', sans-serif;
+                font-size: 0.78rem;
+                transition: all 0.22s ease;
+            }
+            .otsu-search-trigger:hover {
+                border-color: #f3d778;
+                background: rgba(194, 154, 91, 0.2);
+                color: #fff;
+            }
+            .otsu-search-trigger svg {
+                width: 15px;
+                height: 15px;
+                stroke: currentColor;
+                fill: none;
+                stroke-width: 2;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+            .otsu-search-kbd {
+                font-family: 'Cinzel', sans-serif;
+                font-size: 0.65rem;
+                color: #a89778;
+                border: 1px solid rgba(194, 154, 91, 0.3);
+                border-radius: 4px;
+                padding: 1px 5px;
+                letter-spacing: 0.04em;
+            }
+            @media (max-width: 768px) {
+                .otsu-search-kbd { display: none; }
+                .otsu-search-trigger { padding: 0 9px; height: 32px; }
+            }
+
             /* Top gold scroll progress bar */
             .otsu-scroll-progress {
                 position: fixed;
@@ -76,7 +165,7 @@
                 background-image: radial-gradient(380px circle at var(--spot-x, -999px) var(--spot-y, -999px), rgba(224, 187, 67, 0.075), transparent 64%);
             }
 
-            /* Refined horizontal rail edge mask (subtle cue that more songs exist) */
+            /* Refined horizontal rail edge mask */
             .song-list,
             .song-rail {
                 -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10px, #000 calc(100% - 26px), transparent 100%);
@@ -97,6 +186,258 @@
             @keyframes otsuLivePulse {
                 0%, 100% { opacity: 1; transform: scale(1); }
                 50% { opacity: 0.45; transform: scale(0.78); }
+            }
+
+            /* Theater Lightbox Modal */
+            .otsu-modal-backdrop {
+                position: fixed;
+                inset: 0;
+                z-index: 10100;
+                background: rgba(4, 4, 4, 0.84);
+                backdrop-filter: blur(14px);
+                -webkit-backdrop-filter: blur(14px);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 18px;
+                box-sizing: border-box;
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.25s ease;
+            }
+            .otsu-modal-backdrop.is-open {
+                opacity: 1;
+                pointer-events: auto;
+            }
+            .otsu-lightbox-panel {
+                width: 100%;
+                max-width: 920px;
+                background: rgba(14, 12, 10, 0.96);
+                border: 1px solid rgba(224, 187, 67, 0.42);
+                border-radius: 18px;
+                overflow: hidden;
+                box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85), 0 0 36px rgba(194, 154, 91, 0.16);
+                transform: translateY(14px) scale(0.98);
+                transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+            .otsu-modal-backdrop.is-open .otsu-lightbox-panel {
+                transform: translateY(0) scale(1);
+            }
+            .otsu-lightbox-head {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                padding: 14px 18px;
+                border-bottom: 1px solid rgba(194, 154, 91, 0.22);
+            }
+            .otsu-lightbox-meta {
+                min-width: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+            }
+            .otsu-lightbox-vol {
+                font-family: 'Cinzel', serif;
+                font-size: 0.72rem;
+                color: #c29a5b;
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+            }
+            .otsu-lightbox-title {
+                font-size: 1rem;
+                font-weight: 700;
+                color: #fff;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .otsu-lightbox-close {
+                width: 34px;
+                height: 34px;
+                border-radius: 50%;
+                border: 1px solid rgba(255, 255, 255, 0.18);
+                background: rgba(255, 255, 255, 0.06);
+                color: #ddd;
+                font-size: 0.95rem;
+                cursor: pointer;
+                flex-shrink: 0;
+                transition: all 0.2s ease;
+            }
+            .otsu-lightbox-close:hover {
+                background: rgba(224, 187, 67, 0.25);
+                border-color: #f3d778;
+                color: #fff;
+            }
+            .otsu-lightbox-video {
+                position: relative;
+                width: 100%;
+                padding-bottom: 56.25%;
+                background: #000;
+            }
+            .otsu-lightbox-video iframe {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                border: none;
+            }
+            .otsu-lightbox-foot {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 10px;
+                padding: 12px 18px;
+                border-top: 1px solid rgba(194, 154, 91, 0.2);
+            }
+            .otsu-lb-nav {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+            }
+            .otsu-lb-btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                padding: 6px 14px;
+                border-radius: 999px;
+                border: 1px solid rgba(194, 154, 91, 0.45);
+                background: rgba(194, 154, 91, 0.12);
+                color: #f3d778 !important;
+                font-size: 0.8rem;
+                font-weight: 600;
+                text-decoration: none;
+                cursor: pointer;
+                transition: all 0.2s ease;
+            }
+            .otsu-lb-btn:hover:not(:disabled) {
+                background: linear-gradient(135deg, #e0bb43, #c29a5b);
+                color: #0a0a0a !important;
+                border-color: #f3d778;
+                opacity: 1;
+            }
+            .otsu-lb-btn:disabled {
+                opacity: 0.35;
+                cursor: not-allowed;
+            }
+
+            /* Global Song Search Modal (Vol.1-9) */
+            .otsu-search-panel {
+                width: 100%;
+                max-width: 640px;
+                max-height: 82vh;
+                display: flex;
+                flex-direction: column;
+                background: rgba(14, 12, 10, 0.96);
+                border: 1px solid rgba(224, 187, 67, 0.45);
+                border-radius: 18px;
+                overflow: hidden;
+                box-shadow: 0 24px 64px rgba(0, 0, 0, 0.88), 0 0 36px rgba(194, 154, 91, 0.16);
+                transform: translateY(-10px) scale(0.98);
+                transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+            .otsu-modal-backdrop.is-open .otsu-search-panel {
+                transform: translateY(0) scale(1);
+            }
+            .otsu-search-head {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 14px 18px;
+                border-bottom: 1px solid rgba(194, 154, 91, 0.24);
+            }
+            .otsu-search-input {
+                flex: 1;
+                background: transparent;
+                border: none;
+                outline: none;
+                color: #fff;
+                font-family: 'Noto Sans JP', sans-serif;
+                font-size: 1rem;
+                letter-spacing: 0.03em;
+            }
+            .otsu-search-input::placeholder { color: #8c7e65; }
+            .otsu-search-body {
+                overflow-y: auto;
+                padding: 12px 14px 16px;
+                flex: 1;
+            }
+            .otsu-search-chips {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+                padding: 6px 4px 10px;
+            }
+            .otsu-search-chip {
+                padding: 5px 12px;
+                border-radius: 999px;
+                border: 1px solid rgba(194, 154, 91, 0.4);
+                background: rgba(194, 154, 91, 0.1);
+                color: #e8d099;
+                font-size: 0.78rem;
+                cursor: pointer;
+                transition: all 0.2s ease;
+            }
+            .otsu-search-chip:hover {
+                background: #e0bb43;
+                color: #0a0a0a;
+                border-color: #f3d778;
+            }
+            .otsu-search-status {
+                font-size: 0.74rem;
+                color: #9e8f75;
+                padding: 0 6px 8px;
+                letter-spacing: 0.05em;
+            }
+            .otsu-search-item {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                padding: 10px 12px;
+                border-radius: 10px;
+                color: inherit;
+                text-decoration: none;
+                cursor: pointer;
+                transition: background 0.18s ease, transform 0.18s ease;
+            }
+            .otsu-search-item:hover {
+                background: rgba(194, 154, 91, 0.15);
+                transform: translateX(3px);
+                opacity: 1;
+            }
+            .otsu-search-item-main {
+                min-width: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+            }
+            .otsu-search-item-title {
+                color: #fff;
+                font-size: 0.92rem;
+                font-weight: 600;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .otsu-search-item-sub {
+                color: #bfa97a;
+                font-size: 0.76rem;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .otsu-search-badge {
+                font-family: 'Cinzel', serif;
+                font-size: 0.68rem;
+                font-weight: 700;
+                color: #f3d778;
+                border: 1px solid rgba(194, 154, 91, 0.45);
+                background: rgba(194, 154, 91, 0.12);
+                border-radius: 999px;
+                padding: 2px 9px;
+                flex-shrink: 0;
             }
 
             /* Stat card bounce */
@@ -126,7 +467,7 @@
             .otsu-sparkle-pop {
                 position: fixed;
                 pointer-events: none;
-                z-index: 10050;
+                z-index: 10150;
                 font-size: 0.9rem;
                 color: #f3d778;
                 text-shadow: 0 0 8px rgba(243, 215, 120, 0.8);
@@ -142,7 +483,7 @@
                 position: fixed;
                 top: -32px;
                 pointer-events: none;
-                z-index: 10060;
+                z-index: 10160;
                 color: #f3d778;
                 text-shadow: 0 0 10px rgba(224, 187, 67, 0.75);
                 animation: otsuCurtainFall var(--dur, 2.8s) cubic-bezier(0.22, 0.61, 0.36, 1) var(--delay, 0s) forwards;
@@ -158,7 +499,7 @@
             .otsu-applause-float {
                 position: fixed;
                 pointer-events: none;
-                z-index: 10060;
+                z-index: 10160;
                 font-size: 1.02rem;
                 color: #f3d778;
                 text-shadow: 0 0 10px rgba(224, 187, 67, 0.7);
@@ -176,7 +517,7 @@
                 left: 50%;
                 bottom: 28px;
                 transform: translate(-50%, 16px);
-                z-index: 10070;
+                z-index: 10170;
                 padding: 10px 22px;
                 border-radius: 999px;
                 background: rgba(12, 10, 8, 0.92);
@@ -268,6 +609,359 @@
         }
     }
 
+    /* ==========================================
+       THEATER LIGHTBOX PLAYER
+    ========================================== */
+    let lightboxState = { items: [], index: 0 };
+    let lightboxEl = null;
+
+    function ensureLightbox() {
+        if (lightboxEl) return lightboxEl;
+        const wrap = document.createElement('div');
+        wrap.className = 'otsu-modal-backdrop';
+        wrap.id = 'otsu-theater-lightbox';
+        wrap.innerHTML = `
+            <div class="otsu-lightbox-panel" role="dialog" aria-modal="true" aria-label="動画プレイヤー">
+                <div class="otsu-lightbox-head">
+                    <div class="otsu-lightbox-meta">
+                        <span class="otsu-lightbox-vol" id="otsu-lb-vol"></span>
+                        <span class="otsu-lightbox-title" id="otsu-lb-title"></span>
+                    </div>
+                    <button type="button" class="otsu-lightbox-close" id="otsu-lb-close" aria-label="閉じる">✕</button>
+                </div>
+                <div class="otsu-lightbox-video" id="otsu-lb-video"></div>
+                <div class="otsu-lightbox-foot">
+                    <div class="otsu-lb-nav">
+                        <button type="button" class="otsu-lb-btn" id="otsu-lb-prev">‹ 前の曲</button>
+                        <button type="button" class="otsu-lb-btn" id="otsu-lb-next">次の曲 ›</button>
+                    </div>
+                    <a class="otsu-lb-btn" id="otsu-lb-yt" href="#" target="_blank" rel="noopener noreferrer">YouTube で開く ↗</a>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(wrap);
+
+        wrap.addEventListener('click', (e) => {
+            if (e.target === wrap) closeLightbox();
+        });
+        wrap.querySelector('#otsu-lb-close').addEventListener('click', closeLightbox);
+        wrap.querySelector('#otsu-lb-prev').addEventListener('click', () => stepLightbox(-1));
+        wrap.querySelector('#otsu-lb-next').addEventListener('click', () => stepLightbox(1));
+
+        lightboxEl = wrap;
+        return wrap;
+    }
+
+    function renderLightboxCurrent() {
+        if (!lightboxEl || !lightboxState.items.length) return;
+        const item = lightboxState.items[lightboxState.index];
+        if (!item) return;
+        lightboxEl.querySelector('#otsu-lb-vol').textContent = item.sub || 'Otsumami Musical';
+        lightboxEl.querySelector('#otsu-lb-title').textContent = item.title || 'Performance Video';
+        lightboxEl.querySelector('#otsu-lb-yt').href = item.url || `https://youtu.be/${item.ytId}`;
+        lightboxEl.querySelector('#otsu-lb-video').innerHTML =
+            `<iframe src="https://www.youtube.com/embed/${item.ytId}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+
+        const prevBtn = lightboxEl.querySelector('#otsu-lb-prev');
+        const nextBtn = lightboxEl.querySelector('#otsu-lb-next');
+        const hasMulti = lightboxState.items.length > 1;
+        prevBtn.style.display = hasMulti ? 'inline-flex' : 'none';
+        nextBtn.style.display = hasMulti ? 'inline-flex' : 'none';
+        prevBtn.disabled = lightboxState.index <= 0;
+        nextBtn.disabled = lightboxState.index >= lightboxState.items.length - 1;
+    }
+
+    function openLightbox(items, startIndex) {
+        if (!items || !items.length) return;
+        ensureLightbox();
+        lightboxState = { items, index: Math.max(0, Math.min(startIndex || 0, items.length - 1)) };
+        renderLightboxCurrent();
+        document.body.style.overflow = 'hidden';
+        requestAnimationFrame(() => lightboxEl.classList.add('is-open'));
+    }
+
+    function stepLightbox(delta) {
+        const nextIdx = lightboxState.index + delta;
+        if (nextIdx < 0 || nextIdx >= lightboxState.items.length) return;
+        lightboxState.index = nextIdx;
+        renderLightboxCurrent();
+    }
+
+    function closeLightbox() {
+        if (!lightboxEl || !lightboxEl.classList.contains('is-open')) return;
+        lightboxEl.classList.remove('is-open');
+        lightboxEl.querySelector('#otsu-lb-video').innerHTML = '';
+        document.body.style.overflow = '';
+    }
+
+    function initLightboxInterceptor() {
+        document.addEventListener('click', (e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            if (e.target.closest('.pick-btn, .wish-btn, #otsu-theater-lightbox, #otsu-global-search')) return;
+            const link = e.target.closest('a[href]');
+            if (!link) return;
+            const ytId = extractYouTubeId(link.href);
+            if (!ytId) return;
+
+            e.preventDefault();
+
+            // Build sibling playlist from closest rail/grid container if available
+            const scope = link.closest('.song-rail, .song-grid, .ranking-rail, .cat-grid, .archive-card') || document;
+            const anchors = Array.from(scope.querySelectorAll('a[href]')).filter(a => extractYouTubeId(a.href));
+            const seen = new Set();
+            const items = [];
+            let startIndex = 0;
+
+            anchors.forEach(a => {
+                const id = extractYouTubeId(a.href);
+                if (!id || seen.has(id)) return;
+                seen.add(id);
+                const cardTitle =
+                    a.querySelector('.song-title, .rank-title, .cat-video-title, .award-video-title')?.textContent?.trim() ||
+                    a.getAttribute('title') ||
+                    a.textContent.trim().slice(0, 60) ||
+                    'Performance Video';
+                const cardWork = a.querySelector('.song-work')?.textContent?.trim() || '';
+                const volLabel = a.closest('.archive-card')?.querySelector('.vol-corner-label')?.textContent?.trim() || '';
+                const sub = [volLabel, cardWork].filter(Boolean).join(' · ') || 'Otsumami Musical';
+                if (a === link || id === ytId) startIndex = items.length;
+                items.push({ ytId: id, title: cardTitle, sub, url: a.href });
+            });
+
+            if (!items.length) {
+                items.push({ ytId, title: link.textContent.trim() || 'Performance Video', sub: 'Otsumami Musical', url: link.href });
+            }
+            openLightbox(items, startIndex);
+        });
+    }
+
+    /* ==========================================
+       GLOBAL SONG SEARCH MODAL (Vol.1 - Vol.9)
+    ========================================== */
+    let searchEl = null;
+    let searchIndex = null;
+    let searchLoading = false;
+
+    async function loadSearchIndex() {
+        if (searchIndex) return searchIndex;
+        if (searchLoading) return [];
+        searchLoading = true;
+        const list = VOL9_SONGS.map((s, i) => ({
+            vol: 'Vol.9',
+            date: '2027/04/24',
+            title: s.title,
+            work: s.work,
+            url: s.url,
+            ytId: null,
+            isNext: true,
+            num: String(i + 1).padStart(2, '0')
+        }));
+        try {
+            const res = await fetch(`./res/input/archive.json?v=${Date.now()}`, { cache: 'no-store' });
+            const vols = await res.json();
+            if (Array.isArray(vols)) {
+                vols.forEach(v => {
+                    const volLabel = String(v.id || '').replace(/^vol/i, 'Vol.');
+                    (v.songs || []).forEach(song => {
+                        const ytId = extractYouTubeId(song.youtube_url);
+                        list.push({
+                            vol: volLabel,
+                            date: v.date || '',
+                            title: song.title || '',
+                            work: song.work || '',
+                            url: song.youtube_url || `archive.html#${v.id}`,
+                            ytId,
+                            isNext: false
+                        });
+                    });
+                });
+            }
+        } catch (_) {}
+        searchIndex = list;
+        searchLoading = false;
+        return searchIndex;
+    }
+
+    function ensureSearchModal() {
+        if (searchEl) return searchEl;
+        const wrap = document.createElement('div');
+        wrap.className = 'otsu-modal-backdrop';
+        wrap.id = 'otsu-global-search';
+        wrap.innerHTML = `
+            <div class="otsu-search-panel" role="dialog" aria-modal="true" aria-label="全曲検索">
+                <div class="otsu-search-head">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e0bb43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="search" class="otsu-search-input" id="otsu-search-input" placeholder="Vol.1〜Vol.9 の曲名・作品名・Vol番号で検索..." autocomplete="off">
+                    <button type="button" class="otsu-lightbox-close" id="otsu-search-close" aria-label="閉じる">✕</button>
+                </div>
+                <div class="otsu-search-body">
+                    <div class="otsu-search-chips" id="otsu-search-chips">
+                        <button type="button" class="otsu-search-chip" data-q="Vol.9">Vol.9</button>
+                        <button type="button" class="otsu-search-chip" data-q="エリザベート">エリザベート</button>
+                        <button type="button" class="otsu-search-chip" data-q="ウィキッド">ウィキッド</button>
+                        <button type="button" class="otsu-search-chip" data-q="ダイジェスト">ダイジェスト</button>
+                    </div>
+                    <div class="otsu-search-status" id="otsu-search-status"></div>
+                    <div id="otsu-search-results"></div>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(wrap);
+
+        const input = wrap.querySelector('#otsu-search-input');
+        wrap.addEventListener('click', (e) => {
+            if (e.target === wrap) closeSearchModal();
+            const chip = e.target.closest('.otsu-search-chip');
+            if (chip) {
+                input.value = chip.dataset.q || '';
+                renderSearchResults(input.value);
+                input.focus();
+                return;
+            }
+            const row = e.target.closest('.otsu-search-item');
+            if (row) {
+                const idx = parseInt(row.dataset.idx, 10);
+                const matches = wrap._lastMatches || [];
+                const item = matches[idx];
+                if (!item) return;
+                if (item.ytId) {
+                    e.preventDefault();
+                    closeSearchModal();
+                    const playable = matches.filter(m => m.ytId).map(m => ({
+                        ytId: m.ytId,
+                        title: m.title,
+                        sub: [m.vol, m.work].filter(Boolean).join(' · '),
+                        url: m.url
+                    }));
+                    const start = playable.findIndex(p => p.ytId === item.ytId);
+                    openLightbox(playable, Math.max(0, start));
+                }
+            }
+        });
+        wrap.querySelector('#otsu-search-close').addEventListener('click', closeSearchModal);
+        input.addEventListener('input', () => renderSearchResults(input.value));
+
+        searchEl = wrap;
+        return wrap;
+    }
+
+    function renderSearchResults(query) {
+        if (!searchEl) return;
+        const q = String(query || '').trim().toLowerCase();
+        const statusEl = searchEl.querySelector('#otsu-search-status');
+        const resultsEl = searchEl.querySelector('#otsu-search-results');
+        const list = searchIndex || [];
+
+        const matches = q
+            ? list.filter(item =>
+                `${item.vol} ${item.title} ${item.work} ${item.date}`.toLowerCase().includes(q)
+            )
+            : list.slice(0, 12);
+
+        searchEl._lastMatches = matches;
+        statusEl.textContent = q
+            ? `${matches.length} 件ヒット${matches.length > 0 ? '（動画付きはクリックでその場再生）' : ''}`
+            : `全 ${list.length} 曲から横断検索（Vol.1〜Vol.9）`;
+
+        if (!matches.length) {
+            resultsEl.innerHTML = `<div style="padding:20px 8px; text-align:center; color:#888; font-size:0.86rem;">該当する曲が見つかりませんでした</div>`;
+            return;
+        }
+
+        resultsEl.innerHTML = matches.slice(0, 40).map((item, i) => `
+            <a class="otsu-search-item" data-idx="${i}" href="${escapeHtml(item.url)}" ${item.ytId ? '' : 'target="_blank" rel="noopener noreferrer"'}>
+                <div class="otsu-search-item-main">
+                    <span class="otsu-search-item-title">${escapeHtml(item.title)}</span>
+                    <span class="otsu-search-item-sub">${escapeHtml(item.work || item.date)}</span>
+                </div>
+                <span class="otsu-search-badge">${escapeHtml(item.vol)}${item.ytId ? ' ▶' : ''}</span>
+            </a>
+        `).join('');
+    }
+
+    async function openSearchModal() {
+        ensureSearchModal();
+        document.body.style.overflow = 'hidden';
+        requestAnimationFrame(() => searchEl.classList.add('is-open'));
+        const input = searchEl.querySelector('#otsu-search-input');
+        setTimeout(() => input && input.focus(), 60);
+        if (!searchIndex) {
+            searchEl.querySelector('#otsu-search-status').textContent = '曲リストを読み込み中...';
+            await loadSearchIndex();
+        }
+        renderSearchResults(input ? input.value : '');
+    }
+
+    function closeSearchModal() {
+        if (!searchEl || !searchEl.classList.contains('is-open')) return;
+        searchEl.classList.remove('is-open');
+        document.body.style.overflow = '';
+    }
+
+    function initNavSearchButton() {
+        const navContainer = document.querySelector('nav.unified-nav .nav-container');
+        if (!navContainer || document.getElementById('otsu-nav-search-btn')) return;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = 'otsu-nav-search-btn';
+        btn.className = 'otsu-search-trigger';
+        btn.setAttribute('aria-label', 'Vol.1〜9の全曲を検索');
+        btn.title = '全曲検索 (⌘K / /)';
+        btn.innerHTML = `<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="otsu-search-kbd">⌘K</span>`;
+        btn.addEventListener('click', openSearchModal);
+
+        const hamburger = navContainer.querySelector('.hamburger-btn');
+        const desktopLinks = navContainer.querySelector('.desktop-links');
+        if (hamburger) {
+            const rightWrap = document.createElement('div');
+            rightWrap.className = 'otsu-nav-right-controls';
+            if (desktopLinks) rightWrap.appendChild(desktopLinks);
+            rightWrap.appendChild(btn);
+            rightWrap.appendChild(hamburger);
+            navContainer.appendChild(rightWrap);
+        } else {
+            navContainer.appendChild(btn);
+        }
+    }
+
+    function initKeyboardShortcuts() {
+        let secretBuffer = '';
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLightbox();
+                closeSearchModal();
+                return;
+            }
+            if (lightboxEl && lightboxEl.classList.contains('is-open')) {
+                if (e.key === 'ArrowLeft') stepLightbox(-1);
+                if (e.key === 'ArrowRight') stepLightbox(1);
+                return;
+            }
+            if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+                e.preventDefault();
+                openSearchModal();
+                return;
+            }
+            if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+            if (e.key === '/') {
+                e.preventDefault();
+                openSearchModal();
+                return;
+            }
+            if (e.key && e.key.length === 1) {
+                secretBuffer = (secretBuffer + e.key.toLowerCase()).slice(-8);
+                if (secretBuffer === 'otsumami') {
+                    secretBuffer = '';
+                    triggerCurtainCall('✦ Secret Encore! Otsumami Musical 👌');
+                }
+            }
+        });
+    }
+
+    /* ==========================================
+       POLISH & MICRO-INTERACTIONS
+    ========================================== */
     function initPageTransitions() {
         if (prefersReducedMotion()) return;
         document.addEventListener('click', (e) => {
@@ -471,22 +1165,11 @@
         });
     }
 
-    function initSecretKeyword() {
-        let buffer = '';
-        document.addEventListener('keydown', (e) => {
-            if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
-            if (e.key && e.key.length === 1) {
-                buffer = (buffer + e.key.toLowerCase()).slice(-8);
-                if (buffer === 'otsumami') {
-                    buffer = '';
-                    triggerCurtainCall('✦ Secret Encore! Otsumami Musical 👌');
-                }
-            }
-        });
-    }
-
     function init() {
         injectStyles();
+        initNavSearchButton();
+        initLightboxInterceptor();
+        initKeyboardShortcuts();
         initPageTransitions();
         initScrollProgressAndNav();
         initCardSpotlight();
@@ -496,7 +1179,6 @@
         initHomeStatsPlayfulness();
         initLogoCurtainCall();
         initFooterApplause();
-        initSecretKeyword();
     }
 
     if (document.readyState === 'loading') {
