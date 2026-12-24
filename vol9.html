@@ -308,42 +308,6 @@
             .stage-sparkle-dot { animation: none; display: none; }
         }
         .setlist-head-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-        .pick-one-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 14px;
-            border-radius: 999px;
-            border: 1px solid rgba(194, 154, 91, 0.5);
-            background: rgba(194, 154, 91, 0.12);
-            color: #f3d778;
-            font-family: 'Cinzel', 'Noto Sans JP', sans-serif;
-            font-size: 0.78rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            cursor: pointer;
-            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
-        }
-        .pick-one-btn:hover {
-            background: linear-gradient(135deg, #e0bb43, #c29a5b);
-            color: #0a0a0a;
-            border-color: #f3d778;
-            transform: translateY(-2px) scale(1.03);
-        }
-        .pick-one-btn:active { transform: scale(0.96); }
-        .song-item.is-spotlight {
-            background: linear-gradient(135deg, rgba(224, 187, 67, 0.26), rgba(194, 154, 91, 0.08));
-            border-color: #f3d778;
-            box-shadow: 0 0 24px rgba(224, 187, 67, 0.35);
-            animation: spotlightPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-        .song-item.is-spotlight .song-title { color: #f3d778; }
-        .song-item.is-spotlight .song-num { color: #f3d778; }
-        @keyframes spotlightPop {
-            0% { transform: scale(0.98); }
-            55% { transform: scale(1.015); }
-            100% { transform: scale(1); }
-        }
         .mini-sparkle {
             position: fixed;
             pointer-events: none;
@@ -829,7 +793,6 @@
                         <div class="setlist-head-right">
                             <span class="archive-date">22 Numbers · 順不同</span>
                             <span class="wish-counter-pill" id="vol9-wish-counter">👌 <span id="vol9-wish-count">0</span></span>
-                            <button type="button" class="pick-one-btn" id="vol9-pick-one" title="22曲からランダムで1曲ピックアップ">🎲 Pick One</button>
                             <div class="rail-nav-group">
                                 <button type="button" class="rail-arrow-btn" id="vol9-rail-prev" aria-label="前へスクロール">‹</button>
                                 <button type="button" class="rail-arrow-btn" id="vol9-rail-next" aria-label="次へスクロール">›</button>
@@ -973,16 +936,14 @@
             else btn.classList.remove('show');
         });
         
-        // Setlist インタラクション（ランダム1曲・楽しみ👌マーク・左右レール操作・カウントダウンスパークル）
+        // Setlist インタラクション（楽しみ👌マーク・左右レール操作・カウントダウンスパークル）
         (function() {
-            const pickBtn = document.getElementById('vol9-pick-one');
             const list = document.getElementById('vol9-song-list');
             const prevBtn = document.getElementById('vol9-rail-prev');
             const nextBtn = document.getElementById('vol9-rail-next');
             const wishCounter = document.getElementById('vol9-wish-counter');
             const wishCountEl = document.getElementById('vol9-wish-count');
             const STORAGE_KEY = 'otsumami_vol9_wishes_v1';
-            let lastIdx = -1;
 
             function burstSparkles(x, y, count) {
                 if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1061,25 +1022,6 @@
                 try { localStorage.setItem(STORAGE_KEY, JSON.stringify(wishedIds)); } catch (_) {}
                 syncWishes();
             });
-
-            if (pickBtn) {
-                pickBtn.addEventListener('click', function() {
-                    const items = Array.from(list.querySelectorAll('.song-item'));
-                    if (!items.length) return;
-                    let idx = Math.floor(Math.random() * items.length);
-                    if (items.length > 1 && idx === lastIdx) idx = (idx + 1) % items.length;
-                    lastIdx = idx;
-
-                    items.forEach(item => item.classList.remove('is-spotlight'));
-                    const target = items[idx];
-                    void target.offsetWidth;
-                    target.classList.add('is-spotlight');
-                    target.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-
-                    const rect = pickBtn.getBoundingClientRect();
-                    burstSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 8);
-                });
-            }
         })();
 
         // Unified Navigation Toggle Logic
