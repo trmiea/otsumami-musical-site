@@ -832,15 +832,20 @@
             flex-wrap: nowrap;
         }
         .cat-pl-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 32px;
+            padding: 0 14px;
             font-size: 0.78rem;
             font-weight: 700;
             color: #e8d099;
             background: rgba(194, 154, 91, 0.14);
             border: 1px solid rgba(194, 154, 91, 0.42);
-            padding: 6px 14px;
             border-radius: 50px;
             white-space: nowrap;
             text-decoration: none;
+            box-sizing: border-box;
             transition: all 0.2s ease;
             flex-shrink: 0;
         }
@@ -1157,17 +1162,21 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            padding: 10px 20px;
+            min-width: 230px;
+            height: 48px;
+            padding: 0 28px;
             border-radius: 50px;
-            font-size: 0.84rem;
+            font-size: 0.92rem;
             font-weight: 700;
-            letter-spacing: 0.06em;
+            letter-spacing: 0.08em;
             font-family: 'Noto Sans JP', sans-serif;
-            border: 1px solid rgba(194, 154, 91, 0.45);
+            border: 1px solid rgba(194, 154, 91, 0.55);
             background: rgba(12, 12, 12, 0.46);
             color: #f3d778 !important;
             cursor: pointer;
             text-decoration: none;
+            box-sizing: border-box;
+            white-space: nowrap;
             transition: all 0.25s ease;
         }
         .share-btn:hover {
@@ -1258,7 +1267,7 @@
         @media (max-width: 640px) {
             .next-nav-grid { grid-template-columns: 1fr; }
             .next-nav-card { padding: 18px 20px; }
-            .share-btn { width: 100%; box-sizing: border-box; }
+            .share-btn { width: 100%; max-width: 320px; min-width: 0; height: 46px; font-size: 0.9rem; }
         }
 
         footer {
@@ -1429,7 +1438,7 @@
                             <button class="seg-btn is-active" data-sort="views">再生回数</button>
                             <button class="seg-btn" data-sort="date">公開日</button>
                         </div>
-                        <a class="cat-pl-pill" href="https://www.youtube.com/playlist?list=PLSGdTZX1FuTTLhJun70R1KCWgyMMu4JcX" target="_blank" rel="noopener noreferrer" style="padding:6px 14px; font-size:0.78rem;">再生リスト ↗</a>
+                        <a class="cat-pl-pill" href="https://www.youtube.com/playlist?list=PLSGdTZX1FuTTLhJun70R1KCWgyMMu4JcX" target="_blank" rel="noopener noreferrer">再生リスト ↗</a>
                     </div>
                 </div>
 

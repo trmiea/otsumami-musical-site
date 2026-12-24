@@ -560,24 +560,32 @@
         }
 
         .btn-gold {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-width: 230px;
+            height: 48px;
+            padding: 0 30px;
             background: linear-gradient(135deg, #e0bb43 0%, #c29a5b 50%, #9a7018 100%);
             color: #0a0a0a !important;
-            padding: 18px 52px;
             border-radius: 50px;
+            font-size: 0.92rem;
             font-weight: 700;
-            letter-spacing: 0.12em;
+            letter-spacing: 0.08em;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65), 0 4px 18px rgba(194, 154, 91, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.55);
             transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
             border: 1px solid rgba(255, 235, 170, 0.45);
             cursor: pointer;
             position: relative;
             overflow: hidden;
+            box-sizing: border-box;
+            white-space: nowrap;
         }
         
         .btn-gold:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.75), 0 8px 25px rgba(212, 175, 55, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.75);
+            transform: translateY(-3px);
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.75), 0 6px 22px rgba(212, 175, 55, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.75);
             background: linear-gradient(135deg, #f3d778 0%, #d4af37 50%, #b58922 100%);
             opacity: 1;
         }
@@ -588,17 +596,25 @@
         }
 
         .btn-ghost {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-width: 230px;
+            height: 48px;
+            padding: 0 30px;
             background: rgba(12, 12, 12, 0.44);
             backdrop-filter: blur(6px);
             -webkit-backdrop-filter: blur(6px);
             color: #f3d778 !important;
-            padding: 12px 28px;
             border-radius: 50px;
+            font-size: 0.92rem;
             font-weight: 700;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.08em;
             border: 1px solid rgba(194, 154, 91, 0.55);
             transition: all 0.3s ease;
+            box-sizing: border-box;
+            white-space: nowrap;
         }
         .btn-ghost:hover {
             background: linear-gradient(135deg, #e0bb43, #b58922);
@@ -869,7 +885,7 @@
             
             .next-card { padding: 40px 20px; }
             .next-date { font-size: 1.8rem; }
-            .btn-gold { padding: 15px 30px; font-size: 0.9rem !important; width: 100%; box-sizing: border-box; text-align: center; }
+            .btn-gold, .btn-ghost { width: 100%; max-width: 320px; min-width: 0; height: 46px; font-size: 0.9rem; }
             .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
             .stat-item { padding: 24px 12px; }
             
@@ -943,7 +959,7 @@
             <div id="yt-main-container" style="margin-top: 60px; margin-bottom: 20px;"></div>
             
             <div style="text-align: center; margin-top: 40px;">
-                <a href="https://docs.google.com/forms/d/e/1FAIpQLScchz9AbiB1mQlBYGvO7p5RMJv8FZumpCP144HquiOjxFAJ5g/viewform?usp=sharing&ouid=107683113805178822487" target="_blank" rel="noopener noreferrer" class="btn-gold" style="font-size: 1rem; padding: 15px 40px;">Otsumami してみる ↗</a>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLScchz9AbiB1mQlBYGvO7p5RMJv8FZumpCP144HquiOjxFAJ5g/viewform?usp=sharing&ouid=107683113805178822487" target="_blank" rel="noopener noreferrer" class="btn-gold">Join Us ↗</a>
             </div>
         </div>
     </section>
@@ -966,8 +982,8 @@
         <div class="container">
             <h2>YouTube Archives</h2>
             <div class="yt-actions">
-                <a href="archive.html" class="btn-gold" style="font-size: 0.96rem; padding: 12px 30px;">Archive を見る →</a>
-                <a href="https://www.youtube.com/@otsumami_musical" target="_blank" rel="noopener noreferrer" class="btn-ghost" style="font-size: 0.96rem;">YouTube チャンネル ↗</a>
+                <a href="archive.html" class="btn-gold">Archive を見る →</a>
+                <a href="https://www.youtube.com/@otsumami_musical" target="_blank" rel="noopener noreferrer" class="btn-ghost">YouTube チャンネル ↗</a>
             </div>
 
             <div class="yt-grid" id="yt-container"></div>

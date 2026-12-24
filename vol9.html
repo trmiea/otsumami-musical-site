@@ -373,7 +373,62 @@
         }
         
         .links-area { text-align: center; margin: 10px 0 30px; }
-        .btn-gold-outline { display: inline-block; background: linear-gradient(135deg, #e0bb43 0%, #c29a5b 50%, #9a7018 100%); border: 1px solid rgba(255, 235, 170, 0.45); color: #0a0a0a !important; font-weight: 700; padding: 14px 28px; border-radius: 50px; font-size: 0.95rem; letter-spacing: 0.1em; transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1); margin-top: 15px; width: 100%; box-sizing: border-box; position: relative; overflow: hidden; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6), 0 4px 15px rgba(194, 154, 91, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.5); cursor: pointer; }
+        .btn-gold-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-width: 230px;
+            max-width: 320px;
+            height: 48px;
+            padding: 0 30px;
+            background: linear-gradient(135deg, #e0bb43 0%, #c29a5b 50%, #9a7018 100%);
+            border: 1px solid rgba(255, 235, 170, 0.45);
+            color: #0a0a0a !important;
+            font-weight: 700;
+            border-radius: 50px;
+            font-size: 0.92rem;
+            letter-spacing: 0.08em;
+            transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+            box-sizing: border-box;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6), 0 4px 15px rgba(194, 154, 91, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-width: 230px;
+            max-width: 320px;
+            height: 48px;
+            padding: 0 30px;
+            background: rgba(12, 12, 12, 0.44);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1px solid rgba(194, 154, 91, 0.55);
+            color: #f3d778 !important;
+            font-weight: 700;
+            border-radius: 50px;
+            font-size: 0.92rem;
+            letter-spacing: 0.08em;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+            white-space: nowrap;
+        }
+        .btn-ghost:hover {
+            background: linear-gradient(135deg, #e0bb43, #b58922);
+            color: #0a0a0a !important;
+            border-color: #f3d778;
+            transform: translateY(-3px);
+            opacity: 1;
+        }
+        @media (max-width: 640px) {
+            .btn-gold-outline, .btn-ghost { width: 100%; min-width: 0; height: 46px; font-size: 0.9rem; }
+        }
         .btn-gold-outline::after { content: ""; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0) 100%); transform: skewX(-25deg); transition: 0.5s; }
         .btn-gold-outline:hover { background: linear-gradient(135deg, #f3d778 0%, #d4af37 50%, #b58922 100%); color: #000 !important; transform: translateY(-3px); box-shadow: 0 14px 28px rgba(0,0,0,0.7), 0 6px 20px rgba(212,175,55,0.5), inset 0 1px 2px rgba(255,255,255,0.7); opacity: 1; }
         .btn-gold-outline:hover::after { left: 150%; }
@@ -454,7 +509,7 @@
                 <div class="archive-card fade-in" style="border-top: 4px solid #c29a5b; text-align: center; padding: 32px 22px;">
                     <h2 class="archive-title" style="margin-bottom: 12px;">How to Join</h2>
                     <p style="font-size: 0.92rem; color: #ccc; margin: 0 0 22px;">参加・観覧の案内は公式Slackで行っています。</p>
-                    <a href="https://docs.google.com/forms/d/e/1FAIpQLScchz9AbiB1mQlBYGvO7p5RMJv8FZumpCP144HquiOjxFAJ5g/viewform?usp=sharing&ouid=107683113805178822487" target="_blank" rel="noopener noreferrer" class="btn-gold-outline" style="max-width: 360px; margin: 0 auto;">Otsumami してみる ↗</a>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLScchz9AbiB1mQlBYGvO7p5RMJv8FZumpCP144HquiOjxFAJ5g/viewform?usp=sharing&ouid=107683113805178822487" target="_blank" rel="noopener noreferrer" class="btn-gold-outline">Join Us ↗</a>
                 </div>
 
                 <!-- Event Info Section -->
@@ -469,8 +524,8 @@
                                 <li><strong>予備日：</strong> 2027年4月25日(日)</li>
                                 <li><strong>会場・時間：</strong> 決まり次第お知らせします</li>
                             </ul>
-                            <div style="margin-top: 16px;">
-                                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Otsumami+Musical+Vol.9&dates=20270424/20270425&details=%E3%81%8A%E3%81%A4%E3%81%BE%E3%81%BF%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%AB%E3%83%AB+Vol.9+%E6%9C%AC%E7%95%AA%EF%BC%88%E4%BA%88%E5%82%99%E6%97%A5%EF%BC%9A4%2F25%EF%BC%89%0Ahttps%3A%2F%2Ftrmiea.github.io%2Fotsumami-musical-site%2Fvol9.html" target="_blank" rel="noopener noreferrer" class="btn-gold-outline" style="max-width: 300px; text-align: center; padding: 11px 22px; font-size: 0.88rem; margin-top: 0;">Googleカレンダーに追加 ↗</a>
+                            <div style="margin-top: 20px;">
+                                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Otsumami+Musical+Vol.9&dates=20270424/20270425&details=%E3%81%8A%E3%81%A4%E3%81%BE%E3%81%BF%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%AB%E3%83%AB+Vol.9+%E6%9C%AC%E7%95%AA%EF%BC%88%E4%BA%88%E5%82%99%E6%97%A5%EF%BC%9A4%2F25%EF%BC%89%0Ahttps%3A%2F%2Ftrmiea.github.io%2Fotsumami-musical-site%2Fvol9.html" target="_blank" rel="noopener noreferrer" class="btn-ghost">Googleカレンダーに追加 ↗</a>
                             </div>
                         </div>
                     </div>
