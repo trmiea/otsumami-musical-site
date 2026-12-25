@@ -1229,9 +1229,91 @@
             color: #0a0a0a !important;
             border-color: rgba(255, 235, 170, 0.55);
         }
+        .floating-share-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(90px);
+            z-index: 10001;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 50px;
+            background: rgba(14, 12, 10, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(224, 187, 67, 0.6);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.78), 0 0 18px rgba(194, 154, 91, 0.25);
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.28s cubic-bezier(0.165, 0.84, 0.44, 1), opacity 0.25s ease;
+            max-width: calc(100vw - 24px);
+            box-sizing: border-box;
+        }
+        .floating-share-bar.is-visible {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .floating-count {
+            font-family: 'Cinzel', serif;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: #ffe58f;
+            padding: 0 6px;
+            white-space: nowrap;
+        }
+        .floating-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            height: 32px;
+            padding: 0 14px;
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            color: #f3d778 !important;
+            background: rgba(194, 154, 91, 0.14);
+            border: 1px solid rgba(194, 154, 91, 0.48);
+            border-radius: 50px;
+            white-space: nowrap;
+            cursor: pointer;
+            text-decoration: none;
+            box-sizing: border-box;
+            transition: all 0.2s ease;
+        }
+        .floating-pill:hover {
+            background: linear-gradient(135deg, #e0bb43, #b58922);
+            color: #0a0a0a !important;
+            border-color: #f3d778;
+            opacity: 1;
+        }
+        .floating-pill.is-primary {
+            background: linear-gradient(135deg, #e0bb43 0%, #c29a5b 60%, #9a7018 100%);
+            color: #0a0a0a !important;
+            border-color: rgba(255, 235, 170, 0.55);
+        }
+        .floating-clear {
+            background: rgba(255, 255, 255, 0.08);
+            border: none;
+            color: #bbb;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.78rem;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+        .floating-clear:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
         .share-toast {
             position: fixed;
-            bottom: 28px;
+            bottom: 80px;
             left: 50%;
             transform: translateX(-50%) translateY(20px);
             background: rgba(15, 15, 15, 0.94);
@@ -1568,6 +1650,7 @@
         </section>
     </main>
 
+    <div class="floating-share-bar" id="report-floating-bar"></div>
     <div class="share-toast" id="share-toast"></div>
 
     <footer>
@@ -2335,38 +2418,67 @@
                 shareText = `Otsumami Musical ${periodLabel}\n#おつまみミュージカル`;
             }
 
-            const xBtn = document.getElementById('btn-share-x');
-            if (xBtn) {
-                const xParams = new URLSearchParams({ text: shareText });
-                if (!ctx.hasPicks || ctx.top3.length === 1) {
-                    xParams.set('url', shareUrl);
-                }
-                xBtn.href = `https://twitter.com/intent/tweet?${xParams.toString()}`;
+            const xParams = new URLSearchParams({ text: shareText });
+            if (!ctx.hasPicks || ctx.top3.length === 1) {
+                xParams.set('url', shareUrl);
             }
+            const xHref = `https://twitter.com/intent/tweet?${xParams.toString()}`;
+            const xBtn = document.getElementById('btn-share-x');
+            if (xBtn) xBtn.href = xHref;
+
+            const doNativeOrCopy = async () => {
+                const copyPayload = (ctx.hasPicks && ctx.top3.length === 1 && ctx.top3[0]?.id)
+                    ? `https://youtu.be/${ctx.top3[0].id}`
+                    : (ctx.hasPicks ? shareText : shareUrl);
+                const directUrl = (ctx.hasPicks && ctx.top3[0]?.id)
+                    ? `https://youtu.be/${ctx.top3[0].id}`
+                    : shareUrl;
+                if (navigator.share) {
+                    try {
+                        await navigator.share({
+                            title: 'Otsumami Musical',
+                            text: shareText,
+                            url: directUrl
+                        });
+                        return;
+                    } catch {}
+                }
+                try {
+                    await navigator.clipboard.writeText(copyPayload);
+                    showToast(ctx.hasPicks && ctx.top3.length > 1 ? `出演曲（${ctx.top3.length}曲）をコピーしました` : 'URLをコピーしました（ストーリーのリンクに貼れます）');
+                } catch {
+                    showToast(copyPayload);
+                }
+            };
 
             const nativeBtn = document.getElementById('btn-share-native');
-            if (nativeBtn) {
-                nativeBtn.onclick = async () => {
-                    const directUrl = (ctx.hasPicks && ctx.top3[0]?.id)
-                        ? `https://youtu.be/${ctx.top3[0].id}`
-                        : shareUrl;
-                    if (navigator.share) {
-                        try {
-                            await navigator.share({
-                                title: 'Otsumami Musical',
-                                text: shareText,
-                                url: directUrl
-                            });
-                            return;
-                        } catch {}
-                    }
-                    try {
-                        await navigator.clipboard.writeText(directUrl);
-                        showToast('URLをコピーしました（ストーリーのリンクに貼れます）');
-                    } catch {
-                        showToast(directUrl);
-                    }
-                };
+            if (nativeBtn) nativeBtn.onclick = doNativeOrCopy;
+
+            // Floating bottom popup bar (matching archive.html)
+            const floatBar = document.getElementById('report-floating-bar');
+            if (floatBar) {
+                if (!ctx.hasPicks) {
+                    floatBar.classList.remove('is-visible');
+                } else {
+                    floatBar.innerHTML = `
+                        <span class="floating-count">👌 ${state.myPicks.length}</span>
+                        <a href="${xHref}" target="_blank" rel="noopener noreferrer" class="floating-pill is-primary">X ↗</a>
+                        <button type="button" class="floating-pill" id="btn-float-copy">コピー</button>
+                        <button type="button" class="floating-clear" id="btn-float-clear" aria-label="選択をクリア">✕</button>
+                    `;
+                    floatBar.classList.add('is-visible');
+                    document.getElementById('btn-float-copy').onclick = (ev) => {
+                        const r = ev.currentTarget.getBoundingClientRect();
+                        burstSparkles(r.left + r.width / 2, r.top + r.height / 2, 8);
+                        doNativeOrCopy();
+                    };
+                    document.getElementById('btn-float-clear').onclick = () => {
+                        state.myPicks = [];
+                        saveMyPicks();
+                        syncPickButtons();
+                        setupShareActions();
+                    };
+                }
             }
         }
 
