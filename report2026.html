@@ -568,32 +568,37 @@
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 12px;
+            gap: 8px 14px;
             margin-bottom: 14px;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
         }
-        .chart-legend { display: flex; flex-wrap: wrap; gap: 18px; color: #ccc; }
+        .chart-legend { display: flex; flex-wrap: wrap; gap: 14px; color: #bbb; font-size: 0.78rem; }
         .legend-dot {
             display: inline-block;
-            width: 11px;
-            height: 11px;
-            border-radius: 3px;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
             margin-right: 6px;
             vertical-align: middle;
         }
         .chart-readout {
             color: #f3d778;
-            font-weight: 500;
-            background: rgba(194, 154, 91, 0.12);
-            border: 1px solid rgba(194, 154, 91, 0.32);
-            padding: 4px 14px;
+            font-weight: 700;
+            font-size: 0.82rem;
+            letter-spacing: 0.04em;
+            background: rgba(194, 154, 91, 0.14);
+            border: 1px solid rgba(194, 154, 91, 0.38);
+            padding: 5px 14px;
             border-radius: 50px;
             font-variant-numeric: tabular-nums;
+            white-space: nowrap;
         }
         .chart-scroll { width: 100%; overflow-x: auto; }
-        .bar-col { cursor: pointer; }
+        .bar-col { cursor: pointer; transition: opacity 0.2s ease; }
+        .bar-col.is-dimmed { opacity: 0.72; }
+        .bar-col.is-active .bar-label { fill: #f3d778; font-weight: 700; }
         .bar-col rect.bar-fill {
-            transition: opacity 0.18s ease;
+            transition: opacity 0.18s ease, filter 0.18s ease;
             transform-box: fill-box;
             transform-origin: center bottom;
             animation: barGrowUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -602,7 +607,8 @@
             from { transform: scaleY(0); opacity: 0.25; }
             to { transform: scaleY(1); opacity: 1; }
         }
-        .bar-col:hover rect.bar-fill { opacity: 0.82; }
+        .bar-col:hover rect.bar-fill,
+        .bar-col.is-active rect.bar-fill { filter: brightness(1.15); }
 
         /* ==========================================
            VIDEO RANKING (Horizontal Rail / Expandable List)
@@ -1929,22 +1935,32 @@
             }
 
             const maxVal = Math.max(...items.map(x => x.total), 1);
-            const roundUnit = maxVal > 10000 ? 10000 : 500;
-            const niceMax = Math.ceil(maxVal / roundUnit) * roundUnit;
+            // キリのいい目盛りステップを計算（例: 500, 1k, 2k, 5k, 1万, 2万...）
+            const niceSteps = [100, 200, 500, 1000, 2000, 2500, 5000, 10000, 20000, 25000, 50000, 100000];
+            const tickStep = niceSteps.find(s => Math.ceil(maxVal / s) <= 4) || Math.ceil(maxVal / 4);
+            const tickCount = Math.max(2, Math.ceil(maxVal / tickStep));
+            const niceMax = tickStep * tickCount;
 
-            const W = 760, H = 270;
-            const padL = 62, padR = 16, padT = 36, padB = 34;
+            const fmtAxis = (v) => {
+                if (v === 0) return '0';
+                if (v >= 10000) return `${(v / 10000).toString().replace(/\.0$/, '')}万`;
+                if (v >= 1000) return `${(v / 1000).toString().replace(/\.0$/, '')}k`;
+                return String(v);
+            };
+
+            const W = 720, H = 264;
+            const padL = 44, padR = 14, padT = 34, padB = 34;
             const plotW = W - padL - padR;
             const plotH = H - padT - padB;
             const step = plotW / Math.max(items.length, 1);
-            const barW = Math.min(isYearly ? 72 : 34, step * 0.56);
+            const barW = Math.min(isYearly ? 68 : 32, step * 0.54);
 
-            const grid = [0, 0.25, 0.5, 0.75, 1].map(t => {
-                const y = padT + plotH * (1 - t);
-                const val = Math.round(niceMax * t);
+            const grid = Array.from({ length: tickCount + 1 }, (_, i) => {
+                const val = tickStep * i;
+                const y = padT + plotH * (1 - val / niceMax);
                 return `
-                    <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(255,255,255,0.09)" stroke-dasharray="${t === 0 ? '' : '3,4'}" />
-                    <text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#888" font-size="12">${fmtNum(val)}</text>
+                    <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(255,255,255,${i === 0 ? '0.18' : '0.09'})" stroke-dasharray="${i === 0 ? '' : '3,4'}" />
+                    <text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#c7bea9" font-size="13" font-weight="500">${fmtAxis(val)}</text>
                 `;
             }).join('');
 
@@ -1975,7 +1991,7 @@
                 } else if (!isYearly && idx === 9) {
                     marker = `<text x="${cx}" y="${Math.max(yTop - 10, 16)}" text-anchor="middle" fill="#f3d778" font-size="12" font-weight="700" font-family="Cinzel, serif">Vol.8</text>`;
                 } else if (isYearly) {
-                    marker = `<text x="${cx}" y="${Math.max(yTop - 10, 16)}" text-anchor="middle" fill="#f3d778" font-size="12" font-weight="700">${fmtNum(item.total)}</text>`;
+                    marker = `<text x="${cx}" y="${Math.max(yTop - 10, 16)}" text-anchor="middle" fill="#f3d778" font-size="12" font-weight="700">${fmtAxis(item.total)}</text>`;
                 }
 
                 return `
@@ -1983,13 +1999,13 @@
                         <rect x="${padL + step * idx}" y="${padT}" width="${step}" height="${plotH}" fill="transparent" />
                         ${rects}
                         ${marker}
-                        <text x="${cx}" y="${H - 10}" text-anchor="middle" fill="#aaa" font-size="12">${item.label}</text>
+                        <text class="bar-label" x="${cx}" y="${H - 10}" text-anchor="middle" fill="#bfb7a4" font-size="12">${item.label}</text>
                     </g>
                 `;
             }).join('');
 
             document.getElementById('monthly-chart').innerHTML = `
-                <svg viewBox="0 0 ${W} ${H}" style="width:100%; min-width:${isYearly ? 320 : 560}px; height:auto; display:block;" role="img" aria-label="推移グラフ">
+                <svg viewBox="0 0 ${W} ${H}" style="width:100%; min-width:${isYearly ? 300 : 460}px; height:auto; display:block;" role="img" aria-label="推移グラフ">
                     <defs>
                         <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
                             <stop offset="0%" stop-color="#f3d778" />
@@ -2006,21 +2022,24 @@
             `;
 
             const readout = document.getElementById('monthly-readout');
-            const peak = items.reduce((a, b) => (b.total > a.total ? b : a), items[0]);
-            const showReadout = (item) => {
+            const peakIdx = items.reduce((best, cur, i) => (cur.total > items[best].total ? i : best), 0);
+            const barCols = Array.from(document.querySelectorAll('#monthly-chart .bar-col'));
+            const selectBar = (idx) => {
+                const item = items[idx];
                 if (!item) return;
-                if (state.mode === 'all') {
-                    readout.textContent = `${item.month}：Total ${fmtNum(item.total)}回（Public ${fmtNum(item.pub)} / Private ${fmtNum(item.mem)}）`;
-                } else {
-                    readout.textContent = `${item.month}：${fmtNum(item.total)}回`;
-                }
+                const monthFmt = String(item.month || '').replace('-', '/');
+                readout.textContent = `${monthFmt} · ${fmtNum(item.total)}回`;
+                barCols.forEach((el, i) => {
+                    el.classList.toggle('is-active', i === idx);
+                    el.classList.toggle('is-dimmed', i !== idx);
+                });
             };
-            showReadout(peak);
+            selectBar(peakIdx);
 
-            document.querySelectorAll('#monthly-chart .bar-col').forEach(el => {
+            barCols.forEach(el => {
                 const idx = Number(el.dataset.idx);
-                el.addEventListener('mouseenter', () => showReadout(items[idx]));
-                el.addEventListener('click', () => showReadout(items[idx]));
+                el.addEventListener('mouseenter', () => selectBar(idx));
+                el.addEventListener('click', () => selectBar(idx));
             });
         }
 
