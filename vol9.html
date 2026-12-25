@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050505">
+    <meta name="description" content="2027年4月24日(土)開催予定。全22ナンバーを披露予定の「Otsumami Musical Vol.9」特設ページ。">
     <title>Vol.9 | Otsumami Musical Official</title>
     <link rel="icon" type="image/png" href="./res/input/logo.png">
     
@@ -322,7 +324,7 @@
             100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.1) rotate(var(--rot)); opacity: 0; }
         }
         .eyebrow-badge { display: inline-flex; align-items: center; gap: 8px; font-family: 'Cinzel', serif; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.16em; color: #f3d778; background: linear-gradient(135deg, rgba(194, 154, 91, 0.22), rgba(194, 154, 91, 0.06)); border: 1px solid rgba(194, 154, 91, 0.45); padding: 6px 20px; border-radius: 50px; margin-bottom: 16px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45); }
-        .hero-title { font-family: 'Cinzel', serif; font-size: 3rem; margin: 0 0 16px; font-weight: 700; letter-spacing: 0.1em; background: linear-gradient(135deg, #f8f2e4 0%, #e0bb43 52%, #c29a5b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: none; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.6)); }
+        .hero-title { font-family: 'Cinzel', serif; font-size: clamp(1.95rem, 6.2vw, 2.85rem); line-height: 1.2; margin: 0 0 16px; font-weight: 700; letter-spacing: 0.08em; background: linear-gradient(135deg, #f8f2e4 0%, #e0bb43 52%, #c29a5b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: none; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.6)); }
 
         .countdown-badge {
             display: inline-flex;
@@ -350,7 +352,7 @@
         }
         
         .archive-grid { display: flex; flex-direction: column; gap: 36px; margin-top: 12px; }
-        .archive-card { background: rgba(12, 12, 12, 0.32); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); padding: 38px 36px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.14); border-top: 4px solid #c29a5b; transition: all 0.4s ease; position: relative; overflow: hidden; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85); }
+        .archive-card { background: rgba(12, 12, 12, 0.32); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); padding: 32px 30px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.14); border-top: 3px solid #c29a5b; transition: all 0.4s ease; position: relative; overflow: hidden; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85); }
         .archive-card::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at top right, rgba(194,154,91,0.05), transparent 50%); opacity: 0; transition: 0.4s; pointer-events: none; }
         .archive-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.6); border-color: #d4af37; }
         .archive-card:hover::before { opacity: 1; }
@@ -541,6 +543,8 @@
         .song-item a.song-item-content:hover .song-title { color: #f3d778; }
         @media (max-width: 600px) {
             .song-item { flex: 0 0 186px; }
+            .archive-card { padding: 24px 18px; }
+            .rail-nav-group { display: none; }
         }
         .rail-nav-group { display: inline-flex; align-items: center; gap: 6px; }
         .rail-arrow-btn {
@@ -883,7 +887,7 @@
         </div>
         <div class="container" style="position: relative; z-index: 1;">
             <div class="eyebrow-badge"><span>✦</span><span>NEXT STAGE</span><span>✦</span></div>
-            <h1 class="hero-title" style="font-size: 2.8rem;">Otsumami Musical Vol.9</h1>
+            <h1 class="hero-title">Otsumami Musical Vol.9</h1>
             <p style="color: #c29a5b; font-size: 1.2rem; margin-bottom: 5px; font-weight: 700;">2027/4/24(土) <span style="font-size: 0.95rem; color: #aaa; font-weight: 300;">※予備日：4/25(日)</span></p>
             <div id="vol9-countdown-wrap"></div>
             <p style="color: #fff; font-size: 0.98rem; margin-top: 6px; letter-spacing: 0.08em;">22 Numbers · Open Karaoke</p>
@@ -895,7 +899,7 @@
             <div class="archive-grid" style="margin-top: 0;">
                 
                 <!-- How to Join Section -->
-                <div class="archive-card fade-in" style="border-top: 3px solid #c29a5b; padding: 32px 30px;">
+                <div class="archive-card fade-in">
                     <div class="archive-header" style="border-bottom: 1px solid rgba(194,154,91,0.25); margin-bottom: 20px;">
                         <h2 class="archive-title">How to Join</h2>
                     </div>
@@ -906,7 +910,7 @@
                 </div>
 
                 <!-- Event Info Section -->
-                <div class="archive-card fade-in" style="border-top: 3px solid #c29a5b; padding: 32px 30px;">
+                <div class="archive-card fade-in">
                     <div class="archive-header" style="border-bottom: 1px solid rgba(194,154,91,0.25); margin-bottom: 20px;">
                         <h2 class="archive-title">Event Info</h2>
                     </div>
@@ -925,7 +929,7 @@
                 </div>
 
                 <!-- Audience Participation Karaoke Section -->
-                <div class="archive-card fade-in" style="border-top: 3px solid #c29a5b; padding: 32px 30px;">
+                <div class="archive-card fade-in">
                     <div class="archive-header" style="border-bottom: 1px solid rgba(194,154,91,0.25); margin-bottom: 20px;">
                         <h2 class="archive-title">Open Karaoke</h2>
                     </div>
@@ -941,7 +945,7 @@
                 </div>
 
                 <!-- Setlist Section -->
-                <div class="archive-card fade-in" style="padding: 40px;">
+                <div class="archive-card fade-in">
                     <div class="archive-header" style="border-bottom: 1px solid rgba(194,154,91,0.3); margin-bottom: 20px;">
                         <h2 class="archive-title">Setlist</h2>
                         <div class="setlist-head-right">
@@ -1381,6 +1385,6 @@
             }
         })();
     </script>
-    <script src="res/playful.js?v=20261225c" defer></script>
+    <script src="res/playful.js?v=20261225d" defer></script>
 </body>
 </html>

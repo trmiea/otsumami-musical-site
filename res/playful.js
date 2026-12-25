@@ -673,6 +673,28 @@
                 .chart-scroll {
                     --rail-fade-size: 32px;
                 }
+                footer {
+                    padding: 36px 16px !important;
+                    line-height: 1.7;
+                }
+            }
+
+            /* Global tactile & visual refinement */
+            a, button {
+                -webkit-tap-highlight-color: rgba(224, 187, 67, 0.18);
+            }
+            ::selection {
+                background: rgba(224, 187, 67, 0.32);
+                color: #fff;
+            }
+            :focus-visible {
+                outline: 2px solid rgba(243, 215, 120, 0.78);
+                outline-offset: 2px;
+            }
+            #archive-floating-bar,
+            #report-floating-bar,
+            #vol9-floating-bar {
+                bottom: calc(18px + env(safe-area-inset-bottom, 0px));
             }
 
             @media (prefers-reduced-motion: reduce) {
