@@ -396,16 +396,28 @@
                 gap: 10px;
                 padding: 14px 18px;
                 border-bottom: 1px solid rgba(194, 154, 91, 0.24);
+                transition: border-bottom-color 0.25s ease;
+            }
+            .otsu-search-head:focus-within {
+                border-bottom-color: rgba(243, 215, 120, 0.75);
             }
             .otsu-search-input {
                 flex: 1;
+                min-width: 0;
+                width: 100%;
                 background: transparent;
                 border: none;
-                outline: none;
+                outline: none !important;
                 color: #fff;
                 font-family: 'Noto Sans JP', sans-serif;
                 font-size: 1rem;
                 letter-spacing: 0.03em;
+            }
+            .otsu-search-input:focus,
+            .otsu-search-input:focus-visible,
+            .archive-search-input:focus,
+            .archive-search-input:focus-visible {
+                outline: none !important;
             }
             .otsu-search-input::placeholder { color: #8c7e65; }
             .otsu-search-body {
@@ -687,8 +699,9 @@
                 background: rgba(224, 187, 67, 0.32);
                 color: #fff;
             }
-            :focus-visible {
-                outline: 2px solid rgba(243, 215, 120, 0.78);
+            a:focus-visible,
+            button:focus-visible {
+                outline: 2px solid rgba(243, 215, 120, 0.72);
                 outline-offset: 2px;
             }
             #archive-floating-bar,
@@ -1008,7 +1021,7 @@
             <div class="otsu-search-panel" role="dialog" aria-modal="true" aria-label="全曲検索">
                 <div class="otsu-search-head">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e0bb43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                    <input type="search" class="otsu-search-input" id="otsu-search-input" placeholder="曲名・作品名・Volで検索" autocomplete="off">
+                    <input type="search" class="otsu-search-input" id="otsu-search-input" placeholder="キーワードで検索" autocomplete="off">
                     <button type="button" class="otsu-lightbox-close" id="otsu-search-close" aria-label="閉じる">✕</button>
                 </div>
                 <div class="otsu-search-body">
