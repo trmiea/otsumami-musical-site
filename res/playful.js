@@ -712,14 +712,6 @@
                 transform: scale(0.96);
             }
 
-            /* Back-to-top progress ring */
-            #back-to-top {
-                background:
-                    radial-gradient(circle, rgba(12, 10, 8, 0.92) 60%, transparent 62%),
-                    conic-gradient(#f3d778 var(--scroll-deg, 0deg), rgba(194, 154, 91, 0.22) 0deg) !important;
-                border-color: rgba(243, 215, 120, 0.45) !important;
-            }
-
             /* Random Encore chip accent */
             .otsu-search-chip.is-random,
             .search-chip.is-random {
@@ -1398,7 +1390,6 @@
             const max = doc.scrollHeight - window.innerHeight;
             const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
             bar.style.width = pct.toFixed(2) + '%';
-            if (topBtn) topBtn.style.setProperty('--scroll-deg', (pct * 3.6).toFixed(1) + 'deg');
             if (nav) nav.classList.toggle('is-scrolled', window.scrollY > 24);
         }
         window.addEventListener('scroll', () => {
