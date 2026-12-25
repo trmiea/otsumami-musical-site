@@ -28,8 +28,9 @@ function readCounts_(sheet) {
   const counts = {};
   let total = 0;
   for (let i = 1; i < values.length; i++) {
-    const id = String(values[i][0] || '').trim();
-    if (!id) continue;
+    const rawId = String(values[i][0] || '').trim();
+    if (!rawId) continue;
+    const id = /^\d+$/.test(rawId) ? rawId.padStart(2, '0') : rawId;
     const count = Math.max(0, parseInt(values[i][3], 10) || 0);
     counts[id] = count;
     total += count;
@@ -61,7 +62,9 @@ function doGet(e) {
       const values = sheet.getDataRange().getValues();
       let foundRow = -1;
       for (let i = 1; i < values.length; i++) {
-        if (String(values[i][0] || '').trim() === songId) {
+        const rawId = String(values[i][0] || '').trim();
+        const rowId = /^\d+$/.test(rawId) ? rawId.padStart(2, '0') : rawId;
+        if (rowId === songId) {
           foundRow = i + 1;
           const current = Math.max(0, parseInt(values[i][3], 10) || 0);
           const next = Math.max(0, current + delta);
