@@ -959,7 +959,7 @@
                     </div>
                     <div class="archive-content">
                         <div>
-                            <div class="picks-hint">👌 で楽しみな曲を選んでシェア</div>
+                            <div class="picks-hint">👌 で気になる曲に投票</div>
                             <ul class="song-list" id="vol9-song-list">
                                 <li class="song-item" data-song-id="01"><a href="https://www.youtube.com/watch?v=mIOTupHeqIk" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-card-thumb"><img src="https://i.ytimg.com/vi/mIOTupHeqIk/mqdefault.jpg" alt="It's Only" loading="lazy"><span class="song-num">01</span><button type="button" class="wish-btn" data-wish-id="01" title="楽しみマーク">👌</button><span class="thumb-play">▶</span></div><div class="song-card-body"><span class="song-title">It's Only</span><span class="song-work">Back to the Future</span></div></a></li>
                                 <li class="song-item" data-song-id="02"><a href="https://www.youtube.com/watch?v=2Yq9Ebipbb8" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-card-thumb"><img src="https://i.ytimg.com/vi/2Yq9Ebipbb8/mqdefault.jpg" alt="スパカリ" loading="lazy"><span class="song-num">02</span><button type="button" class="wish-btn" data-wish-id="02" title="楽しみマーク">👌</button><span class="thumb-play">▶</span></div><div class="song-card-body"><span class="song-title">スパカリ</span><span class="song-work">メリー・ポピンズ</span></div></a></li>
@@ -1014,7 +1014,6 @@
         <p>&copy; 2026–2027 Otsumami Musical | ESSASSA Alumni Network</p>
     </footer>
 
-    <div class="floating-share-bar" id="vol9-floating-bar"></div>
     <div class="vol9-toast" id="vol9-toast"></div>
     <div id="back-to-top" aria-label="ページ上部へ戻る" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</div>
 
@@ -1172,8 +1171,7 @@
             if (prevBtn) prevBtn.addEventListener('click', () => list.scrollBy({ left: -440, behavior: 'smooth' }));
             if (nextBtn) nextBtn.addEventListener('click', () => list.scrollBy({ left: 440, behavior: 'smooth' }));
 
-            // 👌 楽しみ度の保存・リアルタイム集計同期・シェアバー
-            const floatingBar = document.getElementById('vol9-floating-bar');
+            // 👌 気になる度の集計・リアルタイム表示
             const toastEl = document.getElementById('vol9-toast');
             let wishedIds = [];
             let remoteCounts = null;
@@ -1192,20 +1190,6 @@
                 toastEl._t = setTimeout(() => toastEl.classList.remove('show'), 2200);
             }
 
-            function buildShareText() {
-                const lines = ['Otsumami Musical Vol.9 (2027/4/24) で楽しみな曲👌'];
-                wishedIds.forEach(id => {
-                    const item = list.querySelector(`.song-item[data-song-id="${id}"]`);
-                    if (!item) return;
-                    const title = (item.querySelector('.song-title')?.textContent || '').trim();
-                    const work = (item.querySelector('.song-work')?.textContent || '').trim();
-                    lines.push(work ? `・${title}（${work}）` : `・${title}`);
-                });
-                lines.push('https://trmiea.github.io/otsumami-musical-site/vol9.html');
-                lines.push('#おつまみミュージカル');
-                return lines.join('\n');
-            }
-
             function syncWishes() {
                 const set = new Set(wishedIds);
                 let maxCount = 0;
@@ -1216,44 +1200,23 @@
                 list.querySelectorAll('.song-item').forEach(item => {
                     const id = item.dataset.songId;
                     const on = set.has(id);
-                    const countVal = remoteCounts ? (remoteCounts[id] || 0) : null;
+                    const countVal = remoteCounts ? (remoteCounts[id] || 0) : (on ? 1 : 0);
                     item.classList.toggle('is-wished', on);
                     item.classList.toggle('is-top-wished', Boolean(remoteCounts && maxCount > 0 && countVal === maxCount));
                     const btn = item.querySelector('.wish-btn');
                     if (btn) {
                         btn.classList.toggle('is-picked', on);
-                        if (remoteCounts) {
-                            btn.innerHTML = countVal > 0 ? `👌<span class="wish-num">${countVal}</span>` : '👌';
-                        } else {
-                            btn.textContent = '👌';
-                        }
+                        btn.innerHTML = countVal > 0 ? `👌<span class="wish-num">${countVal}</span>` : '👌';
                     }
                 });
 
                 if (wishCounter && wishCountEl) {
-                    if (remoteCounts && remoteTotal > 0) {
-                        wishCountEl.textContent = remoteTotal.toLocaleString('ja-JP');
-                        wishCounter.classList.add('is-visible');
-                    } else if (wishedIds.length > 0) {
-                        wishCountEl.textContent = wishedIds.length;
+                    const totalToShow = remoteCounts ? remoteTotal : wishedIds.length;
+                    if (totalToShow > 0) {
+                        wishCountEl.textContent = totalToShow.toLocaleString('ja-JP');
                         wishCounter.classList.add('is-visible');
                     } else {
                         wishCounter.classList.remove('is-visible');
-                    }
-                }
-
-                if (floatingBar) {
-                    if (wishedIds.length > 0) {
-                        const xUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(buildShareText())}`;
-                        floatingBar.innerHTML = `
-                            <span class="floating-count">👌 ${wishedIds.length}曲</span>
-                            <a class="vol9-pill-btn is-primary" href="${xUrl}" target="_blank" rel="noopener noreferrer">X ↗</a>
-                            <button type="button" class="vol9-pill-btn" id="vol9-share-copy">Share</button>
-                            <button type="button" class="picks-clear-btn" id="vol9-picks-clear" title="選択をクリア" aria-label="選択をクリア">✕</button>
-                        `;
-                        floatingBar.classList.add('is-visible');
-                    } else {
-                        floatingBar.classList.remove('is-visible');
                     }
                 }
             }
@@ -1294,40 +1257,6 @@
                 apiUrl = e.detail || '';
                 fetchRemoteCounts();
             });
-
-            if (floatingBar) {
-                floatingBar.addEventListener('click', async (e) => {
-                    if (e.target.closest('#vol9-picks-clear')) {
-                        const prev = [...wishedIds];
-                        wishedIds = [];
-                        try { localStorage.setItem(STORAGE_KEY, '[]'); } catch (_) {}
-                        syncWishes();
-                        prev.forEach(id => sendVote(id, -1));
-                        showToast('選択をクリアしました');
-                        return;
-                    }
-                    const shareBtn = e.target.closest('#vol9-share-copy');
-                    if (shareBtn) {
-                        const text = buildShareText();
-                        const rect = shareBtn.getBoundingClientRect();
-                        burstSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 7);
-                        if (navigator.share) {
-                            try {
-                                await navigator.share({ title: 'Otsumami Musical Vol.9', text });
-                                return;
-                            } catch (err) {
-                                if (err && err.name === 'AbortError') return;
-                            }
-                        }
-                        try {
-                            await navigator.clipboard.writeText(text);
-                            showToast('楽しみ曲リストをコピーしました 👌');
-                        } catch (_) {
-                            showToast('コピーに失敗しました');
-                        }
-                    }
-                });
-            }
 
             list.addEventListener('click', (e) => {
                 const btn = e.target.closest('.wish-btn');
