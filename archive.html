@@ -436,10 +436,10 @@
         .archive-card { scroll-margin-top: 110px; background: rgba(12, 12, 12, 0.32); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); padding: 30px 30px; border-radius: 18px; border: 1px solid rgba(255, 255, 255, 0.14); border-top: 3px solid #c29a5b; transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease; position: relative; overflow: hidden; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85); }
         .archive-card::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at top right, rgba(194,154,91,0.08), transparent 55%); opacity: 0.7; pointer-events: none; }
         .archive-card:hover { transform: translateY(-4px); box-shadow: 0 18px 42px rgba(0,0,0,0.62); border-color: rgba(224, 187, 67, 0.65); }
-        .archive-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 14px; margin-bottom: 18px; border-bottom: 1px solid rgba(194, 154, 91, 0.22); padding-bottom: 12px; position: relative; z-index: 1; }
-        .archive-header-left { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
-        .archive-meta-row { font-family: 'Cinzel', serif; font-size: 0.84rem; color: #aaa; letter-spacing: 0.08em; }
-        .archive-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+        .archive-header { display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: center; gap: 10px 14px; margin-bottom: 18px; border-bottom: 1px solid rgba(194, 154, 91, 0.22); padding-bottom: 12px; position: relative; z-index: 1; }
+        .archive-header-left { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; min-width: 0; }
+        .archive-meta-row { font-family: 'Cinzel', serif; font-size: 0.84rem; color: #aaa; letter-spacing: 0.08em; white-space: nowrap; }
+        .archive-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
         .vol-corner-label {
             font-family: 'Cinzel', serif;
             font-size: 1.85rem;
@@ -664,8 +664,9 @@
         }
         .archive-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
         @media (max-width: 768px) {
-            .vol-corner-label { font-size: 1.85rem; }
-            .archive-header { align-items: flex-start; }
+            .vol-corner-label { font-size: 1.55rem; }
+            .archive-meta-row { font-size: 0.78rem; }
+            .archive-header { align-items: center; gap: 8px; }
         }
         
         /* Horizontal Scrollable Setlist Cards (matching report2026) */
@@ -1144,13 +1145,6 @@
                 btn.textContent = '👌';
             });
 
-            document.querySelectorAll('[data-copy-vol]').forEach(btn => {
-                const volId = btn.dataset.copyVol;
-                const cnt = archivePicks.filter(p => p.volId === volId).length;
-                btn.textContent = cnt > 0 ? `Copy (${cnt})` : 'Copy';
-                btn.classList.toggle('is-primary', cnt > 0);
-            });
-
             const bar = document.getElementById('archive-floating-bar');
             if (!bar) return;
             if (archivePicks.length === 0) {
@@ -1219,21 +1213,6 @@
                 syncArchivePickUI();
                 return;
             }
-            const copyVolBtn = e.target.closest('[data-copy-vol]');
-            if (copyVolBtn) {
-                const volId = copyVolBtn.dataset.copyVol;
-                const volLabel = copyVolBtn.dataset.volLabel;
-                const rect = copyVolBtn.getBoundingClientRect();
-                const volPicks = archivePicks.filter(p => p.volId === volId);
-                if (volPicks.length > 0) {
-                    const text = `【Otsumami ${volLabel}】\n${volPicks.map(x => `・${x.title} ${x.url}`).join('\n')}\n#おつまみミュージカル`;
-                    copyTextToClipboard(text, `${volLabel} の出演曲（${volPicks.length}曲）をコピーしました`);
-                    burstSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 9);
-                } else {
-                    const url = `https://trmiea.github.io/otsumami-musical-site/archive.html#${volId}`;
-                    copyTextToClipboard(url, `${volLabel} のリンクをコピーしました（👌で曲も選べます）`);
-                }
-            }
         });
 
         Promise.all([
@@ -1281,10 +1260,7 @@
                                 <h2 class="vol-corner-label">${volLabel}</h2>
                                 <span class="archive-meta-row">${vol.date}</span>
                             </div>
-                            <div class="archive-actions">
-                                ${vol.album_url ? `<a href="${vol.album_url}" target="_blank" rel="noopener noreferrer" class="archive-pill-btn">Album ↗</a>` : ''}
-                                <button type="button" class="archive-pill-btn" data-copy-vol="${vol.id}" data-vol-label="${volLabel}">Copy</button>
-                            </div>
+                            ${vol.album_url ? `<div class="archive-actions"><a href="${vol.album_url}" target="_blank" rel="noopener noreferrer" class="archive-pill-btn">Album ↗</a></div>` : ''}
                         </div>
                         <div class="archive-content">
                             ${digestId ? `
@@ -1372,17 +1348,6 @@
                 document.querySelectorAll('#archive-container .archive-card').forEach(card => {
                     if (card.dataset.digestId) bgObserver.observe(card);
                 });
-
-                // Scroll-triggered subtle コトッ nudge (once per Copy pill)
-                const kotoObs = new IntersectionObserver((entries) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add('is-kotokoto');
-                            kotoObs.unobserve(entry.target);
-                        }
-                    });
-                }, { threshold: 0.4 });
-                document.querySelectorAll('[data-copy-vol]').forEach(el => kotoObs.observe(el));
 
                 // Archive fuzzy + synonym + kana-insensitive search filter
                 const searchInput = document.getElementById('archive-search');
