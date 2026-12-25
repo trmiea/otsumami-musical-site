@@ -1397,12 +1397,25 @@
                     let matchedVols = 0;
                     document.querySelectorAll('#archive-container .archive-card').forEach(card => {
                         const items = card.querySelectorAll('.song-item');
-                        let volHits = 0;
+                        const digestFrame = card.querySelector('.digest-frame');
+                        const songRail = card.querySelector('.song-rail');
+                        const digestBtn = digestFrame && digestFrame.querySelector('.pick-btn');
+                        const digestText = digestFrame
+                            ? `ダイジェスト digest ${digestBtn ? (digestBtn.dataset.volLabel + ' ' + digestBtn.dataset.title) : ''}`
+                            : '';
+                        const digestHit = !!digestFrame && !!rawQ && window.OtsumamiSearch.fuzzyMatchText(digestText, rawQ);
+
+                        let songHits = 0;
                         items.forEach(li => {
                             const hit = !rawQ || window.OtsumamiSearch.fuzzyMatchText(li.textContent, rawQ);
                             li.style.display = hit ? '' : 'none';
-                            if (hit) volHits++;
+                            if (hit) songHits++;
                         });
+
+                        if (digestFrame) digestFrame.style.display = (!rawQ || digestHit) ? '' : 'none';
+                        if (songRail) songRail.style.display = (!rawQ || songHits > 0) ? '' : 'none';
+
+                        const volHits = songHits + (digestHit ? 1 : 0);
                         card.style.display = (!rawQ || volHits > 0) ? '' : 'none';
                         if (rawQ && volHits > 0) {
                             card.classList.add('visible');
@@ -1413,9 +1426,9 @@
                     if (!rawQ) {
                         searchStatus.textContent = '';
                     } else if (matchedSongs === 0) {
-                        searchStatus.textContent = `「${rawQ}」に一致する曲はありません`;
+                        searchStatus.textContent = `「${rawQ}」に一致する動画はありません`;
                     } else {
-                        searchStatus.textContent = `${matchedSongs} 曲ヒット（${matchedVols} 公演）`;
+                        searchStatus.textContent = `${matchedSongs} 件ヒット（${matchedVols} 公演）`;
                     }
                 };
                 searchInput.addEventListener('input', applySearch);
