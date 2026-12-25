@@ -697,6 +697,51 @@
                 bottom: calc(18px + env(safe-area-inset-bottom, 0px));
             }
 
+            /* Subtle stage footlight highlight on cards & tactile tap */
+            .glass-card,
+            .archive-card,
+            .next-nav-card {
+                box-shadow: inset 0 1px 0 rgba(255, 244, 214, 0.14);
+            }
+            .next-nav-card:active,
+            .archive-pill-btn:active,
+            .otsu-search-chip:active,
+            .search-chip:active,
+            .jump-pill:active,
+            .otsu-lb-btn:active {
+                transform: scale(0.96);
+            }
+
+            /* Back-to-top progress ring */
+            #back-to-top {
+                background:
+                    radial-gradient(circle, rgba(12, 10, 8, 0.92) 60%, transparent 62%),
+                    conic-gradient(#f3d778 var(--scroll-deg, 0deg), rgba(194, 154, 91, 0.22) 0deg) !important;
+                border-color: rgba(243, 215, 120, 0.45) !important;
+            }
+
+            /* Random Encore chip accent */
+            .otsu-search-chip.is-random {
+                background: linear-gradient(135deg, rgba(224, 187, 67, 0.22), rgba(194, 154, 91, 0.08));
+                border-color: rgba(243, 215, 120, 0.62);
+                color: #f3d778;
+                font-weight: 700;
+            }
+            .otsu-search-chip.is-random:hover {
+                background: linear-gradient(135deg, #f3d778, #c29a5b);
+                color: #0a0a0a;
+            }
+
+            /* Subtle one-shot gold shimmer on section headings */
+            @keyframes otsuHeadingShimmer {
+                0% { filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55)); }
+                45% { filter: drop-shadow(0 0 14px rgba(243, 215, 120, 0.55)); }
+                100% { filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55)); }
+            }
+            .otsu-heading-glint {
+                animation: otsuHeadingShimmer 1.15s cubic-bezier(0.22, 1, 0.36, 1) 1;
+            }
+
             @media (prefers-reduced-motion: reduce) {
                 body, .hero-title, .otsu-live-dot { animation: none !important; }
                 .otsu-scroll-progress { transition: none; }
@@ -787,6 +832,7 @@
                     <div class="otsu-lb-nav">
                         <button type="button" class="otsu-lb-btn" id="otsu-lb-prev">‹ 前の曲</button>
                         <button type="button" class="otsu-lb-btn" id="otsu-lb-next">次の曲 ›</button>
+                        <button type="button" class="otsu-lb-btn" id="otsu-lb-random" title="ランダムで別の曲へ">🎲</button>
                     </div>
                     <a class="otsu-lb-btn" id="otsu-lb-yt" href="#" target="_blank" rel="noopener noreferrer">YouTube で開く ↗</a>
                 </div>
@@ -800,6 +846,7 @@
         wrap.querySelector('#otsu-lb-close').addEventListener('click', closeLightbox);
         wrap.querySelector('#otsu-lb-prev').addEventListener('click', () => stepLightbox(-1));
         wrap.querySelector('#otsu-lb-next').addEventListener('click', () => stepLightbox(1));
+        wrap.querySelector('#otsu-lb-random').addEventListener('click', (e) => playRandomEncore(e.currentTarget));
 
         lightboxEl = wrap;
         return wrap;
@@ -905,7 +952,7 @@
             title: s.title,
             work: s.work,
             url: s.url,
-            ytId: null,
+            ytId: extractYouTubeId(s.url),
             isNext: true,
             num: String(i + 1).padStart(2, '0')
         }));
@@ -935,6 +982,29 @@
         return searchIndex;
     }
 
+    async function playRandomEncore(originEl) {
+        const index = await loadSearchIndex();
+        const playable = (index || []).filter(m => m.ytId);
+        if (!playable.length) return;
+        const currentYtId = lightboxState.items[lightboxState.index]?.ytId;
+        const pool = playable.length > 1 ? playable.filter(m => m.ytId !== currentYtId) : playable;
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        if (!pick) return;
+        if (originEl) {
+            const rect = originEl.getBoundingClientRect();
+            burstSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 8);
+        }
+        closeSearchModal();
+        const shuffled = [pick, ...pool.filter(m => m !== pick).sort(() => Math.random() - 0.5).slice(0, 14)].map(m => ({
+            ytId: m.ytId,
+            title: m.title,
+            sub: [m.vol, m.work].filter(Boolean).join(' · '),
+            url: m.url
+        }));
+        openLightbox(shuffled, 0);
+        showToast(`🎲 Encore: ${pick.title}`);
+    }
+
     function ensureSearchModal() {
         if (searchEl) return searchEl;
         const wrap = document.createElement('div');
@@ -944,21 +1014,19 @@
             <div class="otsu-search-panel" role="dialog" aria-modal="true" aria-label="全曲検索">
                 <div class="otsu-search-head">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e0bb43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                    <input type="search" class="otsu-search-input" id="otsu-search-input" placeholder="曲名・作品名・Vol番号であいまい検索（ひらがな・英語・略称OK）" autocomplete="off">
+                    <input type="search" class="otsu-search-input" id="otsu-search-input" placeholder="曲名・作品名・Volで検索" autocomplete="off">
                     <button type="button" class="otsu-lightbox-close" id="otsu-search-close" aria-label="閉じる">✕</button>
                 </div>
                 <div class="otsu-search-body">
                     <div class="otsu-search-chips" id="otsu-search-chips">
-                        <button type="button" class="otsu-search-chip" data-q="ディズニー">ディズニー</button>
-                        <button type="button" class="otsu-search-chip" data-q="Vol.9">Vol.9</button>
+                        <button type="button" class="otsu-search-chip is-random" id="otsu-random-encore">🎲 おまかせ1曲</button>
                         <button type="button" class="otsu-search-chip" data-q="ダイジェスト">ダイジェスト</button>
+                        <button type="button" class="otsu-search-chip" data-q="Vol.9">Vol.9</button>
+                        <button type="button" class="otsu-search-chip" data-q="ディズニー">ディズニー</button>
                         <button type="button" class="otsu-search-chip" data-q="Showman">Showman</button>
                         <button type="button" class="otsu-search-chip" data-q="CHICAGO">CHICAGO</button>
                         <button type="button" class="otsu-search-chip" data-q="踊ってみた">踊ってみた</button>
                         <button type="button" class="otsu-search-chip" data-q="Hazbin">Hazbin</button>
-                        <button type="button" class="otsu-search-chip" data-q="チャーリー">チャーリー</button>
-                        <button type="button" class="otsu-search-chip" data-q="ジブリ">ジブリ</button>
-                        <button type="button" class="otsu-search-chip" data-q="アラジン">アラジン</button>
                     </div>
                     <div class="otsu-search-status" id="otsu-search-status"></div>
                     <div id="otsu-search-results"></div>
@@ -970,7 +1038,12 @@
         const input = wrap.querySelector('#otsu-search-input');
         wrap.addEventListener('click', (e) => {
             if (e.target === wrap) closeSearchModal();
-            const chip = e.target.closest('.otsu-search-chip');
+            const randomBtn = e.target.closest('#otsu-random-encore');
+            if (randomBtn) {
+                playRandomEncore(randomBtn);
+                return;
+            }
+            const chip = e.target.closest('.otsu-search-chip[data-q]');
             if (chip) {
                 const targetQ = chip.dataset.q || '';
                 input.value = (input.value.trim().toLowerCase() === targetQ.toLowerCase()) ? '' : targetQ;
@@ -1308,6 +1381,13 @@
         bar.setAttribute('aria-hidden', 'true');
         document.body.appendChild(bar);
         const nav = document.querySelector('nav.unified-nav');
+        const topBtn = document.getElementById('back-to-top');
+        if (topBtn) {
+            topBtn.addEventListener('click', () => {
+                const r = topBtn.getBoundingClientRect();
+                burstSparkles(r.left + r.width / 2, r.top + r.height / 2, 5);
+            });
+        }
 
         let ticking = false;
         function update() {
@@ -1316,6 +1396,7 @@
             const max = doc.scrollHeight - window.innerHeight;
             const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
             bar.style.width = pct.toFixed(2) + '%';
+            if (topBtn) topBtn.style.setProperty('--scroll-deg', (pct * 3.6).toFixed(1) + 'deg');
             if (nav) nav.classList.toggle('is-scrolled', window.scrollY > 24);
         }
         window.addEventListener('scroll', () => {
@@ -1523,6 +1604,19 @@
         mo.observe(document.body, { childList: true, subtree: true });
     }
 
+    function initHeadingShimmer() {
+        if (prefersReducedMotion() || !('IntersectionObserver' in window)) return;
+        const obs = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('otsu-heading-glint');
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.6 });
+        document.querySelectorAll('.archive-title, .section-title, .card-head h2, .vol-corner-label').forEach(el => obs.observe(el));
+    }
+
     function init() {
         injectStyles();
         initNavSearchButton();
@@ -1538,6 +1632,7 @@
         initLogoCurtainCall();
         initFooterApplause();
         initHorizontalRailFades();
+        initHeadingShimmer();
     }
 
     if (document.readyState === 'loading') {
