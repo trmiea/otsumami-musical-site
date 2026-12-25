@@ -5,28 +5,28 @@
         window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const VOL9_SONGS = [
-        { title: "It's Only", work: "Back to the Future", url: "https://www.youtube.com/results?search_query=It%27s%20Only%20a%20Matter%20of%20Time%20Back%20to%20the%20Future%20Musical" },
-        { title: "スパカリ", work: "メリー・ポピンズ", url: "https://www.youtube.com/results?search_query=Supercalifragilisticexpialidocious%20Mary%20Poppins" },
-        { title: "我ら息絶えし者ども", work: "エリザベート", url: "https://www.youtube.com/results?search_query=%E6%88%91%E3%82%89%E6%81%AF%E7%B5%B6%E3%81%88%E3%81%97%E8%80%85%E3%81%A9%E3%82%82%20%E3%82%A8%E3%83%AA%E3%82%B6%E3%83%99%E3%83%BC%E3%83%88" },
-        { title: "(合唱)方舟", work: "木下牧子", url: "https://www.youtube.com/results?search_query=%E5%90%88%E5%94%B1%20%E6%96%B9%E8%88%9F%20%E6%9C%A8%E4%B8%8B%E7%89%A7%E5%AD%90" },
-        { title: "Welcome to the rock", work: "Come From Away", url: "https://www.youtube.com/results?search_query=Welcome%20to%20the%20Rock%20Come%20From%20Away" },
-        { title: "Wand Dance", work: "ハリー・ポッターと呪いの子", url: "https://www.youtube.com/results?search_query=Wand%20Dance%20Harry%20Potter%20and%20the%20Cursed%20Child" },
-        { title: "ちいかわ映画メドレー", work: "ちいかわ", url: "https://www.youtube.com/results?search_query=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F%E6%98%A0%E7%94%BB%E3%83%A1%E3%83%89%E3%83%AC%E3%83%BC" },
-        { title: "ニホンノミカタ", work: "矢島美容室", url: "https://www.youtube.com/results?search_query=%E3%83%8B%E3%83%9B%E3%83%B3%E3%83%8E%E3%83%9F%E3%82%AB%E3%82%BF%20%E7%9F%A2%E5%B3%B6%E7%BE%8E%E5%AE%B9%E5%AE%A4" },
-        { title: "私じゃダメかしら？", work: "マドモアゼル・モーツァルト", url: "https://www.youtube.com/results?search_query=%E7%A7%81%E3%81%98%E3%82%83%E3%83%80%E3%83%A1%E3%81%8B%E3%81%97%E3%82%89%20%E3%83%9E%E3%83%89%E3%83%A2%E3%82%A2%E3%82%BC%E3%83%AB%E3%83%A2%E3%83%BC%E3%83%84%E3%82%A1%E3%83%AB%E3%83%88" },
-        { title: "私は何も譲らない", work: "ミュージカル『黒執事』", url: "https://www.youtube.com/results?search_query=%E7%A7%81%E3%81%AF%E4%BD%95%E3%82%82%E8%AD%B2%E3%82%89%E3%81%AA%E3%81%84%20%E9%BB%92%E5%9F%B7%E4%BA%8B" },
-        { title: "ゾクゾク", work: "ファントムシータ", url: "https://www.youtube.com/results?search_query=%E3%82%BE%E3%82%AF%E3%82%BE%E3%82%AF%20%E3%83%95%E3%82%A1%E3%83%B3%E3%83%88%E3%83%A0%E3%82%B7%E3%83%BC%E3%82%BF" },
-        { title: "恋してる", work: "ヘラクレス", url: "https://www.youtube.com/results?search_query=%E6%81%8B%E3%81%97%E3%81%A6%E3%82%8B%20%E3%83%98%E3%83%A9%E3%82%AF%E3%83%AC%E3%82%B9" },
-        { title: "popular", work: "ウィキッド", url: "https://www.youtube.com/results?search_query=Popular%20Wicked" },
-        { title: "ダンシング・クイーン", work: "マンマ・ミーア！", url: "https://www.youtube.com/results?search_query=Dancing%20Queen%20Mamma%20Mia" },
-        { title: "MoonNightのせいにして", work: "アイドルマスター SideM", url: "https://www.youtube.com/results?search_query=MOON%20NIGHT%E3%81%AE%E3%81%9B%E3%81%84%E3%81%AB%E3%81%97%E3%81%A6%20SideM" },
-        { title: "今を生きる", work: "Play a Life", url: "https://www.youtube.com/results?search_query=%E4%BB%8A%E3%82%92%E7%94%9F%E3%81%8D%E3%82%8B%20Play%20a%20Life" },
-        { title: "カフェ樂園", work: "≠ME", url: "https://www.youtube.com/results?search_query=%E3%82%AB%E3%83%95%E3%82%A7%E6%A8%82%E5%9C%92%20%E2%89%A0ME" },
-        { title: "That's Life", work: "Frank Sinatra", url: "https://www.youtube.com/results?search_query=That%27s%20Life%20Frank%20Sinatra" },
-        { title: "Bop to Top", work: "ハイスクール・ミュージカル", url: "https://www.youtube.com/results?search_query=Bop%20to%20the%20Top%20High%20School%20Musical" },
-        { title: "扉開けて", work: "アナと雪の女王", url: "https://www.youtube.com/results?search_query=%E6%89%89%E9%96%8B%E3%81%91%E3%81%A6%20%E3%82%A2%E3%83%8A%E3%81%A8%E9%9B%AA%E3%81%AE%E5%A5%B3%E7%8E%8B" },
-        { title: "Take a hint", work: "Victorious", url: "https://www.youtube.com/results?search_query=Take%20a%20Hint%20Victorious" },
-        { title: "ナッシング", work: "コーラスライン", url: "https://www.youtube.com/results?search_query=%E3%83%8A%E3%83%83%E3%82%B7%E3%83%B3%E3%82%B0%20%E3%82%B3%E3%83%BC%E3%83%A9%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%B3" }
+        { title: "It's Only", work: "Back to the Future", url: "https://www.youtube.com/watch?v=mIOTupHeqIk" },
+        { title: "スパカリ", work: "メリー・ポピンズ", url: "https://www.youtube.com/watch?v=2Yq9Ebipbb8" },
+        { title: "我ら息絶えし者ども", work: "エリザベート", url: "https://www.youtube.com/watch?v=3tn7jBJHf9I" },
+        { title: "(合唱)方舟", work: "木下牧子", url: "https://www.youtube.com/watch?v=j8sdVBHYtK8" },
+        { title: "Welcome to the rock", work: "Come From Away", url: "https://www.youtube.com/watch?v=iM_V7jxY1zI" },
+        { title: "Wand Dance", work: "ハリー・ポッターと呪いの子", url: "https://www.youtube.com/watch?v=jViplYpkKwc" },
+        { title: "ちいかわ映画メドレー", work: "ちいかわ", url: "https://www.youtube.com/watch?v=Tz7hdJ5wsyY" },
+        { title: "ニホンノミカタ", work: "矢島美容室", url: "https://www.youtube.com/watch?v=-tYi4cNhQZw" },
+        { title: "私じゃダメかしら？", work: "マドモアゼル・モーツァルト", url: "https://www.youtube.com/watch?v=XFYEaV12D8g" },
+        { title: "私は何も譲らない", work: "ミュージカル『黒執事』", url: "https://www.youtube.com/watch?v=agH1ivswCFg" },
+        { title: "ゾクゾク", work: "ファントムシータ", url: "https://www.youtube.com/watch?v=H-1oG5U0NAo" },
+        { title: "恋してる", work: "ヘラクレス", url: "https://www.youtube.com/watch?v=LDT--4pqtqs" },
+        { title: "popular", work: "ウィキッド", url: "https://www.youtube.com/watch?v=vDuBWmYBCwE" },
+        { title: "ダンシング・クイーン", work: "マンマ・ミーア！", url: "https://www.youtube.com/watch?v=QRoWiTcO7dk" },
+        { title: "MoonNightのせいにして", work: "アイドルマスター SideM", url: "https://www.youtube.com/watch?v=2cxrGQ1q7ZU" },
+        { title: "今を生きる", work: "Play a Life", url: "https://www.youtube.com/watch?v=7HIMyuK_WNQ" },
+        { title: "カフェ樂園", work: "≠ME", url: "https://www.youtube.com/watch?v=vA5O8Pq9j44" },
+        { title: "That's Life", work: "Frank Sinatra", url: "https://www.youtube.com/watch?v=avU2aarQUiU" },
+        { title: "Bop to Top", work: "ハイスクール・ミュージカル", url: "https://www.youtube.com/watch?v=5gnZIwJJrEM" },
+        { title: "扉開けて", work: "アナと雪の女王", url: "https://www.youtube.com/watch?v=I2zZkpJ30TM" },
+        { title: "Take a hint", work: "Victorious", url: "https://www.youtube.com/watch?v=2ps7pKBv6WY" },
+        { title: "ナッシング", work: "コーラスライン", url: "https://www.youtube.com/watch?v=t1RkYJaG9bo" }
     ];
 
     function extractYouTubeId(url) {
@@ -595,6 +595,85 @@
                 transition: color 0.25s ease;
             }
             footer:hover { color: #b5a37f; }
+
+            /* Refined horizontal scroll rails: edge fade blur + slim gold scrollbar */
+            .yt-grid,
+            #vol9-song-list,
+            .song-rail,
+            .ranking-rail,
+            .cat-video-rail,
+            .awards-grid,
+            .chart-scroll {
+                --rail-fade-size: 44px;
+                scroll-padding-inline: 12px;
+                scrollbar-width: thin;
+                scrollbar-color: rgba(194, 154, 91, 0.38) transparent;
+            }
+            .yt-grid::-webkit-scrollbar,
+            #vol9-song-list::-webkit-scrollbar,
+            .song-rail::-webkit-scrollbar,
+            .ranking-rail::-webkit-scrollbar,
+            .cat-video-rail::-webkit-scrollbar,
+            .awards-grid::-webkit-scrollbar,
+            .chart-scroll::-webkit-scrollbar {
+                height: 4px;
+            }
+            .yt-grid::-webkit-scrollbar-track,
+            #vol9-song-list::-webkit-scrollbar-track,
+            .song-rail::-webkit-scrollbar-track,
+            .ranking-rail::-webkit-scrollbar-track,
+            .cat-video-rail::-webkit-scrollbar-track,
+            .awards-grid::-webkit-scrollbar-track,
+            .chart-scroll::-webkit-scrollbar-track {
+                background: rgba(255, 255, 255, 0.04);
+                border-radius: 99px;
+            }
+            .yt-grid::-webkit-scrollbar-thumb,
+            #vol9-song-list::-webkit-scrollbar-thumb,
+            .song-rail::-webkit-scrollbar-thumb,
+            .ranking-rail::-webkit-scrollbar-thumb,
+            .cat-video-rail::-webkit-scrollbar-thumb,
+            .awards-grid::-webkit-scrollbar-thumb,
+            .chart-scroll::-webkit-scrollbar-thumb {
+                background: rgba(194, 154, 91, 0.42);
+                border-radius: 99px;
+            }
+            .yt-grid::-webkit-scrollbar-thumb:hover,
+            #vol9-song-list::-webkit-scrollbar-thumb:hover,
+            .song-rail::-webkit-scrollbar-thumb:hover,
+            .ranking-rail::-webkit-scrollbar-thumb:hover,
+            .cat-video-rail::-webkit-scrollbar-thumb:hover,
+            .awards-grid::-webkit-scrollbar-thumb:hover,
+            .chart-scroll::-webkit-scrollbar-thumb:hover {
+                background: #e0bb43;
+            }
+            [data-rail-fade="right"] {
+                -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - var(--rail-fade-size)), transparent 100%);
+                mask-image: linear-gradient(to right, #000 0, #000 calc(100% - var(--rail-fade-size)), transparent 100%);
+            }
+            [data-rail-fade="left"] {
+                -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--rail-fade-size), #000 100%);
+                mask-image: linear-gradient(to right, transparent 0, #000 var(--rail-fade-size), #000 100%);
+            }
+            [data-rail-fade="both"] {
+                -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--rail-fade-size), #000 calc(100% - var(--rail-fade-size)), transparent 100%);
+                mask-image: linear-gradient(to right, transparent 0, #000 var(--rail-fade-size), #000 calc(100% - var(--rail-fade-size)), transparent 100%);
+            }
+            [data-rail-fade="none"] {
+                -webkit-mask-image: none;
+                mask-image: none;
+            }
+            @media (max-width: 640px) {
+                .yt-grid,
+                #vol9-song-list,
+                .song-rail,
+                .ranking-rail,
+                .cat-video-rail,
+                .awards-grid,
+                .chart-scroll {
+                    --rail-fade-size: 32px;
+                }
+            }
 
             @media (prefers-reduced-motion: reduce) {
                 body, .hero-title, .otsu-live-dot { animation: none !important; }
@@ -1382,6 +1461,46 @@
         });
     }
 
+    function initHorizontalRailFades() {
+        const RAIL_SELECTOR = '.yt-grid, #vol9-song-list, .song-rail, .ranking-rail, .cat-video-rail, .awards-grid, .chart-scroll';
+        const bound = new WeakSet();
+
+        function updateFade(el) {
+            const maxScroll = el.scrollWidth - el.clientWidth;
+            if (maxScroll <= 4) {
+                el.setAttribute('data-rail-fade', 'none');
+                return;
+            }
+            const atStart = el.scrollLeft <= 4;
+            const atEnd = el.scrollLeft >= maxScroll - 4;
+            if (atStart && !atEnd) el.setAttribute('data-rail-fade', 'right');
+            else if (!atStart && atEnd) el.setAttribute('data-rail-fade', 'left');
+            else if (!atStart && !atEnd) el.setAttribute('data-rail-fade', 'both');
+            else el.setAttribute('data-rail-fade', 'none');
+        }
+
+        function scan() {
+            document.querySelectorAll(RAIL_SELECTOR).forEach(el => {
+                if (!bound.has(el)) {
+                    bound.add(el);
+                    el.addEventListener('scroll', () => updateFade(el), { passive: true });
+                }
+                updateFade(el);
+            });
+        }
+
+        scan();
+        window.addEventListener('resize', scan, { passive: true });
+        window.addEventListener('load', scan, { passive: true });
+
+        let mutTimer = null;
+        const mo = new MutationObserver(() => {
+            clearTimeout(mutTimer);
+            mutTimer = setTimeout(scan, 80);
+        });
+        mo.observe(document.body, { childList: true, subtree: true });
+    }
+
     function init() {
         injectStyles();
         initNavSearchButton();
@@ -1396,6 +1515,7 @@
         initHomeStatsPlayfulness();
         initLogoCurtainCall();
         initFooterApplause();
+        initHorizontalRailFades();
     }
 
     if (document.readyState === 'loading') {
