@@ -429,10 +429,12 @@
                 cursor: pointer;
                 transition: all 0.2s ease;
             }
-            .otsu-search-chip:hover {
+            .otsu-search-chip:hover,
+            .otsu-search-chip.is-active {
                 background: #e0bb43;
                 color: #0a0a0a;
                 border-color: #f3d778;
+                font-weight: 700;
             }
             .otsu-search-status {
                 font-size: 0.74rem;
@@ -841,14 +843,20 @@
             <div class="otsu-search-panel" role="dialog" aria-modal="true" aria-label="全曲検索">
                 <div class="otsu-search-head">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e0bb43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                    <input type="search" class="otsu-search-input" id="otsu-search-input" placeholder="Vol.1〜Vol.9 の曲名・作品名・Vol番号で検索..." autocomplete="off">
+                    <input type="search" class="otsu-search-input" id="otsu-search-input" placeholder="曲名・作品名・Vol番号であいまい検索（ひらがな・英語・略称OK）" autocomplete="off">
                     <button type="button" class="otsu-lightbox-close" id="otsu-search-close" aria-label="閉じる">✕</button>
                 </div>
                 <div class="otsu-search-body">
                     <div class="otsu-search-chips" id="otsu-search-chips">
                         <button type="button" class="otsu-search-chip" data-q="Vol.9">Vol.9</button>
-                        <button type="button" class="otsu-search-chip" data-q="エリザベート">エリザベート</button>
+                        <button type="button" class="otsu-search-chip" data-q="ディズニー">ディズニー</button>
                         <button type="button" class="otsu-search-chip" data-q="ウィキッド">ウィキッド</button>
+                        <button type="button" class="otsu-search-chip" data-q="アラジン">アラジン</button>
+                        <button type="button" class="otsu-search-chip" data-q="エリザベート">エリザベート</button>
+                        <button type="button" class="otsu-search-chip" data-q="Showman">Showman</button>
+                        <button type="button" class="otsu-search-chip" data-q="Hazbin">Hazbin</button>
+                        <button type="button" class="otsu-search-chip" data-q="踊ってみた">踊ってみた</button>
+                        <button type="button" class="otsu-search-chip" data-q="ジブリ">ジブリ</button>
                         <button type="button" class="otsu-search-chip" data-q="ダイジェスト">ダイジェスト</button>
                     </div>
                     <div class="otsu-search-status" id="otsu-search-status"></div>
@@ -863,7 +871,8 @@
             if (e.target === wrap) closeSearchModal();
             const chip = e.target.closest('.otsu-search-chip');
             if (chip) {
-                input.value = chip.dataset.q || '';
+                const targetQ = chip.dataset.q || '';
+                input.value = (input.value.trim().toLowerCase() === targetQ.toLowerCase()) ? '' : targetQ;
                 renderSearchResults(input.value);
                 input.focus();
                 return;
@@ -895,26 +904,167 @@
         return wrap;
     }
 
+    const SEARCH_SYNONYM_GROUPS = [
+        ['ディズニー', 'disney', 'アラジン', 'aladdin', 'アナと雪の女王', 'アナ雪', 'frozen', 'ヘラクレス', 'hercules', 'ライオンキング', 'lionking', 'モアナ', 'moana', 'リトルマーメイド', 'littlemermaid', 'モンスターズインク', 'ラプンツェル', 'tangled', 'メリーポピンズ', 'marypoppins', 'スパカリ', 'ハイスクールミュージカル', 'highschoolmusical', '魔法にかけられて', 'ハーモニーインカラー', 'ハモカラ', 'フレンジー', 'frenzy', 'ヴィランズ'],
+        ['アラジン', 'aladdin', 'arabiannights', '行こうよどこまでも', 'millionmilesaway'],
+        ['ウィキッド', 'wicked', 'popular', 'oneshortday', 'wizardandi'],
+        ['グレイテストショーマン', 'ショーマン', 'greatestshowman', 'showman', 'thisisme', 'fromnowon', 'comealive', 'rewritethestars', 'greatestshow'],
+        ['ハズビン', 'ハズビンホテル', 'hazbin', 'hazbinhotel', 'poison', 'loserbaby', 'gravity', 'readyforthis'],
+        ['ハリポタ', 'ハリーポッター', 'harrypotter', '呪いの子', 'hogwarts', 'wanddance'],
+        ['アナ雪', 'アナと雪の女王', 'frozen', '扉開けて', 'イントゥジアンノウン'],
+        ['ヘラクレス', 'hercules', 'zerotohero', '恋してる'],
+        ['ララランド', 'lalaland', 'someoneinthecrowd'],
+        ['シックス', 'six', 'megasix', 'exwives'],
+        ['ジブリ', 'ghibli'],
+        ['エリザベート', 'elisabeth', '皇后の務め', '我ら息絶えし者ども'],
+        ['オペラ座', 'オペラ座の怪人', 'phantom', 'pointofnoreturn'],
+        ['デスノート', 'deathnote', '残酷な夢'],
+        ['キンキーブーツ', 'kinkyboots', 'landoflola'],
+        ['レント', 'rent', 'takemeorleaveme'],
+        ['キャッツ', 'cats', 'mungojerrie'],
+        ['マンマミーア', 'mammamia', 'ダンシングクイーン', 'dancingqueen'],
+        ['チャーリー', 'charlie', 'chocolatefactory', 'queenofpop', 'goldenticket', 'ウォンカ'],
+        ['ミーンガールズ', 'meangirls', 'apexpredator'],
+        ['シスターアクト', 'sisteract', '天使にラブソングを'],
+        ['ボニー', 'bonnie', 'bonnieclyde', 'worldwillrememberus'],
+        ['ロボットインザガーデン', 'ラストリゾート', 'freefree'],
+        ['ゴーストアンドレディ', 'ゴースト＆レディ', '偽善者と呼ばれても', '俺は違う'],
+        ['ディアエヴァンハンセン', 'dearevanhansen', 'sincerelyme'],
+        ['バックトゥザフューチャー', 'backtothefuture', 'bttf', 'itsonly'],
+        ['カムフロムアウェイ', 'comefromaway', 'welcometotherock'],
+        ['コーラスライン', 'chorusline', 'ナッシング'],
+        ['ヒプマイ', 'ヒプノシスマイク', 'queenssanctuary', 'queensprecepts'],
+        ['踊ってみた', 'dance', 'ダンス', 'newkawaii', 'bluejeans', 'frenzy', '革命のdancingnight', '革命のdancinnight', 'addiction', 'エミリー'],
+        ['カラオケ', 'karaoke'],
+        ['ワークショップ', 'ws', 'workshop', 'ボイトレ'],
+        ['合唱', 'chorus', '方舟', '言葉にすれば'],
+        ['限定公開', 'private']
+    ];
+
+    function normalizeSearchStr(str) {
+        return String(str || '')
+            .normalize('NFKC')
+            .replace(/[\u30a1-\u30f6]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60))
+            .toLowerCase()
+            .replace(/[\s・･\-_'"「」『』【】()（）!！?？~〜,、.。&＆/／]/g, '');
+    }
+
+    const NORMALIZED_SEARCH_SYNONYMS = SEARCH_SYNONYM_GROUPS.map(g => g.map(normalizeSearchStr));
+
+    function levenshteinBounded(a, b, maxDist) {
+        const la = a.length, lb = b.length;
+        if (Math.abs(la - lb) > maxDist) return maxDist + 1;
+        let prev = new Array(lb + 1);
+        let curr = new Array(lb + 1);
+        for (let j = 0; j <= lb; j++) prev[j] = j;
+        for (let i = 1; i <= la; i++) {
+            curr[0] = i;
+            let rowMin = i;
+            const ca = a.charCodeAt(i - 1);
+            for (let j = 1; j <= lb; j++) {
+                const cost = ca === b.charCodeAt(j - 1) ? 0 : 1;
+                const val = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+                curr[j] = val;
+                if (val < rowMin) rowMin = val;
+            }
+            if (rowMin > maxDist) return maxDist + 1;
+            const tmp = prev; prev = curr; curr = tmp;
+        }
+        return prev[lb];
+    }
+
+    function fuzzyContains(haystack, needle) {
+        if (!needle) return true;
+        if (haystack.includes(needle)) return true;
+        const len = needle.length;
+        if (len < 3) return false;
+        const maxDist = len >= 7 ? 2 : 1;
+        if (haystack.length < len - maxDist) return false;
+        const minW = Math.max(2, len - maxDist);
+        const maxW = Math.min(haystack.length, len + maxDist);
+        for (let w = minW; w <= maxW; w++) {
+            for (let i = 0; i <= haystack.length - w; i++) {
+                if (levenshteinBounded(haystack.slice(i, i + w), needle, maxDist) <= maxDist) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    function expandSearchSynonyms(normToken) {
+        const alts = new Set([normToken]);
+        if (normToken.length < 2) return [...alts];
+        for (const group of NORMALIZED_SEARCH_SYNONYMS) {
+            const matched = group.some(term =>
+                term === normToken ||
+                (normToken.length >= 3 && (term.includes(normToken) || normToken.includes(term)))
+            );
+            if (matched) group.forEach(t => alts.add(t));
+        }
+        return [...alts];
+    }
+
+    function scoreFuzzyMatch(rawHaystack, rawQuery) {
+        const trimmed = String(rawQuery || '').trim();
+        if (!trimmed) return 1;
+        const haystack = normalizeSearchStr(rawHaystack);
+        const tokens = trimmed.split(/[\s　]+/).map(normalizeSearchStr).filter(Boolean);
+        if (!tokens.length) return 1;
+
+        let totalScore = 0;
+        for (const tok of tokens) {
+            if (haystack.includes(tok)) {
+                totalScore += 3;
+                continue;
+            }
+            const alts = expandSearchSynonyms(tok);
+            if (alts.some(alt => haystack.includes(alt))) {
+                totalScore += 2;
+                continue;
+            }
+            if (fuzzyContains(haystack, tok)) {
+                totalScore += 1;
+                continue;
+            }
+            return 0;
+        }
+        return totalScore;
+    }
+
     function renderSearchResults(query) {
         if (!searchEl) return;
-        const q = String(query || '').trim().toLowerCase();
+        const q = String(query || '').trim();
+        const normQ = normalizeSearchStr(q);
         const statusEl = searchEl.querySelector('#otsu-search-status');
         const resultsEl = searchEl.querySelector('#otsu-search-results');
         const list = searchIndex || [];
 
-        const matches = q
-            ? list.filter(item =>
-                `${item.vol} ${item.title} ${item.work} ${item.date}`.toLowerCase().includes(q)
-            )
-            : list.slice(0, 12);
+        searchEl.querySelectorAll('.otsu-search-chip').forEach(btn => {
+            btn.classList.toggle('is-active', !!normQ && normalizeSearchStr(btn.dataset.q) === normQ);
+        });
+
+        let matches;
+        if (q) {
+            matches = list
+                .map(item => ({
+                    item,
+                    score: scoreFuzzyMatch(`${item.vol} ${item.title} ${item.work} ${item.date}`, q)
+                }))
+                .filter(entry => entry.score > 0)
+                .sort((a, b) => b.score - a.score)
+                .map(entry => entry.item);
+        } else {
+            matches = list.slice(0, 12);
+        }
 
         searchEl._lastMatches = matches;
         statusEl.textContent = q
             ? `${matches.length} 件ヒット${matches.length > 0 ? '（動画付きはクリックでその場再生）' : ''}`
-            : `全 ${list.length} 曲から横断検索（Vol.1〜Vol.9）`;
+            : `全 ${list.length} 曲からあいまい検索（ひらがな・英語・略称OK）`;
 
         if (!matches.length) {
-            resultsEl.innerHTML = `<div style="padding:20px 8px; text-align:center; color:#888; font-size:0.86rem;">該当する曲が見つかりませんでした</div>`;
+            resultsEl.innerHTML = `<div style="padding:20px 8px; text-align:center; color:#888; font-size:0.86rem;">該当する曲が見つかりませんでした（上の候補チップも試してみてください）</div>`;
             return;
         }
 

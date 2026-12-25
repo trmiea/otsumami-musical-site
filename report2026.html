@@ -294,79 +294,6 @@
             box-shadow: 0 4px 16px rgba(194, 154, 91, 0.45);
         }
 
-        .report-search-wrap {
-            position: relative;
-            max-width: 480px;
-            margin: 16px auto 0;
-        }
-        .report-search-input {
-            width: 100%;
-            box-sizing: border-box;
-            padding: 10px 38px 10px 16px;
-            border-radius: 50px;
-            border: 1px solid rgba(194, 154, 91, 0.38);
-            background: rgba(12, 12, 12, 0.48);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            color: #f5f5f5;
-            font-family: 'Noto Sans JP', sans-serif;
-            font-size: 0.86rem;
-            outline: none;
-            transition: border-color 0.25s ease, box-shadow 0.25s ease;
-        }
-        .report-search-input::placeholder { color: #888; }
-        .report-search-input:focus { border-color: #e0bb43; box-shadow: 0 0 14px rgba(194, 154, 91, 0.25); }
-        .report-search-clear {
-            position: absolute;
-            right: 10px;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(255, 255, 255, 0.08);
-            border: none;
-            color: #ccc;
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            cursor: pointer;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.8rem;
-        }
-        .search-chips {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 6px;
-            margin: 8px auto 0;
-            max-width: 600px;
-        }
-        .search-chip {
-            background: rgba(12, 12, 12, 0.48);
-            border: 1px solid rgba(194, 154, 91, 0.36);
-            color: #d6c5a3;
-            font-family: 'Noto Sans JP', sans-serif;
-            font-size: 0.74rem;
-            padding: 4px 12px;
-            border-radius: 50px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-        .search-chip:hover,
-        .search-chip.is-active {
-            background: linear-gradient(135deg, #e0bb43, #b58922);
-            color: #0a0a0a;
-            border-color: #f3d778;
-            font-weight: 700;
-        }
-        .report-search-status {
-            text-align: center;
-            font-size: 0.78rem;
-            color: #c29a5b;
-            margin-top: 6px;
-            min-height: 1.1em;
-        }
-
         /* ==========================================
            KPI STATS GRID (matching main.html stat-item)
         ========================================== */
@@ -1598,20 +1525,6 @@
                 <button class="mode-pill is-active" data-scope="2026">2026</button>
                 <button class="mode-pill" data-scope="all">All-Time</button>
             </div>
-
-            <div class="report-search-wrap">
-                <input type="search" id="report-search" class="report-search-input" placeholder="動画タイトルであいまい検索（例：踊ってみた、ディズニー）" aria-label="動画タイトルで検索">
-                <button type="button" id="report-search-clear" class="report-search-clear" aria-label="検索をクリア">✕</button>
-            </div>
-            <div class="search-chips" id="report-search-chips">
-                <button type="button" class="search-chip" data-chip="踊ってみた">踊ってみた</button>
-                <button type="button" class="search-chip" data-chip="ディズニー">ディズニー</button>
-                <button type="button" class="search-chip" data-chip="Hazbin">Hazbin</button>
-                <button type="button" class="search-chip" data-chip="SIX">SIX</button>
-                <button type="button" class="search-chip" data-chip="Showman">Showman</button>
-                <button type="button" class="search-chip" data-chip="WS">WS</button>
-            </div>
-            <div id="report-search-status" class="report-search-status"></div>
         </div>
     </header>
 
@@ -1747,7 +1660,6 @@
 
     <div id="back-to-top" aria-label="ページ上部へ戻る" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</div>
 
-    <script src="res/js/fuzzy-search.js"></script>
     <script>
         const state = {
             data: null,
@@ -2340,51 +2252,7 @@
             renderRanking();
             renderTrafficAndDevices();
             setupShareActions();
-            if (typeof applyReportSearch === 'function') applyReportSearch();
         }
-
-        function applyReportSearch() {
-            const input = document.getElementById('report-search');
-            const clearBtn = document.getElementById('report-search-clear');
-            const status = document.getElementById('report-search-status');
-            const chips = document.querySelectorAll('#report-search-chips .search-chip');
-            if (!input) return;
-            const rawQ = (input.value || '').trim();
-            if (clearBtn) clearBtn.style.display = rawQ ? 'inline-flex' : 'none';
-            chips.forEach(c => c.classList.toggle('is-active', rawQ.toLowerCase() === c.dataset.chip.toLowerCase()));
-
-            let hits = 0;
-            document.querySelectorAll('#ranking-list .rank-card, #members-cat-grid .cat-video-card').forEach(card => {
-                const ok = !rawQ || window.OtsumamiSearch.fuzzyMatchText(card.textContent, rawQ);
-                card.style.display = ok ? '' : 'none';
-                if (ok) hits++;
-            });
-            document.querySelectorAll('#members-cat-grid .cat-card').forEach(catCard => {
-                const visibleCards = [...catCard.querySelectorAll('.cat-video-card')].filter(c => c.style.display !== 'none');
-                catCard.style.display = (!rawQ || visibleCards.length > 0) ? '' : 'none';
-            });
-            if (status) {
-                if (!rawQ) status.textContent = '';
-                else if (hits === 0) status.textContent = `「${rawQ}」に一致する動画はありません`;
-                else status.textContent = `${hits} 本ヒット`;
-            }
-        }
-
-        (function initReportSearch() {
-            const input = document.getElementById('report-search');
-            const clearBtn = document.getElementById('report-search-clear');
-            const chips = document.querySelectorAll('#report-search-chips .search-chip');
-            if (!input) return;
-            input.addEventListener('input', applyReportSearch);
-            if (clearBtn) clearBtn.addEventListener('click', () => { input.value = ''; applyReportSearch(); input.focus(); });
-            chips.forEach(chip => {
-                chip.addEventListener('click', () => {
-                    const val = chip.dataset.chip;
-                    input.value = (input.value.trim().toLowerCase() === val.toLowerCase()) ? '' : val;
-                    applyReportSearch();
-                });
-            });
-        })();
 
         // Bind UI controls
         document.querySelectorAll('[data-mode]').forEach(btn => {

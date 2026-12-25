@@ -774,76 +774,6 @@
         
         footer { padding: 48px 0; text-align: center; font-size: 0.78rem; color: #777; background: rgba(5, 5, 5, 0.45); margin-top: 56px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
         
-        .vol9-search-wrap {
-            position: relative;
-            max-width: 480px;
-            margin: 0 auto 10px;
-        }
-        .vol9-search-input {
-            width: 100%;
-            box-sizing: border-box;
-            padding: 10px 38px 10px 16px;
-            border-radius: 50px;
-            border: 1px solid rgba(194, 154, 91, 0.38);
-            background: rgba(12, 12, 12, 0.48);
-            color: #f5f5f5;
-            font-family: 'Noto Sans JP', sans-serif;
-            font-size: 0.86rem;
-            outline: none;
-            transition: border-color 0.25s ease, box-shadow 0.25s ease;
-        }
-        .vol9-search-input::placeholder { color: #888; }
-        .vol9-search-input:focus { border-color: #e0bb43; box-shadow: 0 0 14px rgba(194, 154, 91, 0.25); }
-        .vol9-search-clear {
-            position: absolute;
-            right: 10px;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(255, 255, 255, 0.08);
-            border: none;
-            color: #ccc;
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            cursor: pointer;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.8rem;
-        }
-        .search-chips {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 6px;
-            margin: 8px auto 8px;
-        }
-        .search-chip {
-            background: rgba(12, 12, 12, 0.48);
-            border: 1px solid rgba(194, 154, 91, 0.36);
-            color: #d6c5a3;
-            font-family: 'Noto Sans JP', sans-serif;
-            font-size: 0.74rem;
-            padding: 4px 12px;
-            border-radius: 50px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-        .search-chip:hover,
-        .search-chip.is-active {
-            background: linear-gradient(135deg, #e0bb43, #b58922);
-            color: #0a0a0a;
-            border-color: #f3d778;
-            font-weight: 700;
-        }
-        .vol9-search-status {
-            text-align: center;
-            font-size: 0.78rem;
-            color: #c29a5b;
-            min-height: 1.1em;
-            margin-bottom: 6px;
-        }
-
         .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
         .fade-in.visible { opacity: 1; transform: translateY(0); }
         @keyframes kotokoto {
@@ -991,19 +921,6 @@
                     </div>
                     <div class="archive-content">
                         <div>
-                            <div class="vol9-search-wrap">
-                                <input type="search" id="vol9-search" class="vol9-search-input" placeholder="曲名・作品名であいまい検索（例：ディズニー、うぃきっど）" aria-label="曲名・作品名で検索">
-                                <button type="button" id="vol9-search-clear" class="vol9-search-clear" aria-label="検索をクリア">✕</button>
-                            </div>
-                            <div class="search-chips" id="vol9-search-chips">
-                                <button type="button" class="search-chip" data-chip="ディズニー">ディズニー</button>
-                                <button type="button" class="search-chip" data-chip="ウィキッド">ウィキッド</button>
-                                <button type="button" class="search-chip" data-chip="エリザベート">エリザベート</button>
-                                <button type="button" class="search-chip" data-chip="アナ雪">アナ雪</button>
-                                <button type="button" class="search-chip" data-chip="ハリポタ">ハリポタ</button>
-                                <button type="button" class="search-chip" data-chip="合唱">合唱</button>
-                            </div>
-                            <div id="vol9-search-status" class="vol9-search-status"></div>
                             <div class="picks-hint">👌 で楽しみな曲を選んでシェア</div>
                             <ul class="song-list" id="vol9-song-list">
                                 <li class="song-item" data-song-id="01"><a href="https://www.youtube.com/results?search_query=It%27s%20Only%20a%20Matter%20of%20Time%20Back%20to%20the%20Future%20Musical" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-top-row"><span class="song-num">01</span><div class="song-card-actions"><button type="button" class="wish-btn" data-wish-id="01" title="楽しみマーク">👌</button><span class="play-badge" title="YouTubeで検索">▶</span></div></div><div class="song-left"><span class="song-title">It's Only</span><span class="song-work">Back to the Future</span></div></a></li>
@@ -1063,7 +980,6 @@
     <div class="vol9-toast" id="vol9-toast"></div>
     <div id="back-to-top" aria-label="ページ上部へ戻る" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</div>
 
-    <script src="res/js/fuzzy-search.js"></script>
     <script>
         // ライブ・カウントダウンバッジ描画（日＋リアルタイム時分秒）
         (function() {
@@ -1394,40 +1310,6 @@
                 try { localStorage.setItem(STORAGE_KEY, JSON.stringify(wishedIds)); } catch (_) {}
                 syncWishes();
                 sendVote(id, delta);
-            });
-        })();
-
-        // Vol.9 fuzzy search + suggestion chips
-        (function() {
-            const input = document.getElementById('vol9-search');
-            const clearBtn = document.getElementById('vol9-search-clear');
-            const status = document.getElementById('vol9-search-status');
-            const chips = document.querySelectorAll('#vol9-search-chips .search-chip');
-            const items = document.querySelectorAll('#vol9-song-list .song-item');
-            if (!input || !items.length) return;
-
-            const apply = () => {
-                const rawQ = (input.value || '').trim();
-                clearBtn.style.display = rawQ ? 'inline-flex' : 'none';
-                chips.forEach(c => c.classList.toggle('is-active', rawQ.toLowerCase() === c.dataset.chip.toLowerCase()));
-                let hits = 0;
-                items.forEach(li => {
-                    const ok = !rawQ || window.OtsumamiSearch.fuzzyMatchText(li.textContent, rawQ);
-                    li.style.display = ok ? '' : 'none';
-                    if (ok) hits++;
-                });
-                if (!rawQ) status.textContent = '';
-                else if (hits === 0) status.textContent = `「${rawQ}」に一致する曲はありません`;
-                else status.textContent = `${hits} 曲ヒット`;
-            };
-            input.addEventListener('input', apply);
-            clearBtn.addEventListener('click', () => { input.value = ''; apply(); input.focus(); });
-            chips.forEach(chip => {
-                chip.addEventListener('click', () => {
-                    const val = chip.dataset.chip;
-                    input.value = (input.value.trim().toLowerCase() === val.toLowerCase()) ? '' : val;
-                    apply();
-                });
             });
         })();
 
