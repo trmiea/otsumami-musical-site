@@ -575,6 +575,23 @@
             letter-spacing: 0.05em;
         }
         .wish-counter-pill.is-visible { display: inline-flex; }
+        .karaoke-desc {
+            font-size: 0.94rem;
+            line-height: 1.85;
+            color: #ddd;
+            margin: 0 auto;
+            text-wrap: balance;
+        }
+        .karaoke-note {
+            font-size: 0.8rem;
+            color: #aaa;
+            margin: 0;
+            text-wrap: balance;
+        }
+        @media (max-width: 600px) {
+            .karaoke-desc { font-size: 0.86rem; line-height: 1.8; }
+            .karaoke-note { font-size: 0.76rem; }
+        }
         .karaoke-tags {
             display: flex;
             flex-wrap: wrap;
@@ -896,13 +913,13 @@
                         <h2 class="archive-title">Open Karaoke</h2>
                     </div>
                     <div style="text-align: center;">
-                        <p style="font-size: 0.95rem; color: #ddd; margin: 0;">本番では、会場の誰でも飛び入りできる「お客様参加型カラオケ企画」も開催予定！<br>観るだけでなく、お気に入りの1曲で一緒にステージを楽しめます。</p>
+                        <p class="karaoke-desc">当日飛び入りOKの参加型カラオケも開催<br>お気に入りの1曲で一緒にステージへ</p>
                         <div class="karaoke-tags">
                             <span class="karaoke-tag">🎤 飛び入りOK</span>
                             <span class="karaoke-tag">🎶 推し曲歓迎</span>
                             <span class="karaoke-tag">✨ 観覧のみもOK</span>
                         </div>
-                        <p style="font-size: 0.84rem; color: #aaa; margin: 0;">※曲のリクエスト・エントリー方法は公式Slackにてご案内します。</p>
+                        <p class="karaoke-note">※エントリー・リクエストは公式Slackにてご案内</p>
                     </div>
                 </div>
 
