@@ -405,6 +405,32 @@
             margin-top: 8px;
             min-height: 1.2em;
         }
+        .search-chips {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            margin: 8px auto 6px;
+            max-width: 640px;
+        }
+        .search-chip {
+            background: rgba(12, 12, 12, 0.48);
+            border: 1px solid rgba(194, 154, 91, 0.36);
+            color: #d6c5a3;
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 0.74rem;
+            padding: 4px 12px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .search-chip:hover,
+        .search-chip.is-active {
+            background: linear-gradient(135deg, #e0bb43, #b58922);
+            color: #0a0a0a;
+            border-color: #f3d778;
+            font-weight: 700;
+        }
         
         .archive-grid { display: flex; flex-direction: column; gap: 36px; margin-top: 10px; }
         .archive-card { scroll-margin-top: 110px; background: rgba(12, 12, 12, 0.32); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); padding: 30px 30px; border-radius: 18px; border: 1px solid rgba(255, 255, 255, 0.14); border-top: 3px solid #c29a5b; transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease; position: relative; overflow: hidden; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85); }
@@ -910,8 +936,18 @@
             <h1 class="hero-title">Performance Archive</h1>
             <div class="archive-jump-nav" id="archive-jump-nav"></div>
             <div class="archive-search-wrap">
-                <input type="search" id="archive-search" class="archive-search-input" placeholder="曲名・作品名で検索" aria-label="曲名・作品名で検索">
+                <input type="search" id="archive-search" class="archive-search-input" placeholder="曲名・作品名であいまい検索（例：ディズニー、うぃきっど）" aria-label="曲名・作品名で検索">
                 <button type="button" id="archive-search-clear" class="archive-search-clear" aria-label="検索をクリア">✕</button>
+                <div class="search-chips" id="archive-search-chips">
+                    <button type="button" class="search-chip" data-chip="ディズニー">ディズニー</button>
+                    <button type="button" class="search-chip" data-chip="Wicked">Wicked</button>
+                    <button type="button" class="search-chip" data-chip="アラジン">アラジン</button>
+                    <button type="button" class="search-chip" data-chip="Showman">Showman</button>
+                    <button type="button" class="search-chip" data-chip="Hazbin">Hazbin</button>
+                    <button type="button" class="search-chip" data-chip="踊ってみた">踊ってみた</button>
+                    <button type="button" class="search-chip" data-chip="ジブリ">ジブリ</button>
+                    <button type="button" class="search-chip" data-chip="Private">Private</button>
+                </div>
                 <div id="archive-search-status" class="archive-search-status"></div>
             </div>
             <div class="picks-hint">👌 で出演曲を選んでシェア</div>
@@ -951,6 +987,7 @@
     <div class="archive-toast" id="archive-toast"></div>
     <div id="back-to-top" aria-label="ページ上部へ戻る" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</div>
 
+    <script src="res/js/fuzzy-search.js"></script>
     <script>
         function getYouTubeId(url) {
             if(!url) return null;
@@ -1346,42 +1383,36 @@
                 }, { threshold: 0.4 });
                 document.querySelectorAll('[data-copy-vol]').forEach(el => kotoObs.observe(el));
 
-                // Archive search filter (ひらがな・カタカナ・全角半角・大文字小文字・空白を無視)
-                const normalizeForSearch = (str) => String(str || '')
-                    .normalize('NFKC')
-                    .replace(/[\u30a1-\u30f6]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60))
-                    .toLowerCase()
-                    .replace(/\s+/g, '');
-
+                // Archive fuzzy + synonym + kana-insensitive search filter
                 const searchInput = document.getElementById('archive-search');
                 const searchClear = document.getElementById('archive-search-clear');
                 const searchStatus = document.getElementById('archive-search-status');
+                const searchChips = document.querySelectorAll('#archive-search-chips .search-chip');
                 const applySearch = () => {
                     const rawQ = (searchInput.value || '').trim();
-                    const q = normalizeForSearch(rawQ);
                     searchClear.style.display = rawQ ? 'inline-flex' : 'none';
+                    searchChips.forEach(c => c.classList.toggle('is-active', rawQ.toLowerCase() === c.dataset.chip.toLowerCase()));
                     let matchedSongs = 0;
                     let matchedVols = 0;
                     document.querySelectorAll('#archive-container .archive-card').forEach(card => {
                         const items = card.querySelectorAll('.song-item');
                         let volHits = 0;
                         items.forEach(li => {
-                            const txt = normalizeForSearch(li.textContent);
-                            const hit = !q || txt.includes(q);
+                            const hit = !rawQ || window.OtsumamiSearch.fuzzyMatchText(li.textContent, rawQ);
                             li.style.display = hit ? '' : 'none';
                             if (hit) volHits++;
                         });
-                        card.style.display = (!q || volHits > 0) ? '' : 'none';
-                        if (q && volHits > 0) {
+                        card.style.display = (!rawQ || volHits > 0) ? '' : 'none';
+                        if (rawQ && volHits > 0) {
                             card.classList.add('visible');
                             matchedVols++;
                             matchedSongs += volHits;
                         }
                     });
-                    if (!q) {
+                    if (!rawQ) {
                         searchStatus.textContent = '';
                     } else if (matchedSongs === 0) {
-                        searchStatus.textContent = `「${searchInput.value.trim()}」に一致する曲はありません`;
+                        searchStatus.textContent = `「${rawQ}」に一致する曲はありません`;
                     } else {
                         searchStatus.textContent = `${matchedSongs} 曲ヒット（${matchedVols} 公演）`;
                     }
@@ -1391,6 +1422,13 @@
                     searchInput.value = '';
                     applySearch();
                     searchInput.focus();
+                });
+                searchChips.forEach(chip => {
+                    chip.addEventListener('click', () => {
+                        const val = chip.dataset.chip;
+                        searchInput.value = (searchInput.value.trim().toLowerCase() === val.toLowerCase()) ? '' : val;
+                        applySearch();
+                    });
                 });
 
                 // Back to top logic
