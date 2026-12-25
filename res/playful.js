@@ -848,16 +848,16 @@
                 </div>
                 <div class="otsu-search-body">
                     <div class="otsu-search-chips" id="otsu-search-chips">
-                        <button type="button" class="otsu-search-chip" data-q="Vol.9">Vol.9</button>
                         <button type="button" class="otsu-search-chip" data-q="ディズニー">ディズニー</button>
-                        <button type="button" class="otsu-search-chip" data-q="ウィキッド">ウィキッド</button>
-                        <button type="button" class="otsu-search-chip" data-q="アラジン">アラジン</button>
-                        <button type="button" class="otsu-search-chip" data-q="エリザベート">エリザベート</button>
-                        <button type="button" class="otsu-search-chip" data-q="Showman">Showman</button>
-                        <button type="button" class="otsu-search-chip" data-q="Hazbin">Hazbin</button>
-                        <button type="button" class="otsu-search-chip" data-q="踊ってみた">踊ってみた</button>
-                        <button type="button" class="otsu-search-chip" data-q="ジブリ">ジブリ</button>
+                        <button type="button" class="otsu-search-chip" data-q="Vol.9">Vol.9</button>
                         <button type="button" class="otsu-search-chip" data-q="ダイジェスト">ダイジェスト</button>
+                        <button type="button" class="otsu-search-chip" data-q="Showman">Showman</button>
+                        <button type="button" class="otsu-search-chip" data-q="CHICAGO">CHICAGO</button>
+                        <button type="button" class="otsu-search-chip" data-q="踊ってみた">踊ってみた</button>
+                        <button type="button" class="otsu-search-chip" data-q="Hazbin">Hazbin</button>
+                        <button type="button" class="otsu-search-chip" data-q="チャーリー">チャーリー</button>
+                        <button type="button" class="otsu-search-chip" data-q="ジブリ">ジブリ</button>
+                        <button type="button" class="otsu-search-chip" data-q="アラジン">アラジン</button>
                     </div>
                     <div class="otsu-search-status" id="otsu-search-status"></div>
                     <div id="otsu-search-results"></div>
@@ -904,9 +904,16 @@
         return wrap;
     }
 
+    const SEARCH_CATEGORY_SYNONYMS = [
+        {
+            triggers: ['ディズニー', 'disney'],
+            targets: ['ディズニー', 'disney', 'アラジン', 'aladdin', 'アナと雪の女王', 'アナ雪', 'frozen', 'ヘラクレス', 'hercules', 'ライオンキング', 'lionking', 'モアナ', 'moana', 'リトルマーメイド', 'littlemermaid', 'モンスターズインク', 'ラプンツェル', 'tangled', 'メリーポピンズ', 'marypoppins', 'スパカリ', 'ハイスクールミュージカル', 'highschoolmusical', '魔法にかけられて', 'ハーモニーインカラー', 'ハモカラ', 'フレンジー', 'frenzy', 'ヴィランズ', 'ミラベル', 'プリンセスと魔法のキス', 'リメンバーミー', 'ノートルダムの鐘']
+        }
+    ];
+
     const SEARCH_SYNONYM_GROUPS = [
-        ['ディズニー', 'disney', 'アラジン', 'aladdin', 'アナと雪の女王', 'アナ雪', 'frozen', 'ヘラクレス', 'hercules', 'ライオンキング', 'lionking', 'モアナ', 'moana', 'リトルマーメイド', 'littlemermaid', 'モンスターズインク', 'ラプンツェル', 'tangled', 'メリーポピンズ', 'marypoppins', 'スパカリ', 'ハイスクールミュージカル', 'highschoolmusical', '魔法にかけられて', 'ハーモニーインカラー', 'ハモカラ', 'フレンジー', 'frenzy', 'ヴィランズ'],
         ['アラジン', 'aladdin', 'arabiannights', '行こうよどこまでも', 'millionmilesaway'],
+        ['シカゴ', 'chicago', 'nowadays', 'roxie', 'cellblocktango', 'reachforthegun'],
         ['ウィキッド', 'wicked', 'popular', 'oneshortday', 'wizardandi'],
         ['グレイテストショーマン', 'ショーマン', 'greatestshowman', 'showman', 'thisisme', 'fromnowon', 'comealive', 'rewritethestars', 'greatestshow'],
         ['ハズビン', 'ハズビンホテル', 'hazbin', 'hazbinhotel', 'poison', 'loserbaby', 'gravity', 'readyforthis'],
@@ -949,6 +956,10 @@
             .replace(/[\s・･\-_'"「」『』【】()（）!！?？~〜,、.。&＆/／]/g, '');
     }
 
+    const NORMALIZED_SEARCH_CATEGORIES = SEARCH_CATEGORY_SYNONYMS.map(c => ({
+        triggers: c.triggers.map(normalizeSearchStr),
+        targets: c.targets.map(normalizeSearchStr)
+    }));
     const NORMALIZED_SEARCH_SYNONYMS = SEARCH_SYNONYM_GROUPS.map(g => g.map(normalizeSearchStr));
 
     function levenshteinBounded(a, b, maxDist) {
@@ -976,6 +987,7 @@
     function fuzzyContains(haystack, needle) {
         if (!needle) return true;
         if (haystack.includes(needle)) return true;
+        if (/\d/.test(needle)) return false;
         const len = needle.length;
         if (len < 3) return false;
         const maxDist = len >= 7 ? 2 : 1;
@@ -995,6 +1007,11 @@
     function expandSearchSynonyms(normToken) {
         const alts = new Set([normToken]);
         if (normToken.length < 2) return [...alts];
+        for (const cat of NORMALIZED_SEARCH_CATEGORIES) {
+            if (cat.triggers.some(t => t === normToken || (normToken.length >= 3 && (t.includes(normToken) || normToken.includes(t))))) {
+                cat.targets.forEach(t => alts.add(t));
+            }
+        }
         for (const group of NORMALIZED_SEARCH_SYNONYMS) {
             const matched = group.some(term =>
                 term === normToken ||

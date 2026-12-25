@@ -1,8 +1,15 @@
 // Shared fuzzy + synonym + kana-insensitive search engine for Otsumami Musical
 (function (global) {
+    const CATEGORY_SYNONYMS = [
+        {
+            triggers: ['ディズニー', 'disney'],
+            targets: ['ディズニー', 'disney', 'アラジン', 'aladdin', 'アナと雪の女王', 'アナ雪', 'frozen', 'ヘラクレス', 'hercules', 'ライオンキング', 'lionking', 'モアナ', 'moana', 'リトルマーメイド', 'littlemermaid', 'モンスターズインク', 'ラプンツェル', 'tangled', 'メリーポピンズ', 'marypoppins', 'スパカリ', 'ハイスクールミュージカル', 'highschoolmusical', '魔法にかけられて', 'ハーモニーインカラー', 'ハモカラ', 'フレンジー', 'frenzy', 'ヴィランズ', 'ミラベル', 'プリンセスと魔法のキス', 'リメンバーミー', 'ノートルダムの鐘']
+        }
+    ];
+
     const SYNONYM_GROUPS = [
-        ['ディズニー', 'disney', 'アラジン', 'aladdin', 'アナと雪の女王', 'アナ雪', 'frozen', 'ヘラクレス', 'hercules', 'ライオンキング', 'lionking', 'モアナ', 'moana', 'リトルマーメイド', 'littlemermaid', 'モンスターズインク', 'ラプンツェル', 'tangled', 'メリーポピンズ', 'marypoppins', 'スパカリ', 'ハイスクールミュージカル', 'highschoolmusical', '魔法にかけられて', 'ハーモニーインカラー', 'ハモカラ', 'フレンジー', 'frenzy', 'ヴィランズ'],
         ['アラジン', 'aladdin', 'arabiannights', '行こうよどこまでも', 'millionmilesaway'],
+        ['シカゴ', 'chicago', 'nowadays', 'roxie', 'cellblocktango', 'reachforthegun'],
         ['ウィキッド', 'wicked', 'popular', 'oneshortday', 'wizardandi'],
         ['グレイテストショーマン', 'ショーマン', 'greatestshowman', 'showman', 'thisisme', 'fromnowon', 'comealive', 'rewritethestars', 'greatestshow'],
         ['ハズビン', 'ハズビンホテル', 'hazbin', 'hazbinhotel', 'poison', 'loserbaby', 'gravity', 'readyforthis'],
@@ -45,6 +52,10 @@
             .replace(/[\s・･・\-_'"「」『』【】()（）!！?？~〜,、.。&＆/／]/g, '');
     }
 
+    const NORMALIZED_CATEGORIES = CATEGORY_SYNONYMS.map(c => ({
+        triggers: c.triggers.map(normalizeText),
+        targets: c.targets.map(normalizeText)
+    }));
     const NORMALIZED_GROUPS = SYNONYM_GROUPS.map(g => g.map(normalizeText));
 
     function levenshteinBounded(a, b, maxDist) {
@@ -72,6 +83,7 @@
     function fuzzyContains(haystack, needle) {
         if (!needle) return true;
         if (haystack.includes(needle)) return true;
+        if (/\d/.test(needle)) return false;
         const len = needle.length;
         if (len < 3) return false;
         const maxDist = len >= 7 ? 2 : 1;
@@ -91,6 +103,11 @@
     function expandSynonyms(normToken) {
         const alts = new Set([normToken]);
         if (normToken.length < 2) return [...alts];
+        for (const cat of NORMALIZED_CATEGORIES) {
+            if (cat.triggers.some(t => t === normToken || (normToken.length >= 3 && (t.includes(normToken) || normToken.includes(t))))) {
+                cat.targets.forEach(t => alts.add(t));
+            }
+        }
         for (const group of NORMALIZED_GROUPS) {
             const matched = group.some(term =>
                 term === normToken ||
