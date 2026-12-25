@@ -1346,20 +1346,27 @@
                 }, { threshold: 0.4 });
                 document.querySelectorAll('[data-copy-vol]').forEach(el => kotoObs.observe(el));
 
-                // Archive search filter
+                // Archive search filter (ひらがな・カタカナ・全角半角・大文字小文字・空白を無視)
+                const normalizeForSearch = (str) => String(str || '')
+                    .normalize('NFKC')
+                    .replace(/[\u30a1-\u30f6]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60))
+                    .toLowerCase()
+                    .replace(/\s+/g, '');
+
                 const searchInput = document.getElementById('archive-search');
                 const searchClear = document.getElementById('archive-search-clear');
                 const searchStatus = document.getElementById('archive-search-status');
                 const applySearch = () => {
-                    const q = (searchInput.value || '').trim().toLowerCase();
-                    searchClear.style.display = q ? 'inline-flex' : 'none';
+                    const rawQ = (searchInput.value || '').trim();
+                    const q = normalizeForSearch(rawQ);
+                    searchClear.style.display = rawQ ? 'inline-flex' : 'none';
                     let matchedSongs = 0;
                     let matchedVols = 0;
                     document.querySelectorAll('#archive-container .archive-card').forEach(card => {
                         const items = card.querySelectorAll('.song-item');
                         let volHits = 0;
                         items.forEach(li => {
-                            const txt = li.textContent.toLowerCase();
+                            const txt = normalizeForSearch(li.textContent);
                             const hit = !q || txt.includes(q);
                             li.style.display = hit ? '' : 'none';
                             if (hit) volHits++;
