@@ -525,7 +525,7 @@
         .song-item.is-top-wished .song-num::after {
             content: ' 👑';
         }
-        /* 3-stage pure theater spotlight beams (no numbers, no star counts) */
+        /* 5-stage dramatic theater spotlight lighting (no numbers, pure light) */
         .song-item::after {
             content: "";
             position: absolute;
@@ -539,32 +539,32 @@
             z-index: 3;
             pointer-events: none;
         }
-        /* Stage 1: Single soft pin-spotlight */
+        /* Stage 1: 1-beam pin spotlight */
         .song-item[data-heat="1"] {
-            border-color: rgba(212, 175, 55, 0.48);
-            background: linear-gradient(180deg, rgba(34, 27, 14, 0.6) 0%, rgba(13, 11, 10, 0.62) 100%);
-            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5), 0 0 14px rgba(224, 187, 67, 0.16);
+            border-color: rgba(212, 175, 55, 0.5);
+            background: linear-gradient(180deg, rgba(34, 27, 14, 0.62) 0%, rgba(13, 11, 10, 0.64) 100%);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5), 0 0 14px rgba(224, 187, 67, 0.18);
         }
-        .song-item[data-heat="1"]::after { opacity: 0.55; }
+        .song-item[data-heat="1"]::after { opacity: 0.6; }
         .song-item[data-heat="1"] .song-card-thumb::after {
             content: "";
             position: absolute;
             inset: 0;
             pointer-events: none;
-            background: conic-gradient(from 160deg at 50% -18%, transparent 0deg, rgba(255, 232, 152, 0.34) 20deg, rgba(255, 232, 152, 0.1) 38deg, transparent 50deg);
+            background: conic-gradient(from 158deg at 50% -18%, transparent 0deg, rgba(255, 232, 152, 0.42) 22deg, transparent 48deg);
             z-index: 1;
         }
-        /* Stage 2: Twin crossed spotlights */
+        /* Stage 2: 2-beam crossed spotlights */
         .song-item[data-heat="2"] {
-            border-color: rgba(243, 215, 120, 0.76);
-            background: linear-gradient(180deg, rgba(48, 36, 16, 0.72) 0%, rgba(16, 13, 10, 0.7) 100%);
-            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), 0 0 24px rgba(243, 215, 120, 0.32);
+            border-color: rgba(232, 198, 92, 0.72);
+            background: linear-gradient(180deg, rgba(46, 35, 15, 0.72) 0%, rgba(15, 12, 10, 0.7) 100%);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.54), 0 0 22px rgba(243, 215, 120, 0.28);
         }
         .song-item[data-heat="2"]::after {
             height: 3px;
-            opacity: 0.9;
-            background: linear-gradient(90deg, rgba(212, 175, 55, 0.3), #ffe899, rgba(212, 175, 55, 0.3));
-            box-shadow: 0 0 10px rgba(243, 215, 120, 0.65);
+            opacity: 0.88;
+            background: linear-gradient(90deg, rgba(212, 175, 55, 0.25), #ffe899, rgba(212, 175, 55, 0.25));
+            box-shadow: 0 0 10px rgba(243, 215, 120, 0.6);
         }
         .song-item[data-heat="2"] .song-card-thumb::after {
             content: "";
@@ -572,29 +572,29 @@
             inset: 0;
             pointer-events: none;
             background:
-                conic-gradient(from 138deg at 22% -16%, transparent 0deg, rgba(255, 234, 160, 0.4) 22deg, transparent 48deg),
-                conic-gradient(from 176deg at 78% -16%, transparent 0deg, rgba(255, 234, 160, 0.4) 22deg, transparent 48deg);
+                conic-gradient(from 138deg at 22% -16%, transparent 0deg, rgba(255, 236, 166, 0.48) 22deg, transparent 48deg),
+                conic-gradient(from 176deg at 78% -16%, transparent 0deg, rgba(255, 236, 166, 0.48) 22deg, transparent 48deg);
             z-index: 1;
         }
-        /* Stage 3 (TOP 3): Triple grand spotlights + gentle sweep shimmer */
+        /* Stage 3: 3-beam multi-spotlight + soft sweep */
         .song-item[data-heat="3"] {
-            border-color: #ffe899;
-            background: linear-gradient(180deg, rgba(66, 48, 18, 0.82) 0%, rgba(20, 15, 10, 0.78) 100%);
-            animation: spotlightBreath 3s ease-in-out infinite;
+            border-color: rgba(248, 224, 134, 0.86);
+            background: linear-gradient(180deg, rgba(58, 42, 16, 0.78) 0%, rgba(18, 14, 10, 0.75) 100%);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.58), 0 0 30px rgba(243, 215, 120, 0.42);
         }
         .song-item[data-heat="3"]::after {
             height: 3px;
             opacity: 1;
-            background: linear-gradient(90deg, #b58922, #fff5cc, #e0bb43, #fff5cc, #b58922);
-            box-shadow: 0 0 16px rgba(255, 232, 152, 0.95);
+            background: linear-gradient(90deg, #b58922, #fff4c2, #b58922);
+            box-shadow: 0 0 14px rgba(255, 232, 152, 0.85);
         }
         .song-item[data-heat="3"] .song-card-thumb::before {
             content: "";
             position: absolute;
             inset: -20% -60%;
             pointer-events: none;
-            background: linear-gradient(108deg, transparent 40%, rgba(255, 246, 204, 0.28) 50%, transparent 60%);
-            animation: spotlightSweep 4.2s ease-in-out infinite;
+            background: linear-gradient(108deg, transparent 40%, rgba(255, 246, 204, 0.3) 50%, transparent 60%);
+            animation: spotlightSweep 4.4s ease-in-out infinite;
             z-index: 2;
         }
         .song-item[data-heat="3"] .song-card-thumb::after {
@@ -603,28 +603,135 @@
             inset: 0;
             pointer-events: none;
             background:
-                conic-gradient(from 132deg at 14% -16%, transparent 0deg, rgba(255, 238, 174, 0.5) 24deg, transparent 50deg),
-                conic-gradient(from 158deg at 50% -18%, transparent 0deg, rgba(255, 244, 196, 0.45) 22deg, transparent 46deg),
-                conic-gradient(from 180deg at 86% -16%, transparent 0deg, rgba(255, 238, 174, 0.5) 24deg, transparent 50deg),
-                radial-gradient(ellipse at 50% 0%, rgba(255, 238, 174, 0.38), transparent 72%);
+                conic-gradient(from 132deg at 15% -16%, transparent 0deg, rgba(255, 238, 174, 0.54) 24deg, transparent 50deg),
+                conic-gradient(from 158deg at 50% -18%, transparent 0deg, rgba(255, 246, 208, 0.48) 22deg, transparent 46deg),
+                conic-gradient(from 180deg at 85% -16%, transparent 0deg, rgba(255, 238, 174, 0.54) 24deg, transparent 50deg);
             z-index: 1;
         }
-        .song-item[data-heat="3"] .song-title {
-            color: #fff6d4;
-            text-shadow: 0 0 12px rgba(255, 229, 143, 0.35);
+        .song-item[data-heat="3"] .song-title { color: #fff5d1; }
+        /* Stage 4: 4-beam theater cross + champagne glow + breathing aura */
+        .song-item[data-heat="4"] {
+            border-color: #ffea9c;
+            background: linear-gradient(180deg, rgba(76, 52, 18, 0.86) 0%, rgba(24, 16, 10, 0.82) 100%);
+            animation: spotlightBreath4 2.9s ease-in-out infinite;
+        }
+        .song-item[data-heat="4"]::after {
+            height: 4px;
+            opacity: 1;
+            background: linear-gradient(90deg, #c29a5b, #fff7d6, #f3d778, #fff7d6, #c29a5b);
+            box-shadow: 0 0 18px rgba(255, 235, 160, 0.95);
+        }
+        .song-item[data-heat="4"] .song-card-thumb::before {
+            content: "";
+            position: absolute;
+            inset: -20% -60%;
+            pointer-events: none;
+            background: linear-gradient(108deg, transparent 36%, rgba(255, 248, 214, 0.42) 50%, transparent 64%);
+            animation: spotlightSweep 3.1s ease-in-out infinite;
+            z-index: 2;
+        }
+        .song-item[data-heat="4"] .song-card-thumb::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background:
+                conic-gradient(from 128deg at 10% -16%, transparent 0deg, rgba(255, 238, 174, 0.62) 24deg, transparent 50deg),
+                conic-gradient(from 148deg at 36% -18%, transparent 0deg, rgba(255, 214, 178, 0.48) 22deg, transparent 46deg),
+                conic-gradient(from 168deg at 64% -18%, transparent 0deg, rgba(255, 248, 212, 0.52) 22deg, transparent 46deg),
+                conic-gradient(from 184deg at 90% -16%, transparent 0deg, rgba(255, 238, 174, 0.62) 24deg, transparent 50deg),
+                radial-gradient(ellipse at 50% 0%, rgba(255, 238, 174, 0.45), transparent 72%);
+            z-index: 1;
+        }
+        .song-item[data-heat="4"] .song-title {
+            color: #fff8dc;
+            text-shadow: 0 0 14px rgba(255, 229, 143, 0.5);
+        }
+        /* Stage 5 (GRAND FINALE - TOP 1~2): 5-beam full stage + floating sparkles + radiant aura */
+        .song-item[data-heat="5"] {
+            border-color: #fff4c4;
+            background: linear-gradient(180deg, rgba(96, 66, 20, 0.92) 0%, rgba(30, 20, 10, 0.88) 100%);
+            animation: spotlightBreath5 2.4s ease-in-out infinite;
+        }
+        .song-item[data-heat="5"]::after {
+            height: 4px;
+            opacity: 1;
+            background: linear-gradient(90deg, #ffe58f, #ffffff, #f3d778, #ffffff, #ffe58f);
+            background-size: 200% 100%;
+            animation: footlightFlow 2.2s linear infinite;
+            box-shadow: 0 0 22px rgba(255, 240, 175, 1);
+        }
+        .song-item[data-heat="5"] .song-card-thumb::before {
+            content: "";
+            position: absolute;
+            inset: -20% -60%;
+            pointer-events: none;
+            background: linear-gradient(106deg, transparent 34%, rgba(255, 252, 232, 0.58) 50%, transparent 66%);
+            animation: spotlightSweep 2.4s ease-in-out infinite;
+            z-index: 2;
+        }
+        .song-item[data-heat="5"] .song-card-thumb::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background:
+                conic-gradient(from 124deg at 6% -16%, transparent 0deg, rgba(255, 240, 176, 0.72) 24deg, transparent 50deg),
+                conic-gradient(from 142deg at 28% -18%, transparent 0deg, rgba(255, 250, 224, 0.62) 22deg, transparent 46deg),
+                conic-gradient(from 158deg at 50% -18%, transparent 0deg, rgba(255, 244, 196, 0.68) 24deg, transparent 48deg),
+                conic-gradient(from 174deg at 72% -18%, transparent 0deg, rgba(255, 214, 170, 0.58) 22deg, transparent 46deg),
+                conic-gradient(from 188deg at 94% -16%, transparent 0deg, rgba(255, 240, 176, 0.72) 24deg, transparent 50deg),
+                radial-gradient(ellipse at 50% 0%, rgba(255, 246, 204, 0.6), transparent 76%);
+            z-index: 1;
+        }
+        .song-item[data-heat="5"] .song-title {
+            color: #fffbe6;
+            text-shadow: 0 0 16px rgba(255, 235, 160, 0.78);
+        }
+        .song-item[data-heat="5"] .song-work { color: #f5df9c; }
+        .finale-sparks {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+            overflow: hidden;
+        }
+        .finale-spark {
+            position: absolute;
+            bottom: -6px;
+            color: #fff6cc;
+            font-size: 0.72rem;
+            text-shadow: 0 0 8px rgba(255, 232, 152, 0.95);
+            opacity: 0;
+            animation: finaleSparkRise var(--d, 2.8s) ease-in infinite;
+            animation-delay: var(--dl, 0s);
+        }
+        @keyframes finaleSparkRise {
+            0% { transform: translateY(0) scale(0.6); opacity: 0; }
+            25% { opacity: 0.95; }
+            80% { opacity: 0.75; }
+            100% { transform: translateY(-96px) scale(1.15); opacity: 0; }
+        }
+        @keyframes footlightFlow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
         }
         @keyframes spotlightSweep {
             0%, 15% { transform: translateX(-45%); opacity: 0; }
             45% { opacity: 1; }
             75%, 100% { transform: translateX(45%); opacity: 0; }
         }
-        @keyframes spotlightBreath {
-            0%, 100% { box-shadow: 0 10px 26px rgba(0, 0, 0, 0.56), 0 0 22px rgba(243, 215, 120, 0.4); }
-            50% { box-shadow: 0 14px 36px rgba(0, 0, 0, 0.64), 0 0 38px rgba(255, 235, 160, 0.78); }
+        @keyframes spotlightBreath4 {
+            0%, 100% { box-shadow: 0 10px 26px rgba(0, 0, 0, 0.56), 0 0 24px rgba(243, 215, 120, 0.42); }
+            50% { box-shadow: 0 14px 36px rgba(0, 0, 0, 0.64), 0 0 42px rgba(255, 235, 160, 0.78); }
+        }
+        @keyframes spotlightBreath5 {
+            0%, 100% { box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 232, 152, 0.62), inset 0 0 18px rgba(255, 236, 166, 0.18); }
+            50% { box-shadow: 0 16px 42px rgba(0, 0, 0, 0.68), 0 0 54px rgba(255, 242, 182, 0.95), inset 0 0 26px rgba(255, 240, 180, 0.32); }
         }
         @keyframes spotlightFlash {
             0% { box-shadow: 0 0 0 rgba(255, 229, 143, 0); filter: brightness(1); }
-            30% { box-shadow: 0 0 40px rgba(255, 235, 160, 0.95); filter: brightness(1.22); }
+            30% { box-shadow: 0 0 44px rgba(255, 238, 170, 1); filter: brightness(1.28); }
             100% { box-shadow: 0 10px 24px rgba(0, 0, 0, 0.52), 0 0 18px rgba(243, 215, 120, 0.25); filter: brightness(1); }
         }
         .song-item.is-just-lit {
@@ -1333,24 +1440,31 @@
                 if (!positive.length) return heatMap;
 
                 const maxCount = positive[0].count;
-                let h3Count = 0;
-                let h2Count = 0;
+                let c5 = 0, c4 = 0, c3 = 0, c2 = 0;
                 positive.forEach(({ id, count }) => {
                     const ratio = count / maxCount;
-                    // 上位最大3曲のみ Heat 3（最低3票＆トップ比75%以上）
-                    if (count >= 3 && ratio >= 0.75 && h3Count < 3) {
-                        heatMap[id] = 3;
-                        h3Count++;
-                    // 次の最大5曲まで Heat 2（最低2票＆トップ比45%以上）
-                    } else if (count >= 2 && ratio >= 0.45 && h2Count < 5) {
-                        heatMap[id] = 2;
-                        h2Count++;
+                    // 5段階：人数が増えても飽和せず、上位2曲だけフルフィナーレ演出
+                    if (count >= 4 && ratio >= 0.85 && c5 < 2) {
+                        heatMap[id] = 5; c5++;
+                    } else if (count >= 3 && ratio >= 0.68 && c4 < 3) {
+                        heatMap[id] = 4; c4++;
+                    } else if (count >= 2 && ratio >= 0.45 && c3 < 4) {
+                        heatMap[id] = 3; c3++;
+                    } else if (count >= 2 && ratio >= 0.25 && c2 < 5) {
+                        heatMap[id] = 2; c2++;
                     } else {
                         heatMap[id] = 1;
                     }
                 });
                 return heatMap;
             }
+
+            const FINALE_SPARKS_HTML = `
+                <span class="finale-spark" style="left:16%; --d:2.6s; --dl:0s;">✦</span>
+                <span class="finale-spark" style="left:38%; --d:3.1s; --dl:0.7s;">✨</span>
+                <span class="finale-spark" style="left:62%; --d:2.4s; --dl:1.3s;">✦</span>
+                <span class="finale-spark" style="left:82%; --d:2.9s; --dl:0.4s;">♪</span>
+            `;
 
             function syncWishes() {
                 const set = new Set(wishedIds);
@@ -1365,6 +1479,21 @@
                     item.classList.toggle('is-wished', on);
                     if (heat > 0) item.dataset.heat = String(heat);
                     else delete item.dataset.heat;
+
+                    const thumb = item.querySelector('.song-card-thumb');
+                    if (thumb) {
+                        let sparks = thumb.querySelector('.finale-sparks');
+                        if (heat === 5) {
+                            if (!sparks) {
+                                sparks = document.createElement('div');
+                                sparks.className = 'finale-sparks';
+                                sparks.innerHTML = FINALE_SPARKS_HTML;
+                                thumb.appendChild(sparks);
+                            }
+                        } else if (sparks) {
+                            sparks.remove();
+                        }
+                    }
 
                     const btn = item.querySelector('.wish-btn');
                     if (btn) {
