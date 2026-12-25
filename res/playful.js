@@ -721,13 +721,15 @@
             }
 
             /* Random Encore chip accent */
-            .otsu-search-chip.is-random {
+            .otsu-search-chip.is-random,
+            .search-chip.is-random {
                 background: linear-gradient(135deg, rgba(224, 187, 67, 0.22), rgba(194, 154, 91, 0.08));
                 border-color: rgba(243, 215, 120, 0.62);
                 color: #f3d778;
                 font-weight: 700;
             }
-            .otsu-search-chip.is-random:hover {
+            .otsu-search-chip.is-random:hover,
+            .search-chip.is-random:hover {
                 background: linear-gradient(135deg, #f3d778, #c29a5b);
                 color: #0a0a0a;
             }
@@ -1617,6 +1619,15 @@
         document.querySelectorAll('.archive-title, .section-title, .card-head h2, .vol-corner-label').forEach(el => obs.observe(el));
     }
 
+    function initRandomEncoreTriggers() {
+        document.addEventListener('click', (e) => {
+            const trigger = e.target.closest('[data-random-encore]');
+            if (!trigger) return;
+            e.preventDefault();
+            playRandomEncore(trigger);
+        });
+    }
+
     function init() {
         injectStyles();
         initNavSearchButton();
@@ -1633,6 +1644,7 @@
         initFooterApplause();
         initHorizontalRailFades();
         initHeadingShimmer();
+        initRandomEncoreTriggers();
     }
 
     if (document.readyState === 'loading') {
