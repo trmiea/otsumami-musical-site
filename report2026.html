@@ -1587,18 +1587,6 @@
             </div>
         </section>
 
-        <!-- Share Section -->
-        <section class="report-section fade-in">
-            <div class="cta-card" style="padding: 32px 24px;">
-                <h2 id="share-heading" style="font-family:'Cinzel',serif; font-size:1.55rem; margin:0 0 8px;">My Stage</h2>
-                <div id="my-picks-status" class="my-picks-status">動画右上の 👌 で出演曲を選ぶと、リンク付きでシェアできます</div>
-                <div class="share-bar">
-                    <a class="share-btn is-primary" id="btn-share-x" href="#" target="_blank" rel="noopener noreferrer">X でポスト ↗</a>
-                    <button type="button" class="share-btn" id="btn-share-native">リンクをシェア・コピー</button>
-                </div>
-            </div>
-        </section>
-
         <!-- Traffic Sources & Devices (Collapsible) -->
         <section class="report-section fade-in">
             <button type="button" class="details-toggle" id="details-toggle" aria-expanded="false">
@@ -1685,7 +1673,7 @@
             if (!v || !v.id) return '';
             const picked = state.myPicks.some(p => p.id === v.id);
             const safeTitle = String(v.title || '').replace(/"/g, '&quot;');
-            return `<button type="button" class="pick-btn ${picked ? 'is-picked' : ''}" data-pick-id="${v.id}" data-pick-title="${safeTitle}" data-pick-views="${v.views || 0}" data-pick-url="${v.url || ''}" data-pick-date="${v.published_at || ''}" data-pick-thumb="${v.thumb || ''}" title="My Stageに追加">👌</button>`;
+            return `<button type="button" class="pick-btn ${picked ? 'is-picked' : ''}" data-pick-id="${v.id}" data-pick-title="${safeTitle}" data-pick-views="${v.views || 0}" data-pick-url="${v.url || ''}" data-pick-date="${v.published_at || ''}" data-pick-thumb="${v.thumb || ''}" title="ピックアップしてシェア">👌</button>`;
         }
 
         function syncPickButtons() {
@@ -2393,21 +2381,6 @@
                 : 'https://trmiea.github.io/otsumami-musical-site/report2026.html';
             const periodLabel = ctx.is2026 ? '2026 Review' : 'All-Time Review';
 
-            const shareHeading = document.getElementById('share-heading');
-            const pickStatus = document.getElementById('my-picks-status');
-            const baseStageTitle = 'My Stage';
-            if (ctx.hasPicks) {
-                if (shareHeading) shareHeading.textContent = `${baseStageTitle} (${ctx.top3.length})`;
-                if (pickStatus) {
-                    pickStatus.innerHTML = `${ctx.top3.map(v => `👌 ${v.title}`).join('　')} <button type="button" id="btn-clear-picks" style="margin-left:8px; background:none; border:none; color:#aaa; text-decoration:underline; cursor:pointer; font-size:0.78rem;">クリア</button>`;
-                    const clr = document.getElementById('btn-clear-picks');
-                    if (clr) clr.onclick = () => { state.myPicks = []; saveMyPicks(); syncPickButtons(); setupShareActions(); };
-                }
-            } else {
-                if (shareHeading) shareHeading.textContent = baseStageTitle;
-                if (pickStatus) pickStatus.textContent = '動画右上の 👌 で出演曲を選ぶと、リンク付きでシェアできます';
-            }
-
             const stagePrefix = ctx.is2026 ? '2026年のステージ振り返り' : 'おつまみミュージカルのステージ振り返り';
             let shareText;
             if (ctx.hasPicks && ctx.top3.length === 1) {
@@ -2423,8 +2396,6 @@
                 xParams.set('url', shareUrl);
             }
             const xHref = `https://twitter.com/intent/tweet?${xParams.toString()}`;
-            const xBtn = document.getElementById('btn-share-x');
-            if (xBtn) xBtn.href = xHref;
 
             const doNativeOrCopy = async () => {
                 const copyPayload = (ctx.hasPicks && ctx.top3.length === 1 && ctx.top3[0]?.id)
@@ -2450,9 +2421,6 @@
                     showToast(copyPayload);
                 }
             };
-
-            const nativeBtn = document.getElementById('btn-share-native');
-            if (nativeBtn) nativeBtn.onclick = doNativeOrCopy;
 
             // Floating bottom popup bar (matching archive.html)
             const floatBar = document.getElementById('report-floating-bar');
