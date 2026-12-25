@@ -423,6 +423,13 @@
             border-radius: 50px;
             cursor: pointer;
             transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+        }
+        .search-chip.is-link {
+            border-color: rgba(243, 215, 120, 0.65);
+            color: #f3d778;
         }
         .search-chip:hover,
         .search-chip.is-active {
@@ -940,15 +947,14 @@
                 <input type="search" id="archive-search" class="archive-search-input" placeholder="曲名・作品名で検索" aria-label="曲名・作品名で検索">
                 <button type="button" id="archive-search-clear" class="archive-search-clear" aria-label="検索をクリア">✕</button>
                 <div class="search-chips" id="archive-search-chips">
+                    <button type="button" class="search-chip" data-chip="ダイジェスト">ダイジェスト</button>
+                    <a href="vol9.html" class="search-chip is-link">Vol.9 ↗</a>
                     <button type="button" class="search-chip" data-chip="Private">Private</button>
                     <button type="button" class="search-chip" data-chip="ディズニー">ディズニー</button>
-                    <button type="button" class="search-chip" data-chip="ダイジェスト">ダイジェスト</button>
                     <button type="button" class="search-chip" data-chip="Showman">Showman</button>
                     <button type="button" class="search-chip" data-chip="CHICAGO">CHICAGO</button>
                     <button type="button" class="search-chip" data-chip="踊ってみた">踊ってみた</button>
                     <button type="button" class="search-chip" data-chip="Hazbin">Hazbin</button>
-                    <button type="button" class="search-chip" data-chip="チャーリー">チャーリー</button>
-                    <button type="button" class="search-chip" data-chip="ジブリ">ジブリ</button>
                 </div>
                 <div id="archive-search-status" class="archive-search-status"></div>
             </div>
@@ -1353,7 +1359,7 @@
                 const searchInput = document.getElementById('archive-search');
                 const searchClear = document.getElementById('archive-search-clear');
                 const searchStatus = document.getElementById('archive-search-status');
-                const searchChips = document.querySelectorAll('#archive-search-chips .search-chip');
+                const searchChips = document.querySelectorAll('#archive-search-chips .search-chip[data-chip]');
                 const applySearch = () => {
                     const rawQ = (searchInput.value || '').trim();
                     searchClear.style.display = rawQ ? 'inline-flex' : 'none';
