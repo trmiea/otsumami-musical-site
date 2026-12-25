@@ -517,6 +517,66 @@
         .song-item.is-top-wished .song-num::after {
             content: ' 👑';
         }
+        /* 3-stage spotlight heat (no raw numbers) */
+        .song-item[data-heat="1"] {
+            border-color: rgba(194, 154, 91, 0.45);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.48), 0 0 10px rgba(224, 187, 67, 0.12);
+        }
+        .song-item[data-heat="2"] {
+            border-color: rgba(224, 187, 67, 0.7);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.52), 0 0 18px rgba(224, 187, 67, 0.24);
+        }
+        .song-item[data-heat="3"] {
+            border-color: rgba(243, 215, 120, 0.92);
+            animation: spotlightBreath 3.4s ease-in-out infinite;
+        }
+        .song-item[data-heat="2"] .song-card-thumb::after,
+        .song-item[data-heat="3"] .song-card-thumb::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(ellipse at 50% 0%, rgba(243, 215, 120, 0.28), transparent 68%);
+            z-index: 1;
+        }
+        .song-item[data-heat="3"] .song-card-thumb::after {
+            background: radial-gradient(ellipse at 50% 0%, rgba(255, 229, 143, 0.42), transparent 74%);
+        }
+        @keyframes spotlightBreath {
+            0%, 100% { box-shadow: 0 10px 26px rgba(0, 0, 0, 0.56), 0 0 16px rgba(243, 215, 120, 0.28); }
+            50% { box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), 0 0 28px rgba(255, 229, 143, 0.52); }
+        }
+        @keyframes spotlightFlash {
+            0% { box-shadow: 0 0 0 rgba(255, 229, 143, 0); }
+            35% { box-shadow: 0 0 34px rgba(255, 229, 143, 0.85); }
+            100% { box-shadow: 0 10px 24px rgba(0, 0, 0, 0.52), 0 0 14px rgba(243, 215, 120, 0.2); }
+        }
+        .song-item.is-just-lit {
+            animation: spotlightFlash 0.85s ease-out 1;
+        }
+        .heat-pill {
+            position: absolute;
+            left: 7px;
+            bottom: 7px;
+            z-index: 2;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(10, 10, 10, 0.78);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border: 1px solid rgba(224, 187, 67, 0.45);
+            color: #e6c677;
+            font-size: 0.66rem;
+            line-height: 1.25;
+            letter-spacing: 0.14em;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        .song-item[data-heat="3"] .heat-pill {
+            color: #fff3c4;
+            border-color: rgba(255, 229, 143, 0.85);
+            text-shadow: 0 0 8px rgba(255, 229, 143, 0.75);
+        }
         .song-title {
             font-weight: 700;
             display: -webkit-box;
@@ -950,7 +1010,6 @@
                         <h2 class="archive-title">Setlist</h2>
                         <div class="setlist-head-right">
                             <span class="archive-date">22 Numbers · 順不同</span>
-                            <span class="wish-counter-pill" id="vol9-wish-counter">👌 <span id="vol9-wish-count">0</span></span>
                             <div class="rail-nav-group">
                                 <button type="button" class="rail-arrow-btn" id="vol9-rail-prev" aria-label="前へスクロール">‹</button>
                                 <button type="button" class="rail-arrow-btn" id="vol9-rail-next" aria-label="次へスクロール">›</button>
@@ -959,7 +1018,7 @@
                     </div>
                     <div class="archive-content">
                         <div>
-                            <div class="picks-hint">👌 で気になる曲に投票</div>
+                            <div class="picks-hint">👌 を押すと気になる曲にスポットライトが灯ります</div>
                             <ul class="song-list" id="vol9-song-list">
                                 <li class="song-item" data-song-id="01"><a href="https://www.youtube.com/watch?v=mIOTupHeqIk" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-card-thumb"><img src="https://i.ytimg.com/vi/mIOTupHeqIk/mqdefault.jpg" alt="It's Only" loading="lazy"><span class="song-num">01</span><button type="button" class="wish-btn" data-wish-id="01" title="楽しみマーク">👌</button><span class="thumb-play">▶</span></div><div class="song-card-body"><span class="song-title">It's Only</span><span class="song-work">Back to the Future</span></div></a></li>
                                 <li class="song-item" data-song-id="02"><a href="https://www.youtube.com/watch?v=2Yq9Ebipbb8" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-card-thumb"><img src="https://i.ytimg.com/vi/2Yq9Ebipbb8/mqdefault.jpg" alt="スパカリ" loading="lazy"><span class="song-num">02</span><button type="button" class="wish-btn" data-wish-id="02" title="楽しみマーク">👌</button><span class="thumb-play">▶</span></div><div class="song-card-body"><span class="song-title">スパカリ</span><span class="song-work">メリー・ポピンズ</span></div></a></li>
@@ -1190,35 +1249,56 @@
                 toastEl._t = setTimeout(() => toastEl.classList.remove('show'), 2200);
             }
 
+            function computeHeatLevel(count, maxCount) {
+                if (!count || count <= 0 || !maxCount || maxCount <= 0) return 0;
+                if (maxCount === 1) return 1;
+                if (maxCount === 2) return count >= 2 ? 2 : 1;
+                const ratio = count / maxCount;
+                if (ratio >= 0.85) return 3;
+                if (ratio >= 0.45) return 2;
+                return 1;
+            }
+
             function syncWishes() {
                 const set = new Set(wishedIds);
                 let maxCount = 0;
                 if (remoteCounts) {
                     Object.values(remoteCounts).forEach(v => { if (v > maxCount) maxCount = v; });
+                } else if (wishedIds.length > 0) {
+                    maxCount = 1;
                 }
 
                 list.querySelectorAll('.song-item').forEach(item => {
                     const id = item.dataset.songId;
                     const on = set.has(id);
                     const countVal = remoteCounts ? (remoteCounts[id] || 0) : (on ? 1 : 0);
+                    const heat = computeHeatLevel(countVal, maxCount);
+
                     item.classList.toggle('is-wished', on);
-                    item.classList.toggle('is-top-wished', Boolean(remoteCounts && maxCount > 0 && countVal === maxCount));
+                    if (heat > 0) item.dataset.heat = String(heat);
+                    else delete item.dataset.heat;
+
+                    const thumb = item.querySelector('.song-card-thumb');
+                    if (thumb) {
+                        let pill = thumb.querySelector('.heat-pill');
+                        if (heat > 0) {
+                            if (!pill) {
+                                pill = document.createElement('span');
+                                pill.className = 'heat-pill';
+                                thumb.appendChild(pill);
+                            }
+                            pill.textContent = '✦'.repeat(heat);
+                        } else if (pill) {
+                            pill.remove();
+                        }
+                    }
+
                     const btn = item.querySelector('.wish-btn');
                     if (btn) {
                         btn.classList.toggle('is-picked', on);
-                        btn.innerHTML = countVal > 0 ? `👌<span class="wish-num">${countVal}</span>` : '👌';
+                        btn.textContent = '👌';
                     }
                 });
-
-                if (wishCounter && wishCountEl) {
-                    const totalToShow = remoteCounts ? remoteTotal : wishedIds.length;
-                    if (totalToShow > 0) {
-                        wishCountEl.textContent = totalToShow.toLocaleString('ja-JP');
-                        wishCounter.classList.add('is-visible');
-                    } else {
-                        wishCounter.classList.remove('is-visible');
-                    }
-                }
             }
 
             async function fetchRemoteCounts() {
@@ -1273,6 +1353,13 @@
                     wishedIds.push(id);
                     const rect = btn.getBoundingClientRect();
                     burstSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 6);
+                    const card = btn.closest('.song-item');
+                    if (card) {
+                        card.classList.remove('is-just-lit');
+                        void card.offsetWidth;
+                        card.classList.add('is-just-lit');
+                    }
+                    showToast('✨ スポットライトを灯しました');
                 }
                 try { localStorage.setItem(STORAGE_KEY, JSON.stringify(wishedIds)); } catch (_) {}
                 syncWishes();
