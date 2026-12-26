@@ -1074,6 +1074,92 @@
         #back-to-top.show { opacity: 1; visibility: visible; }
         #back-to-top:hover { background: #c29a5b; transform: translateY(-3px); }
 
+        .setlist-sort-toggle {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px;
+            border-radius: 999px;
+            background: rgba(12, 12, 12, 0.62);
+            border: 1px solid rgba(194, 154, 91, 0.36);
+            gap: 2px;
+        }
+        .sort-pill {
+            border: none;
+            background: transparent;
+            color: #b5a688;
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 0.74rem;
+            font-weight: 500;
+            padding: 4px 11px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            white-space: nowrap;
+        }
+        .sort-pill:hover { color: #f3d778; }
+        .sort-pill.is-active {
+            background: linear-gradient(135deg, #e0bb43, #b58922);
+            color: #0a0a0a;
+            font-weight: 700;
+            box-shadow: 0 2px 10px rgba(224, 187, 67, 0.35);
+        }
+        .crowd-spotlight-bar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px 8px;
+            margin: 6px 0 12px;
+            padding: 7px 12px;
+            border-radius: 10px;
+            background: linear-gradient(90deg, rgba(224, 187, 67, 0.12), rgba(12, 10, 8, 0.36));
+            border: 1px solid rgba(194, 154, 91, 0.28);
+            font-size: 0.76rem;
+            color: #d6c5a3;
+            line-height: 1.45;
+        }
+        .crowd-live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #f3d778;
+            box-shadow: 0 0 8px rgba(243, 215, 120, 0.9);
+            flex-shrink: 0;
+            animation: crowdDotPulse 2.2s ease-in-out infinite;
+        }
+        @keyframes crowdDotPulse {
+            0%, 100% { opacity: 0.55; transform: scale(0.92); }
+            50% { opacity: 1; transform: scale(1.18); }
+        }
+        .crowd-label {
+            color: #f3d778;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            white-space: nowrap;
+        }
+        .crowd-songs {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 4px 6px;
+        }
+        .crowd-song-link {
+            border: none;
+            background: rgba(243, 215, 120, 0.12);
+            border: 1px solid rgba(243, 215, 120, 0.32);
+            color: #fff3c4;
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 0.73rem;
+            font-weight: 500;
+            padding: 2px 9px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .crowd-song-link:hover {
+            background: #e0bb43;
+            color: #0a0a0a;
+            border-color: #fff3c4;
+        }
         @media (max-width: 768px) {
             section { padding: 14px 0; }
             .hero-title { font-size: 2.2rem !important; }
@@ -1171,7 +1257,11 @@
                     <div class="archive-header" style="border-bottom: 1px solid rgba(194,154,91,0.3); margin-bottom: 20px;">
                         <h2 class="archive-title">Setlist</h2>
                         <div class="setlist-head-right">
-                            <span class="archive-date">22 Numbers · 順不同</span>
+                            <span class="archive-date">22 Numbers</span>
+                            <div class="setlist-sort-toggle" id="vol9-sort-toggle" role="tablist" aria-label="並び順">
+                                <button type="button" class="sort-pill is-active" data-sort="default">順不同</button>
+                                <button type="button" class="sort-pill" data-sort="spotlight">✦ 注目順</button>
+                            </div>
                             <div class="rail-nav-group">
                                 <button type="button" class="rail-arrow-btn" id="vol9-rail-prev" aria-label="前へスクロール">‹</button>
                                 <button type="button" class="rail-arrow-btn" id="vol9-rail-next" aria-label="次へスクロール">›</button>
@@ -1180,7 +1270,12 @@
                     </div>
                     <div class="archive-content">
                         <div>
-                            <div class="picks-hint"><span class="picks-hint-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8.5L5 21h14L12 8.5z" fill="currentColor" opacity="0.35"/><path d="M9 3h6l1 4.5a1 1 0 0 1-1 1.2H9a1 1 0 0 1-1-1.2L9 3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>を押して気になる曲にスポットライトを灯そう</div>
+                            <div class="picks-hint"><span class="picks-hint-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8.5L5 21h14L12 8.5z" fill="currentColor" opacity="0.35"/><path d="M9 3h6l1 4.5a1 1 0 0 1-1 1.2H9a1 1 0 0 1-1-1.2L9 3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>を押すとみんなのスポットライトに1票加わります</div>
+                            <div class="crowd-spotlight-bar" id="vol9-crowd-bar" aria-live="polite">
+                                <span class="crowd-live-dot"></span>
+                                <span class="crowd-label">みんなの注目</span>
+                                <span class="crowd-songs" id="vol9-crowd-songs">集計を読み込み中…</span>
+                            </div>
                             <ul class="song-list" id="vol9-song-list">
                                 <li class="song-item" data-song-id="01"><a href="https://www.youtube.com/watch?v=mIOTupHeqIk" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-card-thumb"><img src="https://i.ytimg.com/vi/mIOTupHeqIk/mqdefault.jpg" alt="It's Only" loading="lazy"><span class="song-num">01</span><button type="button" class="wish-btn" data-wish-id="01" title="スポットライトを灯す">👌</button><span class="thumb-play">▶</span></div><div class="song-card-body"><span class="song-title">It's Only</span><span class="song-work">Back to the Future</span></div></a></li>
                                 <li class="song-item" data-song-id="02"><a href="https://www.youtube.com/watch?v=2Yq9Ebipbb8" target="_blank" rel="noopener noreferrer" class="song-item-content"><div class="song-card-thumb"><img src="https://i.ytimg.com/vi/2Yq9Ebipbb8/mqdefault.jpg" alt="スパカリ" loading="lazy"><span class="song-num">02</span><button type="button" class="wish-btn" data-wish-id="02" title="スポットライトを灯す">👌</button><span class="thumb-play">▶</span></div><div class="song-card-body"><span class="song-title">スパカリ</span><span class="song-work">メリー・ポピンズ</span></div></a></li>
@@ -1410,6 +1505,9 @@
 
             // 👌 気になる度の集計・リアルタイム表示
             const toastEl = document.getElementById('vol9-toast');
+            const crowdSongsEl = document.getElementById('vol9-crowd-songs');
+            const sortToggleEl = document.getElementById('vol9-sort-toggle');
+            let sortMode = 'default';
             let wishedIds = [];
             let remoteCounts = null;
             let remoteTotal = 0;
@@ -1418,6 +1516,53 @@
                 const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
                 if (Array.isArray(raw)) wishedIds = raw;
             } catch (_) {}
+
+            function getSongCount(id, set) {
+                return remoteCounts ? (remoteCounts[id] || 0) : (set.has(id) ? 1 : 0);
+            }
+
+            function applySortOrder(set) {
+                const items = Array.from(list.querySelectorAll('.song-item'));
+                items.sort((a, b) => {
+                    const idA = a.dataset.songId;
+                    const idB = b.dataset.songId;
+                    if (sortMode === 'spotlight') {
+                        const diff = getSongCount(idB, set) - getSongCount(idA, set);
+                        if (diff !== 0) return diff;
+                    }
+                    return Number(idA) - Number(idB);
+                });
+                items.forEach(el => list.appendChild(el));
+            }
+
+            if (sortToggleEl) {
+                sortToggleEl.addEventListener('click', (e) => {
+                    const pill = e.target.closest('.sort-pill');
+                    if (!pill) return;
+                    const nextMode = pill.dataset.sort;
+                    if (nextMode === sortMode) return;
+                    sortMode = nextMode;
+                    sortToggleEl.querySelectorAll('.sort-pill').forEach(p => {
+                        p.classList.toggle('is-active', p.dataset.sort === sortMode);
+                    });
+                    applySortOrder(new Set(wishedIds));
+                    list.scrollTo({ left: 0, behavior: 'smooth' });
+                });
+            }
+
+            if (crowdSongsEl) {
+                crowdSongsEl.addEventListener('click', (e) => {
+                    const link = e.target.closest('.crowd-song-link');
+                    if (!link) return;
+                    const targetId = link.dataset.jumpSong;
+                    const targetCard = list.querySelector(`.song-item[data-song-id="${targetId}"]`);
+                    if (!targetCard) return;
+                    targetCard.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                    targetCard.classList.remove('is-just-lit');
+                    void targetCard.offsetWidth;
+                    targetCard.classList.add('is-just-lit');
+                });
+            }
 
             function showToast(msg) {
                 if (!toastEl) return;
@@ -1503,6 +1648,29 @@
                         if (!btn.querySelector('svg')) btn.innerHTML = SPOTLIGHT_SVG;
                     }
                 });
+
+                if (crowdSongsEl) {
+                    const ranked = itemsList
+                        .map(item => ({
+                            id: item.dataset.songId,
+                            title: (item.querySelector('.song-title')?.textContent || '').trim(),
+                            count: getSongCount(item.dataset.songId, set)
+                        }))
+                        .filter(x => x.count > 0)
+                        .sort((a, b) => b.count - a.count || Number(a.id) - Number(b.id));
+
+                    if (ranked.length > 0) {
+                        crowdSongsEl.innerHTML = ranked.slice(0, 3).map(x =>
+                            `<button type="button" class="crowd-song-link" data-jump-song="${x.id}">${x.title}</button>`
+                        ).join('');
+                    } else {
+                        crowdSongsEl.textContent = 'みんなの投票でスポットライトが灯ります';
+                    }
+                }
+
+                if (sortMode === 'spotlight') {
+                    applySortOrder(set);
+                }
             }
 
             async function fetchRemoteCounts() {
@@ -1563,7 +1731,7 @@
                         void card.offsetWidth;
                         card.classList.add('is-just-lit');
                     }
-                    showToast('✨ スポットライトを灯しました');
+                    showToast('✨ みんなのスポットライトに加わりました');
                 }
                 try { localStorage.setItem(STORAGE_KEY, JSON.stringify(wishedIds)); } catch (_) {}
                 syncWishes();
