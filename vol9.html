@@ -292,8 +292,8 @@
         }
 
         header {
-            min-height: 86svh;
-            padding: 108px 0 74px;
+            min-height: 100svh;
+            padding: 96px 0 84px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -342,18 +342,17 @@
             display: inline-flex;
             flex-direction: column;
             align-items: center;
-            gap: 12px;
-            width: 100%;
-            max-width: 560px;
+            gap: 10px;
+            max-width: 100%;
             font-family: 'Cinzel', serif;
             color: #f3d778;
-            background: linear-gradient(180deg, rgba(36, 27, 12, 0.72) 0%, rgba(12, 10, 8, 0.8) 100%);
+            background: linear-gradient(180deg, rgba(36, 27, 12, 0.7) 0%, rgba(12, 10, 8, 0.78) 100%);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
             border: 1px solid rgba(243, 215, 120, 0.56);
-            padding: 18px 24px 20px;
-            border-radius: 20px;
-            margin: 14px auto 16px;
+            padding: 16px 24px 18px;
+            border-radius: 18px;
+            margin: 6px auto 0;
             box-shadow: 0 12px 34px rgba(0, 0, 0, 0.62), 0 0 26px rgba(224, 187, 67, 0.22), inset 0 1px 0 rgba(255, 245, 205, 0.25);
             animation: countdownWrapPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) both, goldGlowPulse 3s ease-in-out 0.7s infinite;
             box-sizing: border-box;
@@ -1531,18 +1530,30 @@
         </div>
         <div class="container" style="position: relative; z-index: 1;">
             <h1 class="hero-title">Otsumami Musical Vol.9</h1>
+            <div class="hero-sub-caption">2027.04.24 Sat · 22 Numbers &amp; Open Karaoke</div>
             <div id="vol9-countdown-wrap"></div>
-            <div class="hero-highlight-pills">
-                <a href="#vol9-setlist" class="hero-jump-pill" style="--pop-delay: 0.36s;"><span class="pill-accent">✦ 22</span><span>Numbers</span><span class="pill-arrow">↓</span></a>
-                <a href="#vol9-karaoke" class="hero-jump-pill" style="--pop-delay: 0.46s;"><span>🎤 Open Karaoke</span><span class="pill-arrow">↓</span></a>
-            </div>
         </div>
-        <a href="#vol9-setlist" class="subpage-scroll-cue" aria-label="Setlistへスクロール">Scroll Down</a>
+        <a href="#vol9-info" class="subpage-scroll-cue" aria-label="詳細へスクロール">Scroll Down</a>
     </header>
 
     <section class="fade-in">
         <div class="container">
             <div class="archive-grid" style="margin-top: 0;">
+
+                <!-- Event Info & Join (Compact) -->
+                <div class="archive-card fade-in" id="vol9-info">
+                    <div class="archive-header" style="border-bottom: 1px solid rgba(194,154,91,0.25); margin-bottom: 18px;">
+                        <h2 class="archive-title">Event Info</h2>
+                    </div>
+                    <div class="countdown-event-meta">
+                        <div class="countdown-event-date">2027年4月24日(土)<span>※予備日 4/25(日)</span></div>
+                        <div class="countdown-event-sub">会場・時間は決まり次第ご案内<br>参加・観覧の案内は公式Slackにて</div>
+                    </div>
+                    <div class="countdown-actions" style="margin-top: 18px;">
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLScchz9AbiB1mQlBYGvO7p5RMJv8FZumpCP144HquiOjxFAJ5g/viewform?usp=sharing&ouid=107683113805178822487" target="_blank" rel="noopener noreferrer" class="hero-cta-primary">Join Us ↗</a>
+                        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Otsumami+Musical+Vol.9&dates=20270424/20270425&details=%E3%81%8A%E3%81%A4%E3%81%BE%E3%81%BF%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%AB%E3%83%AB+Vol.9+%E6%9C%AC%E7%95%AA%EF%BC%88%E4%BA%88%E5%82%99%E6%97%A5%EF%BC%9A4%2F25%EF%BC%89%0Ahttps%3A%2F%2Ftrmiea.github.io%2Fotsumami-musical-site%2Fvol9.html" target="_blank" rel="noopener noreferrer" class="hero-cta-ghost">カレンダーに追加 ↗</a>
+                    </div>
+                </div>
 
                 <!-- Setlist Section -->
                 <div class="archive-card fade-in" id="vol9-setlist">
@@ -1651,16 +1662,6 @@
             const targetTime = new Date(2027, 3, 24, 13, 0, 0).getTime(); // 2027/4/24 13:00 JST
             const nowMs = Date.now();
             const diffMs = targetTime - nowMs;
-            const eventMetaHtml = `
-                <div class="countdown-divider"></div>
-                <div class="countdown-event-meta">
-                    <div class="countdown-event-date">2027年4月24日(土)<span>※予備日 4/25(日)</span></div>
-                    <div class="countdown-event-sub">会場・時間は決まり次第ご案内<br>参加・観覧の案内は公式Slackにて</div>
-                </div>
-                <div class="countdown-actions">
-                    <a href="https://docs.google.com/forms/d/e/1FAIpQLScchz9AbiB1mQlBYGvO7p5RMJv8FZumpCP144HquiOjxFAJ5g/viewform?usp=sharing&ouid=107683113805178822487" target="_blank" rel="noopener noreferrer" class="hero-cta-primary">Join Us ↗</a>
-                    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Otsumami+Musical+Vol.9&dates=20270424/20270425&details=%E3%81%8A%E3%81%A4%E3%81%BE%E3%81%BF%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%AB%E3%83%AB+Vol.9+%E6%9C%AC%E7%95%AA%EF%BC%88%E4%BA%88%E5%82%99%E6%97%A5%EF%BC%9A4%2F25%EF%BC%89%0Ahttps%3A%2F%2Ftrmiea.github.io%2Fotsumami-musical-site%2Fvol9.html" target="_blank" rel="noopener noreferrer" class="hero-cta-ghost">カレンダーに追加 ↗</a>
-                </div>`;
             if (diffMs > 0) {
                 const initDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
                 wrap.innerHTML = `
@@ -1675,7 +1676,6 @@
                             <span class="countdown-sep">:</span>
                             <div class="countdown-unit" style="--pop-delay: 0.30s;"><span class="countdown-num" id="vol9-countdown-s">00</span><span class="countdown-lbl">SEC</span></div>
                         </div>
-                        ${eventMetaHtml}
                     </div>`;
                 const daysEl = document.getElementById('vol9-countdown-days');
                 const hEl = document.getElementById('vol9-countdown-h');
@@ -1718,7 +1718,7 @@
                     })(start);
                 }
             } else {
-                wrap.innerHTML = `<div class="countdown-badge"><div class="countdown-eyebrow"><span>✦</span><span>TODAY IS SHOWTIME!</span><span>✦</span></div>${eventMetaHtml}</div>`;
+                wrap.innerHTML = `<div class="countdown-badge"><div class="countdown-eyebrow"><span>✦</span><span>TODAY IS SHOWTIME!</span><span>✦</span></div></div>`;
             }
         })();
 
