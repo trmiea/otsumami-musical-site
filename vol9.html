@@ -330,22 +330,103 @@
             display: inline-flex;
             flex-direction: column;
             align-items: center;
-            gap: 10px;
-            max-width: 100%;
+            gap: 12px;
+            width: 100%;
+            max-width: 560px;
             font-family: 'Cinzel', serif;
             color: #f3d778;
-            background: linear-gradient(180deg, rgba(36, 27, 12, 0.72) 0%, rgba(12, 10, 8, 0.78) 100%);
+            background: linear-gradient(180deg, rgba(36, 27, 12, 0.72) 0%, rgba(12, 10, 8, 0.8) 100%);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
-            border: 1px solid rgba(243, 215, 120, 0.58);
-            padding: 14px 22px 16px;
-            border-radius: 18px;
-            margin: 16px 0 18px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 26px rgba(224, 187, 67, 0.24), inset 0 1px 0 rgba(255, 245, 205, 0.25);
+            border: 1px solid rgba(243, 215, 120, 0.56);
+            padding: 18px 24px 20px;
+            border-radius: 20px;
+            margin: 14px auto 16px;
+            box-shadow: 0 12px 34px rgba(0, 0, 0, 0.62), 0 0 26px rgba(224, 187, 67, 0.22), inset 0 1px 0 rgba(255, 245, 205, 0.25);
             animation: countdownWrapPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) both, goldGlowPulse 3s ease-in-out 0.7s infinite;
             box-sizing: border-box;
             position: relative;
             overflow: hidden;
+        }
+        .countdown-divider {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(243, 215, 120, 0.38), transparent);
+            margin: 2px 0;
+        }
+        .countdown-event-meta {
+            font-family: 'Noto Sans JP', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            text-align: center;
+        }
+        .countdown-event-date {
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: #fff6d8;
+            letter-spacing: 0.06em;
+        }
+        .countdown-event-date span {
+            font-size: 0.8rem;
+            font-weight: 400;
+            color: #bfb296;
+            margin-left: 6px;
+        }
+        .countdown-event-sub {
+            font-size: 0.78rem;
+            color: #c9bca2;
+            letter-spacing: 0.04em;
+            line-height: 1.5;
+        }
+        .countdown-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            margin-top: 2px;
+        }
+        .hero-cta-primary,
+        .hero-cta-ghost {
+            font-family: 'Noto Sans JP', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            height: 42px;
+            padding: 0 22px;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-decoration: none;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+            box-sizing: border-box;
+            white-space: nowrap;
+        }
+        .hero-cta-primary {
+            background: linear-gradient(135deg, #f3d778 0%, #c29a5b 60%, #9a7018 100%);
+            border: 1px solid rgba(255, 238, 180, 0.55);
+            color: #0a0a0a !important;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5), 0 0 14px rgba(224, 187, 67, 0.32);
+        }
+        .hero-cta-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.6), 0 0 20px rgba(243, 215, 120, 0.55);
+            opacity: 1;
+        }
+        .hero-cta-ghost {
+            background: rgba(12, 10, 8, 0.58);
+            border: 1px solid rgba(194, 154, 91, 0.55);
+            color: #f3d778 !important;
+        }
+        .hero-cta-ghost:hover {
+            background: rgba(194, 154, 91, 0.22);
+            border-color: #f3d778;
+            transform: translateY(-2px);
+            opacity: 1;
         }
         .countdown-badge::before {
             content: "";
@@ -490,12 +571,16 @@
             50% { box-shadow: 0 12px 34px rgba(0, 0, 0, 0.65), 0 0 36px rgba(243, 215, 120, 0.48), inset 0 1px 0 rgba(255, 245, 205, 0.32); }
         }
         @media (max-width: 600px) {
-            .countdown-badge { padding: 12px 12px 13px; border-radius: 15px; gap: 8px; }
+            .countdown-badge { padding: 14px 14px 16px; border-radius: 16px; gap: 10px; }
             .countdown-eyebrow { font-size: 0.66rem; letter-spacing: 0.2em; }
             .countdown-units { gap: 5px; }
             .countdown-unit { min-width: 62px; padding: 7px 6px 6px; border-radius: 10px; }
             .countdown-sep { font-size: 1.05rem; margin-bottom: 10px; }
             .countdown-lbl { font-size: 0.54rem; letter-spacing: 0.12em; }
+            .countdown-event-date { font-size: 0.94rem; }
+            .countdown-event-sub { font-size: 0.74rem; }
+            .countdown-actions { gap: 8px; }
+            .hero-cta-primary, .hero-cta-ghost { flex: 1 1 auto; height: 40px; padding: 0 14px; font-size: 0.8rem; }
             .hero-jump-pill { padding: 7px 13px; font-size: 0.78rem; }
         }
         
@@ -1445,30 +1530,6 @@
     <section class="fade-in">
         <div class="container">
             <div class="archive-grid" style="margin-top: 0;">
-                
-                <!-- Event Info & How to Join Section -->
-                <div class="archive-card fade-in">
-                    <div class="archive-header" style="border-bottom: 1px solid rgba(194,154,91,0.25); margin-bottom: 20px;">
-                        <h2 class="archive-title">Event Info</h2>
-                    </div>
-                    <div class="event-info-grid">
-                        <div>
-                            <ul style="list-style: none; padding: 0; margin: 0; color: #ccc; font-size: 0.95rem; line-height: 2;">
-                                <li><strong>本番日程：</strong> 2027年4月24日(土)</li>
-                                <li><strong>予備日：</strong> 2027年4月25日(日)</li>
-                                <li><strong>会場・時間：</strong> 決まり次第ご案内</li>
-                            </ul>
-                            <div style="margin-top: 18px;">
-                                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Otsumami+Musical+Vol.9&dates=20270424/20270425&details=%E3%81%8A%E3%81%A4%E3%81%BE%E3%81%BF%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%AB%E3%83%AB+Vol.9+%E6%9C%AC%E7%95%AA%EF%BC%88%E4%BA%88%E5%82%99%E6%97%A5%EF%BC%9A4%2F25%EF%BC%89%0Ahttps%3A%2F%2Ftrmiea.github.io%2Fotsumami-musical-site%2Fvol9.html" target="_blank" rel="noopener noreferrer" class="btn-ghost">Googleカレンダーに追加 ↗</a>
-                            </div>
-                        </div>
-                        <div class="event-join-box">
-                            <div class="event-subhead">観覧・参加方法</div>
-                            <p class="join-desc" style="margin: 0 0 16px;">参加・観覧の案内は公式Slackにて</p>
-                            <a href="https://docs.google.com/forms/d/e/1FAIpQLScchz9AbiB1mQlBYGvO7p5RMJv8FZumpCP144HquiOjxFAJ5g/viewform?usp=sharing&ouid=107683113805178822487" target="_blank" rel="noopener noreferrer" class="btn-gold-outline">Join Us ↗</a>
-                        </div>
-                    </div>
-                </div>
 
                 <!-- Setlist Section -->
                 <div class="archive-card fade-in" id="vol9-setlist">
@@ -1577,6 +1638,16 @@
             const targetTime = new Date(2027, 3, 24, 13, 0, 0).getTime(); // 2027/4/24 13:00 JST
             const nowMs = Date.now();
             const diffMs = targetTime - nowMs;
+            const eventMetaHtml = `
+                <div class="countdown-divider"></div>
+                <div class="countdown-event-meta">
+                    <div class="countdown-event-date">2027年4月24日(土)<span>※予備日 4/25(日)</span></div>
+                    <div class="countdown-event-sub">会場・時間は決まり次第ご案内 · 参加・観覧は公式Slackにて</div>
+                </div>
+                <div class="countdown-actions">
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLScchz9AbiB1mQlBYGvO7p5RMJv8FZumpCP144HquiOjxFAJ5g/viewform?usp=sharing&ouid=107683113805178822487" target="_blank" rel="noopener noreferrer" class="hero-cta-primary">Join Us ↗</a>
+                    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Otsumami+Musical+Vol.9&dates=20270424/20270425&details=%E3%81%8A%E3%81%A4%E3%81%BE%E3%81%BF%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%AB%E3%83%AB+Vol.9+%E6%9C%AC%E7%95%AA%EF%BC%88%E4%BA%88%E5%82%99%E6%97%A5%EF%BC%9A4%2F25%EF%BC%89%0Ahttps%3A%2F%2Ftrmiea.github.io%2Fotsumami-musical-site%2Fvol9.html" target="_blank" rel="noopener noreferrer" class="hero-cta-ghost">カレンダーに追加 ↗</a>
+                </div>`;
             if (diffMs > 0) {
                 const initDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
                 wrap.innerHTML = `
@@ -1591,6 +1662,7 @@
                             <span class="countdown-sep">:</span>
                             <div class="countdown-unit" style="--pop-delay: 0.30s;"><span class="countdown-num" id="vol9-countdown-s">00</span><span class="countdown-lbl">SEC</span></div>
                         </div>
+                        ${eventMetaHtml}
                     </div>`;
                 const daysEl = document.getElementById('vol9-countdown-days');
                 const hEl = document.getElementById('vol9-countdown-h');
@@ -1633,7 +1705,7 @@
                     })(start);
                 }
             } else {
-                wrap.innerHTML = `<div class="countdown-badge"><div class="countdown-eyebrow"><span>✦</span><span>TODAY IS SHOWTIME!</span><span>✦</span></div></div>`;
+                wrap.innerHTML = `<div class="countdown-badge"><div class="countdown-eyebrow"><span>✦</span><span>TODAY IS SHOWTIME!</span><span>✦</span></div>${eventMetaHtml}</div>`;
             }
         })();
 
@@ -1739,6 +1811,7 @@
             const countdownWrap = document.getElementById('vol9-countdown-wrap');
             if (countdownWrap) {
                 countdownWrap.addEventListener('click', (e) => {
+                    if (e.target.closest('a, button')) return;
                     const badge = e.target.closest('.countdown-badge');
                     if (!badge) return;
                     const rect = badge.getBoundingClientRect();
