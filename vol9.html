@@ -291,7 +291,19 @@
             }
         }
 
-        header { padding: 124px 0 32px; text-align: center; background: transparent; position: relative; overflow: hidden; }
+        header {
+            min-height: 86svh;
+            padding: 108px 0 74px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: transparent;
+            position: relative;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
         .stage-sparkles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
         .stage-sparkle-dot {
             position: absolute;
@@ -1510,7 +1522,7 @@
         </div>
     </nav>
 
-    <header class="fade-in" style="padding-bottom: 20px;">
+    <header class="fade-in">
         <div class="stage-sparkles" aria-hidden="true">
             <span class="stage-sparkle-dot" style="left:14%; --dur:9s; --delay:0s; --drift:16px;">✦</span>
             <span class="stage-sparkle-dot" style="left:32%; --dur:11s; --delay:2s; --drift:-14px;">♪</span>
@@ -1525,6 +1537,7 @@
                 <a href="#vol9-karaoke" class="hero-jump-pill" style="--pop-delay: 0.46s;"><span>🎤 Open Karaoke</span><span class="pill-arrow">↓</span></a>
             </div>
         </div>
+        <a href="#vol9-setlist" class="subpage-scroll-cue" aria-label="Setlistへスクロール">Scroll Down</a>
     </header>
 
     <section class="fade-in">
@@ -2060,6 +2073,6 @@
             }
         })();
     </script>
-    <script src="res/playful.js?v=20261226a" defer></script>
+    <script src="res/playful.js?v=20261226b" defer></script>
 </body>
 </html>

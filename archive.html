@@ -305,7 +305,62 @@
             }
         }
 
-        header { padding: 124px 0 24px; text-align: center; background: transparent; }
+        header {
+            min-height: 78svh;
+            padding: 108px 0 74px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: transparent;
+            position: relative;
+            box-sizing: border-box;
+        }
+        .archive-hero-actions {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 6px;
+        }
+        .archive-hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 18px;
+            border-radius: 999px;
+            background: rgba(16, 13, 9, 0.62);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1px solid rgba(194, 154, 91, 0.48);
+            color: #f3e4bc !important;
+            text-decoration: none;
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+        }
+        .archive-hero-pill:hover {
+            transform: translateY(-2px);
+            border-color: #f3d778;
+            background: rgba(44, 34, 16, 0.78);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5), 0 0 14px rgba(243, 215, 120, 0.26);
+            opacity: 1;
+        }
+        .archive-hero-pill.is-gold {
+            background: linear-gradient(135deg, rgba(224, 187, 67, 0.24), rgba(194, 154, 91, 0.08));
+            border-color: rgba(243, 215, 120, 0.68);
+            color: #f3d778 !important;
+        }
+        .archive-controls-bar {
+            scroll-margin-top: 84px;
+            margin-bottom: 24px;
+            text-align: center;
+        }
         .eyebrow-badge { display: inline-flex; align-items: center; gap: 8px; font-family: 'Cinzel', serif; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.16em; color: #f3d778; background: linear-gradient(135deg, rgba(194, 154, 91, 0.22), rgba(194, 154, 91, 0.06)); border: 1px solid rgba(194, 154, 91, 0.45); padding: 6px 20px; border-radius: 50px; margin-bottom: 16px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45); }
         .hero-title { font-family: 'Cinzel', serif; font-size: 3rem; margin: 0 0 12px; font-weight: 700; letter-spacing: 0.1em; background: linear-gradient(135deg, #f8f2e4 0%, #e0bb43 52%, #c29a5b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: none; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.6)); }
 
@@ -945,28 +1000,36 @@
     <header class="fade-in">
         <div class="container">
             <h1 class="hero-title">Performance Archive</h1>
-            <div class="archive-jump-nav" id="archive-jump-nav"></div>
-            <div class="archive-search-wrap">
-                <input type="search" id="archive-search" class="archive-search-input" placeholder="キーワードで検索" aria-label="キーワードで検索">
-                <button type="button" id="archive-search-clear" class="archive-search-clear" aria-label="検索をクリア">✕</button>
-                <div class="search-chips" id="archive-search-chips">
-                    <button type="button" class="search-chip is-random" data-random-encore>🎲 おまかせ</button>
-                    <button type="button" class="search-chip" data-chip="ダイジェスト">ダイジェスト</button>
-                    <a href="vol9.html" class="search-chip is-link">Vol.9 ↗</a>
-                    <button type="button" class="search-chip" data-chip="Private">Private</button>
-                    <button type="button" class="search-chip" data-chip="ディズニー">ディズニー</button>
-                    <button type="button" class="search-chip" data-chip="Showman">Showman</button>
-                    <button type="button" class="search-chip" data-chip="CHICAGO">CHICAGO</button>
-                    <button type="button" class="search-chip" data-chip="踊ってみた">踊ってみた</button>
-                </div>
-                <div id="archive-search-status" class="archive-search-status"></div>
+            <div class="hero-sub-caption">Vol.1 – Vol.8 · Past Stages</div>
+            <div class="archive-hero-actions">
+                <button type="button" class="archive-hero-pill is-gold" data-random-encore>🎲 おまかせ1曲</button>
+                <a href="#archive-controls" class="archive-hero-pill">✦ 曲を探す ↓</a>
             </div>
-            <div class="picks-hint">👌 で出演曲を選んでシェア</div>
         </div>
+        <a href="#archive-controls" class="subpage-scroll-cue" aria-label="アーカイブ一覧へスクロール">Scroll Down</a>
     </header>
 
     <section class="fade-in">
         <div class="container">
+            <div class="archive-controls-bar" id="archive-controls">
+                <div class="archive-jump-nav" id="archive-jump-nav"></div>
+                <div class="archive-search-wrap">
+                    <input type="search" id="archive-search" class="archive-search-input" placeholder="キーワードで検索" aria-label="キーワードで検索">
+                    <button type="button" id="archive-search-clear" class="archive-search-clear" aria-label="検索をクリア">✕</button>
+                    <div class="search-chips" id="archive-search-chips">
+                        <button type="button" class="search-chip is-random" data-random-encore>🎲 おまかせ</button>
+                        <button type="button" class="search-chip" data-chip="ダイジェスト">ダイジェスト</button>
+                        <a href="vol9.html" class="search-chip is-link">Vol.9 ↗</a>
+                        <button type="button" class="search-chip" data-chip="Private">Private</button>
+                        <button type="button" class="search-chip" data-chip="ディズニー">ディズニー</button>
+                        <button type="button" class="search-chip" data-chip="Showman">Showman</button>
+                        <button type="button" class="search-chip" data-chip="CHICAGO">CHICAGO</button>
+                        <button type="button" class="search-chip" data-chip="踊ってみた">踊ってみた</button>
+                    </div>
+                    <div id="archive-search-status" class="archive-search-status"></div>
+                </div>
+                <div class="picks-hint">👌 で出演曲を選んでシェア</div>
+            </div>
             <div class="archive-grid" id="archive-container">
                 <!-- Data will be loaded here -->
             </div>
@@ -1465,6 +1528,6 @@
             }
         })();
     </script>
-    <script src="res/playful.js?v=20261226a" defer></script>
+    <script src="res/playful.js?v=20261226b" defer></script>
 </body>
 </html>

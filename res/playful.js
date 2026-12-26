@@ -788,6 +788,48 @@
                 filter: brightness(1.06);
             }
 
+            /* Cinematic subpage Hero cue & caption (matching Home) */
+            .hero-sub-caption {
+                font-family: 'Cinzel', serif;
+                font-size: 0.8rem;
+                letter-spacing: 0.24em;
+                color: #c9b280;
+                text-transform: uppercase;
+                margin: -4px 0 22px;
+                opacity: 0.9;
+            }
+            .subpage-scroll-cue {
+                position: absolute;
+                bottom: 24px;
+                left: 50%;
+                transform: translateX(-50%);
+                display: inline-flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 8px;
+                color: #c9b280 !important;
+                text-decoration: none;
+                font-family: 'Cinzel', serif;
+                font-size: 0.68rem;
+                letter-spacing: 0.24em;
+                text-transform: uppercase;
+                opacity: 0.82;
+                transition: opacity 0.25s ease, color 0.25s ease;
+                z-index: 2;
+            }
+            .subpage-scroll-cue:hover { opacity: 1; color: #f3d778 !important; }
+            .subpage-scroll-cue::after {
+                content: "";
+                width: 1px;
+                height: 28px;
+                background: linear-gradient(180deg, #f3d778, transparent);
+                animation: subScrollLine 2s ease-in-out infinite;
+            }
+            @keyframes subScrollLine {
+                0%, 100% { transform: scaleY(0.65); opacity: 0.45; transform-origin: top; }
+                50% { transform: scaleY(1); opacity: 1; transform-origin: top; }
+            }
+
             @media (prefers-reduced-motion: reduce) {
                 .otsu-stage-dust { display: none !important; }
                 body, .hero-title, .otsu-live-dot { animation: none !important; }

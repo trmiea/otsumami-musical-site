@@ -239,9 +239,17 @@
            PAGE HERO & MODE SWITCHER
         ========================================== */
         header.report-hero {
-            padding: 124px 0 22px;
+            min-height: 78svh;
+            padding: 108px 0 74px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
             text-align: center;
+            position: relative;
+            box-sizing: border-box;
         }
+        #report-main { scroll-margin-top: 84px; }
         .hero-title {
             font-family: 'Cinzel', serif;
             font-size: 3rem;
@@ -1466,7 +1474,7 @@
         }
         @media (max-width: 640px) {
             .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-            header.report-hero { padding: 105px 0 24px; }
+            header.report-hero { min-height: 74svh; padding: 96px 0 68px; }
             .hero-title { font-size: 2rem; }
             .mode-bar { border-radius: 18px; padding: 10px; gap: 8px; }
             .mode-pill { padding: 7px 14px; font-size: 0.8rem; }
@@ -1540,16 +1548,18 @@
     <!-- Hero -->
     <header class="report-hero fade-in">
         <div class="container">
-            <h1 class="hero-title" id="hero-title" style="margin-bottom: 22px;">2026 Review</h1>
+            <h1 class="hero-title" id="hero-title" style="margin-bottom: 14px;">2026 Review</h1>
+            <div class="hero-sub-caption">YouTube Analytics · Annual Report</div>
 
             <div class="mode-bar" role="tablist" aria-label="集計期間">
                 <button class="mode-pill is-active" data-scope="2026">2026</button>
                 <button class="mode-pill" data-scope="all">All-Time</button>
             </div>
         </div>
+        <a href="#report-main" class="subpage-scroll-cue" aria-label="レビュー本編へスクロール">Scroll Down</a>
     </header>
 
-    <main class="container">
+    <main class="container" id="report-main">
         <!-- KPI Summary -->
         <section class="report-section fade-in">
             <div class="kpi-grid" id="kpi-grid"></div>
@@ -2578,6 +2588,6 @@
             });
         })();
     </script>
-    <script src="res/playful.js?v=20261226a" defer></script>
+    <script src="res/playful.js?v=20261226b" defer></script>
 </body>
 </html>
