@@ -791,16 +791,20 @@
             /* Cinematic subpage Hero cue & caption (matching Home) */
             .hero-sub-caption {
                 font-family: 'Cinzel', serif;
-                font-size: 0.8rem;
-                letter-spacing: 0.24em;
+                font-size: clamp(0.66rem, 2.6vw, 0.82rem);
+                letter-spacing: 0.2em;
                 color: #c9b280;
                 text-transform: uppercase;
                 margin: -4px 0 22px;
                 opacity: 0.9;
+                line-height: 1.5;
+            }
+            @media (max-width: 640px) {
+                .hero-sub-caption { letter-spacing: 0.12em; margin: -2px 0 18px; }
             }
             .subpage-scroll-cue {
                 position: absolute;
-                bottom: 24px;
+                bottom: calc(20px + env(safe-area-inset-bottom, 0px));
                 left: 50%;
                 transform: translateX(-50%);
                 display: inline-flex;
@@ -814,8 +818,13 @@
                 letter-spacing: 0.24em;
                 text-transform: uppercase;
                 opacity: 0.82;
-                transition: opacity 0.25s ease, color 0.25s ease;
+                transition: opacity 0.35s ease, color 0.25s ease, transform 0.35s ease;
                 z-index: 2;
+            }
+            .subpage-scroll-cue.is-hidden,
+            .scroll-indicator.is-hidden {
+                opacity: 0 !important;
+                pointer-events: none;
             }
             .subpage-scroll-cue:hover { opacity: 1; color: #f3d778 !important; }
             .subpage-scroll-cue::after {
@@ -1471,6 +1480,7 @@
         bar.setAttribute('aria-hidden', 'true');
         document.body.appendChild(bar);
         const nav = document.querySelector('nav.unified-nav');
+        const scrollCue = document.querySelector('.subpage-scroll-cue, .scroll-indicator');
         const topBtn = document.getElementById('back-to-top');
         if (topBtn) {
             topBtn.addEventListener('click', () => {
@@ -1487,6 +1497,7 @@
             const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
             bar.style.width = pct.toFixed(2) + '%';
             if (nav) nav.classList.toggle('is-scrolled', window.scrollY > 24);
+            if (scrollCue) scrollCue.classList.toggle('is-hidden', window.scrollY > 60);
         }
         window.addEventListener('scroll', () => {
             if (!ticking) {

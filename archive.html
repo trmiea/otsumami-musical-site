@@ -362,7 +362,7 @@
             text-align: center;
         }
         .eyebrow-badge { display: inline-flex; align-items: center; gap: 8px; font-family: 'Cinzel', serif; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.16em; color: #f3d778; background: linear-gradient(135deg, rgba(194, 154, 91, 0.22), rgba(194, 154, 91, 0.06)); border: 1px solid rgba(194, 154, 91, 0.45); padding: 6px 20px; border-radius: 50px; margin-bottom: 16px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45); }
-        .hero-title { font-family: 'Cinzel', serif; font-size: 3rem; margin: 0 0 12px; font-weight: 700; letter-spacing: 0.1em; background: linear-gradient(135deg, #f8f2e4 0%, #e0bb43 52%, #c29a5b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: none; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.6)); }
+        .hero-title { font-family: 'Cinzel', serif; font-size: clamp(2rem, 6vw, 3.1rem); line-height: 1.18; margin: 0 0 14px; font-weight: 700; letter-spacing: 0.08em; background: linear-gradient(135deg, #f8f2e4 0%, #e0bb43 52%, #c29a5b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: none; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.6)); }
 
         /* Quick Jump Navigation Bar */
         .archive-jump-nav {
@@ -950,10 +950,9 @@
 
         @media (max-width: 768px) {
             section { padding: 14px 0 48px; }
-            .hero-title { font-size: 2.2rem !important; }
             h2 { font-size: 1.8rem; }
             .archive-title { font-size: 1.5rem; }
-            .archive-card { padding: 25px; }
+            .archive-card { padding: 22px 18px; }
         }
     </style>
 </head>
@@ -1528,6 +1527,6 @@
             }
         })();
     </script>
-    <script src="res/playful.js?v=20261226b" defer></script>
+    <script src="res/playful.js?v=20261226c" defer></script>
 </body>
 </html>

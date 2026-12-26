@@ -252,11 +252,11 @@
         #report-main { scroll-margin-top: 84px; }
         .hero-title {
             font-family: 'Cinzel', serif;
-            font-size: 3rem;
-            margin: 0 0 12px;
+            font-size: clamp(2rem, 6vw, 3.1rem);
+            margin: 0 0 14px;
             font-weight: 700;
-            letter-spacing: 0.1em;
-            line-height: 1.25;
+            letter-spacing: 0.08em;
+            line-height: 1.18;
             background: linear-gradient(135deg, #f8f2e4 0%, #e0bb43 52%, #c29a5b 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -1475,7 +1475,6 @@
         @media (max-width: 640px) {
             .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
             header.report-hero { min-height: 100svh; padding: 92px 0 80px; }
-            .hero-title { font-size: 2rem; }
             .mode-bar { border-radius: 18px; padding: 10px; gap: 8px; }
             .mode-pill { padding: 7px 14px; font-size: 0.8rem; }
             .glass-card { padding: 24px 18px; }
@@ -2588,6 +2587,6 @@
             });
         })();
     </script>
-    <script src="res/playful.js?v=20261226b" defer></script>
+    <script src="res/playful.js?v=20261226c" defer></script>
 </body>
 </html>
