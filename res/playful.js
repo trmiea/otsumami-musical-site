@@ -839,7 +839,59 @@
                 50% { transform: scaleY(1); opacity: 1; transform-origin: top; }
             }
 
+            /* Final luxury polish: living hero gold sheen, nav hairline, next-nav shimmer, KPI stagger */
+            header .hero-title {
+                background-image: linear-gradient(120deg, #f8f2e4 0%, #e0bb43 32%, #fff8dc 50%, #c29a5b 72%, #f8f2e4 100%) !important;
+                background-size: 220% auto !important;
+                animation: otsuHeroGoldSheen 8.5s ease-in-out infinite;
+            }
+            @keyframes otsuHeroGoldSheen {
+                0%, 100% { background-position: 0% 50%; }
+                50% { background-position: 100% 50%; }
+            }
+
+            nav.unified-nav.is-scrolled::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                height: 1px;
+                background: linear-gradient(90deg, transparent, rgba(243, 215, 120, 0.52), transparent);
+                pointer-events: none;
+            }
+
+            .next-nav-card {
+                position: relative;
+                overflow: hidden;
+            }
+            .next-nav-card::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(115deg, transparent 32%, rgba(255, 240, 185, 0.14) 50%, transparent 68%);
+                transform: translateX(-115%);
+                transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+                pointer-events: none;
+            }
+            .next-nav-card:hover::before {
+                transform: translateX(115%);
+            }
+
+            .kpi-card {
+                animation: otsuKpiRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+            }
+            .kpi-card:nth-child(1) { animation-delay: 0.04s; }
+            .kpi-card:nth-child(2) { animation-delay: 0.1s; }
+            .kpi-card:nth-child(3) { animation-delay: 0.16s; }
+            .kpi-card:nth-child(4) { animation-delay: 0.22s; }
+            @keyframes otsuKpiRise {
+                from { opacity: 0; transform: translateY(14px) scale(0.97); }
+                to { opacity: 1; transform: translateY(0) scale(1); }
+            }
+
             @media (prefers-reduced-motion: reduce) {
+                header .hero-title, .kpi-card { animation: none !important; }
                 .otsu-stage-dust { display: none !important; }
                 body, .hero-title, .otsu-live-dot { animation: none !important; }
                 .otsu-scroll-progress { transition: none; }
