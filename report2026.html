@@ -1503,6 +1503,61 @@
             .details-toggle-sub { display: block; margin-left: 0; margin-top: 2px; }
             .device-wrap { flex-direction: column; }
         }
+        /* 2026 Photo Albums */
+        .album-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        .album-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 16px 18px;
+            border-radius: 12px;
+            background: rgba(14, 12, 10, 0.56);
+            border: 1px solid rgba(194, 154, 91, 0.3);
+            color: inherit;
+            text-decoration: none;
+            transition: transform 0.24s ease, border-color 0.24s ease, background 0.24s ease, box-shadow 0.24s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .album-card:hover {
+            transform: translateY(-3px);
+            border-color: #f3d778;
+            background: rgba(34, 26, 14, 0.72);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), 0 0 14px rgba(224, 187, 67, 0.16);
+            opacity: 1;
+        }
+        .album-card-eyebrow {
+            font-family: 'Cinzel', serif;
+            font-size: 0.66rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            color: #c29a5b;
+            text-transform: uppercase;
+            margin-bottom: 3px;
+        }
+        .album-card-title {
+            font-size: 0.94rem;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.35;
+        }
+        .album-card:hover .album-card-title { color: #f3d778; }
+        .album-card-arrow {
+            color: #e0bb43;
+            font-size: 1rem;
+            flex-shrink: 0;
+            transition: transform 0.22s ease;
+        }
+        .album-card:hover .album-card-arrow { transform: translate(2px, -2px); }
+        @media (max-width: 640px) {
+            .album-grid { grid-template-columns: 1fr; gap: 10px; }
+            .album-card { padding: 14px 16px; }
+        }
     </style>
     <link rel="stylesheet" href="res/tokens.css?v=20261226">
 </head>
@@ -1615,6 +1670,45 @@
                     <h2 id="members-cat-heading">Private Movies</h2>
                 </div>
                 <div class="cat-grid" id="members-cat-grid"></div>
+            </div>
+        </section>
+
+        <!-- 2026 Photo Albums -->
+        <section class="report-section fade-in" id="albums-section">
+            <div class="glass-card">
+                <div class="card-head">
+                    <h2>Photo Albums</h2>
+                </div>
+                <div class="album-grid">
+                    <a href="https://photos.app.goo.gl/zpaaMBoftJL2qnNX9" target="_blank" rel="noopener noreferrer" class="album-card">
+                        <div>
+                            <div class="album-card-eyebrow">2026 · STAGE</div>
+                            <div class="album-card-title">Otsumami Vol.7</div>
+                        </div>
+                        <span class="album-card-arrow">↗</span>
+                    </a>
+                    <a href="https://photos.app.goo.gl/CpKB7xwEP9YbweVj7" target="_blank" rel="noopener noreferrer" class="album-card">
+                        <div>
+                            <div class="album-card-eyebrow">2026 · EVENT</div>
+                            <div class="album-card-title">Otsumami 運動会</div>
+                        </div>
+                        <span class="album-card-arrow">↗</span>
+                    </a>
+                    <a href="https://photos.app.goo.gl/wSUho19BBtNQHYUz9" target="_blank" rel="noopener noreferrer" class="album-card">
+                        <div>
+                            <div class="album-card-eyebrow">2026 · STAGE</div>
+                            <div class="album-card-title">Otsumami Vol.8</div>
+                        </div>
+                        <span class="album-card-arrow">↗</span>
+                    </a>
+                    <a href="https://photos.app.goo.gl/39hVZ58qbhMAzuga9" target="_blank" rel="noopener noreferrer" class="album-card">
+                        <div>
+                            <div class="album-card-eyebrow">2026 · PARTY</div>
+                            <div class="album-card-title">忘年会 2026</div>
+                        </div>
+                        <span class="album-card-arrow">↗</span>
+                    </a>
+                </div>
             </div>
         </section>
 
