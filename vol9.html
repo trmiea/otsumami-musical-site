@@ -931,6 +931,30 @@
             margin: 0;
             text-wrap: balance;
         }
+        .karaoke-media-wrap {
+            max-width: 560px;
+            margin: 22px auto 0;
+        }
+        .karaoke-video-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid rgba(194, 154, 91, 0.36);
+            background: rgba(10, 10, 10, 0.72);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+        }
+        .karaoke-video-frame iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .karaoke-media-action {
+            margin-top: 14px;
+        }
         @media (max-width: 600px) {
             .karaoke-desc { font-size: 0.86rem; line-height: 1.8; }
             .join-desc { font-size: 0.86rem; }
@@ -1274,7 +1298,6 @@
             <span class="stage-sparkle-dot" style="left:85%; --dur:10.5s; --delay:3.2s; --drift:-16px;">♪</span>
         </div>
         <div class="container" style="position: relative; z-index: 1;">
-            <div class="eyebrow-badge"><span>✦</span><span>NEXT STAGE</span><span>✦</span></div>
             <h1 class="hero-title">Otsumami Musical Vol.9</h1>
             <p style="color: #c29a5b; font-size: 1.2rem; margin-bottom: 5px; font-weight: 700;">2027/4/24(土) <span style="font-size: 0.95rem; color: #aaa; font-weight: 300;">※予備日：4/25(日)</span></p>
             <div id="vol9-countdown-wrap"></div>
@@ -1370,6 +1393,14 @@
                             <span class="karaoke-tag">✨ 観覧のみもOK</span>
                         </div>
                         <p class="karaoke-note">※エントリーは公式Slackにてご案内</p>
+                        <div class="karaoke-media-wrap">
+                            <div class="karaoke-video-frame">
+                                <iframe loading="lazy" src="https://www.youtube.com/embed/videoseries?list=PLSGdTZX1FuTTVn8Nkie1BFObl2XbWcX_n" title="Otsumami Karaoke 再生リスト" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            </div>
+                            <div class="karaoke-media-action">
+                                <a href="https://www.youtube.com/playlist?list=PLSGdTZX1FuTTVn8Nkie1BFObl2XbWcX_n" target="_blank" rel="noopener noreferrer" class="btn-ghost">Otsumami Karaoke 再生リスト ↗</a>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
