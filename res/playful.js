@@ -749,7 +749,47 @@
                 animation: otsuHeadingShimmer 1.15s cubic-bezier(0.22, 1, 0.36, 1) 1;
             }
 
+            /* Ambient floating golden stage dust (subtle theater atmosphere) */
+            .otsu-stage-dust {
+                position: fixed;
+                inset: 0;
+                pointer-events: none;
+                z-index: 0;
+                overflow: hidden;
+            }
+            .otsu-dust-mote {
+                position: absolute;
+                bottom: -16px;
+                width: var(--sz, 3px);
+                height: var(--sz, 3px);
+                border-radius: 50%;
+                background: radial-gradient(circle, rgba(255, 240, 185, 0.95) 0%, rgba(224, 187, 67, 0.25) 60%, transparent 100%);
+                box-shadow: 0 0 8px rgba(243, 215, 120, 0.45);
+                opacity: 0;
+                animation: otsuDustFloat var(--dur, 14s) linear infinite;
+                animation-delay: var(--del, 0s);
+            }
+            @keyframes otsuDustFloat {
+                0% { transform: translate3d(0, 0, 0) scale(0.7); opacity: 0; }
+                15% { opacity: var(--op, 0.38); }
+                85% { opacity: var(--op, 0.32); }
+                100% { transform: translate3d(var(--dx, 24px), -105vh, 0) scale(1.1); opacity: 0; }
+            }
+
+            /* Glossy sheen sweep on video/song thumbnails on hover */
+            .song-card-thumb,
+            .thumb-wrap,
+            .yt-card-media {
+                position: relative;
+            }
+            .song-item:hover .song-card-thumb img,
+            .award-card:hover .award-thumb,
+            .rank-card:hover .rank-thumb {
+                filter: brightness(1.06);
+            }
+
             @media (prefers-reduced-motion: reduce) {
+                .otsu-stage-dust { display: none !important; }
                 body, .hero-title, .otsu-live-dot { animation: none !important; }
                 .otsu-scroll-progress { transition: none; }
             }
@@ -991,7 +1031,8 @@
 
     async function playRandomEncore(originEl) {
         const index = await loadSearchIndex();
-        const playable = (index || []).filter(m => m.ytId);
+        // Vol.9（isNext: true）は除外し、過去の発表映像（Vol.1〜Vol.8）のみからランダム選曲
+        const playable = (index || []).filter(m => m.ytId && !m.isNext);
         if (!playable.length) return;
         const currentYtId = lightboxState.items[lightboxState.index]?.ytId;
         const pool = playable.length > 1 ? playable.filter(m => m.ytId !== currentYtId) : playable;
@@ -1632,6 +1673,48 @@
         });
     }
 
+    function initStageDust() {
+        if (prefersReducedMotion()) return;
+        if (document.querySelector('.otsu-stage-dust')) return;
+        const wrap = document.createElement('div');
+        wrap.className = 'otsu-stage-dust';
+        wrap.setAttribute('aria-hidden', 'true');
+        const count = window.innerWidth < 640 ? 7 : 11;
+        let html = '';
+        for (let i = 0; i < count; i++) {
+            const left = ((i + 0.5) * (100 / count) + (Math.random() * 6 - 3)).toFixed(1);
+            const sz = (2.2 + Math.random() * 2.4).toFixed(1);
+            const dur = (12 + Math.random() * 10).toFixed(1);
+            const del = (-Math.random() * 18).toFixed(1);
+            const dx = ((Math.random() - 0.5) * 60).toFixed(0);
+            const op = (0.2 + Math.random() * 0.24).toFixed(2);
+            html += `<span class="otsu-dust-mote" style="left:${left}%;--sz:${sz}px;--dur:${dur}s;--del:${del}s;--dx:${dx}px;--op:${op};"></span>`;
+        }
+        wrap.innerHTML = html;
+        document.body.appendChild(wrap);
+    }
+
+    function initHeroParallax() {
+        if (prefersReducedMotion()) return;
+        const heroTitle = document.querySelector('header .hero-title');
+        if (!heroTitle) return;
+        let ticking = false;
+        const onScroll = () => {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(() => {
+                ticking = false;
+                const y = window.scrollY || 0;
+                if (y > 420) return;
+                const offset = Math.min(28, y * 0.14);
+                const fade = Math.max(0.35, 1 - y / 460);
+                heroTitle.style.transform = `translateY(${offset.toFixed(1)}px)`;
+                heroTitle.style.opacity = fade.toFixed(3);
+            });
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+    }
+
     function init() {
         injectStyles();
         initNavSearchButton();
@@ -1649,6 +1732,8 @@
         initHorizontalRailFades();
         initHeadingShimmer();
         initRandomEncoreTriggers();
+        initStageDust();
+        initHeroParallax();
     }
 
     if (document.readyState === 'loading') {
