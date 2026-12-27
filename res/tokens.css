@@ -74,6 +74,34 @@ body {
     text-rendering: optimizeLegibility;
 }
 
+/* Brand Gold Text Selection & Subtle Scrollbar */
+::selection {
+    background: rgba(243, 215, 120, 0.34);
+    color: #fffaf0;
+}
+
+html {
+    scrollbar-color: rgba(243, 215, 120, 0.32) #080808;
+    scrollbar-width: thin;
+}
+
+/* Consistent Anchor Scroll Offset for Rebalanced Navbar */
+section[id],
+.archive-card[id],
+.glass-card[id],
+.report-section[id] {
+    scroll-margin-top: 90px;
+}
+
+@media (max-width: 768px) {
+    section[id],
+    .archive-card[id],
+    .glass-card[id],
+    .report-section[id] {
+        scroll-margin-top: 78px;
+    }
+}
+
 /* Apple HIG Typography: balanced headings, pretty body, tabular numerals */
 h1,
 h2,
@@ -236,6 +264,16 @@ nav.unified-nav {
 .archive-card {
     background: rgba(10, 10, 10, 0.30);
     border: 1px solid rgba(255, 244, 214, 0.14);
+    transition: border-color var(--dur-base) var(--ease-standard),
+                box-shadow var(--dur-base) var(--ease-standard),
+                transform var(--dur-base) var(--ease-standard);
+}
+
+.glass-card:hover,
+.archive-card:hover,
+.kpi-card:hover,
+.next-nav-card:hover {
+    border-color: rgba(243, 215, 120, 0.42);
 }
 
 /* ==========================================================================
@@ -489,6 +527,9 @@ footer {
     color: var(--otsu-text-muted);
     padding: var(--space-7) var(--space-4) calc(var(--space-7) + env(safe-area-inset-bottom, 0px));
     margin-top: var(--space-7);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border-top: 1px solid rgba(255, 244, 214, 0.10);
 }
 
 /* Apple HIG Accessibility: Respect Reduced Motion across all 4 pages */
