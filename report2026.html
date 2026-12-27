@@ -1712,7 +1712,7 @@
             .device-wrap { flex-direction: column; }
         }
     </style>
-    <link rel="stylesheet" href="res/tokens.css?v=20261228contrast">
+    <link rel="stylesheet" href="res/tokens.css?v=20261228crisp">
 </head>
 <body>
 
@@ -2254,7 +2254,7 @@
                 const y = padT + plotH * (1 - val / niceMax);
                 return `
                     <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(255,255,255,${i === 0 ? '0.18' : '0.09'})" stroke-dasharray="${i === 0 ? '' : '3,4'}" />
-                    <text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#c7bea9" font-size="13" font-weight="500">${fmtAxis(val)}</text>
+                    <text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#f0eadc" font-size="13" font-weight="500">${fmtAxis(val)}</text>
                 `;
             }).join('');
 
@@ -2293,7 +2293,7 @@
                         <rect x="${padL + step * idx}" y="${padT}" width="${step}" height="${plotH}" fill="transparent" />
                         ${rects}
                         ${marker}
-                        <text class="bar-label" x="${cx}" y="${H - 10}" text-anchor="middle" fill="#bfb7a4" font-size="12">${item.label}</text>
+                        <text class="bar-label" x="${cx}" y="${H - 10}" text-anchor="middle" fill="#f0eadc" font-size="12">${item.label}</text>
                     </g>
                 `;
             }).join('');
@@ -2525,7 +2525,7 @@
                     <div class="rank-card-body">
                         <div class="rank-card-top">
                             <span class="rank-metric">${metricStr}</span>
-                            <span style="font-size:0.7rem; color:#888;">${v.published_at || ''}</span>
+                            <span style="font-size:0.7rem; color:#e6dfd0;">${v.published_at || ''}</span>
                         </div>
                         <div class="rank-title">${v.title}</div>
                         <div class="rank-bar-track">
@@ -2597,7 +2597,7 @@
                 <svg width="148" height="148" viewBox="0 0 148 148" role="img" aria-label="視聴デバイス比率">
                     ${arcs}
                     <text x="${cx}" y="${cy - 2}" text-anchor="middle" fill="#f3d778" font-size="20" font-weight="700" font-family="Cinzel, serif">${topPct}%</text>
-                    <text x="${cx}" y="${cy + 16}" text-anchor="middle" fill="#aaa" font-size="12">${topDev.label}</text>
+                    <text x="${cx}" y="${cy + 16}" text-anchor="middle" fill="#f0eadc" font-size="12">${topDev.label}</text>
                 </svg>
             `;
 
@@ -2606,7 +2606,7 @@
                 return `
                     <div class="device-item">
                         <span><span class="legend-dot" style="background:${palette[i % palette.length]};"></span>${dev.label}</span>
-                        <span style="color:#bbb; font-variant-numeric:tabular-nums;">${fmtNum(dev.views)}回 (${share.toFixed(1)}%)</span>
+                        <span style="color:#efe8da; font-variant-numeric:tabular-nums;">${fmtNum(dev.views)}回 (${share.toFixed(1)}%)</span>
                     </div>
                 `;
             }).join('');

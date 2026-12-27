@@ -20,9 +20,9 @@
     --otsu-border-gold-strong: rgba(243, 215, 120, 0.68);
 
     /* WCAG AA+ high-legibility text contrast over moving dark video backdrop */
-    --otsu-text-primary: #faf7f0;
-    --otsu-text-secondary: #ece6d8;
-    --otsu-text-muted: #dcd4c4;
+    --otsu-text-primary: #ffffff;
+    --otsu-text-secondary: #f3eee3;
+    --otsu-text-muted: #e6dfd0;
 
     /* 2. Spacing Scale (Strict 4px / 8px Rhythm) */
     --space-1: 4px;
@@ -658,15 +658,20 @@ button,
     gap: 28px !important;
 }
 
-/* Lighten individual video/song tiles to match borderless aesthetic */
+/* Slightly richer dark scrim over background video for crisp legibility everywhere */
+.hero-bg-video::after {
+    background: linear-gradient(to bottom, rgba(5, 5, 5, 0.46) 0%, rgba(8, 8, 8, 0.42) 50%, rgba(5, 5, 5, 0.58) 100%) !important;
+}
+
+/* Keep individual video/song tiles readable over moving stage lights */
 .yt-card,
 .rank-card,
 .cat-video-card,
 .award-card,
 .more-card,
 .song-item {
-    background: rgba(10, 10, 10, 0.24) !important;
-    border-color: rgba(255, 244, 214, 0.13) !important;
+    background: rgba(8, 8, 8, 0.48) !important;
+    border-color: rgba(255, 244, 214, 0.16) !important;
 }
 
 .archive-grid {
@@ -730,22 +735,30 @@ section .section-title {
 .countdown-lbl {
     font-size: var(--type-caption) !important;
     letter-spacing: 0.1em;
-    color: #efe5cc !important;
-    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.95), 0 0 2px rgba(0, 0, 0, 0.9);
+    color: #f7f0de !important;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.98), 0 0 3px rgba(0, 0, 0, 0.95);
+}
+
+/* Brighten dark bronze accents so they pop cleanly over video */
+.kpi-unit,
+.award-tag,
+.yt-card-meta,
+.deep-kpi-val span {
+    color: #f3dc8d !important;
 }
 
 /* High-contrast breakdown & muted metadata over moving video (All 4 Pages) */
 .kpi-card,
 .deep-kpi-tile,
 .stat-item {
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.98);
 }
 
 .kpi-sub,
 .kpi-sub-label,
 .deep-kpi-sub {
-    color: #e6dfd0 !important;
-    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.95), 0 0 2px rgba(0, 0, 0, 0.85);
+    color: #f2ece0 !important;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.98), 0 0 3px rgba(0, 0, 0, 0.92);
 }
 
 .kpi-sub-row strong {
@@ -761,21 +774,23 @@ section .section-title {
 .archive-meta-row,
 .chart-legend,
 .share-val,
+.share-name,
+.device-legend,
 .card-sub,
 .details-toggle-sub,
 .countdown-event-date span {
-    color: #ded6c6 !important;
-    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.92);
+    color: #ede6d8 !important;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.95);
 }
 
 .scroll-indicator,
 .subpage-scroll-cue {
-    color: #dcd4c4 !important;
-    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.92);
+    color: #ece6d8 !important;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.95);
 }
 
 .archive-search-input::placeholder {
-    color: #c8c0b0 !important;
+    color: #dcd4c4 !important;
 }
 
 .intro-text,
@@ -784,8 +799,8 @@ section .section-title {
 .home-body-copy {
     font-size: var(--type-body) !important;
     line-height: 1.8 !important;
-    color: #eee8dc !important;
-    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.92);
+    color: #f5f0e6 !important;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.95);
 }
 
 .digest-frame,
@@ -919,9 +934,9 @@ section .section-title {
 }
 
 footer {
-    color: #d6cebe !important;
+    color: #e6dfd0 !important;
     font-size: 0.72rem;
-    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.92);
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.95);
     padding: 32px var(--space-4) calc(32px + env(safe-area-inset-bottom, 0px));
     margin-top: 32px;
     backdrop-filter: blur(4px);
