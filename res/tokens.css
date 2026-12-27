@@ -70,6 +70,84 @@ body {
     color: var(--otsu-text-primary);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+}
+
+/* Apple HIG Typography: balanced headings, pretty body, tabular numerals */
+h1,
+h2,
+.hero-sub,
+.page-hero-sub,
+.archive-title {
+    text-wrap: balance;
+}
+
+p,
+.lead-text,
+.concept-text,
+.karaoke-desc {
+    text-wrap: pretty;
+}
+
+.countdown-val,
+.stat-num,
+.kpi-val,
+.rank-num,
+.song-num,
+.archive-date,
+.chart-y-tick,
+.chart-readout {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Apple HIG Vibrancy Material (Nav & Glass Surfaces) */
+nav.unified-nav {
+    backdrop-filter: saturate(160%) blur(16px);
+    -webkit-backdrop-filter: saturate(160%) blur(16px);
+    padding-top: env(safe-area-inset-top, 0px);
+    height: calc(90px + env(safe-area-inset-top, 0px));
+}
+
+@media (max-width: 768px) {
+    nav.unified-nav {
+        height: calc(70px + env(safe-area-inset-top, 0px));
+    }
+}
+
+.glass-card,
+.archive-card {
+    backdrop-filter: saturate(140%) blur(8px);
+    -webkit-backdrop-filter: saturate(140%) blur(8px);
+}
+
+/* iOS / Touch Native Polish: no 300ms delay, prevent Safari back-swipe on rails */
+a,
+button,
+[role="button"] {
+    touch-action: manipulation;
+}
+
+.songs-grid,
+.yt-carousel,
+.award-rail,
+.rank-rail,
+.cat-rail,
+.more-rail,
+.quick-jump-bar {
+    overscroll-behavior-x: contain;
+}
+
+/* Direct Manipulation: subtle spring press feedback */
+.song-item:active,
+.yt-card:active,
+.award-card:active,
+.next-nav-card:active,
+.sort-pill:active,
+.jump-pill:active,
+.search-chip:active,
+.otsu-search-chip:active {
+    transform: scale(0.985);
 }
 
 /* Consistent container padding on 8px grid */
@@ -182,10 +260,41 @@ section .section-title {
     font-size: var(--type-caption);
 }
 
+/* Apple HIG Minimum Legibility (>= 11px / ~0.68rem) */
+.countdown-lbl,
+.countdown-eyebrow,
+.award-tag,
+.more-badge,
+.scroll-cue {
+    font-size: max(0.68rem, 11px);
+}
+
+/* Safe-Area Support for iPhone Dynamic Island & Home Indicator */
+.picks-bar,
+.floating-share-bar {
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+}
+
+#back-to-top {
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+}
+
 footer {
     color: var(--otsu-text-muted);
-    padding: var(--space-7) var(--space-4);
+    padding: var(--space-7) var(--space-4) calc(var(--space-7) + env(safe-area-inset-bottom, 0px));
     margin-top: var(--space-7);
+}
+
+/* Apple HIG Accessibility: Respect Reduced Motion across all 4 pages */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }
 
 /* ==========================================================================
