@@ -1504,7 +1504,7 @@
             .device-wrap { flex-direction: column; }
         }
     </style>
-    <link rel="stylesheet" href="res/tokens.css?v=20261227b">
+    <link rel="stylesheet" href="res/tokens.css?v=20261227c">
 </head>
 <body>
 
@@ -1742,18 +1742,31 @@
         const fmtNum = (n) => Math.round(n).toLocaleString('ja-JP');
         const fmtYoy = (pct) => (pct == null ? '' : `${pct >= 0 ? '+' : ''}${pct.toFixed(0)}% vs 2025`);
 
-        function animateValue(el, target, isDecimal = false, suffix = '') {
+        function animateValue(el, target, isDecimal = false, suffix = '', duration = 1350, startFrom = 0) {
             if (!el) return;
-            const duration = 900;
+            if (el._rafId) cancelAnimationFrame(el._rafId);
+            const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const render = (v) => (isDecimal ? v.toFixed(1) : fmtNum(v)) + (suffix ? `<span class="kpi-unit">${suffix}</span>` : '');
+            if (reduced || duration <= 0) {
+                el.innerHTML = render(target);
+                el.dataset.currentVal = target;
+                return;
+            }
             const startTime = performance.now();
             function tick(now) {
                 const progress = Math.min((now - startTime) / duration, 1);
                 const ease = 1 - Math.pow(1 - progress, 4);
-                const val = target * ease;
-                el.innerHTML = (isDecimal ? val.toFixed(1) : fmtNum(val)) + (suffix ? `<span class="kpi-unit">${suffix}</span>` : '');
-                if (progress < 1) requestAnimationFrame(tick);
+                const val = startFrom + (target - startFrom) * ease;
+                el.innerHTML = render(val);
+                if (progress < 1) {
+                    el._rafId = requestAnimationFrame(tick);
+                } else {
+                    el.innerHTML = render(target);
+                    el.dataset.currentVal = target;
+                    el._rafId = null;
+                }
             }
-            requestAnimationFrame(tick);
+            el._rafId = requestAnimationFrame(tick);
         }
 
         function mergeByLabel(a, b, normalizeFn) {
@@ -1820,15 +1833,32 @@
             grid.innerHTML = cards.map((c, idx) => `
                 <div class="kpi-card">
                     <div class="kpi-label">${c.label}</div>
-                    <div class="kpi-value" id="kpi-val-${idx}">0</div>
+                    <div class="kpi-value" id="kpi-val-${idx}">0${c.unit ? `<span class="kpi-unit">${c.unit}</span>` : ''}</div>
                     ${c.yoy ? `<div><span class="yoy-badge">${c.yoy}</span></div>` : ''}
                     ${c.sub ? `<div class="kpi-sub">${c.sub}</div>` : ''}
                 </div>
             `).join('');
 
-            cards.forEach((c, idx) => {
-                animateValue(document.getElementById(`kpi-val-${idx}`), c.val, c.dec, c.unit);
-            });
+            const runKpiCounts = () => {
+                cards.forEach((c, idx) => {
+                    animateValue(document.getElementById(`kpi-val-${idx}`), c.val, c.dec, c.unit, 1350, 0);
+                });
+            };
+            if (grid.dataset.inView === 'true') {
+                runKpiCounts();
+            } else {
+                if (grid._obs) grid._obs.disconnect();
+                grid._obs = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            grid.dataset.inView = 'true';
+                            runKpiCounts();
+                            grid._obs.disconnect();
+                        }
+                    });
+                }, { threshold: 0.2 });
+                grid._obs.observe(grid);
+            }
         }
 
         function renderAwards() {
@@ -2027,7 +2057,8 @@
                 `;
             }).join('');
 
-            document.getElementById('monthly-chart').innerHTML = `
+            const chartWrap = document.getElementById('monthly-chart');
+            chartWrap.innerHTML = `
                 <svg viewBox="0 0 ${W} ${H}" style="width:100%; min-width:${isYearly ? 300 : 460}px; height:auto; display:block;" role="img" aria-label="推移グラフ">
                     <defs>
                         <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
@@ -2046,23 +2077,89 @@
 
             const readout = document.getElementById('monthly-readout');
             const peakIdx = items.reduce((best, cur, i) => (cur.total > items[best].total ? i : best), 0);
-            const barCols = Array.from(document.querySelectorAll('#monthly-chart .bar-col'));
-            const selectBar = (idx) => {
+            const barCols = Array.from(chartWrap.querySelectorAll('.bar-col'));
+            const barFills = Array.from(chartWrap.querySelectorAll('.bar-fill'));
+            barFills.forEach((rect, i) => {
+                rect.style.transformBox = 'fill-box';
+                rect.style.transformOrigin = 'bottom';
+                rect.style.transform = 'scaleY(0)';
+                rect.style.transition = `transform 0.72s cubic-bezier(0.22, 1, 0.36, 1) ${Math.min(i * 24, 320)}ms`;
+            });
+
+            const animateReadout = (monthFmt, target, dur = 520, fromVal = 0) => {
+                if (readout._rafId) cancelAnimationFrame(readout._rafId);
+                const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                if (reduced || dur <= 0) {
+                    readout.textContent = `${monthFmt} · ${fmtNum(target)}回`;
+                    readout.dataset.currentVal = target;
+                    return;
+                }
+                const t0 = performance.now();
+                const tick = (now) => {
+                    const p = Math.min((now - t0) / dur, 1);
+                    const ease = 1 - Math.pow(1 - p, 4);
+                    const v = fromVal + (target - fromVal) * ease;
+                    readout.textContent = `${monthFmt} · ${fmtNum(v)}回`;
+                    if (p < 1) {
+                        readout._rafId = requestAnimationFrame(tick);
+                    } else {
+                        readout.textContent = `${monthFmt} · ${fmtNum(target)}回`;
+                        readout.dataset.currentVal = target;
+                        readout._rafId = null;
+                    }
+                };
+                readout._rafId = requestAnimationFrame(tick);
+            };
+
+            const selectBar = (idx, animate = true) => {
                 const item = items[idx];
                 if (!item) return;
                 const monthFmt = String(item.month || '').replace('-', '/');
-                readout.textContent = `${monthFmt} · ${fmtNum(item.total)}回`;
+                const prev = Number(readout.dataset.currentVal || 0);
+                if (animate) {
+                    animateReadout(monthFmt, item.total, 360, prev);
+                } else {
+                    readout.textContent = `${monthFmt} · 0回`;
+                }
                 barCols.forEach((el, i) => {
                     el.classList.toggle('is-active', i === idx);
                     el.classList.toggle('is-dimmed', i !== idx);
                 });
             };
-            selectBar(peakIdx);
+
+            const revealChart = () => {
+                requestAnimationFrame(() => {
+                    barFills.forEach(rect => { rect.style.transform = 'scaleY(1)'; });
+                });
+                const peakItem = items[peakIdx];
+                if (peakItem) {
+                    const monthFmt = String(peakItem.month || '').replace('-', '/');
+                    animateReadout(monthFmt, peakItem.total, 1100, 0);
+                }
+            };
+
+            if (chartWrap.dataset.inView === 'true') {
+                selectBar(peakIdx, false);
+                revealChart();
+            } else {
+                selectBar(peakIdx, false);
+                if (chartWrap._obs) chartWrap._obs.disconnect();
+                chartWrap._obs = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            chartWrap.dataset.inView = 'true';
+                            revealChart();
+                            chartWrap._obs.disconnect();
+                        }
+                    });
+                }, { threshold: 0.2 });
+                chartWrap._obs.observe(chartWrap);
+            }
 
             barCols.forEach(el => {
                 const idx = Number(el.dataset.idx);
-                el.addEventListener('mouseenter', () => selectBar(idx));
-                el.addEventListener('click', () => selectBar(idx));
+                el.addEventListener('mouseenter', () => selectBar(idx, true));
+                el.addEventListener('click', () => selectBar(idx, true));
             });
         }
 
@@ -2588,6 +2685,6 @@
             });
         })();
     </script>
-    <script src="res/playful.js?v=20261226d" defer></script>
+    <script src="res/playful.js?v=20261227b" defer></script>
 </body>
 </html>
