@@ -998,35 +998,15 @@
             .archive-card { padding: 25px; }
         }
 
-        /* Prototype: Borderless Whitespace Section (About Us only) */
-        .glass-card.is-borderless {
-            background: radial-gradient(ellipse 92% 82% at 50% 45%, rgba(5, 5, 5, 0.42) 0%, rgba(5, 5, 5, 0.14) 68%, transparent 100%) !important;
-            border: none !important;
-            border-top: none !important;
-            border-radius: 0 !important;
-            box-shadow: none !important;
-            backdrop-filter: none !important;
-            -webkit-backdrop-filter: none !important;
-            padding: 36px 0 48px !important;
-            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.88);
-        }
-        .glass-card.is-borderless::before,
-        .glass-card.is-borderless::after {
-            display: none !important;
-        }
-        .glass-card.is-borderless:hover {
-            transform: none !important;
-            box-shadow: none !important;
-            border-color: transparent !important;
-        }
-        .glass-card.is-borderless .card-head {
+        /* Home: centered editorial section headings with short gold accent line */
+        .glass-card .card-head {
             justify-content: center;
-            border-bottom: none;
-            padding-bottom: 0;
-            margin-bottom: 28px;
+            border-bottom: none !important;
+            padding-bottom: 0 !important;
+            margin-bottom: 28px !important;
             position: relative;
         }
-        .glass-card.is-borderless .card-head::after {
+        .glass-card .card-head::after {
             content: "";
             position: absolute;
             bottom: -12px;
@@ -1037,13 +1017,8 @@
             border-radius: 999px;
             background: linear-gradient(90deg, transparent, #e0bb43, transparent);
         }
-        @media (max-width: 640px) {
-            .glass-card.is-borderless {
-                padding: 20px 0 36px !important;
-            }
-        }
     </style>
-    <link rel="stylesheet" href="res/tokens.css?v=20261227final">
+    <link rel="stylesheet" href="res/tokens.css?v=20261227borderless">
 </head>
 
 <body>
@@ -1109,7 +1084,7 @@
 
     <section class="section-intro fade-in" id="about">
         <div class="container">
-            <div class="glass-card is-borderless">
+            <div class="glass-card">
                 <div class="card-head">
                     <h2>About Us</h2>
                 </div>
