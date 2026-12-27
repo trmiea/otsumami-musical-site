@@ -1826,6 +1826,32 @@
         window.addEventListener('scroll', onScroll, { passive: true });
     }
 
+    function initBgVideoKeepAlive() {
+        const kick = () => {
+            const iframe = document.querySelector('#hero-bg-container iframe');
+            if (!iframe || !iframe.contentWindow) return;
+            try {
+                iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'mute', args: '' }), '*');
+                iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'playVideo', args: '' }), '*');
+            } catch (_) {}
+        };
+        const iframe = document.querySelector('#hero-bg-container iframe');
+        if (iframe) {
+            iframe.addEventListener('load', () => {
+                setTimeout(kick, 400);
+            });
+        }
+        setTimeout(kick, 900);
+        const onFirstGesture = () => {
+            kick();
+            ['touchstart', 'pointerdown', 'scroll'].forEach(ev => window.removeEventListener(ev, onFirstGesture));
+        };
+        ['touchstart', 'pointerdown', 'scroll'].forEach(ev => window.addEventListener(ev, onFirstGesture, { passive: true }));
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) setTimeout(kick, 200);
+        });
+    }
+
     function init() {
         injectStyles();
         initNavSearchButton();
@@ -1845,6 +1871,7 @@
         initRandomEncoreTriggers();
         initStageDust();
         initHeroParallax();
+        initBgVideoKeepAlive();
     }
 
     if (document.readyState === 'loading') {
