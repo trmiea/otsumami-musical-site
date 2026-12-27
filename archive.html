@@ -969,51 +969,82 @@
             flex: 0 0 212px;
             scroll-snap-align: start;
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            padding: 13px 15px;
+            flex-direction: column;
             border-radius: 12px;
-            background: rgba(14, 12, 10, 0.56);
-            border: 1px solid rgba(194, 154, 91, 0.3);
+            background: rgba(12, 11, 10, 0.56);
+            border: 1px solid rgba(194, 154, 91, 0.28);
             color: inherit;
             text-decoration: none;
             box-sizing: border-box;
+            overflow: hidden;
             transition: transform 0.24s ease, border-color 0.24s ease, background 0.24s ease, box-shadow 0.24s ease;
         }
         .special-album-item:hover {
-            transform: translateY(-2px);
+            transform: translateY(-3px);
             border-color: #f3d778;
-            background: rgba(34, 26, 14, 0.72);
-            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5), 0 0 12px rgba(224, 187, 67, 0.16);
+            background: rgba(28, 22, 13, 0.74);
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.56), 0 0 14px rgba(224, 187, 67, 0.16);
             opacity: 1;
         }
-        .special-album-eyebrow {
+        .special-album-thumb {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(28, 22, 14, 0.9), rgba(10, 10, 10, 0.95));
+        }
+        .special-album-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+        .special-album-item:hover .special-album-thumb img {
+            transform: scale(1.05);
+            filter: brightness(1.06);
+        }
+        .special-album-badge {
+            position: absolute;
+            top: 7px;
+            left: 7px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(10, 10, 10, 0.8);
+            border: 1px solid rgba(194, 154, 91, 0.5);
             font-family: 'Cinzel', serif;
-            font-size: 0.6rem;
+            font-size: 0.58rem;
             font-weight: 700;
-            letter-spacing: 0.12em;
-            color: #c29a5b;
+            letter-spacing: 0.1em;
+            color: #f3d778;
             text-transform: uppercase;
-            margin-bottom: 3px;
+        }
+        .special-album-body {
+            padding: 10px 12px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex: 1;
         }
         .special-album-title {
-            font-size: 0.86rem;
+            font-size: 0.84rem;
             font-weight: 700;
             color: #fff;
-            line-height: 1.32;
+            line-height: 1.35;
         }
         .special-album-item:hover .special-album-title { color: #f3d778; }
         .special-album-arrow {
             color: #e0bb43;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             flex-shrink: 0;
             transition: transform 0.22s ease;
         }
         .special-album-item:hover .special-album-arrow { transform: translate(2px, -2px); }
         @media (max-width: 640px) {
-            .special-album-item { flex: 0 0 192px; padding: 12px 13px; }
-            .special-album-title { font-size: 0.82rem; }
+            .special-album-item { flex: 0 0 185px; }
+            .special-album-body { padding: 9px 10px 11px; }
+            .special-album-title { font-size: 0.8rem; }
         }
     </style>
     <link rel="stylesheet" href="res/tokens.css?v=20261226">
@@ -1105,53 +1136,74 @@
                 </div>
                 <div class="special-album-rail">
                     <a href="https://www.youtube.com/playlist?list=PLSGdTZX1FuTRedIPSuT-8rTb7dcCPSDq4" target="_blank" rel="noopener noreferrer" class="special-album-item">
-                        <div>
-                            <div class="special-album-eyebrow">YOUTUBE · DIGEST</div>
-                            <div class="special-album-title">ダイジェスト映像集</div>
+                        <div class="special-album-thumb">
+                            <img src="https://i.ytimg.com/vi/j7GtXqrMwK0/mqdefault.jpg" alt="ダイジェスト映像集" loading="lazy">
+                            <span class="special-album-badge">DIGEST</span>
                         </div>
-                        <span class="special-album-arrow">↗</span>
+                        <div class="special-album-body">
+                            <div class="special-album-title">ダイジェスト映像集</div>
+                            <span class="special-album-arrow">↗</span>
+                        </div>
                     </a>
                     <a href="https://www.youtube.com/playlist?list=PLSGdTZX1FuTTLhJun70R1KCWgyMMu4JcX" target="_blank" rel="noopener noreferrer" class="special-album-item">
-                        <div>
-                            <div class="special-album-eyebrow">YOUTUBE · PUBLIC</div>
-                            <div class="special-album-title">おつまみ編集版 全曲集</div>
+                        <div class="special-album-thumb">
+                            <img src="https://i.ytimg.com/vi/F8lGKOemGhs/mqdefault.jpg" alt="おつまみ編集版 全曲集" loading="lazy">
+                            <span class="special-album-badge">PUBLIC</span>
                         </div>
-                        <span class="special-album-arrow">↗</span>
+                        <div class="special-album-body">
+                            <div class="special-album-title">おつまみ編集版 全曲集</div>
+                            <span class="special-album-arrow">↗</span>
+                        </div>
                     </a>
                     <a href="https://www.youtube.com/playlist?list=PLSGdTZX1FuTS7vPiMjDSLXq-Ol39-H3-B" target="_blank" rel="noopener noreferrer" class="special-album-item">
-                        <div>
-                            <div class="special-album-eyebrow">YOUTUBE · LIVE</div>
-                            <div class="special-album-title">本番ライブ映像集</div>
+                        <div class="special-album-thumb">
+                            <img src="https://i.ytimg.com/vi/BmL2FFZaa4g/mqdefault.jpg" alt="本番ライブ映像集" loading="lazy">
+                            <span class="special-album-badge">LIVE</span>
                         </div>
-                        <span class="special-album-arrow">↗</span>
+                        <div class="special-album-body">
+                            <div class="special-album-title">本番ライブ映像集</div>
+                            <span class="special-album-arrow">↗</span>
+                        </div>
                     </a>
                     <a href="https://www.youtube.com/playlist?list=PLSGdTZX1FuTTVn8Nkie1BFObl2XbWcX_n" target="_blank" rel="noopener noreferrer" class="special-album-item">
-                        <div>
-                            <div class="special-album-eyebrow">YOUTUBE · KARAOKE</div>
-                            <div class="special-album-title">Otsumami Karaoke</div>
+                        <div class="special-album-thumb">
+                            <img src="https://i.ytimg.com/vi/dGJBjawTIpA/mqdefault.jpg" alt="Otsumami Karaoke" loading="lazy">
+                            <span class="special-album-badge">KARAOKE</span>
                         </div>
-                        <span class="special-album-arrow">↗</span>
+                        <div class="special-album-body">
+                            <div class="special-album-title">Otsumami Karaoke</div>
+                            <span class="special-album-arrow">↗</span>
+                        </div>
                     </a>
                     <a href="https://www.youtube.com/playlist?list=PLSGdTZX1FuTQOIghA20VHCVWXqDqSfbhK" target="_blank" rel="noopener noreferrer" class="special-album-item">
-                        <div>
-                            <div class="special-album-eyebrow">YOUTUBE · WS</div>
-                            <div class="special-album-title">ボイトレ・WS映像集</div>
+                        <div class="special-album-thumb">
+                            <img src="https://i.ytimg.com/vi/n5VFVmHC26Y/mqdefault.jpg" alt="ボイトレ・WS映像集" loading="lazy">
+                            <span class="special-album-badge">WS</span>
                         </div>
-                        <span class="special-album-arrow">↗</span>
+                        <div class="special-album-body">
+                            <div class="special-album-title">ボイトレ・WS映像集</div>
+                            <span class="special-album-arrow">↗</span>
+                        </div>
                     </a>
                     <a href="https://photos.app.goo.gl/CpKB7xwEP9YbweVj7" target="_blank" rel="noopener noreferrer" class="special-album-item">
-                        <div>
-                            <div class="special-album-eyebrow">2026 · ALBUM</div>
-                            <div class="special-album-title">Otsumami 運動会</div>
+                        <div class="special-album-thumb">
+                            <img src="https://lh3.googleusercontent.com/pw/AP1GczNaLVXP9PazaUCKHtgpyBtu-uMNn3QYVUhEEuWiLoLcZRD-Pc1Wt5NXeeDLmYERWdyj2_H-ytYHZb4O4kwFgeUlX7gMe6wewwqcBSj9uj2mhMEy_iwA=w600-h338-p-k" alt="Otsumami 運動会" loading="lazy" referrerpolicy="no-referrer">
+                            <span class="special-album-badge">2026 ALBUM</span>
                         </div>
-                        <span class="special-album-arrow">↗</span>
+                        <div class="special-album-body">
+                            <div class="special-album-title">Otsumami 運動会</div>
+                            <span class="special-album-arrow">↗</span>
+                        </div>
                     </a>
                     <a href="https://photos.app.goo.gl/39hVZ58qbhMAzuga9" target="_blank" rel="noopener noreferrer" class="special-album-item">
-                        <div>
-                            <div class="special-album-eyebrow">2026 · ALBUM</div>
-                            <div class="special-album-title">Otsumami 忘年会</div>
+                        <div class="special-album-thumb">
+                            <img src="https://lh3.googleusercontent.com/pw/AP1GczORkpFyzgn226IjyLUaeGW_jHhUSZct36_aJXnBEvc_aWENLpiAK6LFu6aAQozbBZ7ZydJe9_qup580Mwjs2_n7yAXRvmcQvHB65luVtiQEmDMm3XST=w600-h338-p-k" alt="Otsumami 忘年会" loading="lazy" referrerpolicy="no-referrer">
+                            <span class="special-album-badge">2026 ALBUM</span>
                         </div>
-                        <span class="special-album-arrow">↗</span>
+                        <div class="special-album-body">
+                            <div class="special-album-title">Otsumami 忘年会</div>
+                            <span class="special-album-arrow">↗</span>
+                        </div>
                     </a>
                 </div>
             </div>
