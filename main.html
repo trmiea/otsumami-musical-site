@@ -1014,6 +1014,248 @@
         }
     </style>
     <link rel="stylesheet" href="res/tokens.css?v=20261227calm">
+    <style id="home-typography-polish">
+        /* ==========================================================================
+           Home (main.html) Unified Typography & Compact Rhythm
+           Anchored to .yt-card playlist scale (title 0.84rem / meta 0.66rem)
+           ========================================================================== */
+        :root {
+            --home-hero: clamp(1.9rem, 5vw, 2.85rem);
+            --home-num: clamp(1.38rem, 2.6vw, 1.65rem);
+            --home-h2: clamp(1.38rem, 3.6vw, 1.58rem);
+            --home-sub: 0.92rem;
+            --home-body: 0.85rem;
+            --home-btn: 0.78rem;
+            --home-meta: 0.68rem;
+            --home-width: 780px;
+        }
+
+        /* 1. Compact Navbar (width aligned to main container) */
+        nav.unified-nav {
+            height: calc(64px + env(safe-area-inset-top, 0px));
+        }
+        .unified-nav .nav-container {
+            max-width: var(--home-width);
+            padding: 0 var(--space-5);
+        }
+        .unified-nav .logo {
+            font-size: 1.12rem;
+            letter-spacing: 0.04em;
+        }
+        .unified-nav .logo img {
+            height: 36px;
+            margin-right: 10px;
+        }
+        .unified-nav .desktop-links {
+            gap: 24px;
+        }
+        .unified-nav .desktop-links li a {
+            font-size: 0.82rem;
+            letter-spacing: 0.06em;
+        }
+        .unified-nav .mobile-dropdown {
+            top: calc(64px + env(safe-area-inset-top, 0px));
+        }
+        .unified-nav .mobile-dropdown li a {
+            font-size: 0.9rem;
+            padding: 13px 8px;
+        }
+
+        /* 2. Hero */
+        .hero-title {
+            font-size: var(--home-hero) !important;
+            line-height: 1.15;
+            letter-spacing: 0.08em;
+        }
+        .scroll-indicator {
+            font-size: max(var(--home-meta), 11px);
+            bottom: 32px;
+        }
+        .scroll-indicator::after {
+            height: 28px;
+            margin-top: 10px;
+        }
+
+        /* 3. Sections, Unified Content Width & Headings */
+        .container {
+            max-width: var(--home-width);
+        }
+        section {
+            padding: 8px 0;
+        }
+        .section-intro {
+            padding-top: 16px;
+        }
+        .glass-card {
+            padding: 28px 0 40px !important;
+        }
+        .glass-card .card-head {
+            margin-bottom: 22px !important;
+        }
+        .glass-card .card-head::after {
+            bottom: -10px !important;
+            width: 36px !important;
+            height: 1.5px !important;
+        }
+        .card-head h2 {
+            font-size: var(--home-h2) !important;
+            letter-spacing: 0.12em;
+            line-height: 1.25;
+        }
+
+        /* 4. About & Stats (aligned to container width) */
+        .intro-text {
+            font-size: var(--home-body) !important;
+            line-height: 1.8 !important;
+            max-width: 100% !important;
+            color: #dedad0 !important;
+        }
+        .stats-grid {
+            width: 100%;
+            gap: 8px;
+            margin-top: 18px;
+        }
+        .stat-item {
+            padding: 10px 6px !important;
+        }
+        .stat-number {
+            font-size: var(--home-num) !important;
+            line-height: 1.15;
+        }
+        .stat-label {
+            font-size: max(var(--home-meta), 11px) !important;
+            letter-spacing: 0.1em;
+            color: #b8af9e;
+            margin-top: 4px;
+        }
+        .stat-label::after {
+            font-size: 0.64rem;
+        }
+        .digest-frame {
+            width: 100%;
+            max-width: 100%;
+            margin: 20px auto 0;
+            border-radius: 12px;
+        }
+
+        /* 5. Next Event */
+        .home-subhead {
+            margin: 0 0 4px;
+            font-size: var(--home-sub) !important;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: none;
+        }
+        .next-date {
+            font-size: var(--home-num) !important;
+            margin: 4px 0 8px;
+            letter-spacing: 0.06em;
+        }
+        .countdown-badge {
+            font-size: 0.74rem;
+            letter-spacing: 0.14em;
+            margin-bottom: 8px;
+            padding: 2px 0;
+        }
+        .home-body-copy {
+            color: #ccc6b8;
+            font-size: var(--home-body);
+            line-height: 1.75;
+            margin: 10px 0 18px;
+        }
+
+        /* 6. 2026 Review (symmetric metric column widths) */
+        .review-metrics {
+            gap: 24px;
+        }
+        .review-metric-item {
+            min-width: 124px;
+        }
+        .review-metric-num {
+            font-size: var(--home-num) !important;
+            line-height: 1.15;
+        }
+        .review-metric-label {
+            font-size: max(var(--home-meta), 11px) !important;
+            letter-spacing: 0.1em;
+            color: #b8af9e;
+            margin-top: 4px;
+        }
+        .review-metric-divider {
+            height: 32px;
+        }
+
+        /* 7. Compact Uniform Buttons (no excessive horizontal width; exact 128px × 34px) */
+        .card-actions {
+            gap: 10px;
+            margin-top: 18px;
+        }
+        .btn-gold,
+        .btn-ghost {
+            width: 128px;
+            min-width: 0;
+            max-width: 128px;
+            height: 34px;
+            padding: 0 10px;
+            font-size: var(--home-btn) !important;
+            letter-spacing: 0.03em;
+        }
+
+        /* 8. Footer & Back-to-top */
+        footer {
+            font-size: 0.72rem;
+            padding: 32px 16px calc(32px + env(safe-area-inset-bottom, 0px));
+            margin-top: 32px;
+        }
+        #back-to-top {
+            width: 40px;
+            height: 40px;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 768px) {
+            nav.unified-nav {
+                height: calc(58px + env(safe-area-inset-top, 0px));
+            }
+            .unified-nav .nav-container {
+                padding: 0 var(--space-4);
+            }
+            .unified-nav .logo {
+                font-size: 1.02rem;
+            }
+            .unified-nav .logo img {
+                height: 32px;
+                margin-right: 8px;
+            }
+            .unified-nav .mobile-dropdown {
+                top: calc(58px + env(safe-area-inset-top, 0px));
+            }
+            .glass-card {
+                padding: 22px 0 32px !important;
+            }
+            .btn-gold,
+            .btn-ghost {
+                width: 128px;
+                max-width: 128px;
+                min-width: 0;
+                height: 34px;
+                padding: 0 10px;
+                font-size: var(--home-btn) !important;
+            }
+            .stats-grid {
+                gap: 6px;
+            }
+            .review-metrics {
+                gap: 16px;
+            }
+            .review-metric-item {
+                min-width: 112px;
+            }
+            .review-metric-divider {
+                height: 28px;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -1080,7 +1322,7 @@
                     <h2>About Us</h2>
                 </div>
                 <div class="intro-text" id="about-desc"
-                    style="text-align: center; color: #ddd; max-width: 680px; margin: 0 auto; font-size: clamp(0.84rem, 3.6vw, 0.96rem); line-height: 1.85; text-wrap: balance;">--</div>
+                    style="text-align: center; margin: 0 auto; text-wrap: balance;">--</div>
                 <div class="stats-grid" id="stats-container"></div>
                 
                 <div id="yt-main-container"></div>
@@ -1100,10 +1342,9 @@
                     <h2>Next</h2>
                 </div>
                 <div class="card-center">
-                    <h3 id="next-title" style="margin: 0 0 6px; font-size: 1.15rem;">--</h3>
                     <div class="next-date" id="next-date">--</div>
                     <div id="next-countdown-wrap"></div>
-                    <p id="next-desc" style="color: #bbb; font-size: 0.9rem; margin: 14px 0 22px;">--</p>
+                    <p id="next-desc" class="home-body-copy">--</p>
                     <a href="#" id="next-link" class="btn-gold">--</a>
                 </div>
             </div>
@@ -1143,7 +1384,7 @@
                             <span class="review-metric-label">2026 RELEASES</span>
                         </div>
                     </div>
-                    <p style="color: #bbb; font-size: 0.9rem; margin: 16px 0 22px;">今年の再生数・アワードまとめ</p>
+                    <p class="home-body-copy">今年の再生数・アワードまとめ</p>
                     <a href="report2026.html" class="btn-gold">2026 Review →</a>
                 </div>
             </div>
@@ -1404,15 +1645,19 @@
                     .catch(e => console.warn('Workshops fetch failed', e));
 
                 // Next Event (if section exists)
-                const nextTitleEl = document.getElementById('next-title');
-                if (nextTitleEl && data.next_event) {
-                    nextTitleEl.textContent = data.next_event.title;
-                    document.getElementById('next-date').textContent = data.next_event.date;
+                if (data.next_event) {
+                    const nextTitleEl = document.getElementById('next-title');
+                    if (nextTitleEl) nextTitleEl.textContent = data.next_event.title;
+                    const nextDateEl = document.getElementById('next-date');
+                    if (nextDateEl) nextDateEl.textContent = data.next_event.date;
                     renderCountdownBadge(data.next_event.date, 'next-countdown-wrap');
-                    document.getElementById('next-desc').innerHTML = data.next_event.description;
+                    const nextDescEl = document.getElementById('next-desc');
+                    if (nextDescEl) nextDescEl.innerHTML = data.next_event.description;
                     const linkBtn = document.getElementById('next-link');
-                    linkBtn.textContent = data.next_event.btn_text;
-                    linkBtn.href = data.next_event.btn_link || data.next_event.url || "#";
+                    if (linkBtn) {
+                        linkBtn.textContent = data.next_event.btn_text;
+                        linkBtn.href = data.next_event.btn_link || data.next_event.url || "#";
+                    }
                 }
 
                 // YouTube
