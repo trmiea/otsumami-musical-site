@@ -957,22 +957,28 @@
         .special-events-card {
             margin-top: 32px;
         }
-        .special-album-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
+        .special-album-rail {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding-bottom: 10px;
+            -webkit-overflow-scrolling: touch;
         }
         .special-album-item {
+            flex: 0 0 212px;
+            scroll-snap-align: start;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            padding: 13px 16px;
+            padding: 13px 15px;
             border-radius: 12px;
             background: rgba(14, 12, 10, 0.56);
             border: 1px solid rgba(194, 154, 91, 0.3);
             color: inherit;
             text-decoration: none;
+            box-sizing: border-box;
             transition: transform 0.24s ease, border-color 0.24s ease, background 0.24s ease, box-shadow 0.24s ease;
         }
         .special-album-item:hover {
@@ -984,15 +990,15 @@
         }
         .special-album-eyebrow {
             font-family: 'Cinzel', serif;
-            font-size: 0.62rem;
+            font-size: 0.6rem;
             font-weight: 700;
             letter-spacing: 0.12em;
             color: #c29a5b;
             text-transform: uppercase;
-            margin-bottom: 2px;
+            margin-bottom: 3px;
         }
         .special-album-title {
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             font-weight: 700;
             color: #fff;
             line-height: 1.32;
@@ -1006,9 +1012,8 @@
         }
         .special-album-item:hover .special-album-arrow { transform: translate(2px, -2px); }
         @media (max-width: 640px) {
-            .special-album-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-            .special-album-item { padding: 11px 12px; }
-            .special-album-title { font-size: 0.8rem; }
+            .special-album-item { flex: 0 0 192px; padding: 12px 13px; }
+            .special-album-title { font-size: 0.82rem; }
         }
     </style>
     <link rel="stylesheet" href="res/tokens.css?v=20261226">
@@ -1090,25 +1095,46 @@
                 <!-- Data will be loaded here -->
             </div>
 
-            <!-- Special Events Photo Albums -->
+            <!-- More Archives: Playlists & Special Event Albums -->
             <div class="archive-card special-events-card fade-in" id="special-events">
                 <div class="archive-header">
                     <div class="archive-header-left">
-                        <h2 class="vol-corner-label" style="font-size: 1.45rem;">Special Events</h2>
-                        <span class="archive-meta-row">2026 Photo Albums</span>
+                        <h2 class="vol-corner-label" style="font-size: 1.45rem;">More Archives</h2>
+                        <span class="archive-meta-row">Playlists &amp; Photo Albums</span>
                     </div>
                 </div>
-                <div class="special-album-grid">
+                <div class="special-album-rail">
+                    <a href="https://www.youtube.com/playlist?list=PLSGdTZX1FuTS7vPiMjDSLXq-Ol39-H3-B" target="_blank" rel="noopener noreferrer" class="special-album-item">
+                        <div>
+                            <div class="special-album-eyebrow">YOUTUBE · LIVE</div>
+                            <div class="special-album-title">本番ライブ映像集</div>
+                        </div>
+                        <span class="special-album-arrow">↗</span>
+                    </a>
+                    <a href="https://www.youtube.com/playlist?list=PLSGdTZX1FuTTVn8Nkie1BFObl2XbWcX_n" target="_blank" rel="noopener noreferrer" class="special-album-item">
+                        <div>
+                            <div class="special-album-eyebrow">YOUTUBE · KARAOKE</div>
+                            <div class="special-album-title">Otsumami Karaoke</div>
+                        </div>
+                        <span class="special-album-arrow">↗</span>
+                    </a>
+                    <a href="https://www.youtube.com/playlist?list=PLSGdTZX1FuTQOIghA20VHCVWXqDqSfbhK" target="_blank" rel="noopener noreferrer" class="special-album-item">
+                        <div>
+                            <div class="special-album-eyebrow">YOUTUBE · WS</div>
+                            <div class="special-album-title">ボイトレ・WS映像集</div>
+                        </div>
+                        <span class="special-album-arrow">↗</span>
+                    </a>
                     <a href="https://photos.app.goo.gl/CpKB7xwEP9YbweVj7" target="_blank" rel="noopener noreferrer" class="special-album-item">
                         <div>
-                            <div class="special-album-eyebrow">2026 · EVENT</div>
+                            <div class="special-album-eyebrow">2026 · ALBUM</div>
                             <div class="special-album-title">Otsumami 運動会</div>
                         </div>
                         <span class="special-album-arrow">↗</span>
                     </a>
                     <a href="https://photos.app.goo.gl/39hVZ58qbhMAzuga9" target="_blank" rel="noopener noreferrer" class="special-album-item">
                         <div>
-                            <div class="special-album-eyebrow">2026 · PARTY</div>
+                            <div class="special-album-eyebrow">2026 · ALBUM</div>
                             <div class="special-album-title">Otsumami 忘年会</div>
                         </div>
                         <span class="special-album-arrow">↗</span>
@@ -1610,6 +1636,6 @@
             }
         })();
     </script>
-    <script src="res/playful.js?v=20261226d" defer></script>
+    <script src="res/playful.js?v=20261227a" defer></script>
 </body>
 </html>

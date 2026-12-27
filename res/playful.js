@@ -612,6 +612,7 @@
             .yt-grid,
             #vol9-song-list,
             .song-rail,
+            .special-album-rail,
             .ranking-rail,
             .cat-video-rail,
             .awards-grid,
@@ -624,6 +625,7 @@
             .yt-grid::-webkit-scrollbar,
             #vol9-song-list::-webkit-scrollbar,
             .song-rail::-webkit-scrollbar,
+            .special-album-rail::-webkit-scrollbar,
             .ranking-rail::-webkit-scrollbar,
             .cat-video-rail::-webkit-scrollbar,
             .awards-grid::-webkit-scrollbar,
@@ -633,6 +635,7 @@
             .yt-grid::-webkit-scrollbar-track,
             #vol9-song-list::-webkit-scrollbar-track,
             .song-rail::-webkit-scrollbar-track,
+            .special-album-rail::-webkit-scrollbar-track,
             .ranking-rail::-webkit-scrollbar-track,
             .cat-video-rail::-webkit-scrollbar-track,
             .awards-grid::-webkit-scrollbar-track,
@@ -643,6 +646,7 @@
             .yt-grid::-webkit-scrollbar-thumb,
             #vol9-song-list::-webkit-scrollbar-thumb,
             .song-rail::-webkit-scrollbar-thumb,
+            .special-album-rail::-webkit-scrollbar-thumb,
             .ranking-rail::-webkit-scrollbar-thumb,
             .cat-video-rail::-webkit-scrollbar-thumb,
             .awards-grid::-webkit-scrollbar-thumb,
@@ -653,6 +657,7 @@
             .yt-grid::-webkit-scrollbar-thumb:hover,
             #vol9-song-list::-webkit-scrollbar-thumb:hover,
             .song-rail::-webkit-scrollbar-thumb:hover,
+            .special-album-rail::-webkit-scrollbar-thumb:hover,
             .ranking-rail::-webkit-scrollbar-thumb:hover,
             .cat-video-rail::-webkit-scrollbar-thumb:hover,
             .awards-grid::-webkit-scrollbar-thumb:hover,
@@ -679,6 +684,7 @@
                 .yt-grid,
                 #vol9-song-list,
                 .song-rail,
+                .special-album-rail,
                 .ranking-rail,
                 .cat-video-rail,
                 .awards-grid,
@@ -1717,7 +1723,7 @@
     }
 
     function initHorizontalRailFades() {
-        const RAIL_SELECTOR = '.yt-grid, #vol9-song-list, .song-rail, .ranking-rail, .cat-video-rail, .awards-grid, .chart-scroll';
+        const RAIL_SELECTOR = '.yt-grid, #vol9-song-list, .song-rail, .special-album-rail, .ranking-rail, .cat-video-rail, .awards-grid, .chart-scroll';
         const bound = new WeakSet();
 
         function updateFade(el) {
