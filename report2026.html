@@ -357,10 +357,25 @@
             margin-left: 3px;
         }
         .kpi-sub {
-            font-size: 0.78rem;
-            color: #999;
-            margin-top: 8px;
-            line-height: 1.5;
+            font-size: 0.76rem;
+            color: #b5ac9b;
+            margin-top: 10px;
+            line-height: 1.45;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            font-variant-numeric: tabular-nums;
+        }
+        .kpi-sub-row {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+        .kpi-sub-row strong {
+            color: #e8e0cf;
+            font-weight: 600;
         }
         .yoy-badge {
             display: inline-block;
@@ -2026,8 +2041,22 @@
 
             if (state.mode === 'all') {
                 cards = [
-                    { label: 'TOTAL VIEWS', val: d.combined.views, dec: false, unit: '回', yoy: fmtYoy(d.combined.yoy?.views_pct), sub: `Public ${fmtNum(pub.views)} / Private ${fmtNum(mem.views)}` },
-                    { label: relLabel, val: d.combined.uploads?.count || 0, dec: false, unit: '本', yoy: fmtYoy(d.combined.uploads?.yoy_pct), sub: `Public ${d.public.uploads?.count || 0} / Private ${d.members.uploads?.count || 0}` }
+                    {
+                        label: 'TOTAL VIEWS',
+                        val: d.combined.views,
+                        dec: false,
+                        unit: '回',
+                        yoy: fmtYoy(d.combined.yoy?.views_pct),
+                        sub: `<span class="kpi-sub-row"><span class="legend-dot" style="background:#e0bb43;"></span>Public <strong>${fmtNum(pub.views)}</strong></span><span class="kpi-sub-row"><span class="legend-dot" style="background:#d48662;"></span>Private <strong>${fmtNum(mem.views)}</strong></span>`
+                    },
+                    {
+                        label: relLabel,
+                        val: d.combined.uploads?.count || 0,
+                        dec: false,
+                        unit: '本',
+                        yoy: fmtYoy(d.combined.uploads?.yoy_pct),
+                        sub: `<span class="kpi-sub-row"><span class="legend-dot" style="background:#e0bb43;"></span>Public <strong>${d.public.uploads?.count || 0}</strong></span><span class="kpi-sub-row"><span class="legend-dot" style="background:#d48662;"></span>Private <strong>${d.members.uploads?.count || 0}</strong></span>`
+                    }
                 ];
             } else if (state.mode === 'public') {
                 cards = [
@@ -2593,7 +2622,7 @@
             let hours = d.combined.hours || 0;
             let hoursYoy = d.combined.yoy?.hours_pct;
             let shares = d.combined.shares || 0;
-            let sharesSub = `Public ${fmtNum(pub.shares || 0)} / Private ${fmtNum(mem.shares || 0)}`;
+            let sharesSub = `Pub ${fmtNum(pub.shares || 0)} · Pri ${fmtNum(mem.shares || 0)}`;
 
             if (state.mode === 'public') {
                 hours = pub.hours || 0;
