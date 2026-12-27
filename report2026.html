@@ -1101,7 +1101,7 @@
         }
         .deep-kpi-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(3, 1fr);
             gap: 14px;
             margin-bottom: 20px;
         }
@@ -1202,11 +1202,17 @@
         }
         @media (max-width: 768px) {
             .deep-kpi-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 10px;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 8px;
+            }
+            .deep-kpi-tile {
+                padding: 13px 8px;
             }
             .deep-kpi-val {
-                font-size: 1.25rem;
+                font-size: 1.15rem;
+            }
+            .deep-kpi-sub {
+                font-size: 0.68rem;
             }
         }
 
@@ -1735,23 +1741,23 @@
                     <div class="chart-scroll" id="monthly-chart"></div>
                 </div>
 
-                <!-- Deep Metrics Summary (Watch Time, Duration, Likes, Shares) -->
+                <!-- Deep Metrics Summary (Watch Time, Shares, Subscribers) -->
                 <div class="deep-kpi-grid" id="deep-kpi-grid"></div>
 
-                <!-- Retention & Engagement TOP 5 -->
+                <!-- Member-Focused TOP 5 (Most Shared & Top Watch Time) -->
                 <div class="two-col" style="margin-bottom: 20px;">
                     <div class="glass-card">
                         <div class="card-head">
-                            <h2 style="font-size:1.35rem;">Top Retention</h2>
+                            <h2 style="font-size:1.35rem;" id="shared-heading">Most Shared</h2>
                         </div>
-                        <div class="deep-rank-list" id="retention-list"></div>
+                        <div class="deep-rank-list" id="shared-list"></div>
                     </div>
 
                     <div class="glass-card">
                         <div class="card-head">
-                            <h2 style="font-size:1.35rem;" id="engagement-heading">Most Liked &amp; Shared</h2>
+                            <h2 style="font-size:1.35rem;">Top Watch Time</h2>
                         </div>
-                        <div class="deep-rank-list" id="engagement-list"></div>
+                        <div class="deep-rank-list" id="watchtime-list"></div>
                     </div>
                 </div>
 
@@ -2506,43 +2512,25 @@
             const mem = d.members.summary || {};
             const subs = d.public.channel?.subscribers || 0;
 
-            const fmtSec = (s) => {
-                const sec = Math.round(s || 0);
-                const m = Math.floor(sec / 60);
-                const r = sec % 60;
-                return m > 0 ? `${m}分${String(r).padStart(2, '0')}秒` : `${r}秒`;
-            };
-
             let hours = d.combined.hours || 0;
             let hoursYoy = d.combined.yoy?.hours_pct;
-            let avgSec = pub.avg_sec || 0;
-            let avgPct = pub.avg_pct || 0;
-            let likes = d.combined.likes || 0;
             let shares = d.combined.shares || 0;
-            let avgSub = `維持率 ${avgPct.toFixed(1)}% (Public)`;
-            let likesSub = `Public ${fmtNum(pub.likes || 0)} / Private ${fmtNum(mem.likes || 0)}`;
-            let sharesSub = subs ? `登録者 ${fmtNum(subs)}人` : '';
+            let sharesSub = `Public ${fmtNum(pub.shares || 0)} / Private ${fmtNum(mem.shares || 0)}`;
 
             if (state.mode === 'public') {
                 hours = pub.hours || 0;
                 hoursYoy = d.public.yoy?.hours_pct;
-                likes = pub.likes || 0;
                 shares = pub.shares || 0;
-                likesSub = 'Public チャンネル';
+                sharesSub = 'SNS・友だちへの共有';
             } else if (state.mode === 'members') {
                 hours = mem.hours || 0;
                 hoursYoy = d.members.yoy?.hours_pct;
-                avgSec = mem.avg_sec || 0;
-                avgPct = mem.avg_pct || 0;
-                likes = mem.likes || 0;
                 shares = mem.shares || 0;
-                avgSub = `維持率 ${avgPct.toFixed(1)}% (Private)`;
-                likesSub = 'メンバー限定動画';
-                sharesSub = 'Slack等での共有';
+                sharesSub = 'メンバー内での共有';
             }
 
             const daysEq = (hours / 24).toFixed(1);
-            const hoursSub = `約 ${daysEq} 日ぶん連続再生` + (hoursYoy != null ? ` · ${hoursYoy >= 0 ? '+' : ''}${hoursYoy.toFixed(0)}%` : '');
+            const hoursSub = `約 ${daysEq} 日ぶん連続再生` + (hoursYoy != null ? ` (${hoursYoy >= 0 ? '+' : ''}${hoursYoy.toFixed(0)}%)` : '');
 
             const deepGrid = document.getElementById('deep-kpi-grid');
             if (deepGrid) {
@@ -2553,97 +2541,55 @@
                         <div class="deep-kpi-sub">${hoursSub}</div>
                     </div>
                     <div class="deep-kpi-tile">
-                        <div class="deep-kpi-label">AVG. DURATION</div>
-                        <div class="deep-kpi-val">${fmtSec(avgSec)}</div>
-                        <div class="deep-kpi-sub">${avgSub}</div>
-                    </div>
-                    <div class="deep-kpi-tile">
-                        <div class="deep-kpi-label">LIKES</div>
-                        <div class="deep-kpi-val">${fmtNum(likes)}<span>件</span></div>
-                        <div class="deep-kpi-sub">${likesSub}</div>
-                    </div>
-                    <div class="deep-kpi-tile">
                         <div class="deep-kpi-label">SHARES</div>
                         <div class="deep-kpi-val">${fmtNum(shares)}<span>回</span></div>
                         <div class="deep-kpi-sub">${sharesSub}</div>
                     </div>
+                    <div class="deep-kpi-tile">
+                        <div class="deep-kpi-label">SUBSCRIBERS</div>
+                        <div class="deep-kpi-val">${fmtNum(subs)}<span>人</span></div>
+                        <div class="deep-kpi-sub">YouTube 登録者数</div>
+                    </div>
                 `;
             }
 
-            // Top Retention (最後まで見られた曲 TOP 5)
-            const retPool = state.mode === 'members'
-                ? [...(d.members.top_retention || [])]
-                : state.mode === 'public'
-                    ? [...(d.public.top_retention || [])]
-                    : [...(d.public.top_retention || []), ...(d.members.top_retention || [])];
-            const retSeen = new Set();
-            const retTop = retPool
-                .filter(v => v && v.id && !retSeen.has(v.id) && (retSeen.add(v.id), true))
-                .sort((a, b) => (b.pct || 0) - (a.pct || 0))
-                .slice(0, 5);
-            const maxPct = Math.max(...retTop.map(v => v.pct || 0), 1);
-            const retEl = document.getElementById('retention-list');
-            if (retEl) {
-                retEl.innerHTML = retTop.map(v => {
-                    const pct = Number(v.pct || 0);
-                    const barW = Math.min(100, Math.max(8, (pct / maxPct) * 100));
-                    const inner = `
-                        <div class="deep-rank-top">
-                            <span class="deep-rank-title">${v.title}</span>
-                            <span class="deep-rank-badge">${pct.toFixed(1)}% · ${fmtSec(v.avg_sec)}</span>
-                        </div>
-                        <div class="deep-rank-bar-bg"><div class="deep-rank-bar-fill" style="width:${barW.toFixed(1)}%;"></div></div>
-                    `;
-                    return v.url
-                        ? `<a class="deep-rank-item" href="${v.url}" target="_blank" rel="noopener noreferrer">${inner}</a>`
-                        : `<div class="deep-rank-item">${inner}</div>`;
-                }).join('');
-            }
-
-            // Most Liked & Shared (or Top Watch Time in Private mode)
-            const engHead = document.getElementById('engagement-heading');
-            const engEl = document.getElementById('engagement-list');
-            if (engEl) {
+            // Left Card: Most Shared TOP 5 (or Category Breakdown in Private mode)
+            const sharedHead = document.getElementById('shared-heading');
+            const sharedEl = document.getElementById('shared-list');
+            if (sharedEl) {
                 if (state.mode === 'members') {
-                    if (engHead) engHead.textContent = 'Top Watch Time';
-                    const memPool = (d.members.categories || []).flatMap(c => c.videos || []);
-                    const seen = new Set();
-                    const topHrs = memPool
-                        .filter(v => v && v.id && !seen.has(v.id) && (seen.add(v.id), true))
-                        .sort((a, b) => (b.hours || 0) - (a.hours || 0))
-                        .slice(0, 5);
-                    const maxH = Math.max(...topHrs.map(v => v.hours || 0), 1);
-                    engEl.innerHTML = topHrs.map(v => {
-                        const h = Number(v.hours || 0);
-                        const barW = Math.min(100, Math.max(8, (h / maxH) * 100));
+                    if (sharedHead) sharedHead.textContent = 'Category Breakdown';
+                    const cats = [...(d.members.categories || [])].sort((a, b) => (b.views || 0) - (a.views || 0));
+                    const maxV = Math.max(...cats.map(c => c.views || 0), 1);
+                    sharedEl.innerHTML = cats.map(c => {
+                        const barW = Math.min(100, Math.max(8, ((c.views || 0) / maxV) * 100));
                         const inner = `
                             <div class="deep-rank-top">
-                                <span class="deep-rank-title">${v.title}</span>
-                                <span class="deep-rank-badge">${h.toFixed(1)}時間</span>
+                                <span class="deep-rank-title">${c.label_ja}（${c.video_count || 0}本）</span>
+                                <span class="deep-rank-badge">${fmtNum(c.views || 0)}回 · ${(c.hours || 0).toFixed(1)}h</span>
                             </div>
                             <div class="deep-rank-bar-bg"><div class="deep-rank-bar-fill" style="width:${barW.toFixed(1)}%;"></div></div>
                         `;
-                        return v.url
-                            ? `<a class="deep-rank-item" href="${v.url}" target="_blank" rel="noopener noreferrer">${inner}</a>`
+                        return c.playlist_url
+                            ? `<a class="deep-rank-item" href="${c.playlist_url}" target="_blank" rel="noopener noreferrer">${inner}</a>`
                             : `<div class="deep-rank-item">${inner}</div>`;
                     }).join('');
                 } else {
-                    if (engHead) engHead.textContent = 'Most Liked & Shared';
+                    if (sharedHead) sharedHead.textContent = 'Most Shared';
                     const pubPool = [...(d.public.top_played || []), ...(d.public.videos || [])];
                     const seen = new Set();
-                    const topEng = pubPool
+                    const topSh = pubPool
                         .filter(v => v && v.id && !seen.has(v.id) && (seen.add(v.id), true))
-                        .map(v => ({ ...v, score: (v.likes || 0) + (v.shares || 0) }))
-                        .filter(v => v.score > 0)
-                        .sort((a, b) => b.score - a.score)
+                        .filter(v => (v.shares || 0) > 0)
+                        .sort((a, b) => (b.shares || 0) - (a.shares || 0))
                         .slice(0, 5);
-                    const maxS = Math.max(...topEng.map(v => v.score), 1);
-                    engEl.innerHTML = topEng.map(v => {
-                        const barW = Math.min(100, Math.max(8, (v.score / maxS) * 100));
+                    const maxSh = Math.max(...topSh.map(v => v.shares || 0), 1);
+                    sharedEl.innerHTML = topSh.map(v => {
+                        const barW = Math.min(100, Math.max(8, ((v.shares || 0) / maxSh) * 100));
                         const inner = `
                             <div class="deep-rank-top">
                                 <span class="deep-rank-title">${v.title}</span>
-                                <span class="deep-rank-badge">👍 ${fmtNum(v.likes || 0)} · ↗ ${fmtNum(v.shares || 0)}</span>
+                                <span class="deep-rank-badge">↗ ${fmtNum(v.shares || 0)}回</span>
                             </div>
                             <div class="deep-rank-bar-bg"><div class="deep-rank-bar-fill" style="width:${barW.toFixed(1)}%;"></div></div>
                         `;
@@ -2652,6 +2598,39 @@
                             : `<div class="deep-rank-item">${inner}</div>`;
                     }).join('');
                 }
+            }
+
+            // Right Card: Top Watch Time (じっくり長く観られた曲 TOP 5)
+            const wtEl = document.getElementById('watchtime-list');
+            if (wtEl) {
+                const memPool = (d.members.categories || []).flatMap(c => c.videos || []);
+                const pubPool = [...(d.public.top_played || []), ...(d.public.videos || [])];
+                const pool = state.mode === 'members'
+                    ? memPool
+                    : state.mode === 'public'
+                        ? pubPool
+                        : [...pubPool, ...memPool];
+                const seen = new Set();
+                const topWt = pool
+                    .filter(v => v && v.id && !seen.has(v.id) && (seen.add(v.id), true))
+                    .filter(v => (v.hours || 0) > 0)
+                    .sort((a, b) => (b.hours || 0) - (a.hours || 0))
+                    .slice(0, 5);
+                const maxH = Math.max(...topWt.map(v => v.hours || 0), 1);
+                wtEl.innerHTML = topWt.map(v => {
+                    const h = Number(v.hours || 0);
+                    const barW = Math.min(100, Math.max(8, (h / maxH) * 100));
+                    const inner = `
+                        <div class="deep-rank-top">
+                            <span class="deep-rank-title">${v.title}</span>
+                            <span class="deep-rank-badge">${h.toFixed(1)}時間</span>
+                        </div>
+                        <div class="deep-rank-bar-bg"><div class="deep-rank-bar-fill" style="width:${barW.toFixed(1)}%;"></div></div>
+                    `;
+                    return v.url
+                        ? `<a class="deep-rank-item" href="${v.url}" target="_blank" rel="noopener noreferrer">${inner}</a>`
+                        : `<div class="deep-rank-item">${inner}</div>`;
+                }).join('');
             }
         }
 
