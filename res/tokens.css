@@ -923,8 +923,20 @@ section .section-title {
     box-sizing: border-box;
 }
 
+/* Refined minimal action hint (👌 share / spotlight) */
+.picks-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.74rem !important;
+    letter-spacing: 0.06em;
+    color: #e2dac8 !important;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.92);
+    margin: -4px 0 14px !important;
+    opacity: 0.92;
+}
+
 /* Improved contrast for muted captions & helper text over dark video */
-.picks-hint,
 .karaoke-note,
 .next-nav-desc,
 .archive-meta-row,
