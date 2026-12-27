@@ -1013,275 +1013,34 @@
             background: linear-gradient(90deg, transparent, #e0bb43, transparent) !important;
         }
     </style>
-    <link rel="stylesheet" href="res/tokens.css?v=20261227calm">
+    <link rel="stylesheet" href="res/tokens.css?v=20261228unified">
     <style id="home-typography-polish">
-        /* ==========================================================================
-           Home (main.html) Unified Typography & Compact Rhythm
-           Anchored to .yt-card playlist scale (title 0.84rem / meta 0.66rem)
-           ========================================================================== */
-        :root {
-            --home-hero: clamp(1.9rem, 5vw, 2.85rem);
-            --home-num: clamp(1.38rem, 2.6vw, 1.65rem);
-            --home-h2: clamp(1.38rem, 3.6vw, 1.58rem);
-            --home-sub: 0.92rem;
-            --home-body: 0.85rem;
-            --home-btn: 0.78rem;
-            --home-meta: 0.68rem;
-            --home-width: 780px;
-        }
-
-        /* 1. Compact Navbar (width aligned to main container) */
-        nav.unified-nav {
-            height: calc(64px + env(safe-area-inset-top, 0px));
-        }
-        .unified-nav .nav-container {
-            max-width: var(--home-width);
-            padding: 0 var(--space-5);
-        }
-        .unified-nav .logo {
-            font-size: 1.12rem;
-            letter-spacing: 0.04em;
-        }
-        .unified-nav .logo img {
-            height: 36px;
-            margin-right: 10px;
-        }
-        .unified-nav .desktop-links {
-            gap: 24px;
-        }
-        .unified-nav .desktop-links li a {
-            font-size: 0.82rem;
-            letter-spacing: 0.06em;
-        }
-        .unified-nav .mobile-dropdown {
-            top: calc(64px + env(safe-area-inset-top, 0px));
-        }
-        .unified-nav .mobile-dropdown li a {
-            font-size: 0.9rem;
-            padding: 13px 8px;
-        }
-
-        /* 2. Hero */
-        .hero-title {
-            font-size: var(--home-hero) !important;
-            line-height: 1.15;
-            letter-spacing: 0.08em;
-        }
-        .scroll-indicator {
-            font-size: max(var(--home-meta), 11px);
-            bottom: 32px;
-        }
-        .scroll-indicator::after {
-            height: 28px;
-            margin-top: 10px;
-        }
-
-        /* 3. Sections, Unified Content Width & Headings */
-        .container {
-            max-width: var(--home-width);
-        }
-        section {
-            padding: 8px 0;
-        }
-        .section-intro {
-            padding-top: 16px;
-        }
-        .glass-card {
-            padding: 28px 0 40px !important;
-        }
-        .glass-card .card-head {
-            margin-bottom: 22px !important;
-        }
-        .glass-card .card-head::after {
-            bottom: -10px !important;
-            width: 36px !important;
-            height: 1.5px !important;
-        }
-        .card-head h2 {
-            font-size: var(--home-h2) !important;
-            letter-spacing: 0.12em;
-            line-height: 1.25;
-        }
-
-        /* 4. About & Stats (aligned to container width) */
-        .intro-text {
-            font-size: var(--home-body) !important;
-            line-height: 1.8 !important;
-            max-width: 100% !important;
-            color: #dedad0 !important;
-        }
-        .stats-grid {
-            width: 100%;
-            gap: 8px;
-            margin-top: 18px;
-        }
-        .stat-item {
-            padding: 10px 6px !important;
-        }
-        .stat-number {
-            font-size: var(--home-num) !important;
-            line-height: 1.15;
-        }
-        .stat-label {
-            font-size: max(var(--home-meta), 11px) !important;
-            letter-spacing: 0.1em;
-            color: #b8af9e;
-            margin-top: 4px;
-        }
-        .stat-label::after {
-            font-size: 0.64rem;
-        }
-        .digest-frame {
-            width: 100%;
-            max-width: 100%;
-            box-sizing: border-box;
-            margin: 20px auto 0;
-            border-radius: 12px;
-        }
-
-        /* 5. Next Event */
-        .home-subhead {
-            margin: 0 0 4px;
-            font-size: var(--home-sub) !important;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-transform: none;
-        }
-        .next-date {
-            font-size: var(--home-num) !important;
-            margin: 4px 0 8px;
-            letter-spacing: 0.06em;
-        }
-        .countdown-badge {
-            font-size: 0.74rem;
-            letter-spacing: 0.14em;
-            margin-bottom: 8px;
-            padding: 2px 0;
-        }
-        .home-body-copy {
-            color: #ccc6b8;
-            font-size: var(--home-body);
-            line-height: 1.75;
-            margin: 10px 0 18px;
-        }
-
-        /* 6. 2026 Review (symmetric metric column widths) */
-        .review-metrics {
-            gap: 24px;
-        }
-        .review-metric-item {
-            min-width: 124px;
-        }
-        .review-metric-num {
-            font-size: var(--home-num) !important;
-            line-height: 1.15;
-        }
-        .review-metric-label {
-            font-size: max(var(--home-meta), 11px) !important;
-            letter-spacing: 0.1em;
-            color: #b8af9e;
-            margin-top: 4px;
-        }
-        .review-metric-divider {
-            height: 32px;
-        }
-
-        /* 7. Refined Buttons: 40px height, natural text-fit width, clear Primary vs Secondary hierarchy */
-        .card-actions {
-            gap: 12px;
-            margin-top: 20px;
-        }
-        .btn-gold,
-        .btn-ghost {
-            width: auto !important;
-            min-width: 0 !important;
-            max-width: none !important;
-            height: 40px;
-            padding: 0 22px;
-            font-size: 0.82rem !important;
-            letter-spacing: 0.06em;
-        }
-        .btn-gold {
-            background: linear-gradient(135deg, #f3dc8d 0%, #d4a84c 55%, #b38427 100%) !important;
-            border: 1px solid rgba(255, 244, 204, 0.65) !important;
-            color: #0d0a04 !important;
-            box-shadow: inset 0 1px 0 rgba(255, 252, 238, 0.55), 0 6px 18px rgba(0, 0, 0, 0.36), 0 2px 12px rgba(224, 187, 67, 0.22) !important;
-        }
-        .btn-gold:hover {
-            background: linear-gradient(135deg, #fff0b8 0%, #e4ba59 55%, #c2922c 100%) !important;
-            border-color: #fff6d6 !important;
-            color: #0a0803 !important;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 8px 22px rgba(243, 215, 120, 0.32) !important;
-        }
-        .btn-ghost {
-            background: rgba(12, 10, 6, 0.42) !important;
-            border: 1px solid rgba(243, 215, 120, 0.52) !important;
-            color: #f3dc8d !important;
-            font-weight: 600 !important;
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
-            box-shadow: inset 0 1px 0 rgba(255, 248, 224, 0.14), 0 4px 14px rgba(0, 0, 0, 0.35) !important;
-        }
-        .btn-ghost:hover {
-            background: rgba(243, 215, 120, 0.16) !important;
-            border-color: #f3dc8d !important;
-            color: #fff6d6 !important;
-            box-shadow: inset 0 1px 0 rgba(255, 252, 235, 0.26), 0 6px 18px rgba(0, 0, 0, 0.45) !important;
-        }
-
-        /* 8. Footer & Back-to-top */
-        footer {
-            font-size: 0.72rem;
-            padding: 32px 16px calc(32px + env(safe-area-inset-bottom, 0px));
-            margin-top: 32px;
-        }
-        #back-to-top {
-            width: 40px;
-            height: 40px;
-            font-size: 1.1rem;
-        }
-
+        /* Home-specific fine-tuning (shared scale, widths & buttons live in res/tokens.css) */
+        section { padding: 8px 0; }
+        .section-intro { padding-top: 16px; }
+        .glass-card .card-head { margin-bottom: 22px !important; }
+        .glass-card .card-head::after { bottom: -10px !important; width: 36px !important; height: 1.5px !important; }
+        .scroll-indicator { bottom: 32px; }
+        .scroll-indicator::after { height: 28px; margin-top: 10px; }
+        .intro-text { max-width: 100% !important; }
+        .stats-grid { width: 100%; gap: 8px; margin-top: 18px; }
+        .stat-item { padding: 10px 6px !important; }
+        .stat-label { margin-top: 4px; }
+        .stat-label::after { font-size: 0.64rem; }
+        .digest-frame { margin: 20px auto 0; border-radius: 12px; }
+        .next-date { margin: 4px 0 8px; letter-spacing: 0.06em; }
+        .countdown-badge { font-size: 0.74rem; letter-spacing: 0.14em; margin-bottom: 8px; padding: 2px 0; }
+        .home-body-copy { margin: 10px 0 18px; }
+        .review-metrics { gap: 24px; margin-bottom: 20px; }
+        .review-metric-item { min-width: 124px; }
+        .review-metric-label { margin-top: 4px; }
+        .review-metric-divider { height: 32px; }
+        .card-actions { gap: 12px; margin-top: 20px; }
         @media (max-width: 768px) {
-            nav.unified-nav {
-                height: calc(58px + env(safe-area-inset-top, 0px));
-            }
-            .unified-nav .nav-container {
-                padding: 0 var(--space-4);
-            }
-            .unified-nav .logo {
-                font-size: 1.02rem;
-            }
-            .unified-nav .logo img {
-                height: 32px;
-                margin-right: 8px;
-            }
-            .unified-nav .mobile-dropdown {
-                top: calc(58px + env(safe-area-inset-top, 0px));
-            }
-            .glass-card {
-                padding: 22px 0 32px !important;
-            }
-            .btn-gold,
-            .btn-ghost {
-                width: auto !important;
-                max-width: none !important;
-                min-width: 0 !important;
-                height: 40px;
-                padding: 0 20px;
-                font-size: 0.82rem !important;
-            }
-            .stats-grid {
-                gap: 6px;
-            }
-            .review-metrics {
-                gap: 16px;
-            }
-            .review-metric-item {
-                min-width: 112px;
-            }
-            .review-metric-divider {
-                height: 28px;
-            }
+            .stats-grid { gap: 6px; }
+            .review-metrics { gap: 16px; }
+            .review-metric-item { min-width: 112px; }
+            .review-metric-divider { height: 28px; }
         }
     </style>
 </head>
@@ -1412,7 +1171,6 @@
                             <span class="review-metric-label">2026 RELEASES</span>
                         </div>
                     </div>
-                    <p class="home-body-copy">今年の再生数・アワードまとめ</p>
                     <a href="report2026.html" class="btn-gold">2026 Review →</a>
                 </div>
             </div>
