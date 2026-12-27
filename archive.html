@@ -1422,7 +1422,7 @@
                     jumpNav.innerHTML = data.map((vol, idx) => {
                         const shortLabel = vol.id.replace(/^vol/i, 'Vol.');
                         return `<a href="#${vol.id}" class="jump-pill ${idx === 0 ? 'is-active' : ''}" data-jump-id="${vol.id}">${shortLabel}</a>`;
-                    }).join('');
+                    }).join('') + `<a href="#special-events" class="jump-pill" data-jump-id="special-events">More</a>`;
                 }
 
                 const container = document.getElementById('archive-container');
