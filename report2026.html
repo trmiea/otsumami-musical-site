@@ -1200,6 +1200,22 @@
             border-radius: 999px;
             background: linear-gradient(90deg, #a87c24, #f3d778);
         }
+        .demo-gender-bar {
+            display: flex;
+            height: 8px;
+            border-radius: 999px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.08);
+            margin: 6px 0 10px;
+        }
+        .demo-gender-legend {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.76rem;
+            color: #d8d0c0;
+            margin-bottom: 14px;
+            font-variant-numeric: tabular-nums;
+        }
         @media (max-width: 768px) {
             .deep-kpi-grid {
                 grid-template-columns: repeat(3, 1fr);
@@ -1758,6 +1774,23 @@
                             <h2 style="font-size:1.35rem;">Top Watch Time</h2>
                         </div>
                         <div class="deep-rank-list" id="watchtime-list"></div>
+                    </div>
+                </div>
+
+                <!-- Countries & Audience Demographics -->
+                <div class="two-col" id="audience-insights-row" style="margin-bottom: 20px;">
+                    <div class="glass-card">
+                        <div class="card-head">
+                            <h2 style="font-size:1.35rem;" id="countries-heading">Countries</h2>
+                        </div>
+                        <div class="deep-rank-list" id="countries-list"></div>
+                    </div>
+
+                    <div class="glass-card">
+                        <div class="card-head">
+                            <h2 style="font-size:1.35rem;">Audience</h2>
+                        </div>
+                        <div id="audience-demo-wrap"></div>
                     </div>
                 </div>
 
@@ -2631,6 +2664,83 @@
                         ? `<a class="deep-rank-item" href="${v.url}" target="_blank" rel="noopener noreferrer">${inner}</a>`
                         : `<div class="deep-rank-item">${inner}</div>`;
                 }).join('');
+            }
+
+            // Countries & Audience Demographics (from Public YouTube Analytics API)
+            const audRow = document.getElementById('audience-insights-row');
+            const countries = d.public.countries || [];
+            const demos = d.public.demographics || [];
+            if (audRow) {
+                if (state.mode === 'members' || (!countries.length && !demos.length)) {
+                    audRow.style.display = 'none';
+                } else {
+                    audRow.style.display = '';
+                    const cHead = document.getElementById('countries-heading');
+                    if (cHead) cHead.textContent = `Countries (${countries.length})`;
+                    const cEl = document.getElementById('countries-list');
+                    if (cEl) {
+                        const cTotal = countries.reduce((s, x) => s + (x.views || 0), 0) || 1;
+                        const maxC = Math.max(...countries.map(x => x.views || 0), 1);
+                        cEl.innerHTML = countries.slice(0, 7).map(c => {
+                            const pct = ((c.views || 0) / cTotal) * 100;
+                            const barW = Math.min(100, Math.max(6, ((c.views || 0) / maxC) * 100));
+                            return `
+                                <div class="deep-rank-item" style="cursor:default;">
+                                    <div class="deep-rank-top">
+                                        <span class="deep-rank-title">${c.flag || '🌐'} ${c.label}</span>
+                                        <span class="deep-rank-badge">${fmtNum(c.views)}回 (${pct < 1 ? pct.toFixed(1) : Math.round(pct)}%)</span>
+                                    </div>
+                                    <div class="deep-rank-bar-bg"><div class="deep-rank-bar-fill" style="width:${barW.toFixed(1)}%;"></div></div>
+                                </div>
+                            `;
+                        }).join('');
+                    }
+
+                    const dEl = document.getElementById('audience-demo-wrap');
+                    if (dEl) {
+                        let female = 0, male = 0;
+                        const ageMap = new Map();
+                        demos.forEach(r => {
+                            const p = Number(r.pct || 0);
+                            if (r.gender === 'female') female += p;
+                            else if (r.gender === 'male') male += p;
+                            ageMap.set(r.age, (ageMap.get(r.age) || 0) + p);
+                        });
+                        const gSum = (female + male) || 1;
+                        const fPct = (female / gSum) * 100;
+                        const mPct = 100 - fPct;
+                        const ageOrder = ['13-17', '18-24', '25-34', '35-44', '45-54', '55-64', '65-'];
+                        const ageRows = [...ageMap.entries()]
+                            .sort((a, b) => ageOrder.indexOf(a[0]) - ageOrder.indexOf(b[0]))
+                            .filter(([, v]) => v >= 1.0);
+                        const maxAge = Math.max(...ageRows.map(([, v]) => v), 1);
+                        dEl.innerHTML = `
+                            <div class="demo-gender-legend">
+                                <span><span class="legend-dot" style="background:#e59e78;"></span>女性 ${fPct.toFixed(0)}%</span>
+                                <span><span class="legend-dot" style="background:#e0bb43;"></span>男性 ${mPct.toFixed(0)}%</span>
+                            </div>
+                            <div class="demo-gender-bar">
+                                <div style="width:${fPct.toFixed(1)}%; background:linear-gradient(90deg,#c97a54,#e59e78);"></div>
+                                <div style="width:${mPct.toFixed(1)}%; background:linear-gradient(90deg,#b88a1e,#f3d778);"></div>
+                            </div>
+                            <div class="deep-rank-list">
+                                ${ageRows.map(([age, val]) => {
+                                    const label = age.endsWith('-') ? `${age.replace('-', '')}歳以上` : `${age}歳`;
+                                    const barW = Math.min(100, Math.max(6, (val / maxAge) * 100));
+                                    return `
+                                        <div class="deep-rank-item" style="cursor:default;">
+                                            <div class="deep-rank-top">
+                                                <span class="deep-rank-title">${label}</span>
+                                                <span class="deep-rank-badge">${val.toFixed(1)}%</span>
+                                            </div>
+                                            <div class="deep-rank-bar-bg"><div class="deep-rank-bar-fill" style="width:${barW.toFixed(1)}%;"></div></div>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        `;
+                    }
+                }
             }
         }
 
