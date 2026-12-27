@@ -34,14 +34,15 @@
     --space-7: 48px;
     --space-8: 64px;
 
-    /* 3. Typography Scale (5 Clear Levels) */
+    /* 3. Typography Scale (Apple-Grade Borderless Display Hierarchy) */
     --font-display: 'Cinzel', serif;
     --font-sans: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
-    --type-hero: clamp(2rem, 6vw, 3.1rem);
-    --type-h2: clamp(1.45rem, 3.8vw, 1.85rem);
-    --type-card-title: 0.92rem;
-    --type-body: 0.92rem;
-    --type-caption: 0.78rem;
+    --type-hero: clamp(2.35rem, 7.5vw, 3.8rem);
+    --type-h2: clamp(1.75rem, 5.2vw, 2.35rem);
+    --type-h3: clamp(1.22rem, 3.6vw, 1.42rem);
+    --type-card-title: 0.94rem;
+    --type-body: clamp(0.95rem, 3.6vw, 1.05rem);
+    --type-caption: 0.8rem;
 
     /* 4. Radii & Elevation */
     --radius-sm: 8px;
@@ -405,9 +406,11 @@ nav.unified-nav {
     box-shadow: none !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
-    color: #c8beaa !important;
+    color: #ddd4c2 !important;
+    font-size: 0.9rem !important;
+    font-weight: 500;
     padding: 6px 4px !important;
-    min-height: 32px;
+    min-height: 36px;
     transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease;
 }
 
@@ -581,15 +584,63 @@ button,
     margin-bottom: 56px;
 }
 
-/* Unified Visual Hierarchy (H2 Section Headings) */
+/* Unified Visual Hierarchy (Apple-Grade Borderless Typography) */
+header .hero-title,
+h1.hero-title {
+    font-size: var(--type-hero) !important;
+    line-height: 1.12;
+    letter-spacing: 0.05em;
+}
+
 .archive-title,
 .card-head h2,
 section .section-title {
     font-family: var(--font-display);
-    font-size: var(--type-h2);
-    line-height: 1.25;
+    font-size: var(--type-h2) !important;
+    line-height: 1.18;
     letter-spacing: 0.06em;
-    filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.85));
+    filter: drop-shadow(0 3px 14px rgba(0, 0, 0, 0.9));
+}
+
+.details-body .card-head h2,
+.cat-en {
+    font-size: var(--type-h3) !important;
+    line-height: 1.25;
+}
+
+/* Commanding Borderless Numeric Display (Stats & KPIs) */
+.stat-number,
+.kpi-value,
+.review-metric-num {
+    font-size: clamp(2.1rem, 7vw, 2.95rem) !important;
+    line-height: 1.08;
+    filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.82));
+}
+
+.stat-label,
+.kpi-label,
+.review-metric-label {
+    font-size: 0.78rem !important;
+    letter-spacing: 0.14em;
+    color: #d8c79d !important;
+}
+
+/* Crisp High-Contrast Body Copy over Moving Video */
+.intro-text,
+.karaoke-desc,
+.countdown-event-sub,
+.card-center p {
+    font-size: var(--type-body) !important;
+    color: #f0ebe0 !important;
+    line-height: 1.85;
+}
+
+.countdown-event-date {
+    font-size: clamp(1.12rem, 4.2vw, 1.32rem) !important;
+}
+
+.next-date {
+    font-size: clamp(1.9rem, 5.8vw, 2.6rem) !important;
 }
 
 .archive-header,

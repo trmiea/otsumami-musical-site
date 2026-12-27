@@ -31,11 +31,11 @@
     ]
   },
   "next_event": {
-    "title": "おつまみ Musical Vol.9",
+    "title": "Otsumami Musical Vol.9",
     "date": "2027/4/24(土)",
     "venue": "未定",
     "description": "予備日：4/25(日) / 全22ナンバー予定",
-    "btn_text": "Vol.9 詳細を見る →",
+    "btn_text": "Vol.9 Details →",
     "btn_link": "vol9.html",
     "url": "https://docs.google.com/forms/d/e/1FAIpQLScchz9AbiB1mQlBYGvO7p5RMJv8FZumpCP144HquiOjxFAJ5g/viewform?usp=sharing&ouid=107683113805178822487"
   },
@@ -43,12 +43,12 @@
     "section_desc": "本番映像・編集版・カラオケを公開中",
     "playlists": [
       {
-        "label": "おつまみ編集版 全曲集 ↗",
+        "label": "Public Movies ↗",
         "embed_id": "videoseries?list=PLSGdTZX1FuTTLhJun70R1KCWgyMMu4JcX",
         "url": "https://www.youtube.com/playlist?list=PLSGdTZX1FuTTLhJun70R1KCWgyMMu4JcX"
       },
       {
-        "label": "本番ライブ映像集 ↗",
+        "label": "Live Performance ↗",
         "embed_id": "videoseries?list=PLSGdTZX1FuTS7vPiMjDSLXq-Ol39-H3-B",
         "url": "https://www.youtube.com/playlist?list=PLSGdTZX1FuTS7vPiMjDSLXq-Ol39-H3-B"
       },
@@ -58,13 +58,13 @@
         "url": "https://www.youtube.com/playlist?list=PLSGdTZX1FuTTVn8Nkie1BFObl2XbWcX_n"
       },
       {
-        "label": "Private ボイトレ・WS ↗",
+        "label": "Workshop & Voice ↗",
         "embed_id": "videoseries?list=PLSGdTZX1FuTQOIghA20VHCVWXqDqSfbhK",
         "url": "https://www.youtube.com/playlist?list=PLSGdTZX1FuTQOIghA20VHCVWXqDqSfbhK"
       }
     ],
     "main_video": {
-      "label": "ダイジェスト映像集 ↗",
+      "label": "Digest Movies ↗",
       "embed_id": "videoseries?list=PLSGdTZX1FuTRedIPSuT-8rTb7dcCPSDq4",
       "url": "https://www.youtube.com/playlist?list=PLSGdTZX1FuTRedIPSuT-8rTb7dcCPSDq4"
     }
