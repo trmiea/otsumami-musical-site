@@ -954,6 +954,62 @@
             .archive-title { font-size: 1.5rem; }
             .archive-card { padding: 22px 18px; }
         }
+        .special-events-card {
+            margin-top: 32px;
+        }
+        .special-album-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        .special-album-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 13px 16px;
+            border-radius: 12px;
+            background: rgba(14, 12, 10, 0.56);
+            border: 1px solid rgba(194, 154, 91, 0.3);
+            color: inherit;
+            text-decoration: none;
+            transition: transform 0.24s ease, border-color 0.24s ease, background 0.24s ease, box-shadow 0.24s ease;
+        }
+        .special-album-item:hover {
+            transform: translateY(-2px);
+            border-color: #f3d778;
+            background: rgba(34, 26, 14, 0.72);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5), 0 0 12px rgba(224, 187, 67, 0.16);
+            opacity: 1;
+        }
+        .special-album-eyebrow {
+            font-family: 'Cinzel', serif;
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            color: #c29a5b;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+        .special-album-title {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.32;
+        }
+        .special-album-item:hover .special-album-title { color: #f3d778; }
+        .special-album-arrow {
+            color: #e0bb43;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+            transition: transform 0.22s ease;
+        }
+        .special-album-item:hover .special-album-arrow { transform: translate(2px, -2px); }
+        @media (max-width: 640px) {
+            .special-album-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+            .special-album-item { padding: 11px 12px; }
+            .special-album-title { font-size: 0.8rem; }
+        }
     </style>
     <link rel="stylesheet" href="res/tokens.css?v=20261226">
 </head>
@@ -1032,6 +1088,32 @@
             </div>
             <div class="archive-grid" id="archive-container">
                 <!-- Data will be loaded here -->
+            </div>
+
+            <!-- Special Events Photo Albums -->
+            <div class="archive-card special-events-card fade-in" id="special-events">
+                <div class="archive-header">
+                    <div class="archive-header-left">
+                        <h2 class="vol-corner-label" style="font-size: 1.45rem;">Special Events</h2>
+                        <span class="archive-meta-row">2026 Photo Albums</span>
+                    </div>
+                </div>
+                <div class="special-album-grid">
+                    <a href="https://photos.app.goo.gl/CpKB7xwEP9YbweVj7" target="_blank" rel="noopener noreferrer" class="special-album-item">
+                        <div>
+                            <div class="special-album-eyebrow">2026 · EVENT</div>
+                            <div class="special-album-title">Otsumami 運動会</div>
+                        </div>
+                        <span class="special-album-arrow">↗</span>
+                    </a>
+                    <a href="https://photos.app.goo.gl/39hVZ58qbhMAzuga9" target="_blank" rel="noopener noreferrer" class="special-album-item">
+                        <div>
+                            <div class="special-album-eyebrow">2026 · PARTY</div>
+                            <div class="special-album-title">Otsumami イヤーエンドパーティ</div>
+                        </div>
+                        <span class="special-album-arrow">↗</span>
+                    </a>
+                </div>
             </div>
 
             <div class="next-nav-grid fade-in">
