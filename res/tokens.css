@@ -313,38 +313,26 @@ nav.unified-nav {
    - In-page tabs, filters, chips, jump links = Borderless Text + Gold Underline
    ========================================================================== */
 
-/* 1. Primary Destination Buttons (Solid Metallic Gold) */
+/* 1 & 2. All Destination Buttons Unified -> Rich Metallic Gold (Unmistakably clickable) */
 .btn-gold,
 .hero-cta-primary,
 .btn-gold-outline,
-.vol9-pill-btn.is-primary,
-.archive-pill-btn.is-primary,
-.share-btn.is-primary,
-.floating-pill.is-primary {
-    background: linear-gradient(135deg, #f5dc82 0%, #d4a644 52%, #a87b1e 100%) !important;
-    border: 1px solid rgba(255, 244, 200, 0.68) !important;
-    color: #0d0a04 !important;
-    box-shadow: inset 0 1px 0 rgba(255, 252, 235, 0.55), 0 6px 20px rgba(224, 187, 67, 0.30) !important;
-    border-radius: 999px;
-}
-
-/* 2. Secondary Destination Buttons (Bright Warm Ivory — unmistakably clickable, zero black fill) */
 .btn-ghost,
 .hero-cta-ghost,
 .hero-quick-pill,
-.share-btn:not(.is-primary),
-.vol9-pill-btn:not(.is-primary),
-.archive-pill-btn:not(.is-primary),
-.floating-pill:not(.is-primary),
+.share-btn,
+.vol9-pill-btn,
+.archive-pill-btn,
+.floating-pill,
 .cat-pl-pill,
 .setlist-expand-btn,
 .expand-btn {
-    background: linear-gradient(180deg, rgba(255, 250, 238, 0.94) 0%, rgba(238, 225, 196, 0.88) 100%) !important;
-    border: 1px solid rgba(255, 248, 224, 0.92) !important;
-    color: #161108 !important;
+    background: linear-gradient(135deg, #f5dc82 0%, #d4a644 52%, #a87b1e 100%) !important;
+    border: 1px solid rgba(255, 244, 200, 0.72) !important;
+    color: #0d0a04 !important;
     font-weight: 700 !important;
     text-shadow: none !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 4px 16px rgba(0, 0, 0, 0.34) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 252, 235, 0.58), 0 6px 20px rgba(224, 187, 67, 0.30) !important;
     border-radius: 999px;
     transition: background var(--dur-fast) var(--ease-standard),
                 border-color var(--dur-fast) var(--ease-standard),
@@ -352,21 +340,25 @@ nav.unified-nav {
                 transform var(--dur-fast) var(--ease-standard);
 }
 
+.btn-gold:hover,
+.hero-cta-primary:hover,
+.btn-gold-outline:hover,
 .btn-ghost:hover,
 .hero-cta-ghost:hover,
 .hero-quick-pill:hover,
-.share-btn:not(.is-primary):hover,
-.vol9-pill-btn:not(.is-primary):hover,
-.archive-pill-btn:not(.is-primary):hover,
-.floating-pill:not(.is-primary):hover,
+.share-btn:hover,
+.vol9-pill-btn:hover,
+.archive-pill-btn:hover,
+.floating-pill:hover,
 .cat-pl-pill:hover,
 .setlist-expand-btn:hover,
 .expand-btn:hover {
-    background: linear-gradient(180deg, #ffffff 0%, #f5ebd2 100%) !important;
-    border-color: #ffffff !important;
-    color: #0d0a04 !important;
-    box-shadow: inset 0 1px 0 #ffffff, 0 8px 22px rgba(243, 215, 120, 0.28) !important;
+    background: linear-gradient(135deg, #fff0b3 0%, #e5bc54 52%, #bd8e24 100%) !important;
+    border-color: #fff6d2 !important;
+    color: #0a0803 !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 8px 24px rgba(243, 215, 120, 0.42) !important;
     transform: translateY(-1px);
+    opacity: 1;
 }
 
 /* 3. Collapsible Section Toggle (Clean heading bar, not a heavy pill button) */
