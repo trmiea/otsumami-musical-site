@@ -1712,7 +1712,7 @@
             .device-wrap { flex-direction: column; }
         }
     </style>
-    <link rel="stylesheet" href="res/tokens.css?v=20261227clean">
+    <link rel="stylesheet" href="res/tokens.css?v=20261227v2">
 </head>
 <body>
 
@@ -2679,7 +2679,7 @@
                         const inner = `
                             <div class="deep-rank-top">
                                 <span class="deep-rank-num">${idx + 1}</span>
-                                <span class="deep-rank-title">${c.label_ja}（${c.video_count || 0}本）</span>
+                                <span class="deep-rank-title">${c.label_en} · ${c.video_count || 0}本</span>
                                 <span class="deep-rank-badge">${fmtNum(c.views || 0)}回</span>
                             </div>
                             <div class="deep-rank-bar-bg"><div class="deep-rank-bar-fill" style="width:${barW.toFixed(1)}%;"></div></div>
