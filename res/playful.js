@@ -1856,16 +1856,9 @@
     function initHeroDoubleTapEncore() {
         const heroTitle = document.querySelector('header .hero-title');
         if (!heroTitle) return;
-        const lines = [
-            '♪ Raising the Curtain — Otsumami Musical',
-            '✦ Grab a Drink, Enjoy the Show',
-            '👌 Tonight’s Encore Awaits'
-        ];
         let lastTap = 0;
         const fire = (x, y) => {
             burstSparkles(x, y, 10);
-            const msg = lines[Math.floor(Math.random() * lines.length)];
-            showToast(msg);
         };
         heroTitle.style.cursor = 'pointer';
         heroTitle.addEventListener('dblclick', (e) => {
