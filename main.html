@@ -1013,32 +1013,31 @@
             background: linear-gradient(90deg, transparent, #e0bb43, transparent) !important;
         }
     </style>
-    <link rel="stylesheet" href="res/tokens.css?v=20261228unified">
+    <link rel="stylesheet" href="res/tokens.css?v=20261228breath">
     <style id="home-typography-polish">
         /* Home-specific fine-tuning (shared scale, widths & buttons live in res/tokens.css) */
-        section { padding: 8px 0; }
-        .section-intro { padding-top: 16px; }
-        .glass-card .card-head { margin-bottom: 22px !important; }
-        .glass-card .card-head::after { bottom: -10px !important; width: 36px !important; height: 1.5px !important; }
+        section { padding: 12px 0; }
+        .section-intro { padding-top: 24px; }
+        .glass-card .card-head { margin-bottom: 28px !important; }
+        .glass-card .card-head::after { bottom: -12px !important; width: 36px !important; height: 1.5px !important; }
         .scroll-indicator { bottom: 32px; }
         .scroll-indicator::after { height: 28px; margin-top: 10px; }
         .intro-text { max-width: 100% !important; }
-        .stats-grid { width: 100%; gap: 8px; margin-top: 18px; }
-        .stat-item { padding: 10px 6px !important; }
-        .stat-label { margin-top: 4px; }
+        .stats-grid { width: 100%; gap: 8px; margin-top: 24px; }
+        .stat-item { padding: 12px 6px !important; }
+        .stat-label { margin-top: 5px; }
         .stat-label::after { font-size: 0.64rem; }
-        .digest-frame { margin: 20px auto 0; border-radius: 12px; }
-        .next-date { margin: 4px 0 8px; letter-spacing: 0.06em; }
-        .countdown-badge { font-size: 0.74rem; letter-spacing: 0.14em; margin-bottom: 8px; padding: 2px 0; }
-        .home-body-copy { margin: 10px 0 18px; }
-        .review-metrics { gap: 24px; margin-bottom: 20px; }
+        .digest-frame { margin: 24px auto 0; border-radius: 12px; }
+        .next-date { margin: 0 0 8px; letter-spacing: 0.06em; }
+        .home-body-copy { margin: 0 0 24px; }
+        .review-metrics { gap: 28px; margin-bottom: 24px; }
         .review-metric-item { min-width: 124px; }
-        .review-metric-label { margin-top: 4px; }
+        .review-metric-label { margin-top: 5px; }
         .review-metric-divider { height: 32px; }
-        .card-actions { gap: 12px; margin-top: 20px; }
+        .card-actions { gap: 12px; margin-top: 24px; }
         @media (max-width: 768px) {
             .stats-grid { gap: 6px; }
-            .review-metrics { gap: 16px; }
+            .review-metrics { gap: 18px; }
             .review-metric-item { min-width: 112px; }
             .review-metric-divider { height: 28px; }
         }
@@ -1130,7 +1129,6 @@
                 </div>
                 <div class="card-center">
                     <div class="next-date" id="next-date">--</div>
-                    <div id="next-countdown-wrap"></div>
                     <p id="next-desc" class="home-body-copy">--</p>
                     <a href="#" id="next-link" class="btn-gold">--</a>
                 </div>
@@ -1432,11 +1430,8 @@
 
                 // Next Event (if section exists)
                 if (data.next_event) {
-                    const nextTitleEl = document.getElementById('next-title');
-                    if (nextTitleEl) nextTitleEl.textContent = data.next_event.title;
                     const nextDateEl = document.getElementById('next-date');
                     if (nextDateEl) nextDateEl.textContent = data.next_event.date;
-                    renderCountdownBadge(data.next_event.date, 'next-countdown-wrap');
                     const nextDescEl = document.getElementById('next-desc');
                     if (nextDescEl) nextDescEl.innerHTML = data.next_event.description;
                     const linkBtn = document.getElementById('next-link');
