@@ -107,10 +107,10 @@ p,
     font-variant-numeric: tabular-nums;
 }
 
-/* Apple HIG Vibrancy Material (Nav & Glass Surfaces) */
+/* Unified Clear Theater Glass (Nav & Cards — keeps background video crisp) */
 nav.unified-nav {
-    backdrop-filter: saturate(160%) blur(16px);
-    -webkit-backdrop-filter: saturate(160%) blur(16px);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     padding-top: env(safe-area-inset-top, 0px);
     height: calc(90px + env(safe-area-inset-top, 0px));
 }
@@ -122,9 +122,24 @@ nav.unified-nav {
 }
 
 .glass-card,
+.archive-card,
+.kpi-card,
+.cta-card,
+.next-nav-card,
+.details-toggle,
+.archive-jump-nav,
+.mode-bar,
+.archive-search-input,
+.yt-card,
+.yt-item {
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+}
+
+.glass-card,
 .archive-card {
-    backdrop-filter: saturate(140%) blur(8px);
-    -webkit-backdrop-filter: saturate(140%) blur(8px);
+    background: rgba(10, 10, 10, 0.30);
+    border: 1px solid rgba(255, 244, 214, 0.14);
 }
 
 /* iOS / Touch Native Polish: no 300ms delay, prevent Safari back-swipe on rails */
