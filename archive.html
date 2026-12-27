@@ -1654,6 +1654,7 @@
                         const val = chip.dataset.chip;
                         searchInput.value = (searchInput.value.trim().toLowerCase() === val.toLowerCase()) ? '' : val;
                         applySearch();
+                        searchInput.blur();
                     });
                 });
 
@@ -1703,6 +1704,6 @@
             }
         })();
     </script>
-    <script src="res/playful.js?v=20261227c" defer></script>
+    <script src="res/playful.js?v=20261227d" defer></script>
 </body>
 </html>

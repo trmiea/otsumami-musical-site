@@ -1205,7 +1205,7 @@
                 const targetQ = chip.dataset.q || '';
                 input.value = (input.value.trim().toLowerCase() === targetQ.toLowerCase()) ? '' : targetQ;
                 renderSearchResults(input.value);
-                input.focus();
+                input.blur();
                 return;
             }
             const row = e.target.closest('.otsu-search-item');
@@ -1432,7 +1432,9 @@
         document.body.style.overflow = 'hidden';
         requestAnimationFrame(() => searchEl.classList.add('is-open'));
         const input = searchEl.querySelector('#otsu-search-input');
-        setTimeout(() => input && input.focus(), 60);
+        if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+            setTimeout(() => input && input.focus(), 60);
+        }
         if (!searchIndex) {
             searchEl.querySelector('#otsu-search-status').textContent = '曲リストを読み込み中...';
             await loadSearchIndex();
