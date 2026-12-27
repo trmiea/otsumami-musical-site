@@ -1822,9 +1822,9 @@
         const btn = document.createElement('button');
         btn.id = 'otsu-floating-encore';
         btn.type = 'button';
-        btn.setAttribute('aria-label', 'おまかせ1曲再生（Encore）');
-        btn.title = 'Encore ♪ — おまかせ1曲';
-        btn.textContent = '♪';
+        btn.setAttribute('aria-label', 'おまかせ1曲再生');
+        btn.title = 'おまかせ1曲';
+        btn.textContent = '🎲';
         document.body.appendChild(btn);
 
         btn.addEventListener('click', (e) => {
