@@ -1102,78 +1102,85 @@
         .deep-kpi-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 14px;
-            margin-bottom: 20px;
+            gap: 10px;
+            margin-bottom: 14px;
         }
         .deep-kpi-tile {
             background: rgba(10, 10, 10, 0.30);
             backdrop-filter: blur(3px);
             -webkit-backdrop-filter: blur(3px);
             border: 1px solid rgba(255, 244, 214, 0.14);
-            border-radius: 14px;
-            padding: 16px 14px;
+            border-radius: 12px;
+            padding: 12px 10px;
             text-align: center;
             box-shadow: inset 0 1px 0 rgba(255, 244, 214, 0.12);
         }
         .deep-kpi-label {
             font-family: 'Cinzel', serif;
-            font-size: 0.7rem;
-            letter-spacing: 0.14em;
+            font-size: 0.68rem;
+            letter-spacing: 0.12em;
             color: #c29a5b;
-            margin-bottom: 6px;
+            margin-bottom: 4px;
         }
         .deep-kpi-val {
             font-family: 'Cinzel', serif;
-            font-size: 1.45rem;
+            font-size: 1.32rem;
             font-weight: 700;
             color: #fff6da;
             font-variant-numeric: tabular-nums;
-            line-height: 1.2;
+            line-height: 1.15;
         }
         .deep-kpi-val span {
             font-family: 'Noto Sans JP', sans-serif;
-            font-size: 0.78rem;
+            font-size: 0.74rem;
             font-weight: 500;
             color: #d8c79d;
-            margin-left: 3px;
+            margin-left: 2px;
         }
         .deep-kpi-sub {
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             color: var(--otsu-text-muted, #b5ac9b);
-            margin-top: 5px;
-            line-height: 1.35;
+            margin-top: 4px;
+            line-height: 1.25;
         }
         .deep-rank-list {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 8px;
         }
         .deep-rank-item {
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            gap: 4px;
             text-decoration: none;
             color: inherit;
-            padding: 8px 10px;
-            border-radius: 10px;
+            padding: 7px 10px;
+            border-radius: 9px;
             background: rgba(255, 255, 255, 0.03);
             border: 1px solid rgba(255, 244, 214, 0.08);
-            transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+            transition: background 0.2s ease, border-color 0.2s ease;
         }
         .deep-rank-item:hover {
             background: rgba(243, 215, 120, 0.10);
             border-color: rgba(243, 215, 120, 0.36);
-            transform: translateY(-1px);
             opacity: 1;
         }
         .deep-rank-top {
             display: flex;
             justify-content: space-between;
             align-items: baseline;
-            gap: 10px;
+            gap: 8px;
+        }
+        .deep-rank-num {
+            font-family: 'Cinzel', serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #c29a5b;
+            width: 14px;
+            flex-shrink: 0;
         }
         .deep-rank-title {
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             color: #f4efe4;
             white-space: nowrap;
             overflow: hidden;
@@ -1182,7 +1189,7 @@
             min-width: 0;
         }
         .deep-rank-badge {
-            font-size: 0.76rem;
+            font-size: 0.74rem;
             font-weight: 700;
             color: #f3d778;
             font-variant-numeric: tabular-nums;
@@ -1190,7 +1197,7 @@
             flex-shrink: 0;
         }
         .deep-rank-bar-bg {
-            height: 5px;
+            height: 4px;
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.08);
             overflow: hidden;
@@ -1200,21 +1207,61 @@
             border-radius: 999px;
             background: linear-gradient(90deg, #a87c24, #f3d778);
         }
+        .audience-compact-card {
+            margin-bottom: 14px;
+            padding: 16px 20px !important;
+        }
+        .audience-compact-grid {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 18px;
+        }
         .demo-gender-bar {
             display: flex;
-            height: 8px;
+            height: 7px;
             border-radius: 999px;
             overflow: hidden;
             background: rgba(255, 255, 255, 0.08);
-            margin: 6px 0 10px;
+            margin-top: 6px;
         }
         .demo-gender-legend {
             display: flex;
             justify-content: space-between;
             font-size: 0.76rem;
             color: #d8d0c0;
-            margin-bottom: 14px;
             font-variant-numeric: tabular-nums;
+        }
+        .demo-age-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .demo-age-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: rgba(243, 215, 120, 0.10);
+            border: 1px solid rgba(243, 215, 120, 0.28);
+            font-size: 0.74rem;
+            color: #e8e0cf;
+            font-variant-numeric: tabular-nums;
+        }
+        .demo-age-pill strong {
+            color: #f3d778;
+            font-weight: 700;
+        }
+        .details-body .glass-card {
+            padding: 20px 22px;
+        }
+        .details-body .card-head {
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+        }
+        .details-body .two-col {
+            gap: 14px;
         }
         @media (max-width: 768px) {
             .deep-kpi-grid {
@@ -1222,13 +1269,20 @@
                 gap: 8px;
             }
             .deep-kpi-tile {
-                padding: 13px 8px;
+                padding: 11px 6px;
             }
             .deep-kpi-val {
-                font-size: 1.15rem;
+                font-size: 1.08rem;
             }
             .deep-kpi-sub {
-                font-size: 0.68rem;
+                font-size: 0.66rem;
+            }
+            .audience-compact-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            .details-body .glass-card {
+                padding: 16px 14px;
             }
         }
 
@@ -1745,7 +1799,7 @@
             </button>
             <div class="details-body" id="details-body">
                 <!-- Monthly Momentum Chart (Views) -->
-                <div class="glass-card" style="margin-bottom: 20px;">
+                <div class="glass-card" style="margin-bottom: 14px;">
                     <div class="card-head">
                         <h2 id="trend-heading">Views</h2>
                     </div>
@@ -1760,51 +1814,42 @@
                 <!-- Deep Metrics Summary (Watch Time, Shares, Subscribers) -->
                 <div class="deep-kpi-grid" id="deep-kpi-grid"></div>
 
-                <!-- Member-Focused TOP 5 (Most Shared & Top Watch Time) -->
-                <div class="two-col" style="margin-bottom: 20px;">
+                <!-- Member-Focused TOP 3 (Most Shared & Top Watch Time) -->
+                <div class="two-col" style="margin-bottom: 14px;">
                     <div class="glass-card">
                         <div class="card-head">
-                            <h2 style="font-size:1.35rem;" id="shared-heading">Most Shared</h2>
+                            <h2 style="font-size:1.22rem;" id="shared-heading">Most Shared</h2>
                         </div>
                         <div class="deep-rank-list" id="shared-list"></div>
                     </div>
 
                     <div class="glass-card">
                         <div class="card-head">
-                            <h2 style="font-size:1.35rem;">Top Watch Time</h2>
+                            <h2 style="font-size:1.22rem;">Top Watch Time</h2>
                         </div>
                         <div class="deep-rank-list" id="watchtime-list"></div>
                     </div>
                 </div>
 
-                <!-- Countries & Audience Demographics -->
-                <div class="two-col" id="audience-insights-row" style="margin-bottom: 20px;">
-                    <div class="glass-card">
-                        <div class="card-head">
-                            <h2 style="font-size:1.35rem;" id="countries-heading">Countries</h2>
-                        </div>
-                        <div class="deep-rank-list" id="countries-list"></div>
+                <!-- Compact Audience Summary -->
+                <div class="glass-card audience-compact-card" id="audience-insights-row">
+                    <div class="card-head" style="margin-bottom: 10px; padding-bottom: 8px;">
+                        <h2 style="font-size:1.22rem;">Audience</h2>
                     </div>
-
-                    <div class="glass-card">
-                        <div class="card-head">
-                            <h2 style="font-size:1.35rem;">Audience</h2>
-                        </div>
-                        <div id="audience-demo-wrap"></div>
-                    </div>
+                    <div id="audience-demo-wrap"></div>
                 </div>
 
                 <div class="two-col">
                     <div class="glass-card">
                         <div class="card-head">
-                            <h2 style="font-size:1.35rem;">Traffic Sources</h2>
+                            <h2 style="font-size:1.22rem;">Traffic Sources</h2>
                         </div>
                         <div class="share-list" id="traffic-list"></div>
                     </div>
 
                     <div class="glass-card">
                         <div class="card-head">
-                            <h2 style="font-size:1.35rem;">Devices</h2>
+                            <h2 style="font-size:1.22rem;">Devices</h2>
                         </div>
                         <div class="device-wrap">
                             <div id="device-donut" style="flex-shrink:0;"></div>
@@ -2563,14 +2608,14 @@
             }
 
             const daysEq = (hours / 24).toFixed(1);
-            const hoursSub = `約 ${daysEq} 日ぶん連続再生` + (hoursYoy != null ? ` (${hoursYoy >= 0 ? '+' : ''}${hoursYoy.toFixed(0)}%)` : '');
+            const hoursSub = `約${daysEq}日ぶん` + (hoursYoy != null ? ` (${hoursYoy >= 0 ? '+' : ''}${hoursYoy.toFixed(0)}%)` : '');
 
             const deepGrid = document.getElementById('deep-kpi-grid');
             if (deepGrid) {
                 deepGrid.innerHTML = `
                     <div class="deep-kpi-tile">
                         <div class="deep-kpi-label">WATCH TIME</div>
-                        <div class="deep-kpi-val">${fmtNum(hours)}<span>時間</span></div>
+                        <div class="deep-kpi-val">${fmtNum(hours)}<span>h</span></div>
                         <div class="deep-kpi-sub">${hoursSub}</div>
                     </div>
                     <div class="deep-kpi-tile">
@@ -2581,25 +2626,26 @@
                     <div class="deep-kpi-tile">
                         <div class="deep-kpi-label">SUBSCRIBERS</div>
                         <div class="deep-kpi-val">${fmtNum(subs)}<span>人</span></div>
-                        <div class="deep-kpi-sub">YouTube 登録者数</div>
+                        <div class="deep-kpi-sub">YouTube 登録者</div>
                     </div>
                 `;
             }
 
-            // Left Card: Most Shared TOP 5 (or Category Breakdown in Private mode)
+            // Left Card: Most Shared TOP 3 (or Category Breakdown in Private mode)
             const sharedHead = document.getElementById('shared-heading');
             const sharedEl = document.getElementById('shared-list');
             if (sharedEl) {
                 if (state.mode === 'members') {
-                    if (sharedHead) sharedHead.textContent = 'Category Breakdown';
+                    if (sharedHead) sharedHead.textContent = 'Categories';
                     const cats = [...(d.members.categories || [])].sort((a, b) => (b.views || 0) - (a.views || 0));
                     const maxV = Math.max(...cats.map(c => c.views || 0), 1);
-                    sharedEl.innerHTML = cats.map(c => {
+                    sharedEl.innerHTML = cats.map((c, idx) => {
                         const barW = Math.min(100, Math.max(8, ((c.views || 0) / maxV) * 100));
                         const inner = `
                             <div class="deep-rank-top">
+                                <span class="deep-rank-num">${idx + 1}</span>
                                 <span class="deep-rank-title">${c.label_ja}（${c.video_count || 0}本）</span>
-                                <span class="deep-rank-badge">${fmtNum(c.views || 0)}回 · ${(c.hours || 0).toFixed(1)}h</span>
+                                <span class="deep-rank-badge">${fmtNum(c.views || 0)}回</span>
                             </div>
                             <div class="deep-rank-bar-bg"><div class="deep-rank-bar-fill" style="width:${barW.toFixed(1)}%;"></div></div>
                         `;
@@ -2615,14 +2661,15 @@
                         .filter(v => v && v.id && !seen.has(v.id) && (seen.add(v.id), true))
                         .filter(v => (v.shares || 0) > 0)
                         .sort((a, b) => (b.shares || 0) - (a.shares || 0))
-                        .slice(0, 5);
+                        .slice(0, 3);
                     const maxSh = Math.max(...topSh.map(v => v.shares || 0), 1);
-                    sharedEl.innerHTML = topSh.map(v => {
+                    sharedEl.innerHTML = topSh.map((v, idx) => {
                         const barW = Math.min(100, Math.max(8, ((v.shares || 0) / maxSh) * 100));
                         const inner = `
                             <div class="deep-rank-top">
+                                <span class="deep-rank-num">${idx + 1}</span>
                                 <span class="deep-rank-title">${v.title}</span>
-                                <span class="deep-rank-badge">↗ ${fmtNum(v.shares || 0)}回</span>
+                                <span class="deep-rank-badge">↗ ${fmtNum(v.shares || 0)}</span>
                             </div>
                             <div class="deep-rank-bar-bg"><div class="deep-rank-bar-fill" style="width:${barW.toFixed(1)}%;"></div></div>
                         `;
@@ -2633,7 +2680,7 @@
                 }
             }
 
-            // Right Card: Top Watch Time (じっくり長く観られた曲 TOP 5)
+            // Right Card: Top Watch Time TOP 3
             const wtEl = document.getElementById('watchtime-list');
             if (wtEl) {
                 const memPool = (d.members.categories || []).flatMap(c => c.videos || []);
@@ -2648,15 +2695,16 @@
                     .filter(v => v && v.id && !seen.has(v.id) && (seen.add(v.id), true))
                     .filter(v => (v.hours || 0) > 0)
                     .sort((a, b) => (b.hours || 0) - (a.hours || 0))
-                    .slice(0, 5);
+                    .slice(0, 3);
                 const maxH = Math.max(...topWt.map(v => v.hours || 0), 1);
-                wtEl.innerHTML = topWt.map(v => {
+                wtEl.innerHTML = topWt.map((v, idx) => {
                     const h = Number(v.hours || 0);
                     const barW = Math.min(100, Math.max(8, (h / maxH) * 100));
                     const inner = `
                         <div class="deep-rank-top">
+                            <span class="deep-rank-num">${idx + 1}</span>
                             <span class="deep-rank-title">${v.title}</span>
-                            <span class="deep-rank-badge">${h.toFixed(1)}時間</span>
+                            <span class="deep-rank-badge">${h.toFixed(1)}h</span>
                         </div>
                         <div class="deep-rank-bar-bg"><div class="deep-rank-bar-fill" style="width:${barW.toFixed(1)}%;"></div></div>
                     `;
@@ -2666,36 +2714,14 @@
                 }).join('');
             }
 
-            // Countries & Audience Demographics (from Public YouTube Analytics API)
+            // Compact Audience Summary (Gender bar + Top 3 age pills)
             const audRow = document.getElementById('audience-insights-row');
-            const countries = d.public.countries || [];
             const demos = d.public.demographics || [];
             if (audRow) {
-                if (state.mode === 'members' || (!countries.length && !demos.length)) {
+                if (state.mode === 'members' || !demos.length) {
                     audRow.style.display = 'none';
                 } else {
                     audRow.style.display = '';
-                    const cHead = document.getElementById('countries-heading');
-                    if (cHead) cHead.textContent = `Countries (${countries.length})`;
-                    const cEl = document.getElementById('countries-list');
-                    if (cEl) {
-                        const cTotal = countries.reduce((s, x) => s + (x.views || 0), 0) || 1;
-                        const maxC = Math.max(...countries.map(x => x.views || 0), 1);
-                        cEl.innerHTML = countries.slice(0, 7).map(c => {
-                            const pct = ((c.views || 0) / cTotal) * 100;
-                            const barW = Math.min(100, Math.max(6, ((c.views || 0) / maxC) * 100));
-                            return `
-                                <div class="deep-rank-item" style="cursor:default;">
-                                    <div class="deep-rank-top">
-                                        <span class="deep-rank-title">${c.flag || '🌐'} ${c.label}</span>
-                                        <span class="deep-rank-badge">${fmtNum(c.views)}回 (${pct < 1 ? pct.toFixed(1) : Math.round(pct)}%)</span>
-                                    </div>
-                                    <div class="deep-rank-bar-bg"><div class="deep-rank-bar-fill" style="width:${barW.toFixed(1)}%;"></div></div>
-                                </div>
-                            `;
-                        }).join('');
-                    }
-
                     const dEl = document.getElementById('audience-demo-wrap');
                     if (dEl) {
                         let female = 0, male = 0;
@@ -2709,34 +2735,27 @@
                         const gSum = (female + male) || 1;
                         const fPct = (female / gSum) * 100;
                         const mPct = 100 - fPct;
-                        const ageOrder = ['13-17', '18-24', '25-34', '35-44', '45-54', '55-64', '65-'];
-                        const ageRows = [...ageMap.entries()]
-                            .sort((a, b) => ageOrder.indexOf(a[0]) - ageOrder.indexOf(b[0]))
-                            .filter(([, v]) => v >= 1.0);
-                        const maxAge = Math.max(...ageRows.map(([, v]) => v), 1);
+                        const topAges = [...ageMap.entries()]
+                            .sort((a, b) => b[1] - a[1])
+                            .slice(0, 3);
                         dEl.innerHTML = `
-                            <div class="demo-gender-legend">
-                                <span><span class="legend-dot" style="background:#e59e78;"></span>女性 ${fPct.toFixed(0)}%</span>
-                                <span><span class="legend-dot" style="background:#e0bb43;"></span>男性 ${mPct.toFixed(0)}%</span>
-                            </div>
-                            <div class="demo-gender-bar">
-                                <div style="width:${fPct.toFixed(1)}%; background:linear-gradient(90deg,#c97a54,#e59e78);"></div>
-                                <div style="width:${mPct.toFixed(1)}%; background:linear-gradient(90deg,#b88a1e,#f3d778);"></div>
-                            </div>
-                            <div class="deep-rank-list">
-                                ${ageRows.map(([age, val]) => {
-                                    const label = age.endsWith('-') ? `${age.replace('-', '')}歳以上` : `${age}歳`;
-                                    const barW = Math.min(100, Math.max(6, (val / maxAge) * 100));
-                                    return `
-                                        <div class="deep-rank-item" style="cursor:default;">
-                                            <div class="deep-rank-top">
-                                                <span class="deep-rank-title">${label}</span>
-                                                <span class="deep-rank-badge">${val.toFixed(1)}%</span>
-                                            </div>
-                                            <div class="deep-rank-bar-bg"><div class="deep-rank-bar-fill" style="width:${barW.toFixed(1)}%;"></div></div>
-                                        </div>
-                                    `;
-                                }).join('')}
+                            <div class="audience-compact-grid">
+                                <div>
+                                    <div class="demo-gender-legend">
+                                        <span><span class="legend-dot" style="background:#e59e78;"></span>女性 ${fPct.toFixed(0)}%</span>
+                                        <span><span class="legend-dot" style="background:#e0bb43;"></span>男性 ${mPct.toFixed(0)}%</span>
+                                    </div>
+                                    <div class="demo-gender-bar">
+                                        <div style="width:${fPct.toFixed(1)}%; background:linear-gradient(90deg,#c97a54,#e59e78);"></div>
+                                        <div style="width:${mPct.toFixed(1)}%; background:linear-gradient(90deg,#b88a1e,#f3d778);"></div>
+                                    </div>
+                                </div>
+                                <div class="demo-age-pills">
+                                    ${topAges.map(([age, val]) => {
+                                        const label = age.endsWith('-') ? `${age.replace('-', '')}歳〜` : `${age}歳`;
+                                        return `<span class="demo-age-pill">${label} <strong>${Math.round(val)}%</strong></span>`;
+                                    }).join('')}
+                                </div>
                             </div>
                         `;
                     }
