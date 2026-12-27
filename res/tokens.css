@@ -19,10 +19,10 @@
     --otsu-border-gold: rgba(194, 154, 91, 0.36);
     --otsu-border-gold-strong: rgba(243, 215, 120, 0.68);
 
-    /* WCAG AA-tuned text contrast over dark video backdrop */
-    --otsu-text-primary: #f7f4ec;
-    --otsu-text-secondary: #d8d0c0;
-    --otsu-text-muted: #b5ac9b;
+    /* WCAG AA+ high-legibility text contrast over moving dark video backdrop */
+    --otsu-text-primary: #faf7f0;
+    --otsu-text-secondary: #ece6d8;
+    --otsu-text-muted: #dcd4c4;
 
     /* 2. Spacing Scale (Strict 4px / 8px Rhythm) */
     --space-1: 4px;
@@ -499,7 +499,8 @@ nav.unified-nav {
     box-shadow: none !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
-    color: #c8beaa !important;
+    color: #e2dac8 !important;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.92);
     padding: 6px 4px !important;
     min-height: 32px;
     transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease;
@@ -724,10 +725,57 @@ section .section-title {
 
 .stat-label,
 .review-metric-label,
-.kpi-label {
+.kpi-label,
+.deep-kpi-label,
+.countdown-lbl {
     font-size: var(--type-caption) !important;
     letter-spacing: 0.1em;
-    color: #b8af9e;
+    color: #efe5cc !important;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.95), 0 0 2px rgba(0, 0, 0, 0.9);
+}
+
+/* High-contrast breakdown & muted metadata over moving video (All 4 Pages) */
+.kpi-card,
+.deep-kpi-tile,
+.stat-item {
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+}
+
+.kpi-sub,
+.kpi-sub-label,
+.deep-kpi-sub {
+    color: #e6dfd0 !important;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.95), 0 0 2px rgba(0, 0, 0, 0.85);
+}
+
+.kpi-sub-row strong {
+    color: #ffffff !important;
+}
+
+.award-meta,
+.rank-meta,
+.cat-inline-stat span,
+.cat-video-views,
+.song-work,
+.archive-date,
+.archive-meta-row,
+.chart-legend,
+.share-val,
+.card-sub,
+.details-toggle-sub,
+.countdown-event-date span {
+    color: #ded6c6 !important;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.92);
+}
+
+.scroll-indicator,
+.subpage-scroll-cue {
+    color: #dcd4c4 !important;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.92);
+}
+
+.archive-search-input::placeholder {
+    color: #c8c0b0 !important;
 }
 
 .intro-text,
@@ -736,7 +784,8 @@ section .section-title {
 .home-body-copy {
     font-size: var(--type-body) !important;
     line-height: 1.8 !important;
-    color: #dedad0 !important;
+    color: #eee8dc !important;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.92);
 }
 
 .digest-frame,
@@ -870,8 +919,9 @@ section .section-title {
 }
 
 footer {
-    color: var(--otsu-text-muted);
+    color: #d6cebe !important;
     font-size: 0.72rem;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.92);
     padding: 32px var(--space-4) calc(32px + env(safe-area-inset-bottom, 0px));
     margin-top: 32px;
     backdrop-filter: blur(4px);
