@@ -663,6 +663,14 @@ button,
     background: linear-gradient(to bottom, rgba(5, 5, 5, 0.46) 0%, rgba(8, 8, 8, 0.42) 50%, rgba(5, 5, 5, 0.58) 100%) !important;
 }
 
+/* Accessible crisp focus ring */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible {
+    outline: 2px solid rgba(243, 215, 120, 0.85);
+    outline-offset: 3px;
+}
+
 /* Keep individual video/song tiles readable over moving stage lights */
 .yt-card,
 .rank-card,
@@ -672,6 +680,20 @@ button,
 .song-item {
     background: rgba(8, 8, 8, 0.48) !important;
     border-color: rgba(255, 244, 214, 0.16) !important;
+    transition: transform var(--dur-base) var(--ease-standard),
+                border-color var(--dur-fast) ease,
+                box-shadow var(--dur-base) var(--ease-standard),
+                background var(--dur-fast) ease;
+}
+
+.yt-card:hover,
+.rank-card:hover,
+.cat-video-card:hover,
+.award-card:hover,
+.more-card:hover,
+.song-item:hover {
+    border-color: rgba(243, 215, 120, 0.56) !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.56), 0 0 18px rgba(243, 215, 120, 0.14);
 }
 
 .archive-grid {
@@ -931,6 +953,72 @@ section .section-title {
     height: 40px;
     font-size: 1.1rem;
     bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Subtle floating Encore (♪) button above Back-to-Top */
+#otsu-floating-encore {
+    position: fixed;
+    right: 28px;
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(243, 215, 120, 0.56);
+    background: rgba(12, 10, 6, 0.58);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #f3dc8d;
+    font-size: 1.02rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px) scale(0.92);
+    box-shadow: inset 0 1px 0 rgba(255, 248, 224, 0.18), 0 6px 18px rgba(0, 0, 0, 0.5);
+    transition: opacity 0.28s var(--ease-standard),
+                transform 0.28s var(--ease-spring),
+                background 0.2s ease,
+                border-color 0.2s ease,
+                color 0.2s ease;
+}
+
+#otsu-floating-encore.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+#otsu-floating-encore:hover {
+    background: rgba(243, 215, 120, 0.22);
+    border-color: #fff2bd;
+    color: #fff8de;
+    transform: translateY(-2px) scale(1.06);
+}
+
+#otsu-floating-encore:active {
+    transform: scale(0.94);
+}
+
+/* Subtle stage spotlight tap ripple */
+.otsu-stage-ripple {
+    position: fixed;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid rgba(243, 215, 120, 0.55);
+    background: radial-gradient(circle, rgba(243, 215, 120, 0.22) 0%, transparent 72%);
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%) scale(0.4);
+    animation: otsuStageRipple 0.62s var(--ease-standard) forwards;
+}
+
+@keyframes otsuStageRipple {
+    0% { opacity: 0.75; transform: translate(-50%, -50%) scale(0.4); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(4.2); }
 }
 
 footer {

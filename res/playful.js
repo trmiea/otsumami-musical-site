@@ -1817,6 +1817,72 @@
         });
     }
 
+    function initFloatingEncore() {
+        if (document.getElementById('otsu-floating-encore')) return;
+        const btn = document.createElement('button');
+        btn.id = 'otsu-floating-encore';
+        btn.type = 'button';
+        btn.setAttribute('aria-label', 'おまかせ1曲再生（Encore）');
+        btn.title = 'Encore ♪ — おまかせ1曲';
+        btn.textContent = '♪';
+        document.body.appendChild(btn);
+
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            playRandomEncore(btn);
+        });
+
+        const toggle = () => {
+            if (window.scrollY > 260) btn.classList.add('show');
+            else btn.classList.remove('show');
+        };
+        toggle();
+        window.addEventListener('scroll', toggle, { passive: true });
+    }
+
+    function initStageTapRipple() {
+        if (prefersReducedMotion()) return;
+        document.addEventListener('pointerdown', (e) => {
+            if (e.button && e.button !== 0) return;
+            const ring = document.createElement('span');
+            ring.className = 'otsu-stage-ripple';
+            ring.style.left = e.clientX + 'px';
+            ring.style.top = e.clientY + 'px';
+            document.body.appendChild(ring);
+            setTimeout(() => ring.remove(), 650);
+        }, { passive: true });
+    }
+
+    function initHeroDoubleTapEncore() {
+        const heroTitle = document.querySelector('header .hero-title');
+        if (!heroTitle) return;
+        const lines = [
+            '♪ Raising the Curtain — Otsumami Musical',
+            '✦ Grab a Drink, Enjoy the Show',
+            '👌 Tonight’s Encore Awaits'
+        ];
+        let lastTap = 0;
+        const fire = (x, y) => {
+            burstSparkles(x, y, 10);
+            const msg = lines[Math.floor(Math.random() * lines.length)];
+            showToast(msg);
+        };
+        heroTitle.style.cursor = 'pointer';
+        heroTitle.addEventListener('dblclick', (e) => {
+            fire(e.clientX, e.clientY);
+        });
+        heroTitle.addEventListener('touchend', (e) => {
+            const now = Date.now();
+            if (now - lastTap < 320 && e.changedTouches && e.changedTouches[0]) {
+                const t = e.changedTouches[0];
+                fire(t.clientX, t.clientY);
+                lastTap = 0;
+            } else {
+                lastTap = now;
+            }
+        }, { passive: true });
+    }
+
     function init() {
         injectStyles();
         initNavSearchButton();
@@ -1837,6 +1903,9 @@
         initStageDust();
         initHeroParallax();
         initBgVideoKeepAlive();
+        initFloatingEncore();
+        initStageTapRipple();
+        initHeroDoubleTapEncore();
     }
 
     if (document.readyState === 'loading') {
