@@ -359,23 +359,31 @@
         .kpi-sub {
             font-size: 0.76rem;
             color: #b5ac9b;
-            margin-top: 10px;
+            margin: 10px auto 0;
             line-height: 1.45;
-            display: flex;
+            display: inline-flex;
             flex-direction: column;
-            align-items: center;
+            align-items: stretch;
             gap: 3px;
             font-variant-numeric: tabular-nums;
+            text-align: left;
         }
         .kpi-sub-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            white-space: nowrap;
+        }
+        .kpi-sub-label {
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            white-space: nowrap;
         }
         .kpi-sub-row strong {
             color: #e8e0cf;
             font-weight: 600;
+            text-align: right;
         }
         .yoy-badge {
             display: inline-block;
@@ -2047,7 +2055,7 @@
                         dec: false,
                         unit: '回',
                         yoy: fmtYoy(d.combined.yoy?.views_pct),
-                        sub: `<span class="kpi-sub-row"><span class="legend-dot" style="background:#e0bb43;"></span>Public <strong>${fmtNum(pub.views)}</strong></span><span class="kpi-sub-row"><span class="legend-dot" style="background:#d48662;"></span>Private <strong>${fmtNum(mem.views)}</strong></span>`
+                        sub: `<span class="kpi-sub-row"><span class="kpi-sub-label"><span class="legend-dot" style="background:#e0bb43;"></span>Public</span><strong>${fmtNum(pub.views)}</strong></span><span class="kpi-sub-row"><span class="kpi-sub-label"><span class="legend-dot" style="background:#d48662;"></span>Private</span><strong>${fmtNum(mem.views)}</strong></span>`
                     },
                     {
                         label: relLabel,
@@ -2055,7 +2063,7 @@
                         dec: false,
                         unit: '本',
                         yoy: fmtYoy(d.combined.uploads?.yoy_pct),
-                        sub: `<span class="kpi-sub-row"><span class="legend-dot" style="background:#e0bb43;"></span>Public <strong>${d.public.uploads?.count || 0}</strong></span><span class="kpi-sub-row"><span class="legend-dot" style="background:#d48662;"></span>Private <strong>${d.members.uploads?.count || 0}</strong></span>`
+                        sub: `<span class="kpi-sub-row"><span class="kpi-sub-label"><span class="legend-dot" style="background:#e0bb43;"></span>Public</span><strong>${d.public.uploads?.count || 0}</strong></span><span class="kpi-sub-row"><span class="kpi-sub-label"><span class="legend-dot" style="background:#d48662;"></span>Private</span><strong>${d.members.uploads?.count || 0}</strong></span>`
                     }
                 ];
             } else if (state.mode === 'public') {
