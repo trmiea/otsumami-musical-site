@@ -1714,26 +1714,66 @@
     </style>
     <link rel="stylesheet" href="res/tokens.css?v=20261229nav">
     <style id="report-mobile-ux-polish">
-        /* Report 2026: align card rhythm, radii, Analytics Details tap target & mobile spacing */
+        /* Report 2026: compact 3-row horizontal stat list (Members -> Releases -> Views) */
         .kpi-grid {
             grid-template-columns: 1fr !important;
-            max-width: 420px;
+            max-width: 560px;
             margin: 0 auto;
             gap: 0 !important;
         }
         .kpi-card {
-            padding: 20px 12px !important;
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            text-align: left !important;
+            gap: 14px;
+            padding: 14px 4px !important;
             position: relative;
         }
+        .kpi-card + .kpi-card {
+            border-top: 1px solid rgba(243, 215, 120, 0.18) !important;
+        }
         .kpi-card + .kpi-card::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 56px;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(243, 215, 120, 0.42), transparent);
+            display: none;
+        }
+        .kpi-left {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+        }
+        .kpi-left .kpi-label {
+            margin-bottom: 0;
+            text-align: left;
+        }
+        .kpi-left .kpi-sub {
+            margin: 0;
+            flex-direction: row;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 4px 12px;
+            font-size: 0.72rem;
+        }
+        .kpi-left .kpi-sub-row {
+            gap: 5px;
+        }
+        .kpi-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            flex-shrink: 0;
+            gap: 2px;
+        }
+        .kpi-right .kpi-value {
+            line-height: 1.1;
+            white-space: nowrap;
+        }
+        .kpi-right .yoy-badge {
+            margin-top: 0;
+            padding: 0 !important;
+            font-size: 0.68rem;
+            letter-spacing: 0.06em;
         }
         .award-card {
             padding: 16px;
@@ -1772,7 +1812,12 @@
                 gap: 0 !important;
             }
             .kpi-card {
-                padding: 18px 8px !important;
+                padding: 13px 2px !important;
+                gap: 10px;
+            }
+            .kpi-left .kpi-sub {
+                gap: 3px 10px;
+                font-size: 0.7rem;
             }
             .awards-grid {
                 gap: 10px;
@@ -2189,10 +2234,14 @@
             const grid = document.getElementById('kpi-grid');
             grid.innerHTML = cards.map((c, idx) => `
                 <div class="kpi-card">
-                    <div class="kpi-label">${c.label}</div>
-                    <div class="kpi-value" id="kpi-val-${idx}">0${c.unit ? `<span class="kpi-unit">${c.unit}</span>` : ''}</div>
-                    ${c.yoy ? `<div><span class="yoy-badge">${c.yoy}</span></div>` : ''}
-                    ${c.sub ? `<div class="kpi-sub">${c.sub}</div>` : ''}
+                    <div class="kpi-left">
+                        <div class="kpi-label">${c.label}</div>
+                        ${c.sub ? `<div class="kpi-sub">${c.sub}</div>` : ''}
+                    </div>
+                    <div class="kpi-right">
+                        <div class="kpi-value" id="kpi-val-${idx}">0${c.unit ? `<span class="kpi-unit">${c.unit}</span>` : ''}</div>
+                        ${c.yoy ? `<span class="yoy-badge">${c.yoy}</span>` : ''}
+                    </div>
                 </div>
             `).join('');
 
