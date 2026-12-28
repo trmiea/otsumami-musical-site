@@ -885,25 +885,33 @@ section .section-title {
     border-radius: var(--radius-md);
 }
 
-/* Unified Cross-Page Navigation Cards (Clean & Compact) */
+/* Unified Cross-Page Navigation Cards (Compact 3-up Horizontal Row incl. Home) */
 .next-nav-grid {
-    gap: var(--space-3);
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 10px !important;
     margin-top: var(--space-5);
 }
 
 .next-nav-card {
     border-radius: var(--radius-md);
-    padding: 16px 20px !important;
+    padding: 12px 14px !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    min-height: 44px;
+    box-sizing: border-box;
+    text-align: center;
 }
 
 .next-nav-title {
-    font-size: 1rem !important;
-    letter-spacing: 0.06em;
+    font-size: 0.84rem !important;
+    letter-spacing: 0.05em;
     margin-top: 0 !important;
+    white-space: nowrap;
 }
 
 .next-nav-arrow {
-    font-size: 1.05rem !important;
+    font-size: 0.86rem !important;
 }
 
 /* ==========================================================================
@@ -1122,11 +1130,24 @@ footer {
         padding: 0 20px !important;
     }
 
-    .next-nav-card {
-        padding: 14px 18px !important;
+    .next-nav-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 6px !important;
+        margin-top: var(--space-4);
     }
 
-    .next-nav-grid {
-        margin-top: var(--space-4);
+    .next-nav-card {
+        padding: 10px 6px !important;
+        gap: 4px !important;
+        min-height: 40px;
+    }
+
+    .next-nav-title {
+        font-size: 0.72rem !important;
+        letter-spacing: 0.02em;
+    }
+
+    .next-nav-arrow {
+        font-size: 0.76rem !important;
     }
 }
