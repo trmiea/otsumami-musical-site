@@ -2162,6 +2162,7 @@
             syncBgMedley(state.scope);
         }
 
+        const MEMBERS_2021 = 25;
         const MEMBERS_2025 = 72;
         let currentMemberCount = 101;
         fetch(`https://docs.google.com/spreadsheets/d/1faekL6DCyvXmEDpzeoFdKw-aWlLR_40mHQU69g7Q4Mg/export?format=csv&v=${Date.now()}`, { cache: 'no-store' })
@@ -2185,7 +2186,9 @@
             const pub = d.public.summary;
             const mem = d.members.summary;
             const relLabel = is2026 ? '2026 RELEASES' : 'TOTAL VIDEOS';
-            const memberDiff = Math.max(0, currentMemberCount - MEMBERS_2025);
+            const memberBaseYear = is2026 ? '2025' : '2021';
+            const memberBaseCount = is2026 ? MEMBERS_2025 : MEMBERS_2021;
+            const memberDiff = Math.max(0, currentMemberCount - memberBaseCount);
             const memberYoyPct = ((currentMemberCount - MEMBERS_2025) / MEMBERS_2025) * 100;
             const memberCard = {
                 label: 'MEMBERS',
@@ -2193,7 +2196,7 @@
                 dec: false,
                 unit: '人',
                 yoy: is2026 ? fmtYoy(memberYoyPct) : '',
-                sub: `<span class="kpi-sub-row"><span class="kpi-sub-label">2025年末</span><strong>${MEMBERS_2025}人</strong></span><span class="kpi-sub-row"><span class="kpi-sub-label">2026新規</span><strong>+${memberDiff}人</strong></span>`
+                sub: `<span class="kpi-sub-row"><span class="kpi-sub-label">${memberBaseYear}</span><strong>${memberBaseCount}人</strong></span><span class="kpi-sub-row"><span class="kpi-sub-label">新規</span><strong>+${memberDiff}人</strong></span>`
             };
             let cards = [];
 
