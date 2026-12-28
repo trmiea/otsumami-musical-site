@@ -1049,24 +1049,34 @@
     </style>
     <link rel="stylesheet" href="res/tokens.css?v=20261229fix">
     <style id="archive-mobile-ux-polish">
-        /* Archive: Sticky 1-row Vol jump bar + clearer active states & mobile browsing */
-        .archive-jump-nav {
+        /* Archive: Unified sticky dock (1-row Vol jump + slim 1-row search + expandable tag drawer) */
+        .archive-sticky-dock {
             position: sticky;
             top: calc(64px + env(safe-area-inset-top, 0px));
             z-index: 40;
+            margin: 0 0 14px;
+            padding: 6px 0 10px;
+            background: var(--otsu-surface-sticky, rgba(8, 8, 8, 0.84));
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(243, 215, 120, 0.22);
+            box-sizing: border-box;
+        }
+        .archive-jump-nav {
+            position: static;
             display: flex;
             flex-wrap: nowrap;
             justify-content: flex-start;
             align-items: center;
-            gap: 6px !important;
+            gap: 4px !important;
             width: 100%;
             max-width: 100%;
-            margin: 0 0 18px;
-            padding: 8px 4px !important;
-            background: var(--otsu-surface-sticky, rgba(8, 8, 8, 0.78)) !important;
-            backdrop-filter: blur(12px) !important;
-            -webkit-backdrop-filter: blur(12px) !important;
-            border-bottom: 1px solid rgba(243, 215, 120, 0.22) !important;
+            margin: 0 0 8px;
+            padding: 0 2px !important;
+            background: transparent !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            border: none !important;
             border-radius: 0 !important;
             overflow-x: auto;
             overscroll-behavior-x: contain;
@@ -1085,30 +1095,122 @@
         .archive-jump-nav .jump-pill {
             flex-shrink: 0;
             white-space: nowrap;
-            min-height: 36px;
-            padding: 6px 10px !important;
-            font-size: 0.78rem;
-            letter-spacing: 0.08em;
+            min-height: 34px;
+            padding: 5px 9px !important;
+            font-size: 0.76rem;
+            letter-spacing: 0.06em;
         }
         .archive-controls-bar {
-            margin-bottom: 12px;
+            margin: 0;
+        }
+        .archive-search-wrap {
+            max-width: 100%;
+            margin: 0;
+        }
+        .archive-search-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .archive-search-field {
+            position: relative;
+            flex: 1;
+            min-width: 0;
+        }
+        .archive-search-input {
+            height: 36px;
+            padding: 0 34px 0 14px;
+            font-size: 0.84rem;
+            border-radius: 999px;
+            background: rgba(16, 14, 10, 0.64);
+            border-color: rgba(243, 215, 120, 0.36);
+        }
+        .archive-search-clear {
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 22px;
+            height: 22px;
+            font-size: 0.72rem;
+        }
+        .archive-tags-toggle {
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            height: 36px;
+            padding: 0 13px;
+            border-radius: 999px;
+            border: 1px solid rgba(243, 215, 120, 0.45);
+            background: rgba(16, 14, 10, 0.64);
+            color: #f3dc8d;
+            font-family: var(--font-sans);
+            font-size: 0.76rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+        .archive-tags-toggle .tag-caret {
+            display: inline-block;
+            font-size: 0.68rem;
+            transition: transform 0.2s ease;
+        }
+        .archive-tags-toggle.is-open,
+        .archive-tags-toggle.has-active {
+            background: rgba(243, 215, 120, 0.16);
+            border-color: #f3d778;
+            color: #fff4c4;
+        }
+        .archive-tags-toggle.is-open .tag-caret {
+            transform: rotate(180deg);
+        }
+        .archive-chips-drawer {
+            display: none;
+            padding-top: 8px;
+        }
+        .archive-chips-drawer.is-open {
+            display: block;
         }
         .search-chips {
-            gap: 6px 12px !important;
-            margin: 10px auto 8px;
+            gap: 4px 10px !important;
+            margin: 0;
+            max-width: 100%;
+            justify-content: flex-start;
+        }
+        @media (min-width: 641px) {
+            .search-chips {
+                justify-content: center;
+            }
         }
         .search-chip {
-            min-height: 34px;
-            font-size: 0.78rem;
+            min-height: 32px;
+            font-size: 0.76rem;
+        }
+        .archive-search-status {
+            margin-top: 6px;
+            min-height: 0;
+            font-size: 0.76rem;
+            color: #f3dc8d;
+        }
+        .archive-search-status:empty {
+            display: none;
+        }
+        .archive-card[id] {
+            scroll-margin-top: 162px !important;
         }
         @media (max-width: 768px) {
-            .archive-jump-nav {
+            .archive-sticky-dock {
                 top: calc(58px + env(safe-area-inset-top, 0px));
                 margin-left: calc(var(--space-4) * -1);
                 margin-right: calc(var(--space-4) * -1);
                 width: calc(100% + var(--space-4) * 2);
-                max-width: none;
-                padding: 8px var(--space-4) !important;
+                padding: 6px var(--space-4) 10px;
+            }
+            .archive-card[id] {
+                scroll-margin-top: 154px !important;
             }
         }
     </style>
@@ -1162,25 +1264,34 @@
 
     <section class="fade-in">
         <div class="container">
-            <div class="archive-jump-nav" id="archive-jump-nav" aria-label="公演回ジャンプ"></div>
-            <div class="archive-controls-bar" id="archive-controls">
-                <div class="archive-search-wrap">
-                    <input type="search" id="archive-search" class="archive-search-input" placeholder="キーワードで検索" aria-label="キーワードで検索">
-                    <button type="button" id="archive-search-clear" class="archive-search-clear" aria-label="検索をクリア">✕</button>
-                    <div class="search-chips" id="archive-search-chips">
-                        <button type="button" class="search-chip is-random" data-random-encore>🎲 おまかせ</button>
-                        <button type="button" class="search-chip" data-chip="ダイジェスト">ダイジェスト</button>
-                        <a href="vol9.html" class="search-chip is-link">Vol.9 ↗</a>
-                        <button type="button" class="search-chip" data-chip="Private">Private</button>
-                        <button type="button" class="search-chip" data-chip="ディズニー">ディズニー</button>
-                        <button type="button" class="search-chip" data-chip="Showman">Showman</button>
-                        <button type="button" class="search-chip" data-chip="CHICAGO">CHICAGO</button>
-                        <button type="button" class="search-chip" data-chip="踊ってみた">踊ってみた</button>
+            <div class="archive-sticky-dock" id="archive-controls">
+                <div class="archive-jump-nav" id="archive-jump-nav" aria-label="公演回ジャンプ"></div>
+                <div class="archive-controls-bar">
+                    <div class="archive-search-wrap">
+                        <div class="archive-search-row">
+                            <div class="archive-search-field">
+                                <input type="search" id="archive-search" class="archive-search-input" placeholder="曲名・作品名で検索" aria-label="キーワードで検索">
+                                <button type="button" id="archive-search-clear" class="archive-search-clear" aria-label="検索をクリア">✕</button>
+                            </div>
+                            <button type="button" id="archive-tags-toggle" class="archive-tags-toggle" aria-expanded="false" aria-controls="archive-chips-drawer">タグ <span class="tag-caret">▾</span></button>
+                        </div>
+                        <div class="archive-chips-drawer" id="archive-chips-drawer">
+                            <div class="search-chips" id="archive-search-chips">
+                                <button type="button" class="search-chip is-random" data-random-encore>🎲 おまかせ</button>
+                                <button type="button" class="search-chip" data-chip="ダイジェスト">ダイジェスト</button>
+                                <a href="vol9.html" class="search-chip is-link">Vol.9 ↗</a>
+                                <button type="button" class="search-chip" data-chip="Private">Private</button>
+                                <button type="button" class="search-chip" data-chip="ディズニー">ディズニー</button>
+                                <button type="button" class="search-chip" data-chip="Showman">Showman</button>
+                                <button type="button" class="search-chip" data-chip="CHICAGO">CHICAGO</button>
+                                <button type="button" class="search-chip" data-chip="踊ってみた">踊ってみた</button>
+                            </div>
+                        </div>
+                        <div id="archive-search-status" class="archive-search-status"></div>
                     </div>
-                    <div id="archive-search-status" class="archive-search-status"></div>
                 </div>
-                <div class="picks-hint">👌 タップで選んだ曲をまとめてシェア</div>
             </div>
+            <div class="picks-hint">👌 タップで選んだ曲をまとめてシェア</div>
             <div class="archive-grid" id="archive-container">
                 <!-- Data will be loaded here -->
             </div>
@@ -1613,24 +1724,33 @@
                             observer.unobserve(entry.target);
                         }
                     });
-                }, { threshold: 0, rootMargin: '0px 0px -50px 0px' }); 
+                }, { threshold: 0, rootMargin: '140px 0px 140px 0px' }); 
                 
                 const elements = document.querySelectorAll('.fade-in, .archive-card');
                 elements.forEach((el, index) => {
                     el.classList.add('fade-in');
                     if (index < 3) {
-                        setTimeout(() => el.classList.add('visible'), index * 150);
+                        setTimeout(() => el.classList.add('visible'), index * 120);
                     } else {
-                        setTimeout(() => observer.observe(el), 100);
+                        setTimeout(() => observer.observe(el), 80);
                     }
                 });
+
+                // Ensure jump click immediately reveals target card (e.g., Vol.4)
+                document.querySelectorAll('.jump-pill[data-jump-id]').forEach(pill => {
+                    pill.addEventListener('click', () => {
+                        const target = document.getElementById(pill.dataset.jumpId);
+                        if (target) target.classList.add('visible');
+                    });
+                });
                 
-                // Fast scroll-synced background switch & active jump pill highlight
+                // Fast scroll-synced background switch & active jump pill highlight (all vols incl. Vol.4)
                 let bgSwitchTimer = null;
                 const bgObserver = new IntersectionObserver((entries) => {
                     entries.forEach(entry => {
                         if (entry.isIntersecting) {
                             const volId = entry.target.id;
+                            entry.target.classList.add('visible');
                             const jumpNavEl = document.getElementById('archive-jump-nav');
                             document.querySelectorAll('.jump-pill[data-jump-id]').forEach(p => {
                                 const isActive = p.dataset.jumpId === volId;
@@ -1648,11 +1768,23 @@
                             }
                         }
                     });
-                }, { rootMargin: '-35% 0px -35% 0px', threshold: 0 });
+                }, { rootMargin: '-28% 0px -42% 0px', threshold: 0 });
 
-                document.querySelectorAll('#archive-container .archive-card').forEach(card => {
-                    if (card.dataset.digestId) bgObserver.observe(card);
+                document.querySelectorAll('.archive-card[id]').forEach(card => {
+                    bgObserver.observe(card);
                 });
+
+                // Expandable tag drawer toggle
+                const tagsToggle = document.getElementById('archive-tags-toggle');
+                const chipsDrawer = document.getElementById('archive-chips-drawer');
+                if (tagsToggle && chipsDrawer) {
+                    tagsToggle.addEventListener('click', () => {
+                        const open = !chipsDrawer.classList.contains('is-open');
+                        chipsDrawer.classList.toggle('is-open', open);
+                        tagsToggle.classList.toggle('is-open', open);
+                        tagsToggle.setAttribute('aria-expanded', String(open));
+                    });
+                }
 
                 // Archive fuzzy + synonym + kana-insensitive search filter
                 const searchInput = document.getElementById('archive-search');
@@ -1662,7 +1794,13 @@
                 const applySearch = () => {
                     const rawQ = (searchInput.value || '').trim();
                     searchClear.style.display = rawQ ? 'inline-flex' : 'none';
-                    searchChips.forEach(c => c.classList.toggle('is-active', rawQ.toLowerCase() === c.dataset.chip.toLowerCase()));
+                    let anyChipActive = false;
+                    searchChips.forEach(c => {
+                        const active = rawQ.toLowerCase() === c.dataset.chip.toLowerCase();
+                        c.classList.toggle('is-active', active);
+                        if (active) anyChipActive = true;
+                    });
+                    if (tagsToggle) tagsToggle.classList.toggle('has-active', anyChipActive);
                     let matchedSongs = 0;
                     let matchedVols = 0;
                     document.querySelectorAll('#archive-container .archive-card').forEach(card => {
@@ -1712,6 +1850,11 @@
                         const val = chip.dataset.chip;
                         searchInput.value = (searchInput.value.trim().toLowerCase() === val.toLowerCase()) ? '' : val;
                         applySearch();
+                        if (chipsDrawer && tagsToggle) {
+                            chipsDrawer.classList.remove('is-open');
+                            tagsToggle.classList.remove('is-open');
+                            tagsToggle.setAttribute('aria-expanded', 'false');
+                        }
                         searchInput.blur();
                     });
                 });
