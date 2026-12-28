@@ -1498,10 +1498,6 @@
     }
 
     function initScrollProgressAndNav() {
-        const bar = document.createElement('div');
-        bar.className = 'otsu-scroll-progress';
-        bar.setAttribute('aria-hidden', 'true');
-        document.body.appendChild(bar);
         const nav = document.querySelector('nav.unified-nav');
         const scrollCue = document.querySelector('.subpage-scroll-cue, .scroll-indicator');
         const topBtn = document.getElementById('back-to-top');
@@ -1515,10 +1511,6 @@
         let ticking = false;
         function update() {
             ticking = false;
-            const doc = document.documentElement;
-            const max = doc.scrollHeight - window.innerHeight;
-            const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
-            bar.style.width = pct.toFixed(2) + '%';
             if (nav) nav.classList.toggle('is-scrolled', window.scrollY > 24);
             if (scrollCue) scrollCue.classList.toggle('is-hidden', window.scrollY > 60);
         }
