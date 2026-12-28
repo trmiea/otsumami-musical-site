@@ -1047,7 +1047,71 @@
             .special-album-title { font-size: 0.8rem; }
         }
     </style>
-    <link rel="stylesheet" href="res/tokens.css?v=20261228hint">
+    <link rel="stylesheet" href="res/tokens.css?v=20261229ux">
+    <style id="archive-mobile-ux-polish">
+        /* Archive: Sticky 1-row Vol jump bar + clearer active states & mobile browsing */
+        .archive-jump-nav {
+            position: sticky;
+            top: calc(64px + env(safe-area-inset-top, 0px));
+            z-index: 40;
+            display: flex;
+            flex-wrap: nowrap;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 6px !important;
+            width: 100%;
+            max-width: 100%;
+            margin: 0 0 18px;
+            padding: 8px 4px !important;
+            background: var(--otsu-surface-sticky, rgba(8, 8, 8, 0.78)) !important;
+            backdrop-filter: blur(12px) !important;
+            -webkit-backdrop-filter: blur(12px) !important;
+            border-bottom: 1px solid rgba(243, 215, 120, 0.22) !important;
+            border-radius: 0 !important;
+            overflow-x: auto;
+            overscroll-behavior-x: contain;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+            box-sizing: border-box;
+        }
+        .archive-jump-nav::-webkit-scrollbar {
+            display: none;
+        }
+        @media (min-width: 641px) {
+            .archive-jump-nav {
+                justify-content: center;
+            }
+        }
+        .archive-jump-nav .jump-pill {
+            flex-shrink: 0;
+            white-space: nowrap;
+            min-height: 36px;
+            padding: 6px 10px !important;
+            font-size: 0.78rem;
+            letter-spacing: 0.08em;
+        }
+        .archive-controls-bar {
+            margin-bottom: 12px;
+        }
+        .search-chips {
+            gap: 6px 12px !important;
+            margin: 10px auto 8px;
+        }
+        .search-chip {
+            min-height: 34px;
+            font-size: 0.78rem;
+        }
+        @media (max-width: 768px) {
+            .archive-jump-nav {
+                top: calc(58px + env(safe-area-inset-top, 0px));
+                margin-left: calc(var(--space-4) * -1);
+                margin-right: calc(var(--space-4) * -1);
+                width: calc(100% + var(--space-4) * 2);
+                max-width: none;
+                padding: 8px var(--space-4) !important;
+            }
+        }
+    </style>
 </head>
 <body>
     <div class="hero-bg-video" id="hero-bg-container">
@@ -1098,8 +1162,8 @@
 
     <section class="fade-in">
         <div class="container">
+            <div class="archive-jump-nav" id="archive-jump-nav" aria-label="公演回ジャンプ"></div>
             <div class="archive-controls-bar" id="archive-controls">
-                <div class="archive-jump-nav" id="archive-jump-nav"></div>
                 <div class="archive-search-wrap">
                     <input type="search" id="archive-search" class="archive-search-input" placeholder="キーワードで検索" aria-label="キーワードで検索">
                     <button type="button" id="archive-search-clear" class="archive-search-clear" aria-label="検索をクリア">✕</button>
@@ -1567,8 +1631,14 @@
                     entries.forEach(entry => {
                         if (entry.isIntersecting) {
                             const volId = entry.target.id;
+                            const jumpNavEl = document.getElementById('archive-jump-nav');
                             document.querySelectorAll('.jump-pill[data-jump-id]').forEach(p => {
-                                p.classList.toggle('is-active', p.dataset.jumpId === volId);
+                                const isActive = p.dataset.jumpId === volId;
+                                p.classList.toggle('is-active', isActive);
+                                if (isActive && jumpNavEl && jumpNavEl.scrollWidth > jumpNavEl.clientWidth) {
+                                    const targetLeft = p.offsetLeft - (jumpNavEl.clientWidth - p.offsetWidth) / 2;
+                                    jumpNavEl.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+                                }
                             });
                             const vid = entry.target.dataset.digestId;
                             if (vid && vid !== currentBgVideoId) {

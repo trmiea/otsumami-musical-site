@@ -1467,7 +1467,54 @@
             .archive-card { padding: 24px 20px; }
         }
     </style>
-    <link rel="stylesheet" href="res/tokens.css?v=20261228hint">
+    <link rel="stylesheet" href="res/tokens.css?v=20261229ux">
+    <style id="vol9-mobile-ux-polish">
+        /* Vol.9 Setlist mobile legibility, tap ergonomics & immediate spotlight selection emphasis */
+        .wish-btn {
+            width: var(--otsu-icon-size, 36px);
+            height: var(--otsu-icon-size, 36px);
+            top: 7px;
+            right: 7px;
+        }
+        .song-item:has(.wish-btn.is-picked) {
+            border-color: rgba(243, 215, 120, 0.88) !important;
+            background: linear-gradient(180deg, rgba(46, 35, 16, 0.72) 0%, rgba(14, 12, 9, 0.74) 100%) !important;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.58), 0 0 22px rgba(243, 215, 120, 0.34), inset 0 1px 0 rgba(255, 246, 208, 0.32) !important;
+        }
+        .song-item:has(.wish-btn.is-picked)::after {
+            height: 2.5px;
+            opacity: 0.92;
+            background: linear-gradient(90deg, transparent, #ffe899, transparent);
+        }
+        .song-item:has(.wish-btn.is-picked) .song-card-thumb::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: conic-gradient(from 156deg at 50% -18%, transparent 0deg, rgba(255, 236, 166, 0.28) 24deg, transparent 48deg);
+            z-index: 1;
+        }
+        .song-item:has(.wish-btn.is-picked) .song-title {
+            color: #fff4cc;
+        }
+        @media (max-width: 640px) {
+            .song-card-body {
+                padding: 10px 11px 12px;
+                gap: 4px;
+            }
+            .song-title {
+                font-size: 0.84rem;
+                line-height: 1.4;
+            }
+            .song-work {
+                font-size: 0.72rem;
+                line-height: 1.35;
+            }
+            .setlist-head-right {
+                gap: 8px 12px;
+            }
+        }
+    </style>
 </head>
 <body>
     <div class="hero-bg-video" id="hero-bg-container">

@@ -1013,21 +1013,37 @@
             background: linear-gradient(90deg, transparent, #e0bb43, transparent) !important;
         }
     </style>
-    <link rel="stylesheet" href="res/tokens.css?v=20261228final">
+    <link rel="stylesheet" href="res/tokens.css?v=20261229ux">
     <style id="home-typography-polish">
         /* Home-specific fine-tuning (shared scale, widths & buttons live in res/tokens.css) */
+        @keyframes heroPosterReveal {
+            0% { opacity: 0; letter-spacing: 0.14em; transform: translateY(8px); }
+            100% { opacity: 1; letter-spacing: 0.08em; transform: translateY(0); }
+        }
+        @keyframes cueQuietFade {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        .hero-title.visible {
+            animation: heroPosterReveal 0.95s var(--ease-standard) both, heroShimmer 6s linear 0.95s infinite;
+        }
+        .scroll-indicator {
+            bottom: 32px;
+            animation: cueQuietFade 0.9s ease 0.45s both, bounce 2.4s ease-in-out 1.35s infinite;
+        }
+        .scroll-indicator::after { height: 28px; margin-top: 10px; }
         section { padding: 12px 0; }
         .section-intro { padding-top: 24px; }
         .glass-card .card-head { margin-bottom: 28px !important; }
         .glass-card .card-head::after { bottom: -12px !important; width: 36px !important; height: 1.5px !important; }
-        .scroll-indicator { bottom: 32px; }
-        .scroll-indicator::after { height: 28px; margin-top: 10px; }
         .intro-text { max-width: 100% !important; }
         .stats-grid { width: 100%; gap: 8px; margin-top: 24px; }
         .stat-item { padding: 12px 6px !important; }
         .stat-label { margin-top: 5px; }
         .stat-label::after { font-size: 0.64rem; }
-        .digest-frame { margin: 24px auto 0; border-radius: 12px; }
+        .digest-frame { margin: 24px auto 0; border-radius: var(--radius-md); }
+        .yt-card-body { padding: 10px 12px 12px; gap: 5px; }
+        .yt-card-title { line-height: 1.42; }
         .next-date { margin: 0 0 8px; letter-spacing: 0.06em; }
         .home-body-copy { margin: 0 0 24px; }
         .review-metrics { gap: 28px; margin-bottom: 24px; }
@@ -1036,7 +1052,10 @@
         .review-metric-divider { height: 32px; }
         .card-actions { gap: 12px; margin-top: 24px; }
         @media (max-width: 768px) {
-            .stats-grid { gap: 6px; }
+            section { padding: 8px 0; }
+            .stats-grid { gap: 10px 8px; margin-top: 20px; }
+            .stat-item { padding: 10px 4px !important; }
+            .yt-card-body { padding: 9px 10px 11px; }
             .review-metrics { gap: 18px; }
             .review-metric-item { min-width: 112px; }
             .review-metric-divider { height: 28px; }

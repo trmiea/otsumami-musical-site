@@ -1712,7 +1712,70 @@
             .device-wrap { flex-direction: column; }
         }
     </style>
-    <link rel="stylesheet" href="res/tokens.css?v=20261228hint">
+    <link rel="stylesheet" href="res/tokens.css?v=20261229ux">
+    <style id="report-mobile-ux-polish">
+        /* Report 2026: align card rhythm, radii, Analytics Details tap target & mobile spacing */
+        .kpi-grid {
+            gap: 12px;
+        }
+        .kpi-card {
+            padding: 16px 10px !important;
+        }
+        .award-card {
+            padding: 16px;
+            gap: 14px;
+        }
+        .award-title {
+            font-size: 0.86rem;
+            line-height: 1.42;
+        }
+        .details-toggle {
+            min-height: 48px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .details-toggle-title {
+            font-family: var(--font-display);
+            font-size: var(--type-h3);
+            letter-spacing: 0.1em;
+            color: #f3dc8d;
+        }
+        .details-body .glass-card {
+            margin-bottom: 20px !important;
+        }
+        .deep-kpi-grid {
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        .two-col {
+            gap: 20px;
+        }
+        @media (max-width: 640px) {
+            .kpi-grid {
+                gap: 10px 8px;
+            }
+            .awards-grid {
+                gap: 10px;
+            }
+            .award-card {
+                flex: 0 0 215px;
+                padding: 10px 10px 12px;
+                gap: 8px;
+            }
+            .award-thumb {
+                border-radius: var(--radius-sm);
+            }
+            .deep-kpi-grid {
+                gap: 6px;
+                margin-bottom: 16px;
+            }
+            .two-col {
+                gap: 16px;
+            }
+        }
+    </style>
 </head>
 <body>
 

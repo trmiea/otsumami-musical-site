@@ -8,6 +8,9 @@
     --otsu-surface-glass: rgba(12, 12, 12, 0.34);
     --otsu-surface-glass-strong: rgba(12, 11, 10, 0.62);
     --otsu-surface-elevated: rgba(24, 19, 12, 0.72);
+    --otsu-surface-tile: rgba(8, 8, 8, 0.48);
+    --otsu-surface-tile-hover: rgba(22, 17, 10, 0.66);
+    --otsu-surface-sticky: rgba(8, 8, 8, 0.78);
 
     --otsu-gold-bright: #fff4c4;
     --otsu-gold-light: #f3d778;
@@ -16,8 +19,11 @@
     --otsu-gold-deep: #9a7018;
 
     --otsu-border-subtle: rgba(255, 255, 255, 0.14);
+    --otsu-border-tile: rgba(255, 244, 214, 0.16);
+    --otsu-border-tile-hover: rgba(243, 215, 120, 0.56);
     --otsu-border-gold: rgba(194, 154, 91, 0.36);
     --otsu-border-gold-strong: rgba(243, 215, 120, 0.68);
+    --otsu-icon-size: 36px;
 
     /* WCAG AA+ high-legibility text contrast over moving dark video backdrop */
     --otsu-text-primary: #ffffff;
@@ -89,20 +95,31 @@ html {
     scrollbar-width: thin;
 }
 
-/* Consistent Anchor Scroll Offset for Rebalanced Navbar */
+/* Ensure revealed sections clear transform so position:sticky works reliably */
+.fade-in.visible {
+    transform: none !important;
+}
+
+/* Consistent Anchor Scroll Offset for Rebalanced Navbar & Sticky Jump Bar */
 section[id],
-.archive-card[id],
 .glass-card[id],
 .report-section[id] {
     scroll-margin-top: 90px;
 }
 
+.archive-card[id] {
+    scroll-margin-top: 122px;
+}
+
 @media (max-width: 768px) {
     section[id],
-    .archive-card[id],
     .glass-card[id],
     .report-section[id] {
         scroll-margin-top: 78px;
+    }
+
+    .archive-card[id] {
+        scroll-margin-top: 114px;
     }
 }
 
@@ -527,9 +544,12 @@ nav.unified-nav {
 .sort-pill.is-active,
 .search-chip.is-active,
 .otsu-search-chip.is-active {
-    background: transparent !important;
-    color: #f3d778 !important;
+    background: rgba(243, 215, 120, 0.14) !important;
+    color: #fff2be !important;
     font-weight: 700 !important;
+    border-radius: 6px 6px 0 0 !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
     border-bottom: 2px solid #f3d778 !important;
 }
 
@@ -671,15 +691,17 @@ button:focus-visible,
     outline-offset: 3px;
 }
 
-/* Keep individual video/song tiles readable over moving stage lights */
+/* Keep individual video/song tiles readable & uniform across all 4 pages */
 .yt-card,
 .rank-card,
 .cat-video-card,
 .award-card,
 .more-card,
-.song-item {
-    background: rgba(8, 8, 8, 0.48) !important;
-    border-color: rgba(255, 244, 214, 0.16) !important;
+.song-item,
+.special-album-item {
+    background: var(--otsu-surface-tile) !important;
+    border-color: var(--otsu-border-tile) !important;
+    border-radius: var(--radius-md) !important;
     transition: transform var(--dur-base) var(--ease-standard),
                 border-color var(--dur-fast) ease,
                 box-shadow var(--dur-base) var(--ease-standard),
@@ -691,8 +713,10 @@ button:focus-visible,
 .cat-video-card:hover,
 .award-card:hover,
 .more-card:hover,
-.song-item:hover {
-    border-color: rgba(243, 215, 120, 0.56) !important;
+.song-item:hover,
+.special-album-item:hover {
+    background: var(--otsu-surface-tile-hover) !important;
+    border-color: var(--otsu-border-tile-hover) !important;
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.56), 0 0 18px rgba(243, 215, 120, 0.14);
 }
 
