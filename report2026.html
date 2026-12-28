@@ -637,7 +637,7 @@
             font-variant-numeric: tabular-nums;
             white-space: nowrap;
         }
-        .chart-scroll { width: 100%; overflow-x: auto; }
+        .chart-scroll { width: 100%; overflow-x: hidden; }
         .bar-col { cursor: pointer; transition: opacity 0.2s ease; }
         .bar-col.is-dimmed { opacity: 0.72; }
         .bar-col.is-active .bar-label { fill: #f3d778; font-weight: 700; }
@@ -2306,19 +2306,24 @@
                 return String(v);
             };
 
-            const W = 720, H = 264;
-            const padL = 44, padR = 14, padT = 34, padB = 34;
+            const isNarrow = window.innerWidth <= 640;
+            const W = isNarrow ? 480 : 720;
+            const H = isNarrow ? 236 : 264;
+            const padL = isNarrow ? 38 : 44, padR = isNarrow ? 8 : 14, padT = 34, padB = 34;
             const plotW = W - padL - padR;
             const plotH = H - padT - padB;
             const step = plotW / Math.max(items.length, 1);
-            const barW = Math.min(isYearly ? 68 : 32, step * 0.54);
+            const barW = Math.min(isYearly ? 68 : 32, step * (isNarrow ? 0.58 : 0.54));
+            const axisFont = isNarrow ? 14 : 13;
+            const labelFont = isNarrow ? 13 : 12;
+            const markerFont = isNarrow ? 13 : 12;
 
             const grid = Array.from({ length: tickCount + 1 }, (_, i) => {
                 const val = tickStep * i;
                 const y = padT + plotH * (1 - val / niceMax);
                 return `
                     <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(255,255,255,${i === 0 ? '0.18' : '0.09'})" stroke-dasharray="${i === 0 ? '' : '3,4'}" />
-                    <text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#f0eadc" font-size="13" font-weight="500">${fmtAxis(val)}</text>
+                    <text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#f0eadc" font-size="${axisFont}" font-weight="500">${fmtAxis(val)}</text>
                 `;
             }).join('');
 
@@ -2345,26 +2350,27 @@
 
                 let marker = '';
                 if (!isYearly && idx === 2) {
-                    marker = `<text x="${cx}" y="${Math.max(yTop - 10, 16)}" text-anchor="middle" fill="#f3d778" font-size="12" font-weight="700" font-family="Cinzel, serif">Vol.7</text>`;
+                    marker = `<text x="${cx}" y="${Math.max(yTop - 10, 16)}" text-anchor="middle" fill="#f3d778" font-size="${markerFont}" font-weight="700" font-family="Cinzel, serif">Vol.7</text>`;
                 } else if (!isYearly && idx === 9) {
-                    marker = `<text x="${cx}" y="${Math.max(yTop - 10, 16)}" text-anchor="middle" fill="#f3d778" font-size="12" font-weight="700" font-family="Cinzel, serif">Vol.8</text>`;
+                    marker = `<text x="${cx}" y="${Math.max(yTop - 10, 16)}" text-anchor="middle" fill="#f3d778" font-size="${markerFont}" font-weight="700" font-family="Cinzel, serif">Vol.8</text>`;
                 } else if (isYearly) {
-                    marker = `<text x="${cx}" y="${Math.max(yTop - 10, 16)}" text-anchor="middle" fill="#f3d778" font-size="12" font-weight="700">${fmtAxis(item.total)}</text>`;
+                    marker = `<text x="${cx}" y="${Math.max(yTop - 10, 16)}" text-anchor="middle" fill="#f3d778" font-size="${markerFont}" font-weight="700">${fmtAxis(item.total)}</text>`;
                 }
 
+                const dispLabel = (!isYearly && isNarrow) ? String(item.label).replace(/月$/, '') : item.label;
                 return `
                     <g class="bar-col" data-idx="${idx}">
                         <rect x="${padL + step * idx}" y="${padT}" width="${step}" height="${plotH}" fill="transparent" />
                         ${rects}
                         ${marker}
-                        <text class="bar-label" x="${cx}" y="${H - 10}" text-anchor="middle" fill="#f0eadc" font-size="12">${item.label}</text>
+                        <text class="bar-label" x="${cx}" y="${H - 10}" text-anchor="middle" fill="#f0eadc" font-size="${labelFont}">${dispLabel}</text>
                     </g>
                 `;
             }).join('');
 
             const chartWrap = document.getElementById('monthly-chart');
             chartWrap.innerHTML = `
-                <svg viewBox="0 0 ${W} ${H}" style="width:100%; min-width:${isYearly ? 300 : 460}px; height:auto; display:block;" role="img" aria-label="推移グラフ">
+                <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;" role="img" aria-label="推移グラフ">
                     <defs>
                         <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
                             <stop offset="0%" stop-color="#f3d778" />
