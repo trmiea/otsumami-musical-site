@@ -1716,11 +1716,24 @@
     <style id="report-mobile-ux-polish">
         /* Report 2026: align card rhythm, radii, Analytics Details tap target & mobile spacing */
         .kpi-grid {
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
+            grid-template-columns: 1fr !important;
+            max-width: 420px;
+            margin: 0 auto;
+            gap: 0 !important;
         }
         .kpi-card {
-            padding: 16px 10px !important;
+            padding: 20px 12px !important;
+            position: relative;
+        }
+        .kpi-card + .kpi-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 56px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(243, 215, 120, 0.42), transparent);
         }
         .award-card {
             padding: 16px;
@@ -1755,11 +1768,11 @@
         }
         @media (max-width: 640px) {
             .kpi-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 10px 8px;
+                grid-template-columns: 1fr !important;
+                gap: 0 !important;
             }
-            .kpi-card:last-child:nth-child(odd) {
-                grid-column: 1 / -1;
+            .kpi-card {
+                padding: 18px 8px !important;
             }
             .awards-grid {
                 gap: 10px;
@@ -2141,14 +2154,7 @@
 
             if (state.mode === 'all') {
                 cards = [
-                    {
-                        label: 'TOTAL VIEWS',
-                        val: d.combined.views,
-                        dec: false,
-                        unit: '回',
-                        yoy: fmtYoy(d.combined.yoy?.views_pct),
-                        sub: `<span class="kpi-sub-row"><span class="kpi-sub-label"><span class="legend-dot" style="background:#e0bb43;"></span>Public</span><strong>${fmtNum(pub.views)}</strong></span><span class="kpi-sub-row"><span class="kpi-sub-label"><span class="legend-dot" style="background:#d48662;"></span>Private</span><strong>${fmtNum(mem.views)}</strong></span>`
-                    },
+                    memberCard,
                     {
                         label: relLabel,
                         val: d.combined.uploads?.count || 0,
@@ -2157,19 +2163,26 @@
                         yoy: fmtYoy(d.combined.uploads?.yoy_pct),
                         sub: `<span class="kpi-sub-row"><span class="kpi-sub-label"><span class="legend-dot" style="background:#e0bb43;"></span>Public</span><strong>${d.public.uploads?.count || 0}</strong></span><span class="kpi-sub-row"><span class="kpi-sub-label"><span class="legend-dot" style="background:#d48662;"></span>Private</span><strong>${d.members.uploads?.count || 0}</strong></span>`
                     },
-                    memberCard
+                    {
+                        label: 'TOTAL VIEWS',
+                        val: d.combined.views,
+                        dec: false,
+                        unit: '回',
+                        yoy: fmtYoy(d.combined.yoy?.views_pct),
+                        sub: `<span class="kpi-sub-row"><span class="kpi-sub-label"><span class="legend-dot" style="background:#e0bb43;"></span>Public</span><strong>${fmtNum(pub.views)}</strong></span><span class="kpi-sub-row"><span class="kpi-sub-label"><span class="legend-dot" style="background:#d48662;"></span>Private</span><strong>${fmtNum(mem.views)}</strong></span>`
+                    }
                 ];
             } else if (state.mode === 'public') {
                 cards = [
-                    { label: 'PUBLIC VIEWS', val: pub.views, dec: false, unit: '回', yoy: fmtYoy(d.public.yoy?.views_pct), sub: '' },
+                    memberCard,
                     { label: relLabel, val: d.public.uploads?.count || 0, dec: false, unit: '本', yoy: fmtYoy(d.public.uploads?.yoy_pct), sub: is2026 ? `2025: ${d.public.uploads?.prev_year_count || 0} 本` : '' },
-                    memberCard
+                    { label: 'PUBLIC VIEWS', val: pub.views, dec: false, unit: '回', yoy: fmtYoy(d.public.yoy?.views_pct), sub: '' }
                 ];
             } else {
                 cards = [
-                    { label: 'PRIVATE VIEWS', val: mem.views, dec: false, unit: '回', yoy: fmtYoy(d.members.yoy?.views_pct), sub: '' },
+                    memberCard,
                     { label: relLabel, val: d.members.uploads?.count || 0, dec: false, unit: '本', yoy: fmtYoy(d.members.uploads?.yoy_pct), sub: is2026 ? `2025: ${d.members.uploads?.prev_year_count || 0} 本` : '' },
-                    memberCard
+                    { label: 'PRIVATE VIEWS', val: mem.views, dec: false, unit: '回', yoy: fmtYoy(d.members.yoy?.views_pct), sub: '' }
                 ];
             }
 
