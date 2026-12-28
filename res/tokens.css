@@ -95,8 +95,8 @@ html {
     scrollbar-width: thin;
 }
 
-/* Ensure revealed sections clear transform so position:sticky works reliably */
-.fade-in.visible {
+/* Ensure revealed sections clear transform so position:sticky works reliably without breaking centered elements */
+section.fade-in.visible {
     transform: none !important;
 }
 
