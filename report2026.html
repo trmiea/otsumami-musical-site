@@ -2661,9 +2661,32 @@
                 readout._rafId = requestAnimationFrame(tick);
             };
 
+            const totalLabel = isYearly ? 'All-Time 合計' : '2026 合計';
+            const totalViews = state.mode === 'all'
+                ? (d.combined.views || items.reduce((s, it) => s + (it.total || 0), 0))
+                : state.mode === 'public'
+                    ? (d.public.summary?.views || items.reduce((s, it) => s + (it.total || 0), 0))
+                    : (d.members.summary?.views || items.reduce((s, it) => s + (it.total || 0), 0));
+            let activeBarIdx = -1;
+
+            const showTotal = (animate = true, dur = 360) => {
+                activeBarIdx = -1;
+                const prev = Number(readout.dataset.currentVal || 0);
+                if (animate) {
+                    animateReadout(totalLabel, totalViews, dur, prev);
+                } else {
+                    readout.textContent = `${totalLabel} · ${fmtNum(totalViews)}回`;
+                    readout.dataset.currentVal = totalViews;
+                }
+                barCols.forEach(el => {
+                    el.classList.remove('is-active', 'is-dimmed');
+                });
+            };
+
             const selectBar = (idx, animate = true) => {
                 const item = items[idx];
                 if (!item) return;
+                activeBarIdx = idx;
                 const monthFmt = String(item.month || '').replace('-', '/');
                 const prev = Number(readout.dataset.currentVal || 0);
                 if (animate) {
@@ -2681,18 +2704,14 @@
                 requestAnimationFrame(() => {
                     barFills.forEach(rect => { rect.style.transform = 'scaleY(1)'; });
                 });
-                const peakItem = items[peakIdx];
-                if (peakItem) {
-                    const monthFmt = String(peakItem.month || '').replace('-', '/');
-                    animateReadout(monthFmt, peakItem.total, 1100, 0);
-                }
+                animateReadout(totalLabel, totalViews, 1100, 0);
             };
 
             if (chartWrap.dataset.inView === 'true') {
-                selectBar(peakIdx, false);
+                showTotal(false);
                 revealChart();
             } else {
-                selectBar(peakIdx, false);
+                showTotal(false);
                 if (chartWrap._obs) chartWrap._obs.disconnect();
                 chartWrap._obs = new IntersectionObserver((entries) => {
                     entries.forEach(entry => {
@@ -2709,7 +2728,10 @@
             barCols.forEach(el => {
                 const idx = Number(el.dataset.idx);
                 el.addEventListener('mouseenter', () => selectBar(idx, true));
-                el.addEventListener('click', () => selectBar(idx, true));
+                el.addEventListener('click', () => {
+                    if (activeBarIdx === idx) showTotal(true);
+                    else selectBar(idx, true);
+                });
             });
         }
 
