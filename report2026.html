@@ -1862,6 +1862,27 @@
             font-size: 0.7rem;
             color: #dcd4c4;
         }
+        /* Private Movies category header stats: match gold display typography */
+        .cat-inline-stat {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 6px;
+            font-family: var(--font-display);
+            font-size: 0.96rem !important;
+            font-weight: 700;
+            color: #f3dc8d !important;
+            white-space: nowrap;
+        }
+        .cat-inline-stat .cat-count-num {
+            color: #f3dc8d !important;
+            margin-left: 0 !important;
+            text-shadow: 0 0 14px rgba(243, 215, 120, 0.28), 0 1px 8px rgba(0, 0, 0, 0.92);
+        }
+        .cat-inline-stat .cat-stat-sep {
+            color: rgba(243, 215, 120, 0.55) !important;
+            margin-left: 0 !important;
+            font-size: 0.8rem;
+        }
         .details-toggle {
             min-height: 48px;
             width: 100%;
@@ -2725,7 +2746,7 @@
                                 <span class="cat-en">${c.label_en}</span>
                             </div>
                             <div class="cat-row-right">
-                                <span class="cat-inline-stat"><span class="cat-count-num" data-target="${c.views}" data-suffix="回">0回</span><span><span class="cat-count-num" data-target="${c.video_count}" data-suffix="本">0本</span></span></span>
+                                <span class="cat-inline-stat"><span class="cat-count-num" data-target="${c.views}" data-suffix="回">0回</span><span class="cat-stat-sep">·</span><span class="cat-count-num" data-target="${c.video_count}" data-suffix="本">0本</span></span>
                                 ${c.playlist_url ? `<a class="cat-pl-pill" href="${c.playlist_url}" target="_blank" rel="noopener noreferrer">Playlist ↗</a>` : ''}
                             </div>
                         </div>
