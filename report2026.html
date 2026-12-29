@@ -2708,10 +2708,11 @@
             };
 
             if (chartWrap.dataset.inView === 'true') {
-                showTotal(false);
                 revealChart();
             } else {
-                showTotal(false);
+                readout.textContent = `${totalLabel} · 0回`;
+                readout.dataset.currentVal = 0;
+                barCols.forEach(el => el.classList.remove('is-active', 'is-dimmed'));
                 if (chartWrap._obs) chartWrap._obs.disconnect();
                 chartWrap._obs = new IntersectionObserver((entries) => {
                     entries.forEach(entry => {
@@ -2847,7 +2848,26 @@
             if (pubStatEl) {
                 const pubViews = d.public.summary?.views || 0;
                 const pubCount = d.public.uploads?.count ?? (d.public.videos || []).length;
-                pubStatEl.innerHTML = `<span class="cat-count-num">${fmtNum(pubViews)}回</span><span class="cat-stat-sep">·</span><span class="cat-count-num">${pubCount}本</span>`;
+                pubStatEl.innerHTML = `<span class="cat-count-num" id="pub-stat-views">0回</span><span class="cat-stat-sep">·</span><span class="cat-count-num" id="pub-stat-count">0本</span>`;
+                const runPubCounts = () => {
+                    animateValue(document.getElementById('pub-stat-views'), pubViews, false, '回', 900, 0);
+                    animateValue(document.getElementById('pub-stat-count'), pubCount, false, '本', 900, 0);
+                };
+                if (section.dataset.statInView === 'true') {
+                    runPubCounts();
+                } else {
+                    if (section._statObs) section._statObs.disconnect();
+                    section._statObs = new IntersectionObserver((entries) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                section.dataset.statInView = 'true';
+                                runPubCounts();
+                                section._statObs.disconnect();
+                            }
+                        });
+                    }, { threshold: 0.15 });
+                    section._statObs.observe(section);
+                }
             }
 
             listEl.innerHTML = top.map((v, i) => {
