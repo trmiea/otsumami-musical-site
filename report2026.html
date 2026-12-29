@@ -1789,17 +1789,67 @@
             color: #f3dc8d !important;
         }
         .award-card {
+            position: relative;
             flex-direction: column;
             align-items: stretch;
             padding: 0 !important;
             gap: 0;
             overflow: hidden;
+            border-color: rgba(243, 215, 120, 0.36) !important;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5), 0 0 18px rgba(243, 215, 120, 0.08);
+        }
+        .award-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 12%;
+            right: 12%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #fff1b8, #d4a644, transparent);
+            z-index: 4;
+            pointer-events: none;
         }
         .award-card .thumb-wrap {
             width: 100%;
             aspect-ratio: 16 / 9;
             border: none;
             border-radius: 0;
+        }
+        .award-card .thumb-wrap::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(115deg, transparent 36%, rgba(255, 245, 204, 0.24) 50%, transparent 64%);
+            transform: translateX(-130%);
+            animation: awardSheen 7.5s ease-in-out var(--sheen-delay, 0s) infinite;
+            pointer-events: none;
+            z-index: 2;
+        }
+        @keyframes awardSheen {
+            0%, 72% { transform: translateX(-130%); }
+            100% { transform: translateX(130%); }
+        }
+        .award-laurel-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            z-index: 3;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(24, 18, 8, 0.88), rgba(10, 8, 5, 0.82));
+            border: 1px solid rgba(243, 215, 120, 0.72);
+            color: #f3dc8d;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55), 0 0 10px rgba(243, 215, 120, 0.28);
+            pointer-events: none;
+        }
+        .award-laurel-badge svg {
+            width: 17px;
+            height: 17px;
+            display: block;
         }
         .award-card .award-thumb {
             width: 100%;
@@ -2471,16 +2521,19 @@
                 });
             }
 
-            document.getElementById('awards-grid').innerHTML = awardItems.map(item => {
+            const laurelSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4.5a1.5 1.5 0 0 0 0 3H7"/><path d="M17 6h2.5a1.5 1.5 0 0 1 0 3H17"/></svg>`;
+
+            document.getElementById('awards-grid').innerHTML = awardItems.map((item, idx) => {
                 const pubDate = item.video.published_at ? String(item.video.published_at).replace(/-/g, '/') : '';
                 const isFrenzy = item.video.id === '578yKbQ7n9c' || String(item.video.title || '').toLowerCase().includes('into the frenzy');
                 const displayViews = (isFrenzy && allTimeViewsById.has(item.video.id))
                     ? allTimeViewsById.get(item.video.id)
                     : item.video.views;
                 return `
-                <a class="award-card" href="${item.video.url}" target="_blank" rel="noopener noreferrer">
+                <a class="award-card" style="--sheen-delay:${(idx * 1.1).toFixed(1)}s;" href="${item.video.url}" target="_blank" rel="noopener noreferrer">
                     <div class="thumb-wrap">
                         <img class="award-thumb" src="${item.video.thumb}" alt="${item.video.title}" loading="lazy">
+                        <span class="award-laurel-badge" aria-hidden="true">${laurelSvg}</span>
                         ${pickBtnHtml(item.video)}
                         <span class="thumb-play">▶</span>
                     </div>
