@@ -2425,8 +2425,26 @@
                 }
             ].filter(Boolean);
 
+            const allTimeViewsById = new Map();
+            const allScope = state.data?.scopes?.all;
+            if (allScope) {
+                [
+                    ...(allScope.public?.videos || []),
+                    ...(allScope.public?.top_played || []),
+                    ...(allScope.members?.videos || [])
+                ].forEach(v => {
+                    if (v?.id && typeof v.views === 'number') {
+                        allTimeViewsById.set(v.id, Math.max(allTimeViewsById.get(v.id) || 0, v.views));
+                    }
+                });
+            }
+
             document.getElementById('awards-grid').innerHTML = awardItems.map(item => {
                 const pubDate = item.video.published_at ? String(item.video.published_at).replace(/-/g, '/') : '';
+                const isFrenzy = item.video.id === '578yKbQ7n9c' || String(item.video.title || '').toLowerCase().includes('into the frenzy');
+                const displayViews = (isFrenzy && allTimeViewsById.has(item.video.id))
+                    ? allTimeViewsById.get(item.video.id)
+                    : item.video.views;
                 return `
                 <a class="award-card" href="${item.video.url}" target="_blank" rel="noopener noreferrer">
                     <div class="thumb-wrap">
@@ -2439,7 +2457,7 @@
                         <div class="award-title">${item.video.title}</div>
                         <div class="award-reason">${item.reason}</div>
                         <div class="video-meta-row">
-                            <span class="video-meta-views">${fmtNum(item.video.views)} 回</span>
+                            <span class="video-meta-views">${fmtNum(displayViews)} 回</span>
                             ${pubDate ? `<span class="video-meta-date">${pubDate}</span>` : ''}
                         </div>
                     </div>
