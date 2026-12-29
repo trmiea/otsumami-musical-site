@@ -1714,12 +1714,20 @@
     </style>
     <link rel="stylesheet" href="res/tokens.css?v=20261229nav">
     <style id="report-mobile-ux-polish">
-        /* Report 2026: compact 3-row horizontal stat list (Members -> Releases -> Views) */
+        /* Report 2026: clean 3-row horizontal stat panel (Members -> Releases -> Views) */
         .kpi-grid {
             grid-template-columns: 1fr !important;
             max-width: 560px;
             margin: 0 auto;
             gap: 0 !important;
+            padding: 6px 20px;
+            background: rgba(8, 8, 8, 0.48);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(243, 215, 120, 0.24);
+            border-radius: var(--radius-md);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 248, 224, 0.12);
+            box-sizing: border-box;
         }
         .kpi-card {
             display: flex !important;
@@ -1727,12 +1735,12 @@
             align-items: center !important;
             justify-content: space-between !important;
             text-align: left !important;
-            gap: 14px;
-            padding: 14px 4px !important;
+            gap: 16px;
+            padding: 16px 2px !important;
             position: relative;
         }
         .kpi-card + .kpi-card {
-            border-top: 1px solid rgba(243, 215, 120, 0.18) !important;
+            border-top: 1px solid rgba(243, 215, 120, 0.2) !important;
         }
         .kpi-card + .kpi-card::before {
             display: none;
@@ -1740,20 +1748,25 @@
         .kpi-left {
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: 6px;
             min-width: 0;
         }
         .kpi-left .kpi-label {
             margin-bottom: 0;
             text-align: left;
+            font-size: 0.78rem !important;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            color: #f7f0de !important;
         }
         .kpi-left .kpi-sub {
             margin: 0;
             flex-direction: row;
             flex-wrap: wrap;
             align-items: center;
-            gap: 4px 12px;
-            font-size: 0.72rem;
+            gap: 4px 14px;
+            font-size: 0.78rem;
+            color: #e8e1d2 !important;
         }
         .kpi-left .kpi-sub-row {
             gap: 5px;
@@ -1763,17 +1776,19 @@
             flex-direction: column;
             align-items: flex-end;
             flex-shrink: 0;
-            gap: 2px;
+            gap: 4px;
         }
         .kpi-right .kpi-value {
+            font-size: clamp(1.45rem, 4.5vw, 1.8rem) !important;
             line-height: 1.1;
             white-space: nowrap;
         }
         .kpi-right .yoy-badge {
             margin-top: 0;
             padding: 0 !important;
-            font-size: 0.68rem;
+            font-size: 0.74rem;
             letter-spacing: 0.06em;
+            color: #f3dc8d !important;
         }
         .award-card {
             padding: 16px;
@@ -1810,14 +1825,15 @@
             .kpi-grid {
                 grid-template-columns: 1fr !important;
                 gap: 0 !important;
+                padding: 4px 16px;
             }
             .kpi-card {
-                padding: 13px 2px !important;
-                gap: 10px;
+                padding: 15px 0 !important;
+                gap: 12px;
             }
             .kpi-left .kpi-sub {
-                gap: 3px 10px;
-                font-size: 0.7rem;
+                gap: 3px 12px;
+                font-size: 0.75rem;
             }
             .awards-grid {
                 gap: 10px;
