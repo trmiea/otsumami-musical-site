@@ -1862,13 +1862,13 @@
             font-size: 0.7rem;
             color: #dcd4c4;
         }
-        /* Private Movies category header stats: match gold display typography */
+        /* Public & Private Movies inline header stats: match gold display typography */
         .cat-inline-stat {
             display: inline-flex;
             align-items: baseline;
-            gap: 6px;
+            gap: 5px;
             font-family: var(--font-display);
-            font-size: 0.96rem !important;
+            font-size: 0.86rem !important;
             font-weight: 700;
             color: #f3dc8d !important;
             white-space: nowrap;
@@ -1876,12 +1876,20 @@
         .cat-inline-stat .cat-count-num {
             color: #f3dc8d !important;
             margin-left: 0 !important;
-            text-shadow: 0 0 14px rgba(243, 215, 120, 0.28), 0 1px 8px rgba(0, 0, 0, 0.92);
+            text-shadow: 0 0 12px rgba(243, 215, 120, 0.24), 0 1px 8px rgba(0, 0, 0, 0.92);
         }
         .cat-inline-stat .cat-stat-sep {
             color: rgba(243, 215, 120, 0.55) !important;
             margin-left: 0 !important;
-            font-size: 0.8rem;
+            font-size: 0.74rem;
+        }
+        .public-subbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px 12px;
+            margin-bottom: 12px;
         }
         .details-toggle {
             min-height: 48px;
@@ -2015,11 +2023,14 @@
             <div class="glass-card">
                 <div class="card-head">
                     <h2 id="ranking-heading">Public Movies</h2>
-                    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
-                        <div class="seg-group" role="group" aria-label="並び替え">
-                            <button class="seg-btn is-active" data-sort="views">再生回数</button>
-                            <button class="seg-btn" data-sort="date">公開日</button>
-                        </div>
+                </div>
+                <div class="public-subbar">
+                    <div class="seg-group" role="group" aria-label="並び替え">
+                        <button class="seg-btn is-active" data-sort="views">再生回数</button>
+                        <button class="seg-btn" data-sort="date">公開日</button>
+                    </div>
+                    <div class="cat-row-right">
+                        <span class="cat-inline-stat" id="public-inline-stat"></span>
                         <a class="cat-pl-pill" href="https://www.youtube.com/playlist?list=PLSGdTZX1FuTTLhJun70R1KCWgyMMu4JcX" target="_blank" rel="noopener noreferrer">Playlist ↗</a>
                     </div>
                 </div>
@@ -2810,6 +2821,12 @@
             listEl.className = 'ranking-rail';
 
             document.getElementById('ranking-heading').textContent = heading;
+            const pubStatEl = document.getElementById('public-inline-stat');
+            if (pubStatEl) {
+                const pubViews = d.public.summary?.views || 0;
+                const pubCount = d.public.uploads?.count ?? (d.public.videos || []).length;
+                pubStatEl.innerHTML = `<span class="cat-count-num">${fmtNum(pubViews)}回</span><span class="cat-stat-sep">·</span><span class="cat-count-num">${pubCount}本</span>`;
+            }
 
             listEl.innerHTML = top.map((v, i) => {
                 const val = v.views || 0;
