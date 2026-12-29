@@ -2425,7 +2425,9 @@
                 }
             ].filter(Boolean);
 
-            document.getElementById('awards-grid').innerHTML = awardItems.map(item => `
+            document.getElementById('awards-grid').innerHTML = awardItems.map(item => {
+                const pubDate = item.video.published_at ? String(item.video.published_at).replace(/-/g, '/') : '';
+                return `
                 <a class="award-card" href="${item.video.url}" target="_blank" rel="noopener noreferrer">
                     <div class="thumb-wrap">
                         <img class="award-thumb" src="${item.video.thumb}" alt="${item.video.title}" loading="lazy">
@@ -2436,10 +2438,14 @@
                         <div class="award-tag">${item.tag}</div>
                         <div class="award-title">${item.video.title}</div>
                         <div class="award-reason">${item.reason}</div>
-                        <div class="award-meta">${item.meta}</div>
+                        <div class="video-meta-row">
+                            <span class="video-meta-views">${fmtNum(item.video.views)} 回</span>
+                            ${pubDate ? `<span class="video-meta-date">${pubDate}</span>` : ''}
+                        </div>
                     </div>
                 </a>
-            `).join('');
+                `;
+            }).join('');
         }
 
         function renderMonthly() {
